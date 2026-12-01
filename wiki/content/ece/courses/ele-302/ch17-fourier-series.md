@@ -33,6 +33,11 @@ That sum is the **Fourier series**. It turns a hard problem into many easy ones.
 
 ### The Trigonometric Fourier Series
 
+> [!info] What you're learning
+> - **About:** Writing any periodic wave as a DC term plus sines at multiples of $\omega_0$.
+> - **Goal:** Find $a_0$, $a_n$ and $b_n$ by integrating, and write the series in amplitude-phase form.
+> - **Connects to:** Sinusoids and phasors, and Ch 14's "sine in, sine out".
+
 A function is **periodic** with period $T$ if $f(t + T) = f(t)$ for all $t$. Its **fundamental frequency** is
 
 $$
@@ -130,6 +135,11 @@ Figure 17.2 shows the series rebuilding the wave. One term gives a sine wave wit
 
 ### Symmetry
 
+> [!info] What you're learning
+> - **About:** Shortcuts from even, odd and half-wave symmetry.
+> - **Goal:** Spot which coefficients are zero before you integrate.
+> - **Connects to:** The coefficient integrals above.
+
 Before integrating, check the wave for symmetry. It can tell you which coefficients are zero.
 
 | Symmetry | Test | Coefficients |
@@ -176,6 +186,11 @@ This is a **Fourier sine series**. The first few terms show the pattern:
 Every fourth harmonic is missing.
 
 ### Circuit Response to a Periodic Source
+
+> [!info] What you're learning
+> - **About:** A circuit's response to a periodic source that isn't a pure sine.
+> - **Goal:** Use superposition: find $H(jn\omega_0)$ once, apply it to every harmonic, and add the responses.
+> - **Connects to:** Transfer functions from Ch 14, and phasor analysis.
 
 Replace the periodic source with its Fourier series: a DC source in series with one sinusoidal source per harmonic. The circuit is linear, so **superposition** lets you find the response to each source alone and add.
 
@@ -285,6 +300,11 @@ $$
 > [!note] The notes don't give $R_2$ and $R_3$ separately. Only their sum matters, and the notes' impedance $4 + j\omega_n 2\,\|\,4$ uses 4 Ω.
 
 ### Average Power and RMS
+
+> [!info] What you're learning
+> - **About:** Power and rms values when a signal contains many harmonics.
+> - **Goal:** Add the DC power and each harmonic's own power, and compute rms from the coefficients.
+> - **Connects to:** AC average power, $\frac{1}{2}VI\cos\theta$.
 
 Write the voltage and current of an element in amplitude-phase form:
 

@@ -22,6 +22,11 @@ The whole chapter in four lines:
 
 ### The experiment
 
+> [!info] What you're learning
+> - **About:** The photoelectric setup, and the work function of a metal.
+> - **Goal:** Describe what's controlled and what's measured, and what $\phi$ means physically.
+> - **Connects to:** Potential energy from Ch 1.
+
 Light hits a metal plate (the **emitter**, E) inside a vacuum tube. Any electrons that escape are collected by a second plate (the **collector**, C), and an ammeter measures the current. An adjustable voltage between the plates lets us help the electrons along or push them back.
 
 ![[pcs-224-photoelectric-apparatus.svg]]
@@ -36,6 +41,11 @@ We control the **frequency** (colour) and **intensity** (brightness) of the ligh
 **Not every electron leaves with the same energy.** $\phi$ is the *minimum* cost, paid by electrons sitting near the top of the occupied energy range. An electron that starts deeper has to spend extra energy getting to the surface, so it leaves slower. That means the emitted electrons have a **spread** of kinetic energies, and the biggest one belongs to the electrons that only had to pay $\phi$.
 
 ### Stopping potential
+
+> [!info] What you're learning
+> - **About:** Measuring the energy of the fastest electrons with an opposing voltage.
+> - **Goal:** Use $K_{\max} = e|V_s|$.
+> - **Connects to:** $\Delta U = q\Delta V$ from Ch 1.
 
 How do we measure the energy of the fastest electrons? Put a voltage across the tube that pushes electrons *back* toward the emitter. Turn it up until the current just drops to zero. The size of that voltage is the **stopping potential** $|V_s|$.
 
@@ -65,6 +75,11 @@ $$
 
 ### What the experiment shows
 
+> [!info] What you're learning
+> - **About:** The four experimental results, and why the wave picture of light gets each one wrong.
+> - **Goal:** List each result next to the classical prediction it breaks.
+> - **Connects to:** Sets up Einstein's photon picture.
+
 There are four results, and the wave picture gets every one of them wrong.
 
 | What we change | What a wave should do | What actually happens |
@@ -81,6 +96,11 @@ On the current–voltage curve:
 - At one frequency, bright and dim light have the **same** stopping potential. Only the plateau height differs.
 
 ### Einstein's photon picture (1905)
+
+> [!info] What you're learning
+> - **About:** Light as packets of energy $hf$.
+> - **Goal:** Use $E = hf = 1240/\lambda$ (eV, nm) and $K_{\max} = hf - \phi$, and explain all four results.
+> - **Connects to:** Lab 1, and the photon and band-gap energies in later chapters.
 
 Einstein said light's energy comes in packets, and each photon carries
 
@@ -204,6 +224,11 @@ Light with $\lambda = 400$ nm hits a metal with $\phi = 2.0$ eV.
 
 ### What Lab 1 looked like
 
+> [!info] What you're learning
+> - **About:** What Lab 1 measured with a mercury lamp and a photocell.
+> - **Goal:** See that intensity didn't change the stopping voltage, and get $h$ and $\phi$ from a straight-line fit against frequency.
+> - **Connects to:** Einstein's equation.
+
 Lab 1 split a mercury lamp into five spectral lines and shone each one on a photocell, reading the stopping voltage off a multimeter. Every colour shows up **twice**, once as a bright first-order line and once as a dim second-order line. That's the intensity test from the table above, done on the bench.
 
 | Line | $\lambda$ (nm) | $f$ ($10^{14}$ Hz) | $\lvert V_s\rvert$, bright 1st order (V) | $\lvert V_s\rvert$, dim 2nd order (V) |
@@ -240,6 +265,11 @@ Averaging the two, with half the difference as the uncertainty, gives $h = (6.26
 > [!warning] The $1240/\lambda$ shortcut uses the **accepted** $h$, but the lab number above used our **fitted** $h$. Using the shortcut on the same $\phi$ gives $1240/1.37 = 905$ nm instead of $854$ nm. That $6\%$ gap is just the $5.6\%$ error in $h$ showing up a second time. In a lab report, stay with one value of $h$ all the way through.
 
 ### Technology connection: EUV lithography
+
+> [!info] What you're learning
+> - **About:** A real-world use of $E = 1240/\lambda$.
+> - **Goal:** See why short-wavelength light carries far more energy per photon and is used to print the smallest chip features.
+> - **Connects to:** Photon energy.
 
 The same relation decides how small a chip feature can be. Advanced chips are printed with extreme-ultraviolet light at $\lambda = 13.5$ nm, so each photon carries
 

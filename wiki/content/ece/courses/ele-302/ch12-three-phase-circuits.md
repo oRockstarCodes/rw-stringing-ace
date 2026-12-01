@@ -36,6 +36,11 @@ The analysis is phasor circuit analysis (ELE 202) with one shortcut: **in a bala
 
 ### Balanced Three-Phase Voltages
 
+> [!info] What you're learning
+> - **About:** What makes a set of three-phase voltages balanced, and the two phase sequences.
+> - **Goal:** Write the three phase voltages for the abc and acb sequences, and see why they add up to zero.
+> - **Connects to:** Phasors from AC circuit analysis.
+
 A three-phase source is three sinusoidal sources with a common frequency. It's **balanced** when:
 
 1. all three have the **same magnitude** $V_p$, and
@@ -63,6 +68,11 @@ $$
 On the phasor diagram, three equal arrows $120^\circ$ apart close into a triangle. This one fact is behind every shortcut in the chapter.
 
 ### Y and Δ Connections
+
+> [!info] What you're learning
+> - **About:** The two ways to connect three sources or three loads.
+> - **Goal:** Relate line and phase quantities in each connection (the $\sqrt{3}$ and the $30^\circ$), and convert a load between Δ and Y.
+> - **Connects to:** The balanced voltages above.
 
 Three sources (or three loads) can be joined in two ways:
 
@@ -126,6 +136,11 @@ A balanced Δ **source** can also be replaced by a Y source with $V_{an} = \frac
 
 ### Balanced Y-Y: The Per-Phase Equivalent
 
+> [!info] What you're learning
+> - **About:** Why a balanced Y-Y system splits into three identical single-phase circuits.
+> - **Goal:** Show that the two neutrals sit at the same voltage, then solve the whole system from one phase.
+> - **Connects to:** The zero sum of balanced voltages. The Y-Δ and Δ-Y cases below reuse this method.
+
 ![[ele-302-3ph-yy.svg]]
 *Figure 12.2: Balanced Y-Y system with line impedances $Z_\ell$. Each phase sees $Z_Y = Z_\ell + Z_L$ in total (plus any source impedance).*
 
@@ -152,6 +167,11 @@ $$
 > [!important] The per-phase equivalent only works when the system is **balanced**. If the loads differ, $V_N \ne 0$ and each phase affects the others (see [[#Unbalanced Systems]]).
 
 ### Power in a Balanced System
+
+> [!info] What you're learning
+> - **About:** Power in a balanced three-phase system.
+> - **Goal:** See why the total instantaneous power is constant, and compute $P$, $Q$ and $S$ from phase or line quantities.
+> - **Connects to:** Complex power from AC power analysis, and the per-phase equivalent.
 
 #### Instantaneous power is constant
 
@@ -239,6 +259,11 @@ $$
 
 ### Balanced Y-Δ
 
+> [!info] What you're learning
+> - **About:** A Y source feeding a Δ load.
+> - **Goal:** Solve it directly with the line voltages, or convert the load to Y ($Z_\Delta/3$) and use the per-phase equivalent.
+> - **Connects to:** The Y and Δ relations, and the per-phase Y-Y method.
+
 ![[ele-302-3ph-y-delta.svg]]
 *Figure 12.4: Balanced Y source feeding a balanced Δ load.*
 
@@ -288,6 +313,11 @@ $$
 
 ### Balanced Δ-Δ
 
+> [!info] What you're learning
+> - **About:** A Δ source feeding a Δ load.
+> - **Goal:** Use the fact that each load element sits directly across one source to find the phase currents, line currents and power.
+> - **Connects to:** The Δ load from the Y-Δ case.
+
 ![[ele-302-3ph-delta-delta.svg]]
 *Figure 12.5: Balanced Δ source feeding a balanced Δ load.*
 
@@ -334,6 +364,11 @@ $$
 
 ### Balanced Δ-Y
 
+> [!info] What you're learning
+> - **About:** A Δ source feeding a Y load.
+> - **Goal:** Convert the source to its Y equivalent and reuse the per-phase method.
+> - **Connects to:** The Y–Δ voltage relations and the per-phase Y-Y method.
+
 ![[ele-302-3ph-delta-y.svg]]
 *Figure 12.6: Balanced Δ source feeding a balanced Y load.*
 
@@ -373,6 +408,11 @@ $$
 > - The notes' $S_s = 3(-254.1 - j476.7)$ doesn't balance the load. With the Y-equivalent phase voltage it's $-3(264.2 + j165.2)$. The load power, $3(264.68 + j165.42)$, is right.
 
 ### Unbalanced Systems
+
+> [!info] What you're learning
+> - **About:** What happens when the three load impedances aren't equal.
+> - **Goal:** Find the floating neutral voltage with one nodal equation, then each line current and the power.
+> - **Connects to:** The neutral KCL from the Y-Y section, which no longer cancels.
 
 A system is **unbalanced** when the source voltages differ, or (more often) when the three load impedances aren't equal. Then the sum in the neutral KCL no longer cancels:
 

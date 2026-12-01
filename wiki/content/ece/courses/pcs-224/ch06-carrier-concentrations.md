@@ -20,6 +20,11 @@ The logic goes like this:
 
 ### Counting carriers
 
+> [!info] What you're learning
+> - **About:** How many electrons and holes are actually in the bands.
+> - **Goal:** Multiply the density of states by the Fermi function to get $n_0$ and $p_0$ in terms of $E_F$.
+> - **Connects to:** The Fermi function and density of states from Ch 5.
+
 **Electrons in the conduction band.** Think of the energy levels as seats in a theatre. To count the people in the seats at a given energy, you need two things:
 
 1. **How many seats exist there**, $g(E)$. This is the [[ch05-band-structure-and-fermi-function#The Fermi function|density of states]]. There are no seats in the gap, and the number of seats grows as you go higher into a band.
@@ -138,7 +143,7 @@ Silicon warms from $300$ K to $310$ K. By what factor do (a) $N_c$ and (b) $n_i$
 **(a)** From Eq. (6.3):
 
 $$
-\frac{N_c(310)}{N_c(300)} = \left(\frac{310}{300}\right)^{3/2} = 1.050 \quad\text{(a 5% increase)}
+\frac{N_c(310)}{N_c(300)} = \left(\frac{310}{300}\right)^{3/2} = 1.050 \quad\text{(a 5\% increase)}
 $$
 
 **(b)** $n_i \propto T^{3/2}\,e^{-E_g/2k_BT}$:
@@ -150,6 +155,11 @@ $$
 Just 10 K of warming roughly **doubles** the intrinsic carrier concentration, because the exponential wins out over the slow $T^{3/2}$ factor.
 
 ### Where is the Fermi level?
+
+> [!info] What you're learning
+> - **About:** Locating the Fermi level from the doping.
+> - **Goal:** Find the intrinsic level $E_i$, and how far $E_F$ moves from it in doped material.
+> - **Connects to:** The $n_0$ and $p_0$ formulas above, and doping from Ch 3.
 
 $n_0$ and $p_0$ are set by $E_F$, so we can run the formulas backward: given the concentration (from the doping) and $N_c$ or $N_v$, find $E_F$. Take logarithms of Eqs. (6.1) and (6.4):
 
@@ -254,6 +264,11 @@ $$
 For p-type, $\sigma \approx q\mu_pp_0$ ([[ch03-intro-to-semiconductors#Drift current and mobility|Chapter 3]], with $q = e$ the [[ch01-electrostatics-review#Potential energy and potential|elementary charge]] and $\mu_p$ the hole mobility), and the mobility barely changes compared with an exponential, so **the conductivity goes up by about the same factor, $\approx 2.3\times10^4$**.
 
 ### The Fermi level is flat in equilibrium
+
+> [!info] What you're learning
+> - **About:** Why one Fermi level runs through the whole system in equilibrium.
+> - **Goal:** Explain how electrons flow until the Fermi levels line up, and find the mismatch between two materials before contact.
+> - **Connects to:** Sets up the p-n junction in Ch 7.
 
 In thermal equilibrium, one $E_F$ applies to the whole system. If two materials with different Fermi levels touch, electrons flow from the side with the higher $E_F$ to the lower one until the levels line up. That charge transfer creates a potential difference between the two sides, the **built-in potential**, which is the heart of the p-n junction in [[ch07-pn-junction#Fermi levels and the built-in potential|Chapter 7]].
 

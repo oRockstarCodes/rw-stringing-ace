@@ -41,6 +41,11 @@ The reason the gain changes with frequency at all is that inductors and capacito
 
 ### Sine In, Sine Out
 
+> [!info] What you're learning
+> - **About:** Why a linear circuit can only scale and shift a sine, never change its shape.
+> - **Goal:** Describe a circuit at each frequency with one complex number $H$: gain $|H|$ and phase $\angle H$.
+> - **Connects to:** Phasors from AC analysis.
+
 Why can't an RLC circuit turn a sine into some other shape? Look at what the elements do to a sine:
 
 - A resistor multiplies it by a constant: $v = Ri$.
@@ -75,6 +80,11 @@ $$
 The frequency is unchanged. Only the amplitude and phase moved, and the output lags the input by $60^\circ$.
 
 ### Complex Frequency
+
+> [!info] What you're learning
+> - **About:** $s = \alpha + j\omega$, one number that covers growing, decaying and oscillating signals.
+> - **Goal:** Read any point on the $s$-plane as a signal shape.
+> - **Connects to:** The $e^{st}$ natural responses from Ch 8, and the $s$-plane of Ch 15.
 
 Sines aren't the only signals with this "shape doesn't change" property. Ch 8's natural responses were all $e^{st}$, and they have it too. Write $s$ as a real part and an imaginary part:
 
@@ -115,6 +125,11 @@ Describe $e^{st}$ for (a) $s = -2 + j10$, (b) $s = j10$, (c) $s = -5$, (d) $s = 
 > [!note] Watch the two $\alpha$'s. Here $\alpha$ is the real part of $s$, so it's negative when something decays. In Ch 8, $\alpha = R/2L$ was a positive decay rate inside $e^{-\alpha t}$. They describe the same thing with opposite signs. From the resonance section on, $\alpha$ means $R/2L$ again. (The textbook avoids the clash by calling the real part $\sigma$.)
 
 ### Impedance in the s-Domain
+
+> [!info] What you're learning
+> - **About:** Why differentiating becomes multiplying by $s$, so L and C act like resistors.
+> - **Goal:** Write $Z_R = R$, $Z_L = sL$ and $Z_C = 1/sC$, and solve circuits with dividers, KVL and KCL.
+> - **Connects to:** Phasor impedance (the case $s = j\omega$), and the Laplace transform in Ch 15.
 
 Because $\frac{d}{dt}e^{st} = s\,e^{st}$, **differentiating turns into multiplying by $s$**, and integrating turns into dividing by $s$. Apply that to the element laws:
 
@@ -167,6 +182,11 @@ At the extremes, use the table: as $\omega \to 0$ the capacitor is an open, and 
 
 ### Transfer Function
 
+> [!info] What you're learning
+> - **About:** Output divided by input, as a function of $s$.
+> - **Goal:** Find $H(s)$ from a circuit, factor it into zeros and poles, and check how it behaves as $\omega \to 0$ and $\omega \to \infty$.
+> - **Connects to:** $s$-domain impedance, and the roots from Ch 8.
+
 The **transfer function** is the output divided by the input, with every element written as an impedance:
 
 $$
@@ -200,6 +220,11 @@ The denominator $(s+1)(s+5) = s^2 + 6s + 5$ is the circuit's characteristic equa
 > - **α is half the middle coefficient.** In $s^2 + 4s + 13$, $2\alpha = 4$, so $\alpha = 2$. Don't divide by $\omega_0$: $\alpha/\omega_0$ is a different quantity (the damping ratio $\zeta$). Cross-check with complex poles $-\alpha \pm j\omega_d$: here $-2 \pm j3$, and $\omega_d = \sqrt{13 - 4} = 3$ ✓.
 
 ### Decibels
+
+> [!info] What you're learning
+> - **About:** The log scale used for gain.
+> - **Goal:** Convert gains to and from dB, and add the dB of stages in a cascade.
+> - **Connects to:** Needed for the Bode plots that follow.
 
 Gains in real circuits range from millions down to millionths, so they're measured on a log scale. The **decibel** comes from power ratios: $G_{\text{dB}} = 10\log_{10}\frac{P_2}{P_1}$. Power goes with voltage squared ($P = V^2/R$), and the square comes out of the log as a factor of 2. That's why voltage and current gain use **20**:
 
@@ -236,6 +261,11 @@ This is why the dB scale helps. A chain of stages becomes a sum.
 > Two anchors do most of the work: **×10 = +20 dB** and **×2 ≈ +6 dB** (so ×0.5 = −6 dB). Build other values from them: $20 = 10 \times 2 \to 20 + 6 = 26$ dB; $0.05 = 0.1 \times 0.5 \to -20 - 6 = -26$ dB; $1000 = 10^3 \to 60$ dB. It runs backwards too: $26$ dB $= 20 + 6 \to 10 \times 2 = 20$.
 
 ### Bode Plots
+
+> [!info] What you're learning
+> - **About:** Sketching $|H|$ and phase against $\log\omega$ with straight lines.
+> - **Goal:** Put $H$ in standard form, draw each factor's asymptotes, and add them up.
+> - **Connects to:** The transfer function's factors, and decibels.
 
 A **Bode plot** is two graphs with a log-scale frequency axis: **magnitude** ($H_{\text{dB}}$ against $\log\omega$) and **phase** ($\phi$ in degrees against $\log\omega$).
 
@@ -546,6 +576,11 @@ Going back to $s$, the constants come back out: $\left(1 + \frac{s}{10}\right)\l
 > [!warning] The magnitude plot alone can't tell you the sign of $K$. If the question also gives the phase plot and it starts at $+90^\circ \pm 180^\circ$ instead of $+90^\circ$, then $K$ is negative.
 
 ### Resonance
+
+> [!info] What you're learning
+> - **About:** The frequency where L and C cancel each other out.
+> - **Goal:** Find $\omega_0$, the bandwidth, $Q$ and the half-power frequencies for series and parallel RLC.
+> - **Connects to:** $\omega_0$ and $\alpha$ from Ch 8, and [[lc-oscillation|LC Oscillation]].
 
 #### Why it happens
 
@@ -891,6 +926,11 @@ $$
 > [!note] As $R \to 0$, the $\frac{R^2}{L^2}$ term disappears and $\omega_0 \to \frac{1}{\sqrt{LC}}$. The ideal formula is fine when the coil's resistance is small, which means when $\frac{R}{L} \ll \frac{1}{\sqrt{LC}}$. If the term under the square root goes negative, the circuit never looks purely resistive and has no resonance at all.
 
 ### Passive Filters
+
+> [!info] What you're learning
+> - **About:** RLC circuits that pass some frequencies and block others.
+> - **Goal:** Predict a filter's type from shorts and opens, then find $H$ and its cutoff frequency or band.
+> - **Connects to:** Transfer functions and resonance.
 
 A **filter** passes the frequencies you want and blocks the rest. A passive filter uses only R, L and C (active filters add op amps, §14.8). You can work out what any of them does from the short/open table, before writing a single equation: ask what the L and C look like at very low and very high frequency, and see what the output is connected to.
 

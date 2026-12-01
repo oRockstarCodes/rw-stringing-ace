@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-family="DM Sans, system-ui, sans-serif" font-size="13">
+<g fill="none" stroke="#8a8a93" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M75 44 V80"/>
+<line x1="63" y1="80" x2="87" y2="80"/>
+<line x1="63" y1="88" x2="87" y2="88"/>
+<path d="M75 88 V114"/>
+<circle cx="75" cy="130" r="16"/>
+<path d="M75 146 V206"/>
+<path d="M225 44 V70 H200 V100"/>
+<line x1="188" y1="100" x2="212" y2="100"/>
+<line x1="188" y1="108" x2="212" y2="108"/>
+<path d="M200 108 V180 H250 V141"/>
+<path d="M225 70 H250 V109"/>
+<circle cx="250" cy="125" r="16"/>
+<path d="M225 180 V206"/>
+<path d="M375 44 V76 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V140"/>
+<circle cx="375" cy="156" r="16"/>
+<path d="M375 172 V206"/>
+<path d="M525 44 V70 H500 V82 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 V180 H550 V141"/>
+<path d="M525 70 H550 V109"/>
+<circle cx="550" cy="125" r="16"/>
+<path d="M525 180 V206"/>
+<line x1="250" y1="135" x2="250" y2="119"/>
+<line x1="550" y1="115" x2="550" y2="131"/>
+</g>
+<polygon points="250,113 245,121 255,121" fill="#8a8a93"/>
+<polygon points="550,137 545,129 555,129" fill="#8a8a93"/>
+<g fill="none" stroke="#8a8a93" stroke-width="2">
+<circle cx="75" cy="40" r="3.5"/><circle cx="75" cy="210" r="3.5"/>
+<circle cx="225" cy="40" r="3.5"/><circle cx="225" cy="210" r="3.5"/>
+<circle cx="375" cy="40" r="3.5"/><circle cx="375" cy="210" r="3.5"/>
+<circle cx="525" cy="40" r="3.5"/><circle cx="525" cy="210" r="3.5"/>
+</g>
+<g fill="#8a8a93"><circle cx="225" cy="70" r="3"/><circle cx="225" cy="180" r="3"/><circle cx="525" cy="70" r="3"/><circle cx="525" cy="180" r="3"/></g>
+<g fill="#8a8a93" font-size="14" text-anchor="middle">
+<text x="75" y="127">+</text><text x="75" y="142">−</text>
+<text x="375" y="153">−</text><text x="375" y="168">+</text>
+</g>
+<g fill="#2a9d8f">
+<polygon points="75,64 70,55 80,55"/><text x="62" y="62" font-weight="600" text-anchor="end">I</text>
+<polygon points="225,64 220,55 230,55"/><text x="212" y="62" font-weight="600" text-anchor="end">I</text>
+<polygon points="375,64 370,55 380,55"/><text x="362" y="62" font-weight="600" text-anchor="end">I</text>
+<polygon points="525,64 520,55 530,55"/><text x="512" y="62" font-weight="600" text-anchor="end">I</text>
+</g>
+<g fill="#c99a12" font-weight="600">
+<text x="95" y="89">1/sC</text>
+<text x="99" y="135">v(0⁻)/s</text>
+<text x="182" y="109" text-anchor="end">1/sC</text>
+<text x="272" y="130">C·v(0⁻)</text>
+<text x="393" y="105">sL</text>
+<text x="399" y="161">L·i(0⁻)</text>
+<text x="488" y="110" text-anchor="end">sL</text>
+<text x="572" y="130">i(0⁻)/s</text>
+</g>
+<g fill="#8a8a93" text-anchor="middle">
+<text x="75" y="238">Capacitor, series</text>
+<text x="225" y="238">Capacitor, parallel</text>
+<text x="375" y="238">Inductor, series</text>
+<text x="525" y="238">Inductor, parallel</text>
+</g>
+</svg>
