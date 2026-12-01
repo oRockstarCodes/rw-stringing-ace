@@ -18,6 +18,11 @@ In this chapter I treat semiconductors the "classical" way, as atoms joined by b
 
 ### Intrinsic semiconductors: electrons and holes
 
+> [!info] What you're learning
+> - **About:** Electrons and holes in pure silicon.
+> - **Goal:** Explain how heat breaks bonds, what a hole is, and what the intrinsic concentration $n_i$ means.
+> - **Connects to:** The band gap in Ch 5, and $k_BT$.
+
 **The bond picture.** Each silicon atom has 4 valence electrons and shares them with its 4 neighbours, forming **four covalent bonds**. At $T = 0$ K every electron is locked in a bond. Nothing is free to move, so a semiconductor is an **insulator at absolute zero**.
 
 Breaking a bond takes $E_g = 1.12$ eV in silicon. That energy is the **[[ch05-band-structure-and-fermi-function#From atomic levels to energy bands|band gap]]**, which becomes an energy-band picture in Chapter 5.
@@ -32,7 +37,7 @@ where $k_B = 8.617\times10^{-5}$ eV/K is **Boltzmann's constant** (it converts a
 
 #### Example 3.1: Thermal energy at different temperatures
 
-(a) Find $k_BT$ at $27\,^\circ$C and at $100\,^\circ$C. (b) At $300$ K, how many times larger is the silicon gap than $k_BT$?
+(a) Find $k_BT$ at $27^\circ$C and at $100^\circ$C. (b) At $300$ K, how many times larger is the silicon gap than $k_BT$?
 
 **(a)** Convert to kelvin first, $T = {}^\circ\text{C} + 273$, then multiply by $k_B = 8.617\times10^{-5}$ eV/K:
 
@@ -99,6 +104,11 @@ That is a poor conductor, close to an insulator, which is why we need doping.
 
 ### Doping: extrinsic semiconductors
 
+> [!info] What you're learning
+> - **About:** Adding impurity atoms to control the number of carriers.
+> - **Goal:** Tell n-type from p-type and use $n_0 \approx N_D$ and $p_0 \approx N_A$.
+> - **Connects to:** The Bohr picture of dopants in Ch 4.
+
 Adding small, controlled amounts of impurity atoms is **doping**, and a doped semiconductor is called **extrinsic**.
 
 ![[pcs-224-bond-picture.svg]]
@@ -121,6 +131,11 @@ In n-type material, electrons are the **majority** carriers and holes are the **
 > [!note] Doped material is still electrically neutral. Each donor that gave up an electron is now a fixed positive ion, which cancels the electron's charge. [[ch04-hall-effect-bohr-model-doping#Doping in the Bohr picture|Chapter 4]] explains why that fifth electron is so loosely held.
 
 ### The fundamental semiconductor equation
+
+> [!info] What you're learning
+> - **About:** $n_0 p_0 = n_i^2$.
+> - **Goal:** Find the minority carrier from the majority, and explain why doping can't change $n_i$.
+> - **Connects to:** The balance between generation and recombination.
 
 Even in doped material, the electron and hole concentrations are locked together:
 
@@ -163,6 +178,11 @@ $$
 That's nine orders of magnitude fewer holes than electrons, so $p_0 \ll n_0$.
 
 ### Compensation and neutrality
+
+> [!info] What you're learning
+> - **About:** Material that holds both donors and acceptors.
+> - **Goal:** Use the larger doping minus the smaller one, and charge neutrality.
+> - **Connects to:** $n_0 p_0 = n_i^2$.
 
 A crystal can hold **both** donors and acceptors. This is called **compensation**. The donors' electrons fall into the acceptors' empty spots, so the two partly cancel, and the **larger** doping decides the type:
 
@@ -217,6 +237,11 @@ $$
 Check Eq. (3.7): $N_D + p_0 = 1.5\times10^{10} + 0.93\times10^{10} = 2.43\times10^{10} = n_0$ ✓. The guess $n_0 \approx N_D$ would have been off by $60\%$. In practice dopings are $10^{14}$ cm⁻³ or more, so the shortcut nearly always works.
 
 ### Drift current and mobility
+
+> [!info] What you're learning
+> - **About:** Current from carriers pushed along by an electric field.
+> - **Goal:** Use drift velocity, mobility, current density, conductivity and resistivity.
+> - **Connects to:** The Hall measurements in Ch 4.
 
 **Current is moving charge.** A positive charge going one way is equivalent to a negative charge going the other way. In an electric field:
 

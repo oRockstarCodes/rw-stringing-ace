@@ -23,6 +23,11 @@ The key ideas:
 
 ### Quantum rules for many electrons
 
+> [!info] What you're learning
+> - **About:** The rules that decide how electrons fill the available states.
+> - **Goal:** Use quantum numbers, Pauli exclusion and lowest-energy-first filling.
+> - **Connects to:** The Bohr energy levels in Ch 4.
+
 Classical physics works for everyday objects. For electrons we need **quantum mechanics**, and its central idea is **wave–particle duality**.
 
 - **Light** acts like particles (photons) when it's absorbed, emitted or scattered, with energy $E = hf$ and momentum $p = h/\lambda$ ([[ch02-photoelectric-effect#Einstein's photon picture (1905)|Chapter 2]]). (Here $p$ is momentum, not the [[ch03-intro-to-semiconductors#Intrinsic semiconductors: electrons and holes|hole concentration]] $p_0$. $h$ is Planck's constant, $f$ the frequency and $\lambda$ the wavelength.)
@@ -49,6 +54,11 @@ $$
 In general the $n$th shell holds $2n^2$ electrons ($2, 8, 18, \dots$). Once a shell is full, the next electron must go to a higher level, which is the "fill from the bottom" rule in action.
 
 ### From atomic levels to energy bands
+
+> [!info] What you're learning
+> - **About:** How sharp atomic levels spread into bands in a crystal.
+> - **Goal:** Explain why each level splits into $N$ levels, and what the valence band, conduction band and band gap are.
+> - **Connects to:** Pauli exclusion, above.
 
 An isolated atom has sharp allowed levels, each at one exact energy. A crystal is a huge number of atoms packed close together, and that changes things. Follow one level as the atoms approach (Figure 5.1):
 
@@ -84,6 +94,11 @@ Thermal energy is some $10^{19}$ times larger than the spacing, so an electron c
 From here on, $E_v$ is the top of the valence band, $E_c$ is the bottom of the conduction band, and the **band gap** is $E_g = E_c - E_v$.
 
 ### Metals, insulators and semiconductors
+
+> [!info] What you're learning
+> - **About:** Why the way a band is filled decides whether a material conducts.
+> - **Goal:** Classify a material by its band filling and gap size, and explain what temperature does.
+> - **Connects to:** The energy bands above.
 
 Why does filling matter? To carry current, an electron in a field has to **gain energy**, so it needs a nearby empty state to move into. A band that's completely **full** has no empty states, so it carries no net current, even though it's packed with electrons. Think of a parking garage that's totally full: no car can move.
 
@@ -153,6 +168,11 @@ Photons with a longer $\lambda$ than this pass through without exciting electron
 
 ### Electrons and holes in the band picture
 
+> [!info] What you're learning
+> - **About:** Carriers in the band picture.
+> - **Goal:** Show how an electron–hole pair forms, and where donor and acceptor levels sit in the gap.
+> - **Connects to:** The bond picture of electrons and holes in Ch 3.
+
 When an electron jumps from the valence band to the conduction band, **two** carriers appear:
 
 - The electron in the conduction band is free to move under a field (against $\vec{E}$). These are the **n-carriers**.
@@ -163,6 +183,11 @@ So heat makes electron–hole pairs, and in a pure semiconductor the number of h
 **[[ch03-intro-to-semiconductors#Doping: extrinsic semiconductors|Doping]]** adds levels *inside* the gap, close to the band edges (donors near $E_c$, acceptors near $E_v$), like in [[ch04-hall-effect-bohr-model-doping#Doping in the Bohr picture|Figure 4.4]]. At room temperature they ionize and supply carriers of one type.
 
 ### The Fermi function
+
+> [!info] What you're learning
+> - **About:** The probability that a state at energy $E$ holds an electron.
+> - **Goal:** Use $f(E)$ and say what the Fermi energy $E_F$ means at $T = 0$ and at $T > 0$.
+> - **Connects to:** $k_BT$ from Ch 3, and carrier counting in Ch 6.
 
 At $T = 0$ the picture is simple: every state below some energy is full and every state above it is empty. That boundary is the **Fermi energy** $E_F$.
 
@@ -272,6 +297,11 @@ $$
 There are effectively **zero** electrons in the conduction band, so diamond is an excellent insulator at room temperature.
 
 ### Probability of holes
+
+> [!info] What you're learning
+> - **About:** The probability that a state is empty, holding a hole.
+> - **Goal:** Use $1 - f(E)$ to find where holes are likely.
+> - **Connects to:** The Fermi function above.
 
 A hole is just an **empty** state, so the probability that a state at energy $E$ holds a hole is
 

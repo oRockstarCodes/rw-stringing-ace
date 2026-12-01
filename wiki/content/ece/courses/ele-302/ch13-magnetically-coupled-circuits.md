@@ -36,6 +36,11 @@ A transformer is exactly this: two coils on a shared core. Transformers step the
 
 ### Self-Inductance
 
+> [!info] What you're learning
+> - **About:** Where a single coil's inductance comes from.
+> - **Goal:** Follow the chain current → flux → induced voltage, and see why $L = N^2/\mathcal{R}$.
+> - **Connects to:** Faraday's law and the inductor law $v = L\,\frac{di}{dt}$.
+
 Start with one coil of $N$ turns carrying current $i$. The chain of cause and effect:
 
 1. The current, flowing around $N$ turns, pushes flux $\phi$ around the core. The push is $Ni$ (ampere-turns), and the core resists it with its **reluctance** $\mathcal{R}$ (a magnetic "resistance" set by the core's material and shape):
@@ -59,6 +64,11 @@ $$
 So inductance is not a separate mystery quantity. It's the turns squared over the reluctance: **double the turns and $L$ goes up four times** (twice the flux, linked by twice the turns). The induced voltage opposes the change in current (Lenz's law), which is why an inductor resists sudden changes.
 
 ### Mutual Inductance
+
+> [!info] What you're learning
+> - **About:** One coil's changing current inducing a voltage in a second coil.
+> - **Goal:** Write each coil's voltage as a self term plus a mutual term, and relate $M$ to the coupling coefficient $k$.
+> - **Connects to:** Self-inductance. It's the same flux, now linking two coils.
 
 Now put a second coil ($N_2$ turns) on the same core and leave it open. Current $i_1$ in coil 1 creates flux $\phi_{12} = \frac{N_1 i_1}{\mathcal{R}}$, and some or all of it **also passes through coil 2**. When $i_1$ changes, that shared flux changes, and Faraday's law induces a voltage in coil 2:
 
@@ -115,6 +125,11 @@ The largest possible is $k = 1$: $M_{\max} = \sqrt{20} = 4.47$ H. This is the co
 
 ### The Dot Convention
 
+> [!info] What you're learning
+> - **About:** Deciding the sign of the mutual voltage from the dots on the symbol.
+> - **Goal:** Apply the dot rule in KVL, including two coupled coils in series.
+> - **Connects to:** The $\pm$ in the mutual-voltage equations above.
+
 The sign of the mutual voltage depends on **which way each coil is wound** around the core, which a circuit symbol doesn't show. Instead, one end of each coil gets a **dot**. The dots are placed so that this rule always works:
 
 > [!important] Dot rule
@@ -149,6 +164,11 @@ The $2M$ appears because each coil induces $M\frac{di}{dt}$ in the other, so the
 
 ### Energy in Coupled Coils
 
+> [!info] What you're learning
+> - **About:** The energy stored in two coupled coils.
+> - **Goal:** Build the total stored energy one current at a time, including the $\pm M I_1 I_2$ term.
+> - **Connects to:** Inductor energy $\frac{1}{2}Li^2$, and the dot rule, which sets the sign.
+
 The notes build the stored energy in two steps, raising one current at a time.
 
 **Step 1.** Raise $i_1$ from 0 to $I_1$ with $i_2 = 0$. Only coil 1's self-inductance is involved, so it stores the familiar
@@ -176,6 +196,11 @@ $$
 **Why $M \le \sqrt{L_1L_2}$.** Take the minus sign. Stored energy can never be negative, so $\frac{1}{2}L_1i_1^2 + \frac{1}{2}L_2i_2^2 - Mi_1i_2 \ge 0$ for every pair of currents. The worst case gives exactly $M \le \sqrt{L_1L_2}$, which is $k \le 1$.
 
 ### Linear Transformers
+
+> [!info] What you're learning
+> - **About:** Two coupled coils linking a source circuit to a load circuit.
+> - **Goal:** Write the two mesh equations and find the input impedance, including the reflected impedance.
+> - **Connects to:** Mesh analysis with phasors, and the dot rule.
 
 A **linear transformer** is two coupled coils with finite $L_1$, $L_2$ and $M$ (often air-cored). The coil connected to the source is the **primary**, the one connected to the load is the **secondary**.
 
@@ -341,6 +366,11 @@ $$
 
 ### The T-Equivalent
 
+> [!info] What you're learning
+> - **About:** Replacing coupled coils that share a terminal with three uncoupled inductors.
+> - **Goal:** Build the T and analyse it with ordinary mesh or nodal methods, with no dots to worry about.
+> - **Connects to:** The linear transformer equations.
+
 A linear transformer whose two coils share a common bottom terminal can be replaced by **three uncoupled inductors in a T**. That's useful because it gets rid of the dots altogether: after the swap, it's ordinary mesh or nodal analysis.
 
 **Why it works.** With both dots at the top and both port currents entering the top terminals, the coils obey
@@ -412,6 +442,11 @@ These are exactly the equations from (a), so the answers match: $I_1 = 2\angle -
 > - The notes' T-model uses $X_c = +j10$ and $X_a = X_b = j6$ ($+M$) even though $L_2$'s dot is at the bottom. That gives the right $Z_{\text{in}} = 9 + j12$ (reflected impedance only depends on $M^2$), but their own T equations give $I_2 = \frac{j10\,I_1}{12 + j16} = +0.96 - j0.28$: the right size, the wrong sign. The $-0.96 + j0.28$ listed under the T-model is copied from the direct method, not produced by it. Using $-M$, as above, makes the T-model give the same $I_2$ as part (a).
 
 ### Ideal Transformers
+
+> [!info] What you're learning
+> - **About:** The limit with perfect coupling, infinite inductance and no losses.
+> - **Goal:** Use the turns-ratio rules for voltage, current and reflected impedance, with signs from the dots.
+> - **Connects to:** The linear transformer, taken to $k = 1$ and $L \to \infty$.
 
 An **ideal transformer** is the limit of a linear transformer with:
 

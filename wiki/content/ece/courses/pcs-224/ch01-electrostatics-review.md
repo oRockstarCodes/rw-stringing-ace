@@ -23,6 +23,11 @@ Four ideas cover almost the whole chapter:
 
 ### Electric fields and forces
 
+> [!info] What you're learning
+> - **About:** The field around charges, and the force it puts on other charges.
+> - **Goal:** Use $\vec{F} = q\vec{E}$ and the fields of a charged plate and a parallel-plate capacitor.
+> - **Connects to:** The electric field inside a p-n junction in Ch 7.
+
 A charged object changes the space around it. We call that change an **electric field** $\vec{E}$. Any other charge placed in the field feels a force:
 
 $$
@@ -81,6 +86,11 @@ The electron is negative, so the force points **opposite** to $\vec{E}$, which i
 > [!tip] Why the fields add in the gap: the $+$ plate pushes a positive test charge away, and the $-$ plate pulls it in. Both push the same way, so they add. Outside the plates they push opposite ways and cancel.
 
 ### Potential energy and potential
+
+> [!info] What you're learning
+> - **About:** Energy stored by the electric force, and potential as energy per unit charge.
+> - **Goal:** Use $\Delta U = q\Delta V$, energy conservation and the electron-volt, and relate the field to how $V$ changes.
+> - **Connects to:** The stopping potential in Ch 2, and the band diagrams and built-in potential in Ch 5–7.
 
 The electric force is **conservative**. That means the work it does is stored as **potential energy** $U$, exactly like lifting a ball stores gravitational energy.
 
@@ -224,6 +234,11 @@ $$
 > [!tip] For a **negative** charge the sign flips. $\Delta V = \Delta U / (-e)$, so the same $U_A = 5$ eV, $U_B = 6$ eV would mean $V_B - V_A = -1$ V.
 
 ### Units
+
+> [!info] What you're learning
+> - **About:** The SI units and metric prefixes used all term.
+> - **Goal:** Check the units of every answer, and convert between eV and J and between cm and m.
+> - **Connects to:** Every chapter.
 
 Every quantity in physics has a unit, and the units have to make sense. My rules:
 

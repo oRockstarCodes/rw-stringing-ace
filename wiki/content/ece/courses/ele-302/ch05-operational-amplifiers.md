@@ -29,6 +29,11 @@ An **operational amplifier (op amp)** takes the difference between the voltages 
 
 ### How it amplifies
 
+> [!info] What you're learning
+> - **About:** What's physically inside an op amp, and where the output's extra energy comes from.
+> - **Goal:** Explain why only $v_+ - v_-$ matters, why the gain is so large, why the inputs draw no current, and why the output can't go past the supplies.
+> - **Connects to:** The ideal rules later in this chapter, and [[mosfet|MOSFET]] amplifiers for the transistor-level detail.
+
 The input signal doesn't get "made bigger". It **controls** how much of the supply reaches the output, and the extra energy comes from the supply pins. Think of a big water reservoir (the supply) with a valve whose handle takes almost no effort to turn (the inputs): a tiny twist swings a large flow.
 
 Inside, three stages do the work:
@@ -42,6 +47,11 @@ The input transistors are voltage-sensed, so they draw almost no current. That's
 ## Notes
 
 ### Open Loop
+
+> [!info] What you're learning
+> - **About:** An op amp on its own, with nothing fed back from the output to the inputs.
+> - **Goal:** See why open loop slams the output into a supply rail almost immediately, and why its gain $A$ is too unreliable to amplify with. That makes it a comparator, not an amplifier.
+> - **Connects to:** $v_o = A(v_+ - v_-)$ from the section above. It sets up why feedback is needed.
 
 **Open loop** means the op amp is on its own, with nothing connecting the output back to either input (Figure 5.1). The output is simply:
 
@@ -78,6 +88,11 @@ Apply Eq. (5.1), then clip to the rails.
 Only inputs within about $0.15\ \text{mV}$ of each other give an output between the rails. Anything bigger just says which input is larger, which is what a comparator does.
 
 ### Negative Feedback
+
+> [!info] What you're learning
+> - **About:** Feeding the output back to the inverting input so the op amp corrects itself.
+> - **Goal:** Explain the self-correcting loop, use the virtual short to analyse amplifiers, and see why the gain is set by the resistors instead of by $A$.
+> - **Connects to:** It fixes both open-loop problems, and it's the only case where the ideal op amp's virtual short applies.
 
 **Negative feedback** fixes the open-loop problem by connecting the output back to the **inverting input** ($v_-$), through a resistor or just a wire, like the buffer in Figure 5.2.
 
@@ -140,6 +155,11 @@ $$
 $A$ dropped by a factor of 10, yet the closed-loop gain moved by only about $0.1\%$. The gain is set by the resistors.
 
 ### Positive Feedback
+
+> [!info] What you're learning
+> - **About:** Feeding the output back to the non-inverting input, so the op amp runs away to a rail.
+> - **Goal:** Explain why the output is always $\pm V_{sat}$, why the virtual short fails, and analyse a Schmitt trigger.
+> - **Connects to:** The opposite of negative feedback. The same runaway is what oscillators and latches use.
 
 **Positive feedback** connects the output back to the **non-inverting input** ($v_+$) instead. Now the feedback pushes the output in the direction it's already going, so the op amp runs away instead of correcting itself:
 
@@ -206,6 +226,11 @@ The hysteresis is $1.5 - (-1.5) = 3\ \text{V}$ wide, so a wobble of less than th
 
 ### Spotting the Feedback Type
 
+> [!info] What you're learning
+> - **About:** Telling at a glance whether a circuit is open loop, negative feedback or positive feedback.
+> - **Goal:** Trace the feedback path and decide which rules apply (virtual short or saturation) before doing any math.
+> - **Connects to:** The three sections above.
+
 ![[ele-302-opamp-feedback-types.svg]]
 *Figure 5.4: The three possibilities. The feedback path, if there is one, is highlighted.*
 
@@ -220,6 +245,11 @@ The hysteresis is $1.5 - (-1.5) = 3\ \text{V}$ wide, so a wobble of less than th
 > [!warning] Every amplifier circuit in this chapter uses negative feedback. If you can't find a path from the output back to $v_-$, don't assume the virtual short.
 
 ### Ideal Op Amp Model
+
+> [!info] What you're learning
+> - **About:** The simplified op amp ($A \to \infty$, $R_i \to \infty$, $R_o \to 0$) used for almost all circuit analysis.
+> - **Goal:** Solve op amp circuits with two rules, no current into the inputs and $v_+ = v_-$, plus KCL at the inverting node.
+> - **Connects to:** Negative feedback, since the virtual short only holds there.
 
 An ideal op amp is a lot easier to work with. You assume $A \to \infty$, $R_i \to \infty$, $R_o \to 0$, which gives two rules:
 
@@ -245,6 +275,11 @@ Determine $v_o$ in the op amp circuit of Figure 5.5.
 
 
 ### Real Op Amp Model
+
+> [!info] What you're learning
+> - **About:** The equivalent circuit with finite input resistance, output resistance and gain.
+> - **Goal:** Analyse a circuit with the full model, and see the ideal rules appear as the limits of large $A$ and $R_i$ and small $R_o$.
+> - **Connects to:** The ideal model, as a check on when it's accurate.
 
 - It's modeled as an input resistance $R_i$ between the inputs, plus a dependent source $A v_d$ in series with an output resistance $R_o$.
 - Typical values: $A \approx 10^5$–$10^8$, $R_i \approx 10^6$–$10^{13}\ \Omega$, $R_o \approx 10$–$100\ \Omega$.

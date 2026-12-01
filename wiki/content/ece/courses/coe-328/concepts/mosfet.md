@@ -109,7 +109,9 @@ An op amp's input stage is two matched MOSFETs, M1 and M2, with their sources ti
 2. **$v_+$ slightly higher than $v_-$:** M1 conducts more and M2 less. Since the total is fixed at $I_{SS}$, whatever M1 gains M2 loses:
    $$i_{D1} = \frac{I_{SS}}{2} + \frac{g_m v_d}{2}, \qquad i_{D2} = \frac{I_{SS}}{2} - \frac{g_m v_d}{2}, \qquad v_d = v_+ - v_-$$
 3. **Reading the output off M2's drain:** less current through $R_D$ means a smaller drop, so that drain voltage goes **up** when $v_+$ goes up:
-   $$\Delta v_{out} = +\frac{g_m R_D}{2}\,v_d \tag{4}$$
+   $$
+   \Delta v_{out} = +\frac{g_m R_D}{2}\,v_d \tag{4}
+   $$
 
 That is the reason the pins are called non-inverting ($v_+$ raises the output) and inverting ($v_-$ lowers it), and the reason the op amp responds to **$v_+ - v_-$** and not to either voltage alone.
 

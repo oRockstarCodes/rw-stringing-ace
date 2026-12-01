@@ -17,6 +17,11 @@ This chapter answers three questions left open by [[ch03-intro-to-semiconductors
 
 ### Magnetic force on a moving charge
 
+> [!info] What you're learning
+> - **About:** The force on a charge moving through a magnetic field.
+> - **Goal:** Compute $\vec{F} = q\vec{v}\times\vec{B}$, with its direction from the right-hand rule.
+> - **Connects to:** Needed for the Hall effect.
+
 A charge $q$ moving with velocity $\vec{v}$ in a magnetic field $\vec{B}$ feels a force
 
 $$
@@ -56,6 +61,11 @@ $$
 for **both signs**. Positive and negative carriers get pushed to the *same* side. The only difference is the **sign of the charge that builds up** there.
 
 ### The Hall effect
+
+> [!info] What you're learning
+> - **About:** The sideways voltage that appears across a current in a magnetic field.
+> - **Goal:** Explain how charge piles up until the Hall field balances the magnetic force, and use the sign of $V_H$ to tell electrons from holes.
+> - **Connects to:** The magnetic force above, and drift velocity from Ch 3.
 
 In 1879, Edwin Hall found that a current-carrying conductor in a magnetic field develops a voltage $V_H$ across it, perpendicular to both the current and the field.
 
@@ -151,6 +161,11 @@ A strip carries current to the right with $B$ into the page. The **top** edge is
 
 ### Measuring concentration, mobility and resistivity
 
+> [!info] What you're learning
+> - **About:** Getting three material numbers from one Hall sample.
+> - **Goal:** Find the carrier concentration from $V_H$, and the mobility and resistivity from the driving field.
+> - **Connects to:** Drift and conductivity from Ch 3.
+
 One Hall sample gives you three numbers.
 
 **Carrier concentration**, from Eq. (4.5):
@@ -203,6 +218,11 @@ $$
 
 ### What Lab 2 looked like
 
+> [!info] What you're learning
+> - **About:** The Hall measurement on a germanium wafer in Lab 2.
+> - **Goal:** Read the carrier type from the sign of $V_H$, and get the concentration and mobility from the data.
+> - **Connects to:** The measurement equations above.
+
 Lab 2 ran this whole section on a real sample: a **germanium wafer** with $L = 10.0$ mm, $W = 5.0$ mm and thickness $d = 1.0$ mm, sitting between two permanent magnets. The field was measured with a Gauss meter at five spots on the magnet face. The readings ran from $0.215$ T to $0.226$ T, so we used their average, $B = 0.2198$ T, and the spread across the face is the biggest field uncertainty (about $\pm2.5\%$).
 
 We stepped the supply current down from $50$ mA to $1.4$ mA and recorded two voltages at each step. The two voltages came from two different pairs of terminals on the board: the Hall voltage $V_H$ across the width (terminals near the centre), and the longitudinal voltage $V_L$ along the length (the supply ports). That's the "two fields, two voltages" warning above, as physical wires.
@@ -243,6 +263,11 @@ At $50$ mA this is $v_d = V_H/(BW) = 112$ m/s in a driving field of $E_x = V_L/L
 > [!note] The resistivity from this data is $R = V_L/I = 96.6\ \Omega$, so $\rho = RWd/L = 4.8\ \Omega\cdot\text{cm}$ and $\sigma = 0.207$ S/cm. That matches $q\,n\,\mu = 0.207$ S/cm exactly. Don't take that as a verdict on the data, though. Because $n$ comes from $V_H/I$ and $\mu$ from $V_H/V_L$, the product $qn\mu$ is algebraically $I L/(W d V_L) = 1/\rho$ whatever $V_H$ is. So the check catches arithmetic and unit slips (it caught none here) but says nothing about a bad $V_L$.
 
 ### Why are energies discrete? The Bohr model
+
+> [!info] What you're learning
+> - **About:** Why atoms have discrete energy levels.
+> - **Goal:** Use the Bohr energy levels and the Rydberg formula to explain line spectra.
+> - **Connects to:** Photon energy $E = hf$ from Ch 2.
 
 By the end of the 1800s, electricity and magnetism were well understood, but two puzzles remained.
 
@@ -351,6 +376,11 @@ This is also the **shortest** wavelength hydrogen can emit and the **longest** w
 > [!warning] Bohr's formulas are exact only for **one-electron** atoms like hydrogen. Many-electron atoms and real crystals need full quantum mechanics ([[ch05-band-structure-and-fermi-function#Quantum rules for many electrons|Chapter 5]]). The big lesson survives, though: **electron energies are discrete** (quantized), with only certain allowed levels.
 
 ### Doping in the Bohr picture
+
+> [!info] What you're learning
+> - **About:** Treating a donor's extra electron like a hydrogen atom inside the crystal.
+> - **Goal:** Explain why its binding energy is tiny (higher permittivity, smaller effective mass), so donors ionise at room temperature.
+> - **Connects to:** Doping from Ch 3.
 
 Why does a Group V dopant let go of its extra electron so easily? Phosphorus's fifth electron sits **outside** the four bonds and orbits the P⁺ ion, like an electron around a proton. It's basically a hydrogen atom sitting inside the silicon crystal. Two things make it far more loosely bound than the $13.6$ eV of real hydrogen:
 

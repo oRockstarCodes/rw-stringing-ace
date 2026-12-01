@@ -23,6 +23,11 @@ The chapter comes down to five ideas:
 
 ### How a junction forms
 
+> [!info] What you're learning
+> - **About:** What happens when p-type and n-type material touch.
+> - **Goal:** Explain diffusion, recombination and the depletion region of exposed ions.
+> - **Connects to:** Doping from Ch 3, and the flat Fermi level from Ch 6.
+
 Put [[ch03-intro-to-semiconductors#Doping: extrinsic semiconductors|p-type]] material (lots of holes, few electrons) against n-type material (lots of electrons, few holes). Think of two gases separated by a porous wall with a different concentration on each side. When the wall is removed, particles **diffuse** from high concentration to low concentration, no electric force needed.
 
 1. **Diffusion.** Holes diffuse from the p side into the n side. Electrons diffuse from the n side into the p side.
@@ -65,6 +70,11 @@ The p side has $4\times$ the doping and only $\tfrac{1}{4}$ of the depth. Check 
 > [!note] Neutrality fails at the interface between two different materials, which is exactly where a junction forms. That's why a field can exist there without violating the rule from [[ch03-intro-to-semiconductors#Compensation and neutrality|Chapter 3]].
 
 ### Electric field and potential in the junction
+
+> [!info] What you're learning
+> - **About:** The field and potential created by the depletion charge.
+> - **Goal:** Find the field's direction and its profile across the junction, and the potential that goes with it.
+> - **Connects to:** Electrostatics from Ch 1.
 
 **Direction of the field.** The n side of the depletion region is positively charged and the p side is negatively charged. The field points from positive to negative, so across the junction it points **from the n side to the p side**. A hole at the junction is pushed back toward p and an electron is pushed back toward n, which is the field opposing the diffusion.
 
@@ -168,6 +178,11 @@ Triangle check: $\tfrac{1}{2}(2.5\times10^{-5}\ \text{cm})(3.1\times10^{4}\ \tex
 
 ### Fermi levels and the built-in potential
 
+> [!info] What you're learning
+> - **About:** Band bending as the Fermi levels line up.
+> - **Goal:** Compute the built-in potential $V_{bi}$ from the doping.
+> - **Connects to:** The Fermi-level position from Ch 6.
+
 [[ch06-carrier-concentrations#The Fermi level is flat in equilibrium|Chapter 6]] showed that in equilibrium a single Fermi level $E_F$ applies to the whole system. Before the p and n pieces touch, they have *different* Fermi levels: $E_F$ sits near $E_v$ in the p-type piece and near $E_c$ in the n-type piece. Once they touch, electrons flow from the higher-$E_F$ side (n) to the lower-$E_F$ side (p) until the levels line up. That's the same diffusion described above.
 
 A useful analogy is two water tanks at different heights joined by a pipe. Water flows until both surfaces are at the same level, and $E_F$ plays the role of the water level.
@@ -232,6 +247,11 @@ It **changes, but doesn't exactly double, because $n_i$ depends on temperature t
 > [!warning] $V_{bi}$ is *not* a battery. You cannot put a voltmeter across a diode and read it. It is the internal potential step that the contact between two Fermi levels leaves behind, and every other contact in the circuit (metal to semiconductor) has its own potential step that cancels it. A diode at zero bias has zero net voltage and zero current.
 
 ### Applying a voltage: forward and reverse bias
+
+> [!info] What you're learning
+> - **About:** What an applied voltage does to the junction.
+> - **Goal:** Explain forward and reverse bias, how the barrier changes, and the diode equation.
+> - **Connects to:** The built-in potential above.
 
 The **bias** $V_D$ is the voltage applied across the diode, defined as the potential of the **p side minus the n side**.
 
@@ -331,6 +351,11 @@ Each factor of $10$ in current costs $V_t\ln10 = 60$ mV, so $10$ mA to $100$ mA 
 
 ### Lab 3: checking the diode equation
 
+> [!info] What you're learning
+> - **About:** Testing the diode equation on a real junction in Lab 3.
+> - **Goal:** Straighten the exponential by plotting $\ln I$ against $V_D$, and extract $I_S$ and the slope.
+> - **Connects to:** The diode equation above.
+
 Lab 3 tested Eq. (7.10) head-on. The "diode" was a silicon n-p-n transistor with its base tied to its collector, so one p-n junction acted as the diode. Eq. (7.10) there is $I_D = I_S(e^{V_D/V_t} - 1)$, which the lab report writes with $I_0$ in place of $I_S$.
 
 **One-way valve.** The multimeter's diode test read about $0.49$ V forward across both junctions ($489$ mV base-emitter, $484$ mV base-collector) and **overload** in reverse. Nothing flowed. That's forward and reverse bias from above, on two junctions in one package.
@@ -370,6 +395,11 @@ with an **ideality factor** $n \approx 1.3$. Eq. (7.10) is the $n = 1$ case. Rea
 > [!note] Lab 4 uses this same equation on LEDs. Past about $1$ mA the current is climbing exponentially, so the LED "turns on" at a voltage that depends on $I_S$, and $I_S$ is smaller for a wider gap ([[ch05-band-structure-and-fermi-function#Example 5.3: Light and the gap|Chapter 5]]). The recombination in the junction is the same process described above, except that in a direct-gap material each event releases a photon.
 
 ### Width of the space charge region
+
+> [!info] What you're learning
+> - **About:** How wide the depletion region is.
+> - **Goal:** Find $x_n$, $x_p$ and $w$ from the doping and the total voltage, and see how bias changes them.
+> - **Connects to:** The charge balance and potential from the sections above.
 
 Now put the pieces together to find $x_n$, $x_p$ and $w$ for a given $V_{total}$.
 

@@ -30,6 +30,11 @@ I solve pretty much every problem in this chapter with the same four steps:
 
 ### Key Concept: Energy Can't Change Instantly
 
+> [!info] What you're learning
+> - **About:** The one physical rule behind every second-order problem.
+> - **Goal:** Explain why $i_L$ and $v_C$ can't jump at a switch, and use that to carry their values from $0^-$ to $0^+$.
+> - **Connects to:** The element laws in [[capacitors-and-inductors|Capacitors and Inductors]] and the first-order circuits of Ch 7.
+
 Everything in this chapter comes down to one physical fact: **the energy stored in an inductor or a capacitor can't change instantly.** Here's why, and what it means.
 
 > [!tip] Need a refresher on the elements themselves? [[capacitors-and-inductors|Capacitors and Inductors]] covers how each one is built, where its element law comes from, series and parallel combinations, and worked examples.
@@ -92,11 +97,21 @@ $v_L$ jumped from $0$ to $12\ \text{V}$ at the switch instant, and that is allow
 
 ### Why Energy Swings Between L and C
 
+> [!info] What you're learning
+> - **About:** Why an inductor and a capacitor connected together can oscillate.
+> - **Goal:** Picture energy passing back and forth between the capacitor's voltage and the inductor's current, and see how R drains it away.
+> - **Connects to:** [[lc-oscillation|LC Oscillation]], and resonance in Ch 14.
+
 A capacitor stores energy in its voltage ($\frac{1}{2}Cv^2$) and an inductor stores it in its current ($\frac{1}{2}Li^2$). Connect them together and they keep handing that energy back and forth. The capacitor discharges into the inductor, and then the inductor's current (which can't stop instantly) carries on and charges the capacitor the other way. So the voltage and current **oscillate**, kind of like a mass bouncing on a spring. A resistor acts like friction and turns a little energy into heat on every swing, so the oscillation dies out. That damping decides which of the three cases in Step 2 you end up with.
 
 > [!note] The full story, with a graph of one cycle, the mass-on-a-spring analogy and a worked example, is in [[lc-oscillation|LC Oscillation]].
 
 ### Step 1: Write the Differential Equation
+
+> [!info] What you're learning
+> - **About:** Turning the circuit after the switch into one second-order differential equation.
+> - **Goal:** Write KVL or KCL, reduce it to one variable, and put it in standard form so you can read off $\alpha$ and $\omega_0$.
+> - **Connects to:** The element laws, and [[damping-series-vs-parallel|Damping in Series and Parallel RLC]] for the two standard circuits.
 
 Use the circuit **after** the switch moves ($t > 0$). Pick the variable you're solving for, write KVL and/or KCL, and then turn everything into that one variable:
 
@@ -193,6 +208,11 @@ Now double $R$ to $20\ \Omega$. The series $\alpha$ becomes $20$ (overdamped), b
 
 ### Step 2: Find the Natural Solution
 
+> [!info] What you're learning
+> - **About:** How the circuit behaves on its own, found from the characteristic equation.
+> - **Goal:** Find the two roots, classify the circuit as overdamped, critically damped or underdamped, and write the matching natural response.
+> - **Connects to:** $\alpha$ and $\omega_0$ from Step 1. In Ch 15 these roots come back as the circuit's poles.
+
 The **natural solution** $x_N$ is how the circuit behaves on its own, with no source pushing it. You get it from the **homogeneous equation**, which is Eq. (8.6) with the right-hand side set to 0.
 
 $$
@@ -281,6 +301,11 @@ For the network in Figure 8.5, what value of $C$ makes the response underdamped 
 > [!note] [[second-order-differential-equations|Second-Order Differential Equations]] covers why the repeated root needs the extra $t$, how complex roots turn into a decaying cosine (Euler's formula), and how to convert between the two underdamped forms.
 
 ### Step 3: Find the Initial Conditions
+
+> [!info] What you're learning
+> - **About:** The two starting values a second-order solution needs.
+> - **Goal:** Find $x(0)$ from the $0^-$ DC circuit and $\frac{dx}{dt}(0)$ from the $0^+$ circuit.
+> - **Connects to:** The rule that energy can't change instantly.
 
 A second-order equation needs **two** initial conditions, the starting value $x(0)$ and the starting slope $\frac{dx}{dt}(0)$, for the variable you picked in Step 1.
 
@@ -394,6 +419,11 @@ $$
 > [!note] With a step source and nothing stored beforehand, every initial *value* is 0, but the initial *slopes* usually aren't. The source's current has to go somewhere the moment it turns on.
 
 ### Step 4: Write the Total Solution
+
+> [!info] What you're learning
+> - **About:** Putting the forced and natural responses together and fitting the constants.
+> - **Goal:** Find the final DC value, add it to the natural response, and use both initial conditions on the total to solve for the two constants.
+> - **Connects to:** Steps 1 to 3. Every worked example below follows this recipe.
 
 The **forced solution** $x_F$ is where the circuit ends up as $t \to \infty$, once all the transients have died out. With DC sources, that's another DC steady state, so redraw the final circuit with L shorted and C open and solve it. (You can also get it from Eq. (8.6) by setting the derivatives to 0, which gives $\omega_0^2\,x_F = f$.)
 
