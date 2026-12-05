@@ -1,0 +1,2378 @@
+{
+ "url": "index.html",
+ "at": "2026-12-05T05:02:07.705Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    1,
+    0.8,
+    0.59,
+    0.79,
+    0.47,
+    0.63,
+    1,
+    0.56,
+    1,
+    0.8,
+    0.66,
+    0.64
+   ],
+   "motion": {
+    "elements": 49,
+    "css": 0,
+    "transitions": 49,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 10128,
+     "screens": 11.3,
+     "words": 1179,
+     "img": 25,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 24,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "zan-zig-performing-with-rabbit-and-roses.jpg",
+      "tim-barnes-the-magician-pulls-a-rabbit.jpg",
+      "balloon-animal-guy-in-washington-square-park.jpg",
+      "louis-pearl-the-amazing-bubble-man-performs.jpg",
+      "woman-with-tops-of-balloon-animals-2769956080.jp",
+      "digital-photograph-efstathia-peter-spiropoulos-d",
+      "dj-turntable.webp",
+      "digital-photograph-children-s-birthday-party-din"
+     ],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Magic, music and a real rabbit",
+     "words": 6,
+     "chars": 30,
+     "lines": 2,
+     "size": 64,
+     "vw": 4.4,
+     "font": "General Sans",
+     "weight": 700,
+     "tracking": -0.02,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "left",
+     "widthRatio": 0.36,
+     "top": 341,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Magic, music and a real rabbit",
+     "words": 6,
+     "lines": 2,
+     "size": 64,
+     "font": "General Sans"
+    },
+    "headings": [
+     {
+      "text": "Magic, music and a real rabbit",
+      "words": 6,
+      "chars": 30,
+      "lines": 2,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 341,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Services",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 165.8,
+      "vw": 11.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 1100,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What's on, by occasion",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 2267,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your party, hour by hour",
+      "words": 5,
+      "chars": 24,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 3794,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Packages",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 5064,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Photos by The VIP Shots",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 5945,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Old tricks, still working",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 6900,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "See you at the party",
+      "words": 5,
+      "chars": 20,
+      "lines": 2,
+      "size": 64,
+      "vw": 4.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.28,
+      "top": 9546,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "General Sans",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      16,
+      19,
+      26,
+      64,
+      166
+     ],
+     "sizeCount": 5,
+     "notLoaded": [],
+     "body": {
+      "font": "General Sans",
+      "size": 16,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.8
+     },
+     "measureChars": 152,
+     "max": {
+      "size": 165.8,
+      "vw": 11.5,
+      "font": "General Sans",
+      "text": "Services"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.05,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffd6cf",
+     "bodyBgHsl": {
+      "h": 9,
+      "s": 1,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 28,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#141613",
+       "top": 28,
+       "hsl": {
+        "h": 100,
+        "s": 0.07,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#141613",
+       "share": 0.73
+      },
+      {
+       "color": "#5a4d49",
+       "share": 0.2
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.07
+      }
+     ],
+     "button": {
+      "bg": "#d62c44",
+      "hsl": {
+       "h": 352,
+       "s": 0.67,
+       "l": 0.51
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 2,
+     "radius": 0,
+     "height": 52,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to services",
+      "Plan your party"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 24,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 6340
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.45
+     },
+     {
+      "type": "img",
+      "ratio": 0.45
+     },
+     {
+      "type": "img",
+      "ratio": 0.45
+     },
+     {
+      "type": "img",
+      "ratio": 0.45
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 900,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "general sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 10128,
+    "margins": {
+     "left": 28,
+     "right": 28
+    },
+    "sections": [
+     {
+      "sel": "header#top.hero",
+      "tag": "header",
+      "top": 0,
+      "height": 900,
+      "words": 68,
+      "media": 2,
+      "middle": 12,
+      "heading": {
+       "text": "Magic, music and",
+       "size": 64,
+       "tag": "h1"
+      },
+      "left": 28,
+      "right": 28,
+      "textLeft": 112,
+      "textRight": 328,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": true
+     },
+     {
+      "sel": "section#services.services",
+      "tag": "section",
+      "top": 900,
+      "height": 1097,
+      "words": 216,
+      "media": 1,
+      "middle": 35,
+      "heading": {
+       "text": "Services",
+       "size": 166,
+       "tag": "h2"
+      },
+      "left": 28,
+      "right": 1,
+      "textLeft": 28,
+      "textRight": 244,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#occasions.occasions",
+      "tag": "section",
+      "top": 1997,
+      "height": 1597,
+      "words": 170,
+      "media": 1,
+      "middle": 115,
+      "heading": {
+       "text": "What's on, by occasion",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 86,
+      "right": 28,
+      "textLeft": 86,
+      "textRight": 162,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#plan.plan",
+      "tag": "section",
+      "top": 3594,
+      "height": 1169,
+      "words": 142,
+      "media": 7,
+      "middle": 460,
+      "heading": {
+       "text": "Your party, hour by hour",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 28,
+      "right": 0,
+      "textLeft": 28,
+      "textRight": -724,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#packages.packages",
+      "tag": "section",
+      "top": 4963,
+      "height": 873,
+      "words": 149,
+      "media": 1,
+      "middle": 64,
+      "heading": {
+       "text": "Packages",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 28,
+      "right": 28,
+      "textLeft": 28,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#photos.vip.in-view",
+      "tag": "section",
+      "top": 5836,
+      "height": 864,
+      "words": 188,
+      "media": 1,
+      "middle": 82,
+      "heading": {
+       "text": "Photos by The VIP Shots",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 44,
+      "right": 63,
+      "textLeft": 44,
+      "textRight": 63,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#tricks.tricks",
+      "tag": "section",
+      "top": 6700,
+      "height": 1460,
+      "words": 118,
+      "media": 8,
+      "middle": 12,
+      "heading": {
+       "text": "Old tricks, still working",
+       "size": 64,
+       "tag": "h2"
+      },
+      "left": 28,
+      "right": 28,
+      "textLeft": 28,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact",
+      "tag": "section",
+      "top": 8360,
+      "height": 900,
+      "words": 22,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Book a date",
+       "size": 26,
+       "tag": "h2"
+      },
+      "left": 92,
+      "right": 1032,
+      "textLeft": 92,
+      "textRight": 1032,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.foot",
+      "tag": "footer",
+      "top": 9260,
+      "height": 868,
+      "words": 222,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "See you at the party",
+       "size": 64,
+       "tag": "p"
+      },
+      "left": 120,
+      "right": 122,
+      "textLeft": 120,
+      "textRight": 122,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 4736,
+      "height": 316
+     },
+     {
+      "top": 9264,
+      "height": 272
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Magic, music and a real rabbit",
+      "size": 64,
+      "top": 341,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 28,
+      "n": 6
+     },
+     {
+      "x": 86,
+      "n": 5
+     },
+     {
+      "x": 291,
+      "n": 2
+     },
+     {
+      "x": 417,
+      "n": 2
+     },
+     {
+      "x": 947,
+      "n": 2
+     },
+     {
+      "x": 44,
+      "n": 1
+     },
+     {
+      "x": 68,
+      "n": 1
+     },
+     {
+      "x": 269,
+      "n": 1
+     },
+     {
+      "x": 509,
+      "n": 1
+     },
+     {
+      "x": 749,
+      "n": 1
+     },
+     {
+      "x": 975,
+      "n": 1
+     },
+     {
+      "x": 1201,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 24,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.04,
+    "voidBox": {
+     "x": 0,
+     "y": 420,
+     "w": 120,
+     "h": 480
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.92,
+    0.8,
+    0.83,
+    0.89,
+    0.61,
+    0.76,
+    0.93,
+    1,
+    0.91,
+    0.78,
+    0.92,
+    0.82
+   ],
+   "motion": {
+    "elements": 47,
+    "css": 0,
+    "transitions": 47,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 13945,
+     "screens": 13.6,
+     "words": 1150,
+     "img": 25,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 24,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "zan-zig-performing-with-rabbit-and-roses.jpg",
+      "tim-barnes-the-magician-pulls-a-rabbit.jpg",
+      "balloon-animal-guy-in-washington-square-park.jpg",
+      "louis-pearl-the-amazing-bubble-man-performs.jpg",
+      "woman-with-tops-of-balloon-animals-2769956080.jp",
+      "digital-photograph-efstathia-peter-spiropoulos-d",
+      "dj-turntable.webp",
+      "digital-photograph-children-s-birthday-party-din"
+     ],
+     "blendText": 0,
+     "sideScrollers": 2,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Magic, music and a real rabbit",
+     "words": 6,
+     "chars": 30,
+     "lines": 2,
+     "size": 45.4,
+     "vw": 5.9,
+     "font": "General Sans",
+     "weight": 700,
+     "tracking": -0.02,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.48,
+     "top": 671,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Magic, music and a real rabbit",
+     "words": 6,
+     "lines": 2,
+     "size": 45.4,
+     "font": "General Sans"
+    },
+    "headings": [
+     {
+      "text": "Magic, music and a real rabbit",
+      "words": 6,
+      "chars": 30,
+      "lines": 2,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.48,
+      "top": 671,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Services",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 182,
+      "vw": 23.7,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.95,
+      "top": 1187,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What's on, by occasion",
+      "words": 4,
+      "chars": 22,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3478,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your party, hour by hour",
+      "words": 5,
+      "chars": 24,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.66,
+      "top": 4772,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Packages",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.95,
+      "top": 6372,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Photos by The VIP Shots",
+      "words": 5,
+      "chars": 23,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.86,
+      "top": 8456,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Old tricks, still working",
+      "words": 4,
+      "chars": 25,
+      "lines": 1,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.95,
+      "top": 9548,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "See you at the party",
+      "words": 5,
+      "chars": 20,
+      "lines": 2,
+      "size": 45.4,
+      "vw": 5.9,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 13179,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "General Sans",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      15,
+      16,
+      18,
+      23,
+      45,
+      182
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "General Sans",
+      "size": 15.2,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 13.7
+     },
+     "measureChars": 96,
+     "max": {
+      "size": 182,
+      "vw": 23.7,
+      "font": "General Sans",
+      "text": "Services"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.05,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffd6cf",
+     "bodyBgHsl": {
+      "h": 9,
+      "s": 1,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 488,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#141613",
+       "top": 20,
+       "hsl": {
+        "h": 100,
+        "s": 0.07,
+        "l": 0.08
+       }
+      },
+      {
+       "color": "#ffc2b8",
+       "top": 1361,
+       "hsl": {
+        "h": 8,
+        "s": 1,
+        "l": 0.86
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#141613",
+       "share": 0.73
+      },
+      {
+       "color": "#5a4d49",
+       "share": 0.21
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#d62c44",
+      "hsl": {
+       "h": 352,
+       "s": 0.67,
+       "l": 0.51
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 2,
+     "radius": 0,
+     "height": 52,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to services",
+      "Plan your party"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 24,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 9019
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.45
+     },
+     {
+      "type": "img",
+      "ratio": 0.45
+     },
+     {
+      "type": "img",
+      "ratio": 0.45
+     },
+     {
+      "type": "img",
+      "ratio": 0.45
+     }
+    ],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 1067,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "general sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 13945,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "header#top.hero",
+      "tag": "header",
+      "top": 0,
+      "height": 1067,
+      "words": 68,
+      "media": 2,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 52,
+      "textRight": 168,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#services.services",
+      "tag": "section",
+      "top": 1067,
+      "height": 1632,
+      "words": 240,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Services",
+       "size": 182,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 24,
+      "textLeft": 20,
+      "textRight": 24,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.sheet.is-in",
+      "tag": "div",
+      "top": 3428,
+      "height": 1224,
+      "words": 159,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "What's on, by occasion",
+       "size": 45,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 40,
+      "textLeft": 40,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "figure.occasions__pic.is-in",
+      "tag": "figure",
+      "top": 2819,
+      "height": 578,
+      "words": 11,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 347,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#plan.plan",
+      "tag": "section",
+      "top": 4652,
+      "height": 1544,
+      "words": 142,
+      "media": 7,
+      "middle": 2666,
+      "heading": {
+       "text": "Your party, hour by hour",
+       "size": 45,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 20,
+      "textRight": -2997,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.packages__head",
+      "tag": "div",
+      "top": 6372,
+      "height": 711,
+      "words": 18,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 311,
+      "textLeft": 20,
+      "textRight": 448,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.packages__list",
+      "tag": "div",
+      "top": 7114,
+      "height": 1234,
+      "words": 130,
+      "media": 0,
+      "middle": 185,
+      "heading": {
+       "text": "Magic & Party Fun",
+       "size": 23,
+       "tag": "h3"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#photos.vip.in-view",
+      "tag": "section",
+      "top": 8404,
+      "height": 1024,
+      "words": 188,
+      "media": 0,
+      "middle": 1012,
+      "heading": {
+       "text": "Photos by The VIP Shots",
+       "size": 45,
+       "tag": "h2"
+      },
+      "left": 36,
+      "right": 0,
+      "textLeft": 36,
+      "textRight": -1302,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#tricks.tricks",
+      "tag": "section",
+      "top": 9428,
+      "height": 2489,
+      "words": 91,
+      "media": 8,
+      "middle": 0,
+      "heading": {
+       "text": "Old tricks, still working",
+       "size": 45,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 135,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact",
+      "tag": "section",
+      "top": 12037,
+      "height": 953,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.foot",
+      "tag": "footer",
+      "top": 12989,
+      "height": 956,
+      "words": 222,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "See you at the party",
+       "size": 45,
+       "tag": "p"
+      },
+      "left": 20,
+      "right": 23,
+      "textLeft": 20,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 12756,
+      "height": 416
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Magic, music and a real rabbit",
+      "size": 45,
+      "top": 671,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 10
+     },
+     {
+      "x": 36,
+      "n": 6
+     },
+     {
+      "x": 52,
+      "n": 2
+     },
+     {
+      "x": 377,
+      "n": 1
+     },
+     {
+      "x": 736,
+      "n": 1
+     },
+     {
+      "x": 1094,
+      "n": 1
+     },
+     {
+      "x": 1436,
+      "n": 1
+     },
+     {
+      "x": 1779,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 23,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.92,
+    0.79,
+    0.79,
+    0.87,
+    0.92,
+    0.43,
+    0.7,
+    1,
+    1,
+    0.76,
+    0.82,
+    0.73
+   ],
+   "motion": {
+    "elements": 48,
+    "css": 0,
+    "transitions": 48,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 12175,
+     "screens": 14.4,
+     "words": 1150,
+     "img": 25,
+     "video": 0,
+     "canvas": 0,
+     "svg": 1,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 24,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "zan-zig-performing-with-rabbit-and-roses.jpg",
+      "tim-barnes-the-magician-pulls-a-rabbit.jpg",
+      "balloon-animal-guy-in-washington-square-park.jpg",
+      "louis-pearl-the-amazing-bubble-man-performs.jpg",
+      "woman-with-tops-of-balloon-animals-2769956080.jp",
+      "digital-photograph-efstathia-peter-spiropoulos-d",
+      "dj-turntable.webp",
+      "digital-photograph-children-s-birthday-party-din"
+     ],
+     "blendText": 0,
+     "sideScrollers": 2,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Magic, music and a real rabbit",
+     "words": 6,
+     "chars": 30,
+     "lines": 2,
+     "size": 33.3,
+     "vw": 8.5,
+     "font": "General Sans",
+     "weight": 700,
+     "tracking": -0.02,
+     "leading": 0.95,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.69,
+     "top": 618,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Magic, music and a real rabbit",
+     "words": 6,
+     "lines": 2,
+     "size": 33.3,
+     "font": "General Sans"
+    },
+    "headings": [
+     {
+      "text": "Magic, music and a real rabbit",
+      "words": 6,
+      "chars": 30,
+      "lines": 2,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.69,
+      "top": 618,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Services",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 87.5,
+      "vw": 22.4,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1185,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What's on, by occasion",
+      "words": 4,
+      "chars": 22,
+      "lines": 2,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 2927,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Your party, hour by hour",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4345,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Packages",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5740,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Photos by The VIP Shots",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 7525,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Old tricks, still working",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 8437,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "See you at the party",
+      "words": 5,
+      "chars": 20,
+      "lines": 2,
+      "size": 33.3,
+      "vw": 8.5,
+      "font": "General Sans",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 11133,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "General Sans",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      15,
+      16,
+      17,
+      18,
+      20,
+      33,
+      88
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "General Sans",
+      "size": 15,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 13.7
+     },
+     "measureChars": 47,
+     "max": {
+      "size": 87.5,
+      "vw": 22.4,
+      "font": "General Sans",
+      "text": "Services"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.05,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffd6cf",
+     "bodyBgHsl": {
+      "h": 9,
+      "s": 1,
+      "l": 0.91
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffffff",
+       "top": 401,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#141613",
+       "top": 20,
+       "hsl": {
+        "h": 100,
+        "s": 0.07,
+        "l": 0.08
+       }
+      },
+      {
+       "color": "#ffc2b8",
+       "top": 1283,
+       "hsl": {
+        "h": 8,
+        "s": 1,
+        "l": 0.86
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#141613",
+       "share": 0.73
+      },
+      {
+       "color": "#5a4d49",
+       "share": 0.21
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#d62c44",
+      "hsl": {
+       "h": 352,
+       "s": 0.67,
+       "l": 0.51
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 1,
+     "radius": 0,
+     "height": 52,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to services"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 16,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 7977
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.43
+     },
+     {
+      "type": "img",
+      "ratio": 0.43
+     },
+     {
+      "type": "img",
+      "ratio": 0.43
+     },
+     {
+      "type": "img",
+      "ratio": 0.43
+     }
+    ],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 1065,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "general sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 12175,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "header#top.hero",
+      "tag": "header",
+      "top": 0,
+      "height": 1065,
+      "words": 68,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 45,
+      "textRight": 45,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.services__col",
+      "tag": "div",
+      "top": 1185,
+      "height": 892,
+      "words": 187,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "figure.services__pic.is-in",
+      "tag": "figure",
+      "top": 2101,
+      "height": 316,
+      "words": 9,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 23,
+      "textLeft": 20,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.sheet.is-in",
+      "tag": "div",
+      "top": 2877,
+      "height": 1349,
+      "words": 159,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "What's on, by occasion",
+       "size": 33,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 40,
+      "textLeft": 40,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "figure.occasions__pic.is-in",
+      "tag": "figure",
+      "top": 2537,
+      "height": 316,
+      "words": 11,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 69,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#plan.plan",
+      "tag": "section",
+      "top": 4225,
+      "height": 1339,
+      "words": 142,
+      "media": 7,
+      "middle": 1411,
+      "heading": {
+       "text": "Your party, hour by hour",
+       "size": 33,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 20,
+      "textRight": -1675,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.packages__head",
+      "tag": "div",
+      "top": 5740,
+      "height": 412,
+      "words": 18,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 85,
+      "textLeft": 20,
+      "textRight": 85,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.packages__list",
+      "tag": "div",
+      "top": 6176,
+      "height": 1241,
+      "words": 130,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Magic & Party Fun",
+       "size": 20,
+       "tag": "h3"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#photos.vip.in-view",
+      "tag": "section",
+      "top": 7473,
+      "height": 844,
+      "words": 188,
+      "media": 0,
+      "middle": 560,
+      "heading": {
+       "text": "Photos by The VIP Shots",
+       "size": 33,
+       "tag": "h2"
+      },
+      "left": 36,
+      "right": 0,
+      "textLeft": 36,
+      "textRight": -696,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#tricks.tricks",
+      "tag": "section",
+      "top": 8317,
+      "height": 1689,
+      "words": 91,
+      "media": 8,
+      "middle": 0,
+      "heading": {
+       "text": "Old tricks, still working",
+       "size": 33,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 29,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact",
+      "tag": "section",
+      "top": 10125,
+      "height": 817,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.foot",
+      "tag": "footer",
+      "top": 10943,
+      "height": 1233,
+      "words": 222,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "See you at the party",
+       "size": 33,
+       "tag": "p"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 10720,
+      "height": 404
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Magic, music and a real rabbit",
+      "size": 33,
+      "top": 618,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 10
+     },
+     {
+      "x": 36,
+      "n": 6
+     },
+     {
+      "x": 52,
+      "n": 2
+     },
+     {
+      "x": 213,
+      "n": 1
+     },
+     {
+      "x": 403,
+      "n": 1
+     },
+     {
+      "x": 594,
+      "n": 1
+     },
+     {
+      "x": 770,
+      "n": 1
+     },
+     {
+      "x": 948,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 23,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "1 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "measure",
+   "width": 1440,
+   "message": "Longest paragraph runs about 152 characters per line.",
+   "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch).",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 12 different lines (28px, 86px, 291px, 417px, 947px, 44px, 68px); the three most used hold only 54% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them."
+  },
+  {
+   "level": "WARN",
+   "id": "body-size",
+   "width": 768,
+   "message": "Body text is 15.2px.",
+   "fix": "Body copy 16–20px."
+  },
+  {
+   "level": "WARN",
+   "id": "empty-middle",
+   "width": 768,
+   "message": "2 section(s) have content at both edges and 2666px of nothing between: \"Your party, hour by hour\"; \"Photos by The VIP Shots\"",
+   "fix": "Bring the two parts together on the grid, or put the picture or figure of the section in the middle. An empty middle third reads as a hole, the same as an empty half."
+  },
+  {
+   "level": "WARN",
+   "id": "blank-gap",
+   "width": 390,
+   "message": "A 404px stretch at 10720px holds nothing.",
+   "fix": "Check that it is a deliberate rest (once per page at most); otherwise close it to the normal section gap."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\desktop-page-02.jpg",
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\tablet-page-01.jpg",
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\mobile-page-01.jpg",
+    "C:\\Users\\rocky\\OneDrive\\Documents\\GitHub\\rw-stringing-ace\\melonfun-redesign\\.taste-skill\\inspect\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

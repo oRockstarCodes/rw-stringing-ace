@@ -41,6 +41,15 @@ A transformer is exactly this: two coils on a shared core. Transformers step the
 > - **Goal:** Follow the chain current → flux → induced voltage, and see why $L = N^2/\mathcal{R}$.
 > - **Connects to:** Faraday's law and the inductor law $v = L\,\frac{di}{dt}$.
 
+> [!example] First: what is flux?
+> Draw a magnetic field as **field lines**: the closer together they are, the stronger the field $B$. **Flux $\phi$ is how much of that field passes *through* a loop**, like how much wind passes through a hoop you hold up.
+>
+> $$\phi = B\,A\cos\theta \quad \text{(webers, Wb = T·m²)}$$
+>
+> - $\theta = 0^\circ$: the loop faces the field head-on, so all of $B\,A$ passes through. $\theta = 90^\circ$: the loop is edge-on, so $\phi = 0$.
+> - An iron core carries field far more easily than air, so it **traps the field lines inside it**, like a pipe guiding water. Every turn wound on the core sees the **same** $\phi$.
+> - Example: a 0.02 m² loop facing a 0.5 T field has $\phi = 0.01$ Wb. Held still, it has **0 V** induced, because a voltage needs the flux to **change**. Lots of flux with no change gives no voltage.
+
 Start with one coil of $N$ turns carrying current $i$. The chain of cause and effect:
 
 1. The current, flowing around $N$ turns, pushes flux $\phi$ around the core. The push is $Ni$ (ampere-turns), and the core resists it with its **reluctance** $\mathcal{R}$ (a magnetic "resistance" set by the core's material and shape):
@@ -48,6 +57,15 @@ Start with one coil of $N$ turns carrying current $i$. The chain of cause and ef
 $$
 \phi = \frac{Ni}{\mathcal{R}} \tag{13.1}
 $$
+
+This is Ohm's law for a magnetic circuit:
+
+| Electric circuit | Magnetic circuit |
+|---|---|
+| Voltage $V$ (the push) | Ampere-turns $Ni$ (the push) |
+| Current $I$ (what flows) | Flux $\phi$ (what flows) |
+| Resistance $R$ | Reluctance $\mathcal{R}$ |
+| $I = V/R$ | $\phi = Ni/\mathcal{R}$ |
 
 2. If $i$ changes, $\phi$ changes. **Faraday's law:** a changing flux through a coil induces a voltage in every turn, so in all $N$ turns
 
@@ -62,6 +80,11 @@ v = N\frac{d}{dt}\left(\frac{Ni}{\mathcal{R}}\right) = \frac{N^2}{\mathcal{R}}\f
 $$
 
 So inductance is not a separate mystery quantity. It's the turns squared over the reluctance: **double the turns and $L$ goes up four times** (twice the flux, linked by twice the turns). The induced voltage opposes the change in current (Lenz's law), which is why an inductor resists sudden changes.
+
+> [!tip] Rate of change, not amount
+> The voltage follows **how fast** $i$ (and so $\phi$) is changing, not how big it is.
+> - **Constant current:** the flux is constant, so $v = 0$. That's why an inductor is a short circuit at DC.
+> - **Sine current:** with $N = 100$ turns and $\mathcal{R} = 2\times10^6$ A·turn/Wb, $L = 5$ mH. A current $i = 0.5\sin(1000t)$ A gives $v = L\frac{di}{dt} = 2.5\cos(1000t)$ V. The voltage peaks when $i$ crosses zero (where it changes fastest), so **$v$ leads $i$ by $90^\circ$**. That's where $j\omega L$ comes from in phasors.
 
 ### Mutual Inductance
 
@@ -94,6 +117,67 @@ $$
 V_1 = j\omega L_1 I_1 \pm j\omega M I_2, \qquad V_2 = \pm j\omega M I_1 + j\omega L_2 I_2 \tag{13.6}
 $$
 
+#### Measuring $M$: the open-secondary test
+
+Think of the two coils as a **driver** and a **listener**:
+
+| | Coil 1 (primary) | Coil 2 (secondary) |
+|---|---|---|
+| Connected to | an AC source (function generator) | only a voltmeter or scope probe |
+| Current | a changing $i_1$, forced by the source | $i_2 \approx 0$ (the meter's input resistance is huge) |
+| Job | **makes** the changing flux | **picks up** the shared part of it |
+
+Nothing electrical crosses between them. No current or charge flows from one coil to the other, and the only link is the changing magnetic field, which is why transformers also give **electrical isolation**. An iron core isn't required, but it guides more of coil 1's flux to coil 2 (less leakage, bigger $M$).
+
+**Open** means the secondary's ends don't complete a loop, so $i_2 = 0$:
+
+| | Open secondary | Loaded secondary (closed through $R_L$) |
+|---|---|---|
+| $i_2$ | 0 | flows |
+| Flux in the core | only coil 1's | coil 1's, minus coil 2's opposing flux (Lenz) |
+| Effect on coil 1 | none | coil 2 pushes back on coil 1 (see [[#Linear Transformers|reflected impedance]]) |
+| $V_2$ | exactly $j\omega M I_1$ | more complicated |
+
+With the secondary open, (13.6) reduces to $V_2 = j\omega M I_1$, so from the scope:
+
+$$
+X_M = \frac{|V_2|}{|I_1|}, \qquad M = \frac{X_M}{\omega} = \frac{X_M}{2\pi f}
+$$
+
+*Example:* at $f = 50$ kHz, $|I_1| = 10$ mA and $|V_2| = 150$ mV give $X_M = 15\ \Omega$ and $M = 15/(2\pi \cdot 50\,000) = 47.7\ \mu$H. At 100 kHz with the same $|I_1|$, $|V_2|$ doubles to 300 mV.
+
+> [!warning] Two traps
+> - **Divide by $2\pi f$, not $f$.** The scope gives $f$ (cycles per second), but $X_M = \omega M$ needs $\omega$ (radians per second), because $\frac{d}{dt}\sin(\omega t) = \omega\cos(\omega t)$. One cycle is $2\pi$ radians, so $\omega = 2\pi f$. Forgetting the $2\pi$ makes $M$ **6.28× too big**.
+> - **$M$ doesn't change with frequency.** It's set by the coils and core (turns, placement, material). Only $X_M = \omega M$ grows with $f$. Measuring at two frequencies should give the same $M$, which is a good check on lab data.
+
+#### Finding each coil's $R$ and $L$ (Lab 5 Part I)
+
+Real coils come unlabelled. The scope only gives voltage sizes and a phase angle, and this is how those become $R_p$, $L_p$, $R_s$, $L_s$ and $M$, the numbers every textbook problem hands you.
+
+**The setup.** The function generator (with its own 50 Ω inside, which never enters the calculation) drives the primary through a **20 Ω current-sampling resistor**. A scope can only measure voltage, so CH1 reads $v_{20\Omega}$ and $i_p = v_{20\Omega}/20$. A resistor's voltage is in phase with its current, so CH1 is also the current's phase reference. CH2 reads $v_i$ at the generator terminals.
+
+| Symbol | What it is | Measured or calculated |
+|---|---|---|
+| $\lvert V_i\rvert$ | voltage across the 20 Ω plus the coil | measured (CH2) |
+| $\lvert I_p\rvert$ | primary current | $\lvert V_{20\Omega}\rvert / 20$ (CH1) |
+| $\phi$ | how far $v_i$ leads $i_p$ | measured (scope phase) |
+| $Z$ | **impedance**: the total opposition, $Z = R + jX$ | $\lvert V_i\rvert/\lvert I_p\rvert\ \angle\phi$ |
+| $R$ | **resistance**: turns energy into heat, the same at every $f$, voltage in phase with current | from $Z$ |
+| $X$ | **reactance**: from the inductance, stores and returns energy, $X = \omega L$ grows with $f$, voltage 90° ahead | from $Z$ |
+
+$Z$, $R$ and $X$ form a right triangle: $R$ horizontal, $X$ vertical, $Z$ the diagonal, so $\lvert Z\rvert = \sqrt{R^2 + X^2}$. $\lvert Z\rvert = X$ only when $R = 0$. The generator sees $Z = 20 + R_p + jX_p$, so:
+
+$$
+R_p = \lvert Z\rvert\cos\phi - 20, \qquad X_p = \lvert Z\rvert\sin\phi, \qquad L_p = \frac{X_p}{2\pi f}
+$$
+
+*Lab 5 data (50 kHz):* $\lvert Z\rvert = 431.5\text{ mV}/6.45\text{ mA} = 66.90\ \Omega$ at $\phi = 71.4^\circ$, so $R_p = 21.34 - 20 = 1.34\ \Omega$, $X_p = 63.40\ \Omega$, $L_p \approx 202\ \mu$H. Swapped (secondary driven, primary open): $\lvert Z\rvert = 243.5/8.325 = 29.25\ \Omega$ at $43.6^\circ$, so $R_s = 1.18\ \Omega$, $X_s = 20.17\ \Omega$, $L_s \approx 64.2\ \mu$H. Check: $\sqrt{21.34^2 + 63.40^2} = 66.90$ ✓.
+
+> [!warning] $R_p$ is fragile
+> $R_p$ is the small leftover after subtracting 20 Ω, so a 1–2° error in $\phi$ wrecks it: with $\lvert Z\rvert = 66.90$, $\phi = 70^\circ$ gives $R_p \approx 2.9\ \Omega$ and $73^\circ$ gives $-0.4\ \Omega$ (impossible), while $X_p$ only moves from 62.9 to 64.0 Ω. That's why $X_M = \lvert V_s\rvert/\lvert I_p\rvert$, which needs no phase, is the more reliable measurement.
+
+**$M$ is the same in both directions.** $M$ is each coil's effect on the *other* (not $L_1 + L_2$, and never more than $\sqrt{L_1L_2}$). With full coupling $M = \frac{N_1N_2}{\mathcal{R}}$: the same core both ways, and $N_1N_2 = N_2N_1$. The lab confirms it: $X_M = 33.49\ \Omega$ with the primary driven, $33.75\ \Omega$ with the secondary driven, and $33.34\ \Omega$ from the series test. The induced **voltages** still differ (216 vs 281 mV) because the driving currents differed.
+
 The $\pm$ is the whole difficulty of this chapter, and the next section settles it.
 
 #### The coupling coefficient
@@ -112,6 +196,22 @@ $$
 | $1$ | Perfect coupling: every line of flux passes through both coils. The ideal transformer |
 
 Where does the $\sqrt{L_1L_2}$ come from? With all the flux shared ($k = 1$), $M = \frac{N_1N_2}{\mathcal{R}}$ and $L_1L_2 = \frac{N_1^2}{\mathcal{R}}\cdot\frac{N_2^2}{\mathcal{R}}$, so $M^2 = L_1L_2$ exactly. Leakage can only make $M$ smaller.
+
+So $\sqrt{L_1L_2}$ is the **biggest $M$ the coils could ever have**, and $k$ is the fraction of it you actually get. From lab measurements, use reactances: $\omega$ cancels top and bottom, so
+
+$$
+k = \frac{M}{\sqrt{L_1L_2}} = \frac{X_M}{\sqrt{X_1X_2}}
+$$
+
+*Lab 5:* $k = \frac{33.62}{\sqrt{63.40 \times 20.17}} = 0.940$, tightly coupled.
+
+**Turns ratio from inductances.** Each coil has $L = \frac{N^2}{\mathcal{R}}$. If both share the same core path (same $\mathcal{R}$), dividing gives
+
+$$
+\frac{N_2}{N_1} = \sqrt{\frac{L_2}{L_1}} = \sqrt{\frac{X_2}{X_1}}
+$$
+
+Take the square root: an inductance ratio of 4 : 1 is a turns ratio of only 2 : 1. *Lab 5:* $\sqrt{20.17/63.40} = 0.564$, so $N_p : N_s \approx 1.77 : 1$. This is only exact when $k \approx 1$: with heavy leakage each coil's flux takes a slightly different path, so the two $\mathcal{R}$ values aren't quite equal.
 
 #### Example 13.1: Finding $M$ from $k$
 
@@ -139,6 +239,12 @@ The sign of the mutual voltage depends on **which way each coil is wound** aroun
 ![[ele-302-coupled-dot-rule.svg]]
 *Figure 13.1: The dot rule. Only the current's direction relative to its own dot matters, not where the dots sit on the page.*
 
+> [!example] What a dot means physically
+> The dots mark the two ends that **go positive at the same time** when the shared flux changes. Whoever drew the diagram already worked out the winding, and the dots record the result.
+> - Current **increasing** into coil 1's dot: coil 2's dot is $+$, and so is coil 1's own dot (its self voltage). The dotted ends always match.
+> - Rewind coil 2 the other way and its dot moves to the other end. The $+$ follows the dot.
+> - Current **decreasing** into the dot flips $\frac{di}{dt}$, so both dots go $-$.
+
 For KVL around a loop, this boils down to one comparison per pair of coils:
 
 | The two coil currents… | Mutual term in KVL |
@@ -151,6 +257,13 @@ For KVL around a loop, this boils down to one comparison per pair of coils:
 > 2. Mark whether that current enters or leaves the coil's dot.
 > 3. Same for both coils (enter/enter or leave/leave): mutual terms are $+$. Different: $-$.
 > 4. The self term ($j\omega L I$) is always $+$, exactly like an ordinary inductor.
+> 5. The mutual sign is **the same in both coil equations**: it's one comparison per pair of coils. A $-$ in one equation and a $+$ in the other means a mistake.
+
+**Why the rule works.** Each coil's voltage is measured $+$ where its own current enters (passive sign convention). Say $I_2$ enters coil 2's dot. That makes the induced voltage $+$ at **coil 1's dot**.
+- If $I_1$ also enters coil 1's dot, coil 1's $+$ reference sits at that dot, so the induced voltage adds: $+j\omega M I_2$.
+- If $I_1$ leaves its dot, coil 1's $+$ reference is at the other end, so the induced voltage counts against it: $-j\omega M I_2$.
+
+*Example:* coil 1's dot at the top with $I_1$ entering the top; coil 2's dot at the bottom with $I_2$ entering the top ($I_2$ leaves its dot). Different, so $V_1 = j\omega L_1 I_1 - j\omega M I_2$ and $V_2 = -j\omega M I_1 + j\omega L_2 I_2$. Flip $I_2$ and both become $+$.
 
 #### Series coils
 
@@ -161,6 +274,24 @@ L_{\text{eq}} = L_1 + L_2 + 2M \ \ \text{(series aiding: current enters both dot
 $$
 
 The $2M$ appears because each coil induces $M\frac{di}{dt}$ in the other, so there are two mutual terms. Example 13.4 has a pair like this hiding inside it.
+
+| | Coil 1's voltage | Coil 2's voltage | Total |
+|---|---|---|---|
+| Aiding (both enter their dots: $+$) | $L_1\frac{di}{dt} + M\frac{di}{dt}$ | $L_2\frac{di}{dt} + M\frac{di}{dt}$ | $(L_1 + L_2 + 2M)\frac{di}{dt}$ |
+| Opposing (one enters, one leaves: $-$) | $L_1\frac{di}{dt} - M\frac{di}{dt}$ | $L_2\frac{di}{dt} - M\frac{di}{dt}$ | $(L_1 + L_2 - 2M)\frac{di}{dt}$ |
+
+Physically, aiding means the two coils' fluxes circulate the core the same way and add; opposing means they run against each other and mostly cancel.
+
+**Measuring $M$ this way (Lab 5 Part II).** Measure the series-aiding total $L_A$, swap the secondary's two leads, and measure the series-opposing total $L_B$. Subtracting cancels both self-inductances:
+
+$$
+L_A - L_B = (L_1 + L_2 + 2M) - (L_1 + L_2 - 2M) = 4M \ \Rightarrow\ M = \frac{L_A - L_B}{4}, \qquad X_M = \frac{X_A - X_B}{4}
+$$
+
+*Lab 5 data (50 kHz):* $X_A = 149.70\ \Omega$ ($L_A \approx 476.5\ \mu$H) and $X_B = 16.35\ \Omega$ ($L_B \approx 52.0\ \mu$H), so $X_M = 33.34\ \Omega$ and $M \approx 106\ \mu$H. The Part I values predict $202 + 64 \pm 2(107) = 480$ and $52\ \mu$H ✓.
+
+> [!tip] Check with the other formula
+> Once you have $M$ and one self-inductance, use the formula you *didn't* solve with as a check. *Example:* $X_A = 100\ \Omega$, $X_B = 20\ \Omega$ at 10 kHz ($\omega = 62\,832$ rad/s) give $L_A = 1.59$ mH, $L_B = 0.318$ mH, $M = 0.318$ mH. With $L_1 = 800\ \mu$H, $L_2 = L_A - L_1 - 2M = 155\ \mu$H. Check: $L_1 + L_2 - 2M = 800 + 155 - 637 = 318\ \mu$H $= L_B$ ✓.
 
 ### Energy in Coupled Coils
 
@@ -195,6 +326,11 @@ $$
 
 **Why $M \le \sqrt{L_1L_2}$.** Take the minus sign. Stored energy can never be negative, so $\frac{1}{2}L_1i_1^2 + \frac{1}{2}L_2i_2^2 - Mi_1i_2 \ge 0$ for every pair of currents. The worst case gives exactly $M \le \sqrt{L_1L_2}$, which is $k \le 1$.
 
+*Example:* $L_1 = 5$ H, $L_2 = 4$ H, $M = 2.5$ H, and at one instant $i_1 = 4$ A, $i_2 = 3$ A. The self terms are $\frac{1}{2}(5)(16) = 40$ J and $\frac{1}{2}(4)(9) = 18$ J, and the cross term is $Mi_1i_2 = 30$ J. Both currents entering their dots: $w = 40 + 18 + 30 = 88$ J. One entering, one leaving: $w = 40 + 18 - 30 = 28$ J. The largest possible $M$ is $\sqrt{20} = 4.47$ H.
+
+> [!example] What "M too big" would mean
+> The two self terms can never be negative (the currents are squared), but the cross term can be. With $M = 2.5$ H, the $-Mi_1i_2$ term never outweighs them, whatever the currents. Push $M$ past 4.47 H and there are currents (for example $i_1 = i_2 = 4.5$ A with $M = 6$ H: $50.6 + 40.5 - 121.5 = -30.4$ J) where the field would hold *negative* energy. That can't happen, so no real pair of coils has $M > \sqrt{L_1L_2}$.
+
 ### Linear Transformers
 
 > [!info] What you're learning
@@ -220,6 +356,24 @@ $Z_R$ is the **reflected impedance**: the secondary loop, as the primary sees it
 
 - **It depends on $M^2$**, so the dots don't change it. The dots only decide the sign of $I_2$.
 - The notes write it as $-\frac{X_M \cdot X_M}{R + X_{L2}}$ with $X_M = j\omega M$. That's the same thing, since $(j\omega M)^2 = -\omega^2M^2$.
+
+**Where the two loop equations come from.** They're just KVL, with each coil's voltage written as self + mutual. Take both dots at the top and clockwise mesh currents. $I_1$ flows down through coil 1 (enters its dot), and $I_2$ flows up through coil 2 (leaves its dot), so the mutual terms are $-$:
+
+| Loop 1 (sums to $V$) | Loop 2 (no source, sums to 0) |
+|---|---|
+| $Z_1 I_1$ | $j\omega L_2 I_2$ (coil 2, self) |
+| $j\omega L_1 I_1$ (coil 1, self) | $-j\omega M I_1$ (coil 2, mutual) |
+| $-j\omega M I_2$ (coil 1, mutual) | $(R_s + Z_L)I_2$ |
+
+Loop 2 gives $I_2 = \frac{j\omega M}{Z_{22}}I_1$ with $Z_{22} = R_s + j\omega L_2 + Z_L$. Substituting into loop 1, $(-j\omega M)(j\omega M) = +\omega^2M^2$. With the other dot placement, both signs flip and the product is still $+\omega^2M^2$.
+
+> [!tip] No frequency needed if $X_M$ is given
+> $\omega^2M^2 = (\omega M)^2 = X_M^2$, and the $j$ terms in $Z_{22}$ already include $\omega$. You only need $\omega$ when $L$ or $M$ are given in henries. To divide, multiply by the conjugate: $\frac{100}{12 + j16}\cdot\frac{12 - j16}{12 - j16} = \frac{100(12 - j16)}{400} = 3 - j4\ \Omega$.
+
+**What $Z_R$ does.** An inductive secondary reflects as a *negative* reactance: it cancels part of the primary's inductance (the secondary's flux opposes the primary's) and adds resistance (power delivered to the load).
+- **Open secondary:** $Z_{22} \to \infty$, so $Z_R = 0$. That's the open-circuit test.
+- **Shorted secondary:** with the Lab 5 coils at 50 kHz ($X_M = 33.62$, $R_s = 1.18$, $X_s = 20.17\ \Omega$), $Z_R = \frac{1130}{1.18 + j20.17} \approx 3.3 - j55.9\ \Omega$, so the primary's reactance collapses from 63.4 to about 7.5 Ω.
+- In between, as $R_L$ goes from 0 to $\infty$, $Z_R$ traces a semicircle in the complex plane back to 0.
 
 #### Example 13.2: Coupled coils, both dots on top
 
@@ -396,6 +550,18 @@ $$
 
 > [!important] If the dots are on **opposite** ends, replace $M$ with $-M$ in (13.11): $L_c = -M$, $L_a = L_1 + M$, $L_b = L_2 + M$. A negative inductance is fine on paper; it's just a reactance of $-j\omega M$.
 
+**Why the T works.** In the coupled coils, $I_2$ makes a voltage in port 1 through $M$. In the T, the middle leg $L_c$ carries $I_1 + I_2$, so its voltage appears in **both** ports: the shared leg does $M$'s job. Matching port 1 term by term gives the whole result:
+
+| Term | Coupled coils | T | Match |
+|---|---|---|---|
+| $I_2$ acting on port 1 | $j\omega M I_2$ | $j\omega L_c I_2$ | $L_c = M$ |
+| $I_1$ acting on port 1 | $j\omega L_1 I_1$ | $j\omega(L_a + L_c)I_1$ | $L_a = L_1 - M$ |
+
+*Example:* $L_1 = 6$ H, $L_2 = 10$ H, $M = 4$ H. Same-end dots: $L_a = 2$, $L_b = 6$, $L_c = 4$ H. Opposite-end dots: $L_a = 10$, $L_b = 14$, $L_c = -4$ H.
+
+> [!note] Why a negative $L_c$ is allowed
+> The T is a model, not parts you'd buy. Only what each port sees has to match the real coils, and that stays positive: $L_a + L_c = 10 - 4 = 6$ H $= L_1$. At $\omega = 2$ rad/s the middle leg is $j(2)(-4) = -j8\ \Omega$, and with port 2 open port 1 sees $j20 - j8 = j12\ \Omega = j\omega L_1$, the same as the real coil.
+
 #### Example 13.5: Linear transformer, two ways
 
 In Figure 13.6, $R_1 = 6\ \Omega$, $R_2 = 12\ \Omega$, $L_1 = L_2 = 8$ H, $M = 5$ H, and $V = 30\angle 0^\circ$ V at $\omega = 2$ rad/s. Find $I_1$ and $I_2$ (a) directly and (b) with the T-equivalent.
@@ -476,6 +642,22 @@ $$
 
 The same result follows from conservation of power. An ideal transformer stores nothing and loses nothing, so $V_1I_1^* = V_2I_2^*$. If the voltage goes up by $n$, the current must go down by $n$.
 
+| From primary to secondary | Scales by |
+|---|---|
+| Voltage | $\times\, n$ |
+| Current | $\div\, n$ |
+| Power | $\times\, 1$ (unchanged) |
+
+$n > 1$ is a **step-up** transformer ($V_2 > V_1$), and $n < 1$ is a **step-down** one.
+
+> [!example] Quick example
+> $N_1 : N_2 = 1 : 4$, $V_1 = 120$ V, and $R_L = 960\ \Omega$ on the secondary.
+> - $n = 4$, so $V_2 = 4(120) = 480$ V.
+> - $I_2 = \frac{480}{960} = 0.5$ A, and $I_1 = nI_2 = 2$ A.
+> - Power in: $120 \times 2 = 240$ W. Power out: $480 \times 0.5 = 240$ W ✓ (also $I_2^2R_L = 0.25 \times 960 = 240$ W).
+>
+> From the source, the load looks like $\frac{120}{2} = 60\ \Omega = \frac{960}{4^2}$. That's the impedance transfer rule (13.14) below.
+
 > [!note] The notes say that for $k = 1$ "flux equals zero". More precisely, the *ampere-turns* $N_1i_1 - N_2i_2$ are zero, and dividing that by zero reluctance gives an indeterminate (finite) flux. The flux is still there; it's whatever the applied voltage demands.
 
 #### Signs for an ideal transformer
@@ -489,6 +671,17 @@ The same result follows from conservation of power. An ideal transformer stores 
 
 The current rule is the opposite of the voltage rule. Physically: current into the primary's dot drives current **out of** the secondary's dot.
 
+> [!tip] Deciding "enters" or "leaves" for $I_2$
+> Follow the arrow **into the coil**. An arrow leaving the *top* terminal means the current flows bottom → top inside the coil, so it **enters at the bottom**. If the dot is at the bottom, $I_2$ enters the dot, even though the arrow points "outward" on the page. Then apply the rule: both enter → $-$.
+
+> [!note] What a minus sign means
+> The "+" marks and current arrows are reference choices. Flipping one doesn't change the real circuit; it only flips the sign of the answer. A negative $V_2$ or $I_2$ just says the real wave is $180^\circ$ from the way it was drawn. Only moving a **dot** (winding the coil the other way) changes the physical current.
+>
+> Example: $N_1 : N_2 = 1 : 3$, $V_1 = 50\angle 0^\circ$ V ($+$ at the dot), $I_1 = 6\angle 0^\circ$ A into the dot. The secondary's dot is at the bottom, $V_2$ is $+$ at the top, and $I_2$ is drawn leaving the top terminal.
+> - Voltage: $+$ at the undotted end → $V_2 = -3(50) = -150$ V.
+> - Current: leaving the top = entering the bottom = entering the dot. Both enter → $I_2 = -\frac{1}{3}(6) = -2$ A.
+> - Move the dot to the top: $V_2 = +150$ V and $I_2 = +2$ A.
+
 #### Impedance transfer
 
 Put a load $Z_L$ on the secondary. Then $V_2 = I_2Z_L$, and substituting $V_2 = nV_1$ and $I_2 = I_1/n$:
@@ -498,6 +691,24 @@ Z_{\text{in}} = \frac{V_1}{I_1} = \frac{Z_L}{n^2} = \left(\frac{N_1}{N_2}\right)
 $$
 
 The primary sees the load **scaled by the turns ratio squared**. A step-up transformer ($n > 1$) makes the load look smaller; a step-down makes it look bigger. This is how transformers match a load to a source. Signs don't matter here, because the two sign flips cancel in the ratio.
+
+| Transformer | $n$ | The load looks… |
+|---|---|---|
+| Step-up | $> 1$ | smaller |
+| Step-down | $< 1$ | bigger |
+
+> [!example] Impedance matching
+> A source with internal resistance $R_s$ delivers the most power when the load it sees equals $R_s$. With a transformer, set $\frac{R_L}{n^2} = R_s$:
+> $$n = \sqrt{\frac{R_L}{R_s}}$$
+> An 800 Ω amplifier driving an 8 Ω speaker needs $n = \sqrt{8/800} = 0.1$, a 10 : 1 step-down. The speaker then looks like $\frac{8}{0.01} = 800\ \Omega$. Connected directly, the speaker would get almost nothing; with too small or too large an $n$, the power falls off on either side of the peak.
+
+> [!tip] Method for an ideal-transformer circuit
+> 1. **Reflect** the secondary load into the primary: $\frac{Z_L}{n^2}$.
+> 2. **Solve the primary** as a plain series circuit for $I_1$.
+> 3. **Get $I_2 = \pm\frac{I_1}{n}$** with the sign from the dots. This scales a **phasor**: $I_2$ keeps $I_1$'s angle, and a minus adds $180^\circ$.
+> 4. **Check power**: the source's $P$ equals the sum of $|I|^2R$ over all resistors.
+>
+> If an element is shared by both sides (Example 13.7), you can't reflect. Keep $V_1$ and $V_2$ as unknowns and use the two transformer equations with KVL.
 
 #### Example 13.6: Ideal transformer with a reflected load
 
@@ -667,3 +878,9 @@ $$
 - Using $L_c = +M$ in the T-equivalent when the dots are on opposite ends
 - Reflecting an ideal-transformer load when an element is shared by both sides. Use the four equations instead
 - Inverting the turns ratio: $Z_{\text{in}} = (N_1/N_2)^2Z_L$ is the primary looking at the secondary
+- Thinking $M$ is the coils' combined inductance. It's the cross link between them; the series total is $L_1 + L_2 \pm 2M$
+- Calculator in radians when splitting $Z$: $\cos(45\text{ rad}) = 0.525$, not $0.707$
+- Forgetting to subtract the 20 Ω sampling resistor when finding a coil's $R$
+- Dividing $X$ by $2\pi$ instead of $2\pi f$. A lab coil in henries (instead of µH–mH) is the giveaway
+- Dropping the angle when finding $I_2$ from $I_1$. $-\frac{1}{3}(6\angle 36.87^\circ) = -2\angle 36.87^\circ = -1.6 - j1.2$ A, not $-2$ A
+- Writing inductance in farads. $L$ and $M$ are in **henries** (H: 1 V per A/s of change); farads are for capacitance

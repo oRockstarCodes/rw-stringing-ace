@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "general sans",
+        "files": [
+          "melonfun-redesign/styles.css"
+        ],
+        "createdAt": "2026-12-05T04:27:50.809Z",
+        "reason": "Claude: separate client site; repo DESIGN.md describes the wiki, not this page"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "general sans",
+        "files": [
+          "melonfun-redesign/index.html"
+        ],
+        "createdAt": "2026-12-05T04:43:03.791Z",
+        "reason": "Claude: separate client site; repo DESIGN.md describes the wiki"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "melonfun-redesign/index.html"
+        ],
+        "createdAt": "2026-12-05T04:43:04.225Z",
+        "reason": "Claude: hero crossfade slides and scroll-reveal images start at opacity 0 by design and are shown in turn (verified in screenshots)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "melonfun-redesign/index.html"
+        ],
+        "createdAt": "2026-12-05T05:03:41.991Z",
+        "reason": "Claude: .packages has padding clamp(56px,7vw,112px) top/bottom and 20-28px sides in styles.css; screenshots show the inset"
+      }
+    ]
+  }
+}
