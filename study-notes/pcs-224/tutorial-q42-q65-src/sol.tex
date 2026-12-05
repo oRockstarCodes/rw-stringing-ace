@@ -1,0 +1,1039 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[americanvoltages]{circuitikz}
+\usepackage{xcolor}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,patterns,calc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+
+\definecolor{ecol}{RGB}{31,94,168}
+\definecolor{hcol}{RGB}{196,64,40}
+\definecolor{fcol}{RGB}{40,130,70}
+
+% ---------- boxes ----------
+\newtcolorbox{idea}{colback=blue!4,colframe=blue!45!black,boxrule=0.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\small\bfseries What this question is about},fonttitle=\small}
+\newtcolorbox{look}{colback=gray!6,colframe=gray!55,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\small\bfseries What you're looking at},coltitle=black,fonttitle=\small}
+\newtcolorbox{ans}{colback=green!5,colframe=green!45!black,boxrule=0.6pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title={\small\bfseries Answer},fonttitle=\small}
+\newcommand{\q}[2]{\clearpage\section*{Q#1. #2}\addcontentsline{toc}{subsection}{Q#1. #2}}
+
+% ---------- MOS-capacitor band panel (semiconductor side) ----------
+% #1 psi_s (positive = bands bend DOWN at surface), #2 width of bending, #3 bulk E_F (Ev=0, Ec=1.2),
+% #4 metal E_F, #5 title, #6 extra tikz
+\newcommand{\mosband}[6]{%
+\begin{tikzpicture}[xscale=0.95,yscale=1.45,font=\scriptsize]
+  \fill[gray!20] (-0.9,-1.0) rectangle (0,2.3);
+  \node at (-0.45,2.45) {oxide};
+  \node at (-1.45,2.45) {metal};
+  \node at (1.9,2.45) {semiconductor};
+  \draw[thick] (-1.9,#4) -- (-0.9,#4) node[pos=0.5,above]{$E_{Fm}$};
+  \draw[thick,ecol] plot[domain=0:3.6,samples=60] (\x,{1.2-(#1)*(max(0,1-\x/#2))^2}) node[right]{$E_C$};
+  \draw[densely dotted] plot[domain=0:3.6,samples=60] (\x,{0.6-(#1)*(max(0,1-\x/#2))^2}) node[right]{$E_{Fi}$};
+  \draw[thick,hcol] plot[domain=0:3.6,samples=60] (\x,{0-(#1)*(max(0,1-\x/#2))^2}) node[right]{$E_V$};
+  \draw[dashed,fcol,thick] (0,#3) -- (3.6,#3) node[pos=0.82,above,fill=white,inner sep=1pt]{$E_F$};
+  #6
+  \node[font=\small\bfseries] at (0.9,-1.3) {#5};
+\end{tikzpicture}}
+% carrier markers that follow the bent bands
+\newcommand{\elec}[2]{\foreach \xx in {0.04,0.11,0.18}{\fill[ecol] (\xx,{1.2-(#1)*(max(0,1-\xx/#2))^2+0.07}) circle (0.035);}}
+\newcommand{\hole}[2]{\foreach \xx in {0.04,0.11,0.18}{\draw[hcol,thick] (\xx,{0-(#1)*(max(0,1-\xx/#2))^2-0.07}) circle (0.035);}}
+
+% ---------- full MOS band diagram with poly gate ----------
+% semiconductor EF = 0; #1 gate EF, #2 gate Ec, #3 psi_s, #4 bend width, #5 bulk Ec (Ev = #5-1.12), #6 extra
+\newcommand{\mosfull}[6]{%
+\begin{tikzpicture}[yscale=1.7,xscale=1.0,font=\scriptsize]
+  \pgfmathsetmacro{\Ecs}{#5-#3}
+  \fill[gray!18] (-1.4,{#2+0.9}) -- (0,{\Ecs+0.9}) -- (0,{\Ecs-1.12-0.9}) -- (-1.4,{#2-1.12-0.9}) -- cycle;
+  \draw (-1.4,{#2+0.9}) -- (0,{\Ecs+0.9});
+  \draw (-1.4,{#2-1.12-0.9}) -- (0,{\Ecs-1.12-0.9});
+  \node at (-0.7,{max(#2,\Ecs)+1.15}) {oxide};
+  \node at (-2.3,{max(#1,#2)+0.42}) {$n^+$ poly gate};
+  \draw[thick,ecol] (-3.2,#2) -- (-1.4,#2) node[pos=0.2,below]{$E_C$};
+  \draw[thick,hcol] (-3.2,{#2-1.12}) -- (-1.4,{#2-1.12}) node[pos=0.2,below]{$E_V$};
+  \draw[dashed,thick,fcol] (-3.2,#1) -- (-1.4,#1) node[pos=0.65,above]{$E_{F,\text{gate}}$};
+  \draw[thick,ecol] plot[domain=0:3.6,samples=60] (\x,{#5-(#3)*(max(0,1-\x/#4))^2}) node[right]{$E_C$};
+  \draw[densely dotted] plot[domain=0:3.6,samples=60] (\x,{#5-0.56-(#3)*(max(0,1-\x/#4))^2}) node[right]{$E_{Fi}$};
+  \draw[thick,hcol] plot[domain=0:3.6,samples=60] (\x,{#5-1.12-(#3)*(max(0,1-\x/#4))^2}) node[right]{$E_V$};
+  \draw[dashed,thick,fcol] (0,0) -- (3.6,0) node[right]{$E_F$};
+  \node at (2.6,{#5+0.45}) {$p$-type Si};
+  #6
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries PCS 224 Tutorial: Solutions to Q42--Q65}\\[4pt]
+{\large MOSFETs, MOS capacitors, work function, flat-band and threshold voltage}
+\end{center}
+
+\begin{tcolorbox}[colback=yellow!6,colframe=orange!60!black,boxrule=0.5pt,title={\bfseries Constants and conventions used throughout}]
+\begin{itemize}
+\item $T=300$ K unless stated: $kT/e = V_t = 0.0259$ V; $e = 1.602\times10^{-19}$ C; $\varepsilon_0 = 8.85\times10^{-14}$ F/cm.
+\item Si: $n_i = 1.5\times10^{10}$ cm$^{-3}$, $E_g=1.12$ eV, $\varepsilon_s = 11.7\varepsilon_0$.
+      Ge: $n_i = 2.4\times10^{13}$, $E_g=0.66$, $\varepsilon_s=16.0\varepsilon_0$.
+      GaAs: $n_i = 1.8\times10^{6}$, $E_g=1.42$, $\varepsilon_s=13.1\varepsilon_0$.
+\item SiO$_2$: $\varepsilon_{ox} = 3.9\varepsilon_0$. Any $t_{ox}$ given without units is in \AA\ ($1\text{ \AA} = 10^{-8}$ cm).
+\item Neamen's work-function values: $\chi'(\text{Si}) = 3.25$ V and $\phi'_m(\text{Al}) = 3.20$ V (both measured to the SiO$_2$ conduction band).
+      $n^+$ poly: $E_F \approx E_C$. $p^+$ poly: $E_F \approx E_V$.
+\item MOSFET current (Neamen's form): $K_n = \dfrac{W\mu_n C_{ox}}{2L}$, $C_{ox} = \dfrac{\varepsilon_{ox}}{t_{ox}}$
+\[
+I_D = K_n\left[2(V_{GS}-V_T)V_{DS} - V_{DS}^2\right]\ \text{(nonsat)},\qquad
+I_D = K_n (V_{GS}-V_T)^2\ \text{(sat)},
+\]
+with the boundary at $V_{DS,sat}=V_{GS}-V_T$.
+PMOS: same equations with $V_{GS}\to V_{SG}$, $V_{DS}\to V_{SD}$, $V_T\to |V_T|$ (i.e.\ $V_{SD,sat}=V_{SG}+V_T$).
+\end{itemize}
+\end{tcolorbox}
+
+\tableofcontents
+
+%======================================================================
+\q{42}{MOSFET structure, operation and I--V}
+\begin{idea}
+A MOSFET is a MOS capacitor with two extra contacts (source and drain).
+The gate voltage creates (or removes) a thin \emph{inversion layer} under the oxide.
+That layer is the channel that joins source to drain.
+You'll learn the two device types, how the gate controls current, and the shape of the I--V curves.
+\end{idea}
+
+\subsection*{(a) Cross sections}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,scale=0.9]
+\foreach \dx/\sub/\well/\car/\name/\ccol in {0/p/n^+/electrons/n-channel (NMOS)/ecol, 8.2/n/p^+/holes/p-channel (PMOS)/hcol}{
+ \begin{scope}[xshift=\dx cm]
+  \fill[gray!8] (0,0) rectangle (7,3); \draw (0,0) rectangle (7,3);
+  \node at (3.5,0.8) {$\sub$-type substrate (body)};
+  \fill[white] (0.6,3) rectangle (2.2,2.0); \draw (0.6,3) -- (0.6,2.0) -- (2.2,2.0) -- (2.2,3);
+  \fill[white] (4.8,3) rectangle (6.4,2.0); \draw (4.8,3) -- (4.8,2.0) -- (6.4,2.0) -- (6.4,3);
+  \node at (1.4,2.45) {$\well$}; \node at (5.6,2.45) {$\well$};
+  \fill[\ccol!35] (2.2,3) rectangle (4.8,2.82);
+  \node[\ccol!70!black] at (3.5,1.65) {channel (\car)};
+  \draw[->,\ccol!70!black] (3.5,1.85) -- (3.5,2.78);
+  \fill[yellow!40] (2.0,3) rectangle (5.0,3.25); \draw (2.0,3) rectangle (5.0,3.25);
+  \fill[gray!45] (2.0,3.25) rectangle (5.0,3.75); \draw (2.0,3.25) rectangle (5.0,3.75);
+  \node[anchor=west] at (5.0,3.12) {oxide};
+  \node[anchor=west] at (5.0,3.5) {gate};
+  \draw (3.5,3.75) -- (3.5,4.2) node[above]{G};
+  \draw (1.0,3) -- (1.0,4.2) node[above]{S};
+  \draw (6.2,3) -- (6.2,4.2) node[above]{D};
+  \draw (3.5,0) -- (3.5,-0.3) node[below]{B (body)};
+  \node[font=\small\bfseries] at (3.5,-1.0) {\name};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Each sketch is a slice through the transistor.
+\begin{itemize}
+\item The big block is the substrate (body). It is $p$-type for NMOS and $n$-type for PMOS.
+\item The two heavily doped wells are the source (S) and drain (D). They are the \emph{opposite} type to the substrate.
+\item The yellow strip is the gate oxide (SiO$_2$). The grey block on top is the gate electrode.
+\item The coloured strip under the oxide is the inversion channel. It exists only when the gate voltage passes $V_T$.
+\end{itemize}
+\end{look}
+
+\subsection*{(b) Operation in words (NMOS; PMOS is the mirror image)}
+\begin{enumerate}
+\item With $V_{GS}=0$, source and drain are two $n^+$ regions separated by $p$-type material. That is two back-to-back $pn$ junctions, so no current flows.
+\item Making $V_{GS}$ positive pushes holes away from the surface (depletion). Then it pulls electrons to the surface.
+\item When $V_{GS} > V_T$ the surface has more electrons than the bulk has holes. This is \emph{inversion}. A thin $n$-type channel now connects the $n^+$ source to the $n^+$ drain.
+\item A drain voltage $V_{DS}>0$ drives electrons from source to drain through this channel. The gate controls how many electrons are in the channel, so it controls the current.
+\item The gate is insulated, so (ideally) no gate current flows. The gate controls the current through an \emph{electric field}, which is why it is called a field-effect transistor.
+\end{enumerate}
+PMOS: $n$ substrate, $p^+$ source/drain, a \emph{negative} $V_{GS} < V_T$ ($V_T<0$) induces a hole channel, and current flows source $\to$ drain when $V_{SD}>0$.
+
+\subsection*{(c) I--V characteristics}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.2cm,xlabel={$V_{DS}$},ylabel={$I_D$},xmin=0,xmax=5,ymin=0,ymax=10.5,
+  xticklabels={},yticklabels={},axis lines=left,
+  declare function={idf(\v,\g)=(\g<=1)?0:((\v<\g-1)?(2*(\g-1)*\v-\v^2):((\g-1)^2));}]
+\foreach \g in {2,3,4} {\addplot[thick,ecol,domain=0:5,samples=120] {idf(x,\g)};}
+\addplot[thick,dashed,gray,domain=0:3.2] {x^2};
+\node[gray,font=\scriptsize,anchor=west] at (axis cs:2.7,6.4) {$V_{DS}=V_{DS,sat}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:4.1,9.4) {$V_{GS3}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:4.1,4.4) {$V_{GS2}$};
+\node[font=\scriptsize,anchor=west] at (axis cs:4.1,1.4) {$V_{GS1}$};
+\node[font=\small] at (axis cs:0.75,9.3) {nonsat};
+\node[font=\small] at (axis cs:4.2,7.6) {saturation};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Each blue curve is one gate voltage ($V_{GS1}<V_{GS2}<V_{GS3}$, all above $V_T$).
+The dashed parabola joins the points where each curve goes flat.
+Left of it is the nonsaturation (triode) region. Right of it is saturation.
+\end{look}
+\begin{itemize}
+\item \textbf{Nonsaturation} ($V_{DS} < V_{GS}-V_T$): $I_D = K_n[2(V_{GS}-V_T)V_{DS}-V_{DS}^2]$.
+ For small $V_{DS}$ this is almost linear, so the channel acts like a resistor whose value the gate sets.
+ The curve bends over as $V_{DS}$ grows, because the channel thins near the drain.
+\item \textbf{Saturation} ($V_{DS}\ge V_{GS}-V_T$): the channel is pinched off at the drain end.
+ Extra $V_{DS}$ drops across the short pinched-off region, so $I_D = K_n(V_{GS}-V_T)^2$ stays constant.
+\item Below threshold ($V_{GS}<V_T$) there is no channel and $I_D\approx0$.
+\end{itemize}
+
+%======================================================================
+\q{43}{MOS capacitor band diagrams and inversion}
+\begin{idea}
+A MOS capacitor is metal / oxide / semiconductor. The gate voltage bends the semiconductor's bands near the surface.
+How they bend tells you whether the surface is full of majority carriers, empty of them, or full of minority carriers.
+Below is a $p$-type substrate with an ideal gate ($\phi_{ms}=0$, no oxide charge).
+\end{idea}
+\subsection*{(a) Band diagrams under bias ($p$-type substrate)}
+\begin{center}
+\mosband{-0.3}{0.5}{0.3}{0.9}{Accumulation, $V_G<0$}{\hole{-0.3}{0.5}\node[hcol,anchor=west] at (0.3,-0.25){holes};}\hfill
+\mosband{0}{1}{0.3}{0.3}{Flat band, $V_G=V_{FB}=0$}{}\\[8pt]
+\mosband{0.2}{1.1}{0.3}{-0.3}{Depletion, $0<V_G<V_T$}{\draw[<->] (1.1,1.6)--(0,1.6) node[midway,above]{$x_d$};}\hfill
+\mosband{0.65}{1.6}{0.3}{-0.9}{Inversion, $V_G>V_T$}{\elec{0.65}{1.6}\node[ecol,anchor=west] at (0.3,0.5){electrons};}
+\end{center}
+\begin{look}
+Each panel is energy (up) vs.\ distance into the semiconductor (right). The grey slab is the oxide.
+\begin{itemize}
+\item $E_C$ (blue) and $E_V$ (red) are the band edges. $E_{Fi}$ (dotted) is mid-gap. $E_F$ (green dashed) is flat in the semiconductor, because no current crosses the oxide.
+\item $E_{Fm}$ is the metal's Fermi level. A positive $V_G$ pulls it \emph{down} by $eV_G$; a negative $V_G$ pushes it up.
+\item Watch the surface (left edge of the semiconductor). Bands bending \emph{up} bring $E_V$ close to $E_F$: holes pile up (accumulation).
+ Bending \emph{down} pushes $E_V$ away (holes leave, depletion). Bending down far enough puts $E_F$ above $E_{Fi}$ at the surface. Then electrons are the majority there (inversion).
+\end{itemize}
+\end{look}
+
+\subsection*{(b) How the inversion layer forms}
+\begin{enumerate}
+\item Apply a positive gate voltage. Positive charge collects on the metal.
+\item The field through the oxide pushes holes away from the surface. That uncovers fixed, negative acceptor ions: a depletion region of width $x_d$.
+\item Raising $V_G$ widens $x_d$ and bends the bands down more. $E_{Fi}$ at the surface moves toward, and then below, $E_F$.
+\item Once $E_F$ is above $E_{Fi}$ at the surface, the electron concentration there exceeds the hole concentration: the surface is \emph{inverted} to $n$-type.
+ The electrons come from thermal generation of electron--hole pairs (and from the $n^+$ source in a MOSFET).
+\item Threshold: surface bending $=2\phi_{fp}$, so the surface electron density equals the bulk hole density.
+ After that, $x_d$ stops growing ($x_d = x_{dT}$). Any extra gate charge is balanced by more inversion electrons in a very thin sheet.
+\end{enumerate}
+
+%======================================================================
+\q{44}{Reading charge distributions}
+\begin{idea}
+Charge diagrams show where the charge sits in a MOS capacitor. The total is zero: whatever is on the metal is balanced by the semiconductor.
+Two clues decide everything:
+\begin{itemize}
+\item The sign of the gate charge tells you the substrate type.
+\item The shape tells you the mode: a \emph{thin sheet} is mobile carriers; a \emph{wide box} is fixed ionized dopants (depletion region).
+\end{itemize}
+\end{idea}
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Panel & Gate charge & Semiconductor charge & Type & Mode\\ \midrule
+Top-left & $+$ & thin $-$ sheet + wide $-$ box & $p$ & \textbf{Inversion}\\
+Top-right & $+$ & wide $-$ box only & $p$ & \textbf{Depletion}\\
+Bottom-left & $-$ & thin $+$ sheet only & $p$ & \textbf{Accumulation}\\
+Bottom-right & $-$ & thin $+$ sheet + wide $+$ box & $n$ & \textbf{Inversion}\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What each box represents}
+\begin{itemize}
+\item \textbf{Top-left ($p$, inversion):} metal box = positive gate charge. Thin negative sheet = inversion \emph{electrons}. Wide negative box = ionized \emph{acceptors} ($N_a^-$) in the depletion region of width $x_{dT}$.
+\item \textbf{Top-right ($p$, depletion):} metal = positive charge. Wide negative box = ionized \emph{acceptors} (holes pushed away). No inversion electrons yet.
+\item \textbf{Bottom-left ($p$, accumulation):} metal = negative charge. Thin positive sheet = accumulated \emph{holes} (majority carriers) right at the surface.
+ Why not $n$-type? An $n$-type substrate with negative gate would first show a wide $+$ box of donor ions. A thin sheet alone means majority carriers, so this is $p$-type accumulation.
+\item \textbf{Bottom-right ($n$, inversion):} metal = negative charge. Thin positive sheet = inversion \emph{holes}. Wide positive box = ionized \emph{donors} ($N_d^+$).
+\end{itemize}
+
+\textbf{Band diagrams for each panel} (gate on the left, same conventions as Q43)
+\begin{center}
+\mosband{0.65}{1.6}{0.3}{-0.9}{Top-left: $p$, inversion}{\elec{0.65}{1.6}}\hfill
+\mosband{0.2}{1.1}{0.3}{-0.3}{Top-right: $p$, depletion}{}\\[8pt]
+\mosband{-0.3}{0.5}{0.3}{0.9}{Bottom-left: $p$, accumulation}{\hole{-0.3}{0.5}}\hfill
+\mosband{-0.65}{1.6}{0.9}{1.85}{Bottom-right: $n$, inversion}{\hole{-0.65}{1.6}}
+\end{center}
+\begin{look}
+These are the band pictures that go with each charge diagram.
+\begin{itemize}
+\item In the three $p$-type panels, $E_F$ sits below mid-gap in the bulk.
+\item In the $n$-type panel (bottom right), $E_F$ is above mid-gap in the bulk. The bands bend \emph{up} so strongly that $E_F$ ends up below $E_{Fi}$ at the surface. That surface is $p$-type: the hole inversion layer (open circles).
+\item Filled dots are electrons; open circles are holes.
+\end{itemize}
+\end{look}
+
+%======================================================================
+\q{45}{Channel charge, $V_{DS,sat}$, enhancement vs depletion}
+\begin{idea}
+The channel isn't uniform. The voltage along it rises from 0 at the source to $V_{DS}$ at the drain, so the gate-to-channel voltage shrinks toward the drain.
+Less voltage means less inversion charge. That one fact explains saturation.
+\end{idea}
+\subsection*{(a) Inversion charge along the channel}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.8cm,xlabel={position along channel $x$ (source $\to$ drain)},ylabel={$|Q'_n(x)|$},
+  xmin=0,xmax=1,ymin=0,ymax=1.15,xtick={0,1},xticklabels={$0$ (S),$L$ (D)},ytick=\empty,axis lines=left,legend pos=south west,legend style={font=\scriptsize}]
+\addplot[thick,gray,domain=0:1] {1}; \addlegendentry{$V_{DS}=0$}
+\addplot[thick,ecol,domain=0:1,samples=100] {sqrt(1-0.75*x)}; \addlegendentry{nonsat, $V_{DS}<V_{DS,sat}$}
+\addplot[thick,hcol,domain=0:1,samples=200] {sqrt(max(0,1-x))}; \addlegendentry{sat, $V_{DS}=V_{DS,sat}$}
+\node[hcol,font=\scriptsize,anchor=east] at (axis cs:0.98,0.12) {pinch-off};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+The curves show how much inversion charge sits at each point along the channel, for one fixed $V_{GS}>V_T$.
+\begin{itemize}
+\item Grey: no drain voltage, so the channel is uniform.
+\item Blue (nonsaturation): the charge tapers toward the drain but is still nonzero there. The channel is continuous.
+\item Red (saturation): the charge falls to zero right at the drain. This is pinch-off. For $V_{DS}>V_{DS,sat}$ the pinch-off point moves slightly toward the source, and the curve barely changes. That's why the current stops growing.
+\end{itemize}
+\end{look}
+Why: the local inversion charge is $|Q'_n(x)| = C_{ox}\,[V_{GS}-V(x)-V_T]$, where $V(x)$ rises from 0 to $V_{DS}$.
+
+\subsection*{(b) $V_{DS,sat}$ in words}
+$V_{DS,sat}$ is the drain--source voltage at which the inversion charge at the drain end just reaches zero (the gate-to-drain voltage equals $V_T$).
+At this point the channel pinches off and the current saturates.
+For an ideal NMOS, $V_{DS,sat}=V_{GS}-V_T$.
+
+\subsection*{(c) Enhancement vs depletion mode}
+An enhancement device needs gate voltage to \emph{create} (enhance) a channel. A depletion device has a channel with no gate voltage, and gate voltage is needed to \emph{remove} (deplete) it.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{3.6cm}p{6.2cm}p{6.2cm}@{}}
+\toprule
+ & NMOS & PMOS\\ \midrule
+\textbf{Enhancement} (normally \emph{off}) & No channel at $V_{GS}=0$. $V_T>0$; need $V_{GS}>V_T$ to turn on. & No channel at $V_{GS}=0$. $V_T<0$; need $V_{GS}<V_T$ to turn on.\\
+\textbf{Depletion} (normally \emph{on}) & Channel already there at $V_{GS}=0$. $V_T<0$; a negative $V_{GS}<V_T$ turns it off. & Channel already there at $V_{GS}=0$. $V_T>0$; a positive $V_{GS}>V_T$ turns it off.\\ \bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\q{46}{NMOS from one saturation point}
+\begin{idea}
+Given one point on the saturation edge, find the gate voltage and $K_n$. Then use them to predict the current at other biases.
+The key skill: \emph{always check the region first} by comparing $V_{DS}$ with $V_{DS,sat}=V_{GS}-V_T$.
+\end{idea}
+\textbf{Given:} $I_D(\text{sat}) = 2\times10^{-4}$ A, $V_{DS,sat}=4.0$ V, $V_T=0.8$ V.
+\begin{enumerate}
+\item[(a)] $V_{DS,sat}=V_{GS}-V_T \Rightarrow V_{GS} = 4.0+0.8 = \mathbf{4.8\ V}$.
+\item[(b)] $K_n = \dfrac{I_D(\text{sat})}{(V_{GS}-V_T)^2} = \dfrac{2\times10^{-4}}{4.0^2} = \mathbf{1.25\times10^{-5}\ A/V^2}$.
+\item[(c)] $V_{GS}=2$ V, $V_{DS}=2$ V. Region check: $V_{DS,sat}=2-0.8=1.2$ V. Since $2 > 1.2$, it is \textbf{saturated}.
+ \[I_D = K_n(1.2)^2 = 1.25\times10^{-5}\times1.44 = \mathbf{1.8\times10^{-5}\ A = 18\ \mu A}.\]
+\item[(d)] $V_{GS}=3$ V, $V_{DS}=1$ V. Region check: $V_{DS,sat}=2.2$ V. Since $1 < 2.2$, it is \textbf{nonsaturated}.
+ \[I_D = K_n[2(2.2)(1)-1^2] = 1.25\times10^{-5}\times3.4 = \mathbf{4.25\times10^{-5}\ A = 42.5\ \mu A}.\]
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6cm,xlabel={$V_{DS}$ (V)},ylabel={$I_D$ ($\mu$A)},xmin=0,xmax=5,ymin=0,ymax=220,grid=both,grid style={gray!20},
+  declare function={idf(\v,\g)=(\g<=0.8)?0:((\v<\g-0.8)?12.5*(2*(\g-0.8)*\v-\v^2):(12.5*(\g-0.8)^2));},legend pos=north west,legend style={font=\scriptsize}]
+\addplot[thick,ecol,domain=0:5,samples=150] {idf(x,4.8)}; \addlegendentry{$V_{GS}=4.8$ V}
+\addplot[thick,fcol,domain=0:5,samples=150] {idf(x,3)}; \addlegendentry{$V_{GS}=3$ V}
+\addplot[thick,hcol,domain=0:5,samples=150] {idf(x,2)}; \addlegendentry{$V_{GS}=2$ V}
+\addplot[only marks,mark=*] coordinates {(4,200)}; \node[anchor=north west,font=\scriptsize] at (axis cs:4,195) {given point};
+\addplot[only marks,mark=square*,hcol] coordinates {(2,18)}; \node[anchor=south,font=\scriptsize] at (axis cs:2,20) {(c)};
+\addplot[only marks,mark=square*,fcol] coordinates {(1,42.5)}; \node[anchor=south,font=\scriptsize] at (axis cs:1,45) {(d)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Each curve is the device at one gate voltage, built from the $K_n$ found in (b).
+The black dot is the given saturation point. The squares are parts (c) and (d).
+Point (c) lies on the flat (saturated) part of its curve. Point (d) lies on the rising (nonsaturated) part.
+\end{look}
+
+%======================================================================
+\q{47}{PMOS currents at four biases}
+\begin{idea}
+A PMOS works like an NMOS with every sign flipped. The easiest way is to use $V_{SG}$ and $V_{SD}$, which are positive when the device is on.
+The device turns on when $V_{SG} > |V_T|$. It is saturated when $V_{SD}\ge V_{SD,sat}=V_{SG}+V_T$.
+\end{idea}
+\textbf{Given:} $W=15\ \mu$m, $L=1.5\ \mu$m, $V_T=-0.8$ V, $\mu_p=300$ cm$^2$/V$\cdot$s, $t_{ox}=350$ \AA, $\kappa_{ox}=3.9$.
+
+\textbf{Step 1: $C_{ox}$ and $K_p$}
+\[
+C_{ox}=\frac{(3.9)(8.85\times10^{-14})}{350\times10^{-8}} = 9.86\times10^{-8}\ \text{F/cm}^2,
+\]
+\[
+K_p=\frac{W\mu_pC_{ox}}{2L}=\frac{(10)(300)(9.86\times10^{-8})}{2}=1.48\times10^{-4}\ \text{A/V}^2 .
+\]
+\textbf{Step 2: each bias}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+Part & $V_{SG}$ & $V_{SD}$ & $V_{SD,sat}$ & Region & $I_D$\\ \midrule
+(a) & $-1.0$ & 4.0 & -- & \textbf{off} ($V_{SG}<0.8$) & $\mathbf{0}$\\
+(b) & 2.0 & 1.2 & 1.2 & edge of sat & $K_p(1.2)^2 = \mathbf{0.213\ mA}$\\
+(c) & 2.0 & 2.0 & 1.2 & \textbf{sat} & $K_p(1.2)^2 = \mathbf{0.213\ mA}$\\
+(d) & 2.0 & 0.8 & 1.2 & \textbf{nonsat} & $K_p[2(1.2)(0.8)-0.8^2] = \mathbf{0.189\ mA}$\\ \bottomrule
+\end{tabular}
+\end{center}
+Notes:
+\begin{itemize}
+\item (a) $V_{GS}=+1$ V is the wrong sign for a PMOS. It accumulates electrons at the $n$-type surface, so there's no hole channel and no current.
+\item (b) sits exactly on the boundary, so both formulas give the same answer. (c) gives the same current because, in saturation, $I_D$ doesn't depend on $V_{SD}$.
+\item Current flows from source to drain (holes move S $\to$ D).
+\end{itemize}
+This is the same as Q50(a). See Q50 for the full plotted curves.
+
+%======================================================================
+\q{48}{CMOS inverter and its transfer characteristic}
+\begin{idea}
+A CMOS inverter stacks a PMOS (pull-up) on an NMOS (pull-down), with both gates tied to the input.
+For any steady input, one of the two is off. That's why CMOS draws almost no static power.
+\end{idea}
+\begin{center}
+\begin{minipage}{0.36\textwidth}\centering
+\begin{circuitikz}[scale=0.9,transform shape]
+\draw (0,0) node[pmos,emptycircle](p){};
+\draw (0,-2.4) node[nmos](n){};
+\draw (p.D) -- (n.D);
+\draw (p.S) -- ++(0,0.4) node[vcc]{$V_{DD}$};
+\draw (n.S) -- ++(0,-0.3) node[ground]{};
+\draw (p.G) -- ++(-0.6,0) coordinate(a);
+\draw (n.G) -- ++(-0.6,0) coordinate(b);
+\draw (a) -- (b);
+\draw ($(a)!0.5!(b)$) to[short,-o] ++(-0.8,0) node[left]{$V_{in}$};
+\draw ($(p.D)!0.5!(n.D)$) to[short,*-o] ++(1.0,0) node[right]{$V_{out}$};
+\end{circuitikz}
+\end{minipage}\hfill
+\begin{minipage}{0.62\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=6.2cm,xlabel={$V_{in}$ (V)},ylabel={$V_{out}$ (V)},xmin=0,xmax=5,ymin=0,ymax=5.4,clip=false,xlabel style={yshift=-14pt},
+  axis y line*=left,xtick={0,1,2,2.5,3,4,5},xticklabels={0,1,2,,3,4,5}]
+\node[font=\scriptsize,anchor=north] at (axis cs:1,-0.55) {$V_{TN}$};
+\node[font=\scriptsize,anchor=north] at (axis cs:2.5,-0.55) {$\tfrac{V_{DD}}{2}$};
+\node[font=\scriptsize,anchor=north] at (axis cs:4,-0.55) {$V_{DD}{-}|V_{TP}|$};
+\fill[ecol!8] (axis cs:0,0) rectangle (axis cs:1,5.4);
+\fill[hcol!8] (axis cs:4,0) rectangle (axis cs:5,5.4);
+\addplot[thick,black] table[x=vin,y=vout] {cmos.dat};
+\node[font=\scriptsize,align=center] at (axis cs:0.5,2.2) {NMOS\\off};
+\node[font=\scriptsize,align=center] at (axis cs:4.5,2.8) {PMOS\\off};
+\node[font=\scriptsize] at (axis cs:2.5,5.15) {both on};
+\end{axis}
+\begin{axis}[width=8.6cm,height=6.2cm,xmin=0,xmax=5,ymin=0,ymax=4.5,axis y line*=right,axis x line=none,ylabel={$I_D$ (arb.)},ylabel near ticks,yticklabels={}]
+\addplot[thick,dashed,fcol] table[x=vin,y=i] {cmos.dat};
+\node[fcol,font=\scriptsize] at (axis cs:3.25,2.4) {current};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\begin{look}
+Left: the circuit. The PMOS source is on $V_{DD}$, the NMOS source is on ground, the drains are joined at the output, and both gates are the input.
+Right: the black curve is $V_{out}$ vs $V_{in}$ (plotted for matched devices, $V_{DD}=5$ V, $V_{TN}=|V_{TP}|=1$ V). The green dashed curve is the current through the stack.
+\begin{itemize}
+\item Blue band: NMOS off. Red band: PMOS off. In both bands the current is zero.
+\item Current only flows in the middle, where both transistors conduct. It peaks at the switching point $V_{DD}/2$.
+\end{itemize}
+\end{look}
+\begin{enumerate}
+\item $V_{in} < V_{TN}$: NMOS off, PMOS on (fully). Output pulled to $V_{DD}$. \textbf{No current.}
+\item $V_{TN} < V_{in} < V_{DD}/2$: NMOS turns on (saturated), PMOS still nonsaturated. $V_{out}$ begins to fall.
+\item $V_{in}\approx V_{DD}/2$ (matched devices): both saturated. $V_{out}$ drops steeply: this is the switching point.
+\item $V_{DD}/2 < V_{in} < V_{DD}-|V_{TP}|$: NMOS nonsaturated, PMOS saturated. $V_{out}$ near 0.
+\item $V_{in} > V_{DD}-|V_{TP}|$: PMOS off ($V_{SG}<|V_{TP}|$), NMOS on. Output at 0. \textbf{No current.}
+\end{enumerate}
+\begin{ans}
+NMOS on: $V_{in}>V_{TN}$. PMOS on: $V_{in}<V_{DD}-|V_{TP}|$.
+Nonzero current flows only in the transition region $V_{TN}<V_{in}<V_{DD}-|V_{TP}|$, where both are on. In either steady logic state, one device is off, so the static current is (ideally) zero.
+\end{ans}
+
+%======================================================================
+\q{49}{Ideal NMOS: plotting the characteristics}
+\begin{idea}
+Build all three standard NMOS plots from the device parameters. Each one shows a different law:
+\begin{itemize}
+\item $I_D$ vs $V_{DS}$: the triode-to-saturation shape.
+\item $\sqrt{I_{D,sat}}$ vs $V_{GS}$: a straight line, which is how $V_T$ is measured.
+\item $I_D$ vs $V_{GS}$ at small $V_{DS}$: a nearly straight line (the channel acting like a gate-controlled resistor).
+\end{itemize}
+\end{idea}
+\textbf{Given:} $W=30\ \mu$m, $L=2\ \mu$m, $V_T=0.8$ V, $\mu_n=450$, $t_{ox}=350$ \AA.
+\[
+C_{ox}=9.86\times10^{-8}\ \text{F/cm}^2,\qquad
+K_n=\frac{(30)(450)(9.86\times10^{-8})}{2(2)} = 3.33\times10^{-4}\ \text{A/V}^2 = 0.333\ \text{mA/V}^2 .
+\]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$V_{GS}$ (V) & $V_{DS,sat}=V_{GS}-0.8$ (V) & $I_{D,sat}=K_n(V_{GS}-0.8)^2$ & $\sqrt{I_{D,sat}}$ (A$^{1/2}$)\\ \midrule
+0 & -- & 0 (off) & 0\\
+1 & 0.2 & 0.0133 mA & 0.00365\\
+2 & 1.2 & 0.479 mA & 0.0219\\
+3 & 2.2 & 1.61 mA & 0.0401\\
+4 & 3.2 & 3.41 mA & 0.0584\\
+5 & 4.2 & 5.87 mA & 0.0766\\ \bottomrule
+\end{tabular}
+\end{center}
+\subsection*{(a) $I_D$ vs $V_{DS}$}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[clip=false,width=10cm,height=7cm,xlabel={$V_{DS}$ (V)},ylabel={$I_D$ (mA)},xmin=0,xmax=5,ymin=0,ymax=6.5,grid=both,grid style={gray!20},
+  declare function={idf(\v,\g)=(\g<=0.8)?0:((\v<\g-0.8)?0.3328*(2*(\g-0.8)*\v-\v^2):(0.3328*(\g-0.8)^2));}]
+\foreach \g in {1,2,3,4,5}{\addplot[thick,ecol,domain=0:5,samples=200] {idf(x,\g)};}
+\addplot[only marks,mark=*,hcol] coordinates {(0.2,0.0133) (1.2,0.479) (2.2,1.611) (3.2,3.408) (4.2,5.871)};
+\addplot[dashed,hcol,domain=0:4.4] {0.3328*x^2};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,5.87) {$V_{GS}=5$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,3.41) {$V_{GS}=4$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,1.61) {$V_{GS}=3$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,0.55) {$V_{GS}=2$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,0.05) {$V_{GS}=1$ V ($\approx$13 $\mu$A)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+One curve per gate voltage. $V_{GS}=0$ is the flat line on the axis (device off).
+Red dots are the saturation points $(V_{DS,sat},I_{D,sat})$ from the table. They lie on the dashed parabola $I_D=K_nV_{DS}^2$.
+Left of a dot the device is nonsaturated; right of it the current is flat.
+\end{look}
+
+\subsection*{(b) $\sqrt{I_{D,sat}}$ vs $V_{GS}$}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.6cm,xlabel={$V_{GS}$ (V)},ylabel={$\sqrt{I_{D,sat}}$ (A$^{1/2}$)},xmin=0,xmax=5,ymin=0,ymax=0.085,grid=both,grid style={gray!20},
+ yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},scaled y ticks=false]
+\addplot[thick,ecol,domain=0:5,samples=200] {x<0.8 ? 0 : 0.01824*(x-0.8)};
+\addplot[only marks,mark=*,ecol] coordinates {(1,0.00365) (2,0.0219) (3,0.0401) (4,0.0584) (5,0.0766)};
+\draw[<-] (axis cs:0.8,0.001) -- (axis cs:1.5,0.012) node[right,font=\scriptsize]{$V_T=0.8$ V};
+\node[font=\scriptsize] at (axis cs:2.2,0.06) {slope $=\sqrt{K_n}=0.0182$ A$^{1/2}$/V};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Each dot is $\sqrt{I_{D,sat}}$ from the table. Since $\sqrt{I_{D,sat}}=\sqrt{K_n}\,(V_{GS}-V_T)$, they fall on a straight line.
+\begin{itemize}
+\item Its slope is $\sqrt{K_n}$.
+\item It hits zero at $V_{GS}=V_T=0.8$ V. Below that, the device is off.
+\end{itemize}
+Measuring this line on a real device is how $V_T$ and $K_n$ are extracted (that's exactly Q52).
+\end{look}
+
+\subsection*{(c) $I_D$ vs $V_{GS}$ at $V_{DS}=0.1$ V}
+For $V_{GS}>0.9$ V the device is nonsaturated ($V_{DS}=0.1<V_{GS}-0.8$):
+\[I_D = K_n[2(V_{GS}-0.8)(0.1)-0.01] = (66.6\ \mu\text{A/V})(V_{GS}-0.8) - 3.3\ \mu\text{A}.\]
+For $0.8<V_{GS}<0.9$ V it is saturated (tiny current); below 0.8 V it is off.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.6cm,xlabel={$V_{GS}$ (V)},ylabel={$I_D$ ($\mu$A)},xmin=0,xmax=5,ymin=0,ymax=300,grid=both,grid style={gray!20},
+  declare function={idf(\v,\g)=(\g<=0.8)?0:((\v<\g-0.8)?332.8*(2*(\g-0.8)*\v-\v^2):(332.8*(\g-0.8)^2));}]
+\addplot[thick,ecol,domain=0:5,samples=400] {idf(0.1,x)};
+\addplot[only marks,mark=*,ecol] coordinates {(2,76.6) (3,143.1) (4,209.7) (5,276.2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Almost a straight line starting just above $V_T$. With a tiny $V_{DS}$ the channel is uniform. It acts like a resistor whose conductance grows linearly with $V_{GS}-V_T$.
+Values: 76.6, 143, 210 and 276 $\mu$A at $V_{GS}=2,3,4,5$ V.
+\end{look}
+
+%======================================================================
+\q{50}{Ideal PMOS: currents and plots}
+\begin{idea}
+Same device as Q47. Part (a) is identical. Parts (b) and (c) are the PMOS versions of the Q49 plots, using $V_{SG}$ and $V_{SD}$ so everything is positive.
+\end{idea}
+\textbf{(a)} See Q47: (i) 0, (ii) 0.213 mA, (iii) 0.213 mA, (iv) 0.189 mA. $K_p = 1.48\times10^{-4}$ A/V$^2$.
+
+\subsection*{(b) $I_D$ vs $V_{SD}$}
+The question doesn't give gate voltages, so curves are drawn for $V_{SG}=1,2,3,4,5$ V.
+$V_{SD,sat}=V_{SG}-0.8$ and $I_{D,sat}=K_p(V_{SG}-0.8)^2$:
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$V_{SG}$ (V) & 1 & 2 & 3 & 4 & 5\\ \midrule
+$V_{SD,sat}$ (V) & 0.2 & 1.2 & 2.2 & 3.2 & 4.2\\
+$I_{D,sat}$ (mA) & 0.0059 & 0.213 & 0.716 & 1.52 & 2.61\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[clip=false,width=10cm,height=6.5cm,xlabel={$V_{SD}$ (V)},ylabel={$I_D$ (mA)},xmin=0,xmax=5,ymin=0,ymax=2.9,grid=both,grid style={gray!20},
+  declare function={idf(\v,\g)=(\g<=0.8)?0:((\v<\g-0.8)?0.1479*(2*(\g-0.8)*\v-\v^2):(0.1479*(\g-0.8)^2));}]
+\foreach \g in {1,2,3,4,5}{\addplot[thick,hcol,domain=0:5,samples=200] {idf(x,\g)};}
+\addplot[only marks,mark=*,black] coordinates {(0.2,0.0059) (1.2,0.213) (2.2,0.716) (3.2,1.515) (4.2,2.609)};
+\addplot[dashed,black,domain=0:4.4] {0.1479*x^2};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,2.61) {$V_{SG}=5$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,1.52) {$V_{SG}=4$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,0.72) {$V_{SG}=3$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,0.25) {$V_{SG}=2$ V};
+\node[font=\scriptsize,anchor=west] at (axis cs:5.02,0.0) {$V_{SG}=1$ V ($\approx$6 $\mu$A)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Same shape as the NMOS family in Q49, with the axes as $V_{SD}$ and source-to-drain current.
+Black dots are the saturation points; the dashed parabola joins them.
+The currents are about half the Q49 values: $K_p$ is lower because hole mobility is lower and $W/L$ is smaller.
+\end{look}
+
+\subsection*{(c) $I_D$ vs $V_{SG}$ at $V_{SD}=0.1$ V}
+For $V_{SG}>0.9$ V: $I_D = K_p[2(V_{SG}-0.8)(0.1)-0.01] = (29.6\ \mu\text{A/V})(V_{SG}-0.8)-1.5\ \mu$A.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.4cm,xlabel={$V_{SG}$ (V)},ylabel={$I_D$ ($\mu$A)},xmin=0,xmax=5,ymin=0,ymax=135,grid=both,grid style={gray!20},
+  declare function={idf(\v,\g)=(\g<=0.8)?0:((\v<\g-0.8)?147.9*(2*(\g-0.8)*\v-\v^2):(147.9*(\g-0.8)^2));}]
+\addplot[thick,hcol,domain=0:5,samples=400] {idf(0.1,x)};
+\addplot[only marks,mark=*,hcol] coordinates {(2,34.0) (3,63.6) (4,93.2) (5,122.8)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Source-to-drain current vs.\ gate drive, with a tiny $V_{SD}$. It is zero until $V_{SG}=|V_T|=0.8$ V, then rises almost linearly: the hole channel acts like a resistor whose conductance the gate sets.
+Values: 34.0, 63.6, 93.2 and 122.8 $\mu$A at $V_{SG}=2,3,4,5$ V. That's about 0.44 times the Q49(c) values, the ratio $K_p/K_n$.
+\end{look}
+
+%======================================================================
+\q{51}{NMOS with the gate tied to the drain through a battery}
+\begin{idea}
+Here $V_{GD}$ is held fixed, so the gate voltage follows the drain: $V_{GS}=V_{DS}+V_{GD}$.
+The trick is to test saturation directly with $V_{GD}$:
+\[
+\text{saturated} \iff V_{DS}\ge V_{GS}-V_T \iff V_{GD}\le V_T .
+\]
+In words: the drain end is pinched off whenever the gate-to-drain voltage is below threshold.
+\end{idea}
+Use $x=V_{DS}/V_T$ and $y=I_D/(K_nV_T^2)$.
+\begin{enumerate}
+\item[(a)] $V_{GD}=0$ (gate shorted to drain). $0<V_T$, so it is \textbf{always saturated} once on.
+ The device turns on when $V_{GS}=V_{DS}>V_T$.
+ \[I_D=K_n(V_{DS}-V_T)^2 \quad\Rightarrow\quad y=(x-1)^2,\ x>1;\quad y=0 \text{ otherwise}.\]
+\item[(b)] $V_{GD}=V_T/2<V_T$: \textbf{always saturated}. $V_{GS}=V_{DS}+V_T/2$, which exceeds $V_T$ when $V_{DS}>V_T/2$.
+ \[I_D=K_n(V_{DS}-V_T/2)^2 \quad\Rightarrow\quad y=(x-\tfrac12)^2,\ x>\tfrac12 .\]
+\item[(c)] $V_{GD}=2V_T>V_T$: \textbf{never saturated}. There is always a channel at the drain end. The device conducts from $V_{DS}=0$.
+ \[I_D=K_n[2(V_{DS}+V_T)V_{DS}-V_{DS}^2]=K_n(V_{DS}^2+2V_TV_{DS}) \quad\Rightarrow\quad y=x^2+2x .\]
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=6.5cm,xlabel={$V_{DS}/V_T$},ylabel={$I_D/(K_nV_T^2)$},xmin=0,xmax=3,ymin=0,ymax=10,grid=both,grid style={gray!20},legend pos=outer north east,legend style={font=\scriptsize}]
+\addplot[thick,ecol,domain=0:3,samples=150] {x<1 ? 0 : (x-1)^2}; \addlegendentry{(a) $V_{GD}=0$: $(x-1)^2$}
+\addplot[thick,fcol,domain=0:3,samples=150] {x<0.5 ? 0 : (x-0.5)^2}; \addlegendentry{(b) $V_{GD}=V_T/2$: $(x-\frac12)^2$}
+\addplot[thick,hcol,domain=0:3,samples=150] {x^2+2*x}; \addlegendentry{(c) $V_{GD}=2V_T$: $x^2+2x$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+All three curves are parabolas in $V_{DS}$, but for different reasons.
+\begin{itemize}
+\item (a) and (b) are saturation-law parabolas, shifted to start at the turn-on voltage ($x=1$ and $x=\frac12$).
+\item (c) is the nonsaturation law. It starts at the origin with a nonzero slope ($2K_nV_T$), because a channel already exists at $V_{DS}=0$.
+\end{itemize}
+\end{look}
+
+%======================================================================
+\q{52}{Extracting $V_T$ and $\mu_n$ from $\sqrt{I_D}$ vs $V_{GS}$}
+\begin{idea}
+In saturation $\sqrt{I_D}=\sqrt{K_n}\,(V_{GS}-V_T)$. So the measured line gives two things:
+\begin{itemize}
+\item the \textbf{x-intercept} is $V_T$;
+\item the \textbf{slope} is $\sqrt{K_n}$, which then gives the mobility.
+\end{itemize}
+\end{idea}
+\textbf{Step 1: read the graph.} Readings (taken from a zoomed render of the figure):
+\begin{itemize}
+\item The line starts at $V_{GS}\approx0.2$ V on the axis.
+\item It crosses $0.020$ A$^{1/2}$ at $V_{GS}\approx1.9$ V.
+\item It reaches $0.033$ A$^{1/2}$ at $V_{GS}=3.0$ V.
+\end{itemize}
+\textbf{Step 2: slope.} Use two widely separated points:
+\[
+\sqrt{K_n}=\frac{0.033-0}{3.0-0.2}\approx0.0118\ \text{A}^{1/2}/\text{V}\quad\Rightarrow\quad K_n=1.39\times10^{-4}\ \text{A/V}^2 .
+\]
+\textbf{Step 3: threshold.} x-intercept: $V_T\approx\mathbf{0.2\ V}$.
+
+\textbf{Step 4: mobility.} $C_{ox}=\dfrac{(3.9)(8.85\times10^{-14})}{425\times10^{-8}}=8.12\times10^{-8}$ F/cm$^2$, and
+\[
+\mu_n=\frac{2K_n}{(W/L)\,C_{ox}}=\frac{2(1.39\times10^{-4})}{(10)(8.12\times10^{-8})}\approx \mathbf{342\ cm^2/V\cdot s}.
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.5cm,height=5.8cm,xlabel={$V_{GS}$ (V)},ylabel={$\sqrt{I_D}$ (A$^{1/2}$)},xmin=0,xmax=3,ymin=0,ymax=0.05,grid=both,grid style={gray!20},
+ yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},scaled y ticks=false]
+\addplot[thick,fcol,domain=0.2:3] {0.0118*(x-0.2)};
+\addplot[only marks,mark=*] coordinates {(0.2,0) (1.9,0.020) (3,0.033)};
+\draw[<-] (axis cs:0.2,0.001) -- (axis cs:0.6,0.012) node[above,font=\scriptsize]{$V_T\approx0.2$ V};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+The green line redraws the figure from the question. Black dots are the three readings used.
+The steeper the line, the larger $K_n$ (more current per volt of overdrive).
+\end{look}
+\textit{Reading uncertainty:} the graph can only be read to about $\pm0.001$ A$^{1/2}$. That gives $V_T\approx0.1$--$0.25$ V and $\mu_n\approx 320$--$360$ cm$^2$/V$\cdot$s.
+
+%======================================================================
+\q{53}{Ordering $V_{FB}$, $V_T$ and 0}
+\begin{idea}
+Two voltages mark the boundaries between modes on the $V_G$ axis:
+\begin{itemize}
+\item $V_{FB}$: where accumulation ends and depletion starts;
+\item $V_T$: where depletion ends and inversion starts.
+\end{itemize}
+Where $V_G=0$ falls relative to them gives the mode at zero bias. Enhancement/depletion type is just the sign of $V_T$.
+\end{idea}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\draw[->] (0,0) -- (10,0) node[right]{$V_G$};
+\draw (2.5,0.15)--(2.5,-0.15) node[below]{$V_{FB}$};
+\draw (6.5,0.15)--(6.5,-0.15) node[below]{$V_T$};
+\node at (1.25,0.4){accumulation}; \node at (4.5,0.4){depletion}; \node at (8.2,0.4){inversion};
+\node[left] at (0,0){NMOS ($p$-sub):};
+\begin{scope}[yshift=-1.4cm]
+\draw[->] (0,0) -- (10,0) node[right]{$V_G$};
+\draw (3.5,0.15)--(3.5,-0.15) node[below]{$V_T$};
+\draw (7.5,0.15)--(7.5,-0.15) node[below]{$V_{FB}$};
+\node at (1.75,0.4){inversion}; \node at (5.5,0.4){depletion}; \node at (8.8,0.4){accumulation};
+\node[left] at (0,0){PMOS ($n$-sub):};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+Each line is the gate-voltage axis.
+For NMOS, accumulation is on the left (negative side): $V_{FB}<V_T$ always.
+For PMOS the order flips: inversion is on the negative side, so $V_T<V_{FB}$ always.
+To answer each part, place the point $V_G=0$ in the required region.
+\end{look}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Need & Result\\ \midrule
+Given: enh.\ NMOS, accum.\ at 0 & $V_T>0$; 0 left of $V_{FB}$ & $0<V_{FB}<V_T$\\
+(a) enh.\ PMOS, accum.\ at 0 & $V_T<0$; 0 right of $V_{FB}$ & $\mathbf{V_T<V_{FB}<0}$\\
+(b) depl.\ NMOS, inversion at 0 & $V_T<0$; 0 right of $V_T$ & $\mathbf{V_{FB}<V_T<0}$\\
+(c) enh.\ PMOS, depletion at 0 & $V_T<0$; 0 between $V_T$ and $V_{FB}$ & $\mathbf{V_T<0<V_{FB}}$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\q{54}{Metal--semiconductor work function difference}
+\begin{idea}
+The work function is the energy needed to lift an electron from the Fermi level to the vacuum level (here: to the oxide conduction band).
+The gate and the semiconductor generally have different work functions. When they are connected, electrons flow until the Fermi levels line up.
+That leaves a built-in voltage across the MOS structure even at $V_G=0$.
+\end{idea}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,yscale=1.3]
+\draw[thick] (-0.5,4.2) -- (14.2,4.2);
+\node[anchor=south west] at (-0.5,4.2) {SiO$_2$ conduction band (common reference)};
+\begin{scope}[xshift=0cm]
+ \draw[thick,fcol] (0,4.2-3.20) -- (1.8,4.2-3.20) node[pos=0.5,below]{$E_F$}; \node at (0.9,-0.5){\small Al};
+ \draw[<->] (1.2,4.2) -- (1.2,1.0) node[midway,right]{$\phi'_m=3.20$ V};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+ \draw[thick,ecol] (0,0.95) -- (1.8,0.95) node[right]{$E_C$}; \draw[thick,fcol,dashed] (0,0.92) -- (1.8,0.92) node[pos=0.5,below]{$E_F\approx E_C$};
+ \draw[thick,hcol] (0,-0.17) -- (1.8,-0.17) node[right]{$E_V$};
+ \draw[<->] (1.2,4.2) -- (1.2,0.95) node[midway,right]{$3.25$ V};
+ \node at (0.9,-0.5){\small $n^+$ poly};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+ \draw[thick,ecol] (0,0.95) -- (1.8,0.95) node[right]{$E_C$}; \draw[thick,hcol] (0,-0.17) -- (1.8,-0.17) node[right]{$E_V$}; \draw[thick,fcol,dashed] (0,-0.14) -- (1.8,-0.14) node[pos=0.6,above]{$E_F\approx E_V$};
+ \draw[<->] (0.25,4.2) -- (0.25,-0.17) node[pos=0.4,right]{$4.37$ V};
+ \node at (0.9,-0.5){\small $p^+$ poly};
+\end{scope}
+\begin{scope}[xshift=10.8cm]
+ \draw[thick,ecol] (0,0.95) -- (1.8,0.95) node[right]{$E_C$}; \draw[densely dotted] (0,0.39)--(1.8,0.39) node[right]{$E_{Fi}$};
+ \draw[thick,hcol] (0,-0.17) -- (1.8,-0.17) node[right]{$E_V$}; \draw[thick,fcol,dashed] (0,0.04)--(1.8,0.04) node[pos=0.25,above]{$E_F$};
+ \draw[<->] (1.2,4.2) -- (1.2,0.95) node[midway,right]{$\chi'=3.25$ V};
+ \draw[<->] (1.2,0.39) -- (1.2,0.04) node[midway,right]{$e\phi_{fp}$};
+ \node at (0.9,-0.5){\small $p$-Si substrate};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{look}
+The materials are drawn \emph{separately}, before contact. Every energy is measured down from the same reference: the oxide conduction band.
+The green line in each column is that material's Fermi level.
+$\phi_{ms}$ is simply how far apart the gate's $E_F$ and the substrate's $E_F$ sit on this picture.
+\end{look}
+\textbf{Definition.} $\phi_{ms}=\phi_m-\phi_s$, where for the semiconductor $\phi_s=\chi'+\dfrac{E_g}{2e}\pm\phi_f$ ($+\phi_{fp}$ for $p$-type, $-\phi_{fn}$ for $n$-type).
+
+\textbf{Why the three gates differ.}
+\begin{itemize}
+\item \textbf{Al:} a fixed metal value, $\phi'_m=3.20$ V. That is just above $E_C$ of Si, so $\phi_{ms}$ is strongly negative on $p$-Si.
+\item \textbf{$n^+$ poly:} it is silicon, so $\chi'$ is the same, but degenerate doping puts $E_F$ at $E_C$. $\phi_m=\chi'=3.25$ V, giving $\phi_{ms}=-(E_g/2e+\phi_{fp})$ on $p$-Si.
+\item \textbf{$p^+$ poly:} $E_F$ at $E_V$, so $\phi_m=\chi'+E_g/e=4.37$ V, giving $\phi_{ms}=+(E_g/2e-\phi_{fp})$ on $p$-Si.
+\end{itemize}
+Choosing the gate material therefore moves $\phi_{ms}$ (and hence $V_{FB}$ and $V_T$) by up to about $E_g/e=1.12$ V. Poly gates are popular because $\phi_{ms}$ is set by doping, which is easy to control.
+
+%======================================================================
+\q{55}{Band diagram: $n^+$ poly gate on $p$-type Si at zero bias}
+\begin{idea}
+At zero bias the whole structure is in equilibrium, so the Fermi level is flat everywhere.
+Because $\phi_{ms}<0$ here, the semiconductor surface is pushed toward depletion/inversion even with no applied voltage.
+\end{idea}
+\begin{center}
+\mosfull{0}{0}{0.69}{1.9}{0.91}{%
+ \draw[<->] (0.15,0.91) -- (0.15,0.22) node[pos=0.5,right,font=\scriptsize]{$e\psi_s$};
+ \draw[<->] (3.2,0.35) -- (3.2,0) node[midway,left,font=\scriptsize]{$e\phi_{fp}$};}
+\end{center}
+\begin{look}
+Left to right: $n^+$ poly gate, oxide (grey), $p$-type silicon.
+\begin{itemize}
+\item The green dashed line ($E_F$) is flat all the way through: equilibrium, no applied bias.
+\item In the gate, $E_F$ sits at $E_C$ (degenerate $n^+$).
+\item Deep in the substrate, $E_F$ is $e\phi_{fp}$ below $E_{Fi}$ ($p$-type).
+\item Near the surface the bands bend \emph{down} by $e\psi_s$. The oxide edges are tilted, meaning there's a field in the oxide.
+\item The total bending (oxide + silicon) equals $|\phi_{ms}|=E_g/2e+\phi_{fp}$. Electrons have moved from the gate side toward the Si surface.
+\end{itemize}
+(Oxide band offsets are compressed so everything fits.)
+\end{look}
+
+%======================================================================
+\q{56}{Flat band and threshold, in words}
+\begin{idea}
+These two voltages are the landmarks of every MOS problem. $V_{FB}$ is where the bands are flat; $V_T$ is where strong inversion starts.
+\end{idea}
+\subsection*{(a) Flat band}
+The flat-band condition is the gate voltage at which the semiconductor bands are \emph{flat right up to the oxide}. There is no band bending ($\psi_s=0$), no net charge in the semiconductor, and no field in the semiconductor.
+It takes a nonzero voltage to reach it because of two things:
+\begin{itemize}
+\item the work-function difference $\phi_{ms}$;
+\item fixed oxide charge $Q'_{ss}$, which induces image charge that must be cancelled.
+\end{itemize}
+\[V_{FB}=\phi_{ms}-\frac{Q'_{ss}}{C_{ox}}.\]
+\subsection*{(b) Threshold}
+The threshold voltage is the gate voltage at which the surface reaches the \emph{threshold inversion point}.
+At that point the bands at the surface have bent by $\psi_s=2\phi_{fp}$. The electron concentration at the surface then equals the hole concentration in the bulk ($n_s=N_a$).
+The depletion width is at its maximum $x_{dT}$. Beyond this, extra gate charge goes into the inversion layer.
+\[V_{TN}=\frac{|Q'_{SD}(\max)|}{C_{ox}}+V_{FB}+2\phi_{fp},\qquad |Q'_{SD}(\max)|=eN_ax_{dT}.\]
+Each term is a voltage that must be supplied:
+\begin{itemize}
+\item $V_{FB}$: to reach flat band;
+\item $2\phi_{fp}$: to bend the silicon to inversion;
+\item $|Q'_{SD}|/C_{ox}$: dropped across the oxide to hold the depletion charge.
+\end{itemize}
+
+%======================================================================
+\q{57}{Maximum depletion width and space charge}
+\begin{idea}
+At threshold the depletion region has its maximum width $x_{dT}$. Its charge $|Q'_{SD}(\max)|$ is the charge the gate must balance before inversion.
+These numbers feed straight into $V_T$.
+\end{idea}
+\textbf{Formulas}
+\[
+\phi_{fp}=V_t\ln\frac{N_a}{n_i},\qquad x_{dT}=\left[\frac{4\varepsilon_s\phi_{fp}}{eN_a}\right]^{1/2},\qquad |Q'_{SD}(\max)|=eN_ax_{dT}.
+\]
+\textbf{Temperature dependence.} At 200 K: $V_t = 0.0259(200/300)=0.01727$ V. Scale $n_i$ from its 300 K value:
+\[n_i(T)=n_i(300)\left(\frac{T}{300}\right)^{3/2}\exp\!\left[-\frac{E_g}{2k}\left(\frac1T-\frac1{300}\right)\right]\]
+(with $E_g$ taken as constant).
+
+\textbf{Results} ($N_a=10^{16}$ cm$^{-3}$):
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Material & $T$ & $n_i$ (cm$^{-3}$) & $\phi_{fp}$ (V) & $x_{dT}$ ($\mu$m) & $|Q'_{SD}(\max)|$ (C/cm$^2$)\\ \midrule
+(a) Si & 300 K & $1.5\times10^{10}$ & 0.347 & \textbf{0.300} & $\mathbf{4.80\times10^{-8}}$\\
+(b) Si & 200 K & $1.6\times10^{5}$ & 0.429 & \textbf{0.333} & $\mathbf{5.33\times10^{-8}}$\\
+(c) Ge & 300 K & $2.4\times10^{13}$ & 0.156 & \textbf{0.235} & $\mathbf{3.77\times10^{-8}}$\\
+\phantom{(c)} Ge & 200 K & $2.2\times10^{10}$ & 0.225 & \textbf{0.282} & $\mathbf{4.52\times10^{-8}}$\\
+(d) GaAs & 300 K & $1.8\times10^{6}$ & 0.581 & \textbf{0.410} & $\mathbf{6.57\times10^{-8}}$\\
+\phantom{(d)} GaAs & 200 K & $\approx1$ & 0.635 & \textbf{0.429} & $\mathbf{6.87\times10^{-8}}$\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Worked example (Si, 300 K)}
+\begin{enumerate}
+\item $\phi_{fp}=0.0259\ln(10^{16}/1.5\times10^{10})=0.347$ V.
+\item $x_{dT}=\sqrt{\dfrac{4(11.7)(8.85\times10^{-14})(0.347)}{(1.602\times10^{-19})(10^{16})}}=3.00\times10^{-5}$ cm $=0.300\ \mu$m.
+\item $|Q'_{SD}|=(1.602\times10^{-19})(10^{16})(3.00\times10^{-5})=4.80\times10^{-8}$ C/cm$^2$.
+\end{enumerate}
+\textbf{Trends to notice}
+\begin{itemize}
+\item Lower $T$ means smaller $n_i$, so $\phi_{fp}$ is larger, so $x_{dT}$ and $Q'_{SD}$ grow.
+\item Wider gap means smaller $n_i$, so $\phi_{fp}$ is larger. GaAs has the widest depletion; Ge the narrowest.
+\end{itemize}
+(Using $N_cN_v$ to get $n_i$ at 200 K gives a slightly different $n_i$. That changes $\phi_{fp}$ by about 0.01 V and $x_{dT}$ by under 2\%.)
+
+%======================================================================
+\q{58}{Finding $N_d$ from a required $|Q'_{SD}(\max)|$}
+\begin{idea}
+This is Q57 run backwards: we know the depletion charge and want the doping.
+$N_d$ appears both outside and inside a logarithm, so there's no closed-form answer. Solve by trial and error.
+\end{idea}
+\textbf{Equation.} For $n$-type, $\phi_{fn}=V_t\ln(N_d/n_i)$ and
+\[|Q'_{SD}(\max)|=eN_dx_{dT}=\sqrt{4\varepsilon_s eN_d\,\phi_{fn}}\ \overset{!}{=}\ 7.5\times10^{-9}\ \text{C/cm}^2 .\]
+\textbf{(a) Trial and error}
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$N_d$ (cm$^{-3}$) & $\phi_{fn}$ (V) & $|Q'_{SD}|$ (C/cm$^2$)\\ \midrule
+$1\times10^{14}$ & 0.228 & $3.89\times10^{-9}$ (too small)\\
+$3\times10^{14}$ & 0.257 & $7.15\times10^{-9}$ (close)\\
+$3.3\times10^{14}$ & 0.259 & $7.53\times10^{-9}$ ($\approx$ target)\\
+$5\times10^{14}$ & 0.270 & $9.46\times10^{-9}$ (too big)\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{ans}
+$N_d\approx\mathbf{3.3\times10^{14}\ cm^{-3}}$ (bisection gives $3.28\times10^{14}$). Then $\phi_{fn}=0.259$ V and $x_{dT}=1.43\ \mu$m.
+\end{ans}
+\textbf{(b)} The maximum depletion width occurs at threshold, where the surface potential is
+\[\psi_s = 2\phi_{fn} = 2(0.259)\approx\mathbf{0.518\ V}.\]
+For $n$-type the bands bend \emph{up} by this amount, i.e.\ $\psi_s = -0.518$ V in the sign convention where downward bending is positive.
+
+%======================================================================
+\q{59}{$\phi_{ms}$ for $p$-Si, $N_a=6\times10^{15}$}
+\begin{idea}
+Apply the Q54 formulas. First find where $E_F$ sits in the substrate ($\phi_{fp}$), then subtract the substrate work function from the gate's.
+\end{idea}
+\textbf{Step 1.} $\phi_{fp}=0.0259\ln\dfrac{6\times10^{15}}{1.5\times10^{10}}=0.334$ V.
+
+\textbf{Step 2.} $\phi_s=\chi'+E_g/2e+\phi_{fp}=3.25+0.56+0.334=4.144$ V.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Gate & Formula & $\phi_{ms}$\\ \midrule
+(a) Al & $\phi'_m-(\chi'+E_g/2e+\phi_{fp}) = 3.20-4.144$ & $\mathbf{-0.944\ V}$\\
+(b) $n^+$ poly & $-(E_g/2e+\phi_{fp})=-(0.56+0.334)$ & $\mathbf{-0.894\ V}$\\
+(c) $p^+$ poly & $+(E_g/2e-\phi_{fp})=0.56-0.334$ & $\mathbf{+0.226\ V}$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\q{60}{Doping needed for $\phi_{ms}=-0.35$ V on $n$-Si}
+\begin{idea}
+Reverse of Q59. For $n$-type, $\phi_s=\chi'+E_g/2e-\phi_{fn}$. Solve for $\phi_{fn}$, then $N_d=n_i\,e^{\phi_{fn}/V_t}$.
+\end{idea}
+\textbf{(a) Al:} $\phi_{ms}=3.20-(3.25+0.56-\phi_{fn})=-0.61+\phi_{fn}=-0.35$, so $\phi_{fn}=0.26$ V.
+\[N_d=1.5\times10^{10}\exp(0.26/0.0259)=\mathbf{3.4\times10^{14}\ cm^{-3}}.\]
+\textbf{(b) $n^+$ poly:} $\phi_{ms}=-(E_g/2e-\phi_{fn})=-(0.56-\phi_{fn})=-0.35$, so $\phi_{fn}=0.21$ V.
+\[N_d=1.5\times10^{10}\exp(0.21/0.0259)=\mathbf{5.0\times10^{13}\ cm^{-3}}.\]
+\textbf{(c) $p^+$ poly:} $\phi_{ms}=+(E_g/2e+\phi_{fn})=0.56+\phi_{fn}$.
+\begin{ans}
+For (c), $\phi_{fn}\ge0$ on $n$-type, so $\phi_{ms}\ge+0.56$ V. It can never equal $-0.35$ V. \textbf{No doping works}: a $p^+$ gate on $n$-Si always gives a positive $\phi_{ms}$.
+\end{ans}
+
+%======================================================================
+\q{61}{Flat-band voltage, $n^+$ poly on $n$-Si}
+\begin{idea}
+$V_{FB}=\phi_{ms}-Q'_{ss}/C_{ox}$. Positive oxide charge makes $V_{FB}$ more negative.
+The effect grows with more charge and with thicker oxide (smaller $C_{ox}$).
+\end{idea}
+\textbf{Step 1.} $\phi_{fn}=0.0259\ln(10^{15}/1.5\times10^{10})=0.288$ V, so
+\[\phi_{ms}=-(E_g/2e-\phi_{fn})=-(0.56-0.288)=-0.272\ \text{V}.\]
+\textbf{Step 2.} $C_{ox}(400\text{ \AA})=8.63\times10^{-8}$ F/cm$^2$, $C_{ox}(200\text{ \AA})=1.73\times10^{-7}$ F/cm$^2$.
+
+\textbf{Step 3.} $Q'_{ss}=10^{10}e=1.602\times10^{-9}$ C/cm$^2$, or $10^{11}e=1.602\times10^{-8}$ C/cm$^2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Part & $t_{ox}$, $Q'_{ss}$ & $Q'_{ss}/C_{ox}$ (V) & $V_{FB}$\\ \midrule
+(a) & 400 \AA, $10^{10}$ & 0.019 & $\mathbf{-0.291\ V}$\\
+(b) & 400 \AA, $10^{11}$ & 0.186 & $\mathbf{-0.458\ V}$\\
+(c) & 200 \AA, $10^{10}$ & 0.009 & $\mathbf{-0.282\ V}$\\
+(d) & 200 \AA, $10^{11}$ & 0.093 & $\mathbf{-0.365\ V}$\\ \bottomrule
+\end{tabular}
+\end{center}
+Halving $t_{ox}$ doubles $C_{ox}$ and halves the oxide-charge shift.
+
+%======================================================================
+\q{62}{Oxide charge from a measured $V_{FB}$}
+\begin{idea}
+Rearrange $V_{FB}=\phi_{ms}-Q'_{ss}/C_{ox}$ to get $Q'_{ss}=(\phi_{ms}-V_{FB})\,C_{ox}$.
+\end{idea}
+\begin{enumerate}
+\item $\phi_{fp}=0.0259\ln(2\times10^{16}/1.5\times10^{10})=0.365$ V.
+\item Al gate: $\phi_{ms}=3.20-(3.25+0.56+0.365)=-0.975$ V.
+\item $C_{ox}=\dfrac{(3.9)(8.85\times10^{-14})}{450\times10^{-8}}=7.67\times10^{-8}$ F/cm$^2$.
+\item $Q'_{ss}=(-0.975+1.0)(7.67\times10^{-8})=1.90\times10^{-9}$ C/cm$^2$.
+\end{enumerate}
+\begin{ans}
+$Q'_{ss}/e=\mathbf{1.2\times10^{10}\ cm^{-2}}$ (positive charge). The answer is the small difference of two similar numbers, so it is very sensitive to rounding.
+\end{ans}
+
+%======================================================================
+\q{63}{Threshold voltage, $p$-substrate (NMOS)}
+\begin{idea}
+Put every piece together:
+\[V_{TN}=V_{FB}+2\phi_{fp}+\frac{|Q'_{SD}(\max)|}{C_{ox}},\qquad V_{FB}=\phi_{ms}-\frac{Q'_{ss}}{C_{ox}}.\]
+Only $\phi_{ms}$ changes with the gate material, so compute the common terms once.
+\end{idea}
+\textbf{Common terms} ($N_a=2\times10^{15}$, $t_{ox}=450$ \AA, $Q'_{ss}=5\times10^{10}e$)
+\begin{itemize}
+\item $\phi_{fp}=0.0259\ln(2\times10^{15}/1.5\times10^{10})=0.306$ V, so $2\phi_{fp}=0.611$ V.
+\item $x_{dT}=\sqrt{4\varepsilon_s\phi_{fp}/(eN_a)}=0.629\ \mu$m, so $|Q'_{SD}(\max)|=eN_ax_{dT}=2.01\times10^{-8}$ C/cm$^2$.
+\item $C_{ox}=7.67\times10^{-8}$ F/cm$^2$, so $|Q'_{SD}|/C_{ox}=0.263$ V and $Q'_{ss}/C_{ox}=0.104$ V.
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Gate & $\phi_{ms}$ (V) & $V_{FB}$ (V) & $V_T = V_{FB}+0.611+0.263$\\ \midrule
+(a) Al & $-0.916$ & $-1.020$ & $\mathbf{-0.15\ V}$\\
+(b) $n^+$ poly & $-0.866$ & $-0.970$ & $\mathbf{-0.10\ V}$\\
+(c) $p^+$ poly & $+0.254$ & $+0.150$ & $\mathbf{+1.02\ V}$\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{(d)} Al gate, $V_G=1.0$ V. Since $1.0>V_T=-0.15$ V, the device is in \textbf{inversion}.
+
+\textbf{(e)} With the Al gate, $V_T<0$: a channel already exists at $V_G=0$, so this is a \textbf{depletion-type} (normally on) NMOS.
+
+%======================================================================
+\q{64}{Threshold voltage, $n$-substrate (PMOS)}
+\begin{idea}
+For an $n$-type substrate every semiconductor term flips sign. The depletion charge is positive (donors), and inversion needs the bands to bend \emph{up} by $2\phi_{fn}$:
+\[V_{TP}=V_{FB}-2\phi_{fn}-\frac{|Q'_{SD}(\max)|}{C_{ox}}.\]
+\end{idea}
+\textbf{Common terms} ($N_d=2\times10^{15}$, so the numbers match Q63):
+$\phi_{fn}=0.306$ V, $2\phi_{fn}=0.611$ V, $|Q'_{SD}|/C_{ox}=0.263$ V, $Q'_{ss}/C_{ox}=0.104$ V.
+
+$\phi_{ms}$ for $n$-type: Al: $3.20-(3.25+0.56-\phi_{fn})$; $n^+$: $-(0.56-\phi_{fn})$; $p^+$: $+(0.56+\phi_{fn})$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Gate & $\phi_{ms}$ (V) & $V_{FB}$ (V) & $V_T=V_{FB}-0.611-0.263$\\ \midrule
+(a) Al & $-0.304$ & $-0.409$ & $\mathbf{-1.28\ V}$\\
+(b) $n^+$ poly & $-0.254$ & $-0.359$ & $\mathbf{-1.23\ V}$\\
+(c) $p^+$ poly & $+0.866$ & $+0.761$ & $\mathbf{-0.11\ V}$\\ \bottomrule
+\end{tabular}
+\end{center}
+All three are negative, so they're all enhancement-mode PMOS. The $p^+$ gate gives the smallest $|V_T|$.
+That's why CMOS often pairs $n^+$ poly on NMOS with $p^+$ poly on PMOS.
+
+%======================================================================
+\q{65}{$n^+$ poly on $p$-Si from the band diagram}
+\begin{idea}
+Build $\phi_{ms}$ directly from energy levels instead of a chart. Then find $V_T$.
+The given detail $E_C-E_F=-0.2$ eV means the degenerate $n^+$ poly has $E_F$ \emph{0.2 eV above} $E_C$.
+\end{idea}
+\textbf{Given:} $N_a=10^{16}$ cm$^{-3}$, $t_{ox}=300$ \AA, $\chi'_{\text{poly}}=\chi'_{\text{Si}}$, $Q'_{ss}=0$.
+
+\subsection*{(b) $\phi_{ms}$ from the energy levels}
+\begin{enumerate}
+\item Gate work function: from $E_F$ up to the oxide conduction band is $\chi'$ minus the 0.2 eV that $E_F$ sits above $E_C$. So $\phi_m=\chi'-0.2$.
+\item Substrate: $\phi_{fp}=0.0259\ln(10^{16}/1.5\times10^{10})=0.347$ V, so $\phi_s=\chi'+0.56+0.347$.
+\item Subtract (the $\chi'$ cancels, which is why we only needed the two to be equal):
+\[\phi_{ms}=(\chi'-0.2)-(\chi'+0.56+0.347)=\mathbf{-1.107\ V}.\]
+\end{enumerate}
+\subsection*{(c) Threshold voltage}
+\begin{itemize}
+\item $C_{ox}=\dfrac{(3.9)(8.85\times10^{-14})}{300\times10^{-8}}=1.15\times10^{-7}$ F/cm$^2$.
+\item $x_{dT}=0.300\ \mu$m and $|Q'_{SD}(\max)|=4.80\times10^{-8}$ C/cm$^2$ (from Q57a), so $|Q'_{SD}|/C_{ox}=0.417$ V.
+\item $V_{FB}=\phi_{ms}=-1.107$ V (no oxide charge).
+\end{itemize}
+\[V_T=-1.107+2(0.347)+0.417=\mathbf{+0.005\ V\approx0\ V}.\]
+The device is right at threshold at zero gate bias.
+
+\subsection*{(a) Band diagrams}
+\begin{center}
+\begin{minipage}{0.49\textwidth}\centering
+\mosfull{0}{-0.2}{0.694}{1.9}{0.907}{\draw[<->] (0.15,0.907) -- (0.15,0.213) node[pos=0.5,right,font=\scriptsize]{$2\phi_{fp}$};}\\[-2pt]
+{\small\bfseries i. $V_G=0$ (at threshold)}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\mosfull{1.107}{0.907}{0}{1.9}{0.907}{\draw[<->] (-2.9,1.107) -- (-2.9,0) node[midway,left,font=\scriptsize]{$e|V_{FB}|$};}\\[-2pt]
+{\small\bfseries ii. Flat band, $V_G=V_{FB}=-1.107$ V}
+\end{minipage}
+\end{center}
+\begin{look}
+Both pictures use the substrate's $E_F$ as zero energy. Oxide offsets are compressed so everything fits.
+\begin{itemize}
+\item \textbf{i. $V_G=0$:} one flat Fermi level throughout. In the gate, $E_F$ is 0.2 eV above $E_C$. In the substrate, the bands bend down by $2\phi_{fp}=0.69$ V at the surface, so $E_F$ sits as far above $E_{Fi}$ at the surface as it sits below it in the bulk (threshold).
+ The oxide edges slope up toward the silicon: that's the 0.42 V oxide drop. Total: $0.69+0.42=1.11$ V $=|\phi_{ms}|$.
+\item \textbf{ii. Flat band:} a gate voltage of $-1.107$ V raises the gate's $E_F$ by 1.107 eV relative to the substrate's.
+ Now the oxide is level and the silicon bands are flat. The gate $E_C$ lines up with the substrate $E_C$ (same $\chi'$).
+\end{itemize}
+\end{look}
+\begin{ans}
+$\phi_{ms}=-1.107$ V, $V_{FB}=-1.107$ V, $V_T\approx+0.005$ V ($\approx0$).
+\end{ans}
+
+\end{document}

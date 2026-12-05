@@ -31,3 +31,23 @@ Format reminder: short chunks, numbered steps, tables and diagrams.
 ### Check question
 V_an = 120∠30° V, positive sequence, balanced. Find V_bn and V_cn. Then: what is V_bn if the sequence is negative?
 (Expected: abc → V_bn = 120∠−90°, V_cn = 120∠150°; acb → V_bn = 120∠150°.)
+
+---
+
+## Concept 3: Y line voltage, √3 bigger and 30° ahead — 🟡 in progress (started 2026-12-01)
+
+### Rocky's question
+"Why is each line voltage root 3 times the phase voltage?" (He asked this after two quiz questions: |V_an| from V_ab = 300∠0° gave 173.21, and ∠V_an from V_ab = 100∠0° gave −30.00.)
+
+### Explanation given
+- A line voltage is the **difference** of two phase voltages: V_ab = V_an − V_bn. It isn't a sum.
+- The two phasors are 120° apart, so subtracting them gives a result bigger than either one (but smaller than 2V_p).
+- **Algebra:** V_p∠−120° = V_p(−½ − j√3/2), so subtracting it adds +½ + j√3/2. That makes V_an − V_bn = V_p(1 + ½ + j√3/2) = V_p(3/2 + j√3/2).
+  Magnitude = V_p·√(9/4 + 3/4) = V_p·√3. Angle = atan((√3/2)/(3/2)) = atan(1/√3) = 30°.
+- **Geometry:** V_an, −V_bn and V_ab form an isosceles triangle. The two equal sides are V_p, and the angle between V_an and −V_bn is 60°, so the apex angle opposite V_ab is 120°. Then the base angles are 30° each, and the base = 2·V_p·cos 30° = 2·V_p·(√3/2) = √3·V_p.
+- The same triangle gives both facts: √3 comes from cos 30°, and the 30° lead is the base angle.
+- Sanity check: 120 V household phase → √3 × 120 = 208 V between two hot wires.
+
+### Check question
+V_an = 200∠0° V, positive sequence. Find V_bc (magnitude and angle).
+(Expected: V_bn = 200∠−120°, so V_bc = √3·200∠(−120° + 30°) = 346.4∠−90° V.)
