@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 290" width="660" height="290" font-family="DM Sans, system-ui, sans-serif" font-size="13">
+<rect x="130" y="20" width="200" height="240" fill="#2a9d8f" fill-opacity="0.08"/>
+<rect x="330" y="20" width="120" height="240" fill="#e76f51" fill-opacity="0.08"/>
+<g fill="none" stroke="#8a8a93" stroke-width="1">
+<rect x="130" y="20" width="320" height="240"/>
+<line x1="130" y1="140" x2="450" y2="140"/>
+<line x1="330" y1="20" x2="330" y2="260"/>
+</g>
+<path d="M230 140 A100 100 0 0 1 380 53.4" fill="none" stroke="#7b5ea7" stroke-width="2.5"/>
+<path d="M230 140 A100 100 0 0 0 380 226.6" fill="none" stroke="#7b5ea7" stroke-width="2.5"/>
+<polygon points="372,49 384,52 376,61" fill="#7b5ea7"/>
+<polygon points="372,231 384,228 376,219" fill="#7b5ea7"/>
+<g fill="#7b5ea7"><circle cx="230" cy="140" r="5"/><circle cx="280" cy="53.4" r="4"/><circle cx="280" cy="226.6" r="4"/></g>
+<g fill="#c99a12"><circle cx="330" cy="40" r="5"/><circle cx="330" cy="240" r="5"/></g>
+<g fill="#8a8a93" font-size="12">
+<text x="444" y="134" text-anchor="end">σ</text>
+<text x="336" y="34">jω</text>
+<text x="226" y="158" text-anchor="end">k = 0: −2 (double)</text>
+<text x="272" y="46" text-anchor="end">k = 2: −1 ± j1.73</text>
+<text x="458" y="58">k = 6: 1 ± j1.73</text>
+</g>
+<text x="338" y="76" fill="#c99a12" font-weight="600">k = 4: ±j2</text>
+<g font-weight="600" text-anchor="middle">
+<text x="190" y="250" fill="#2a9d8f">stable</text>
+<text x="400" y="250" fill="#e76f51">unstable</text>
+</g>
+<g fill="#7b5ea7" font-weight="600"><text x="470" y="110">Poles of</text><text x="470" y="128">s² + (4 − k)s + 4</text><text x="470" y="146">as k rises</text></g>
+<g fill="#8a8a93" font-size="12"><text x="470" y="176">The pair slides along</text><text x="470" y="192">a circle of radius 2,</text><text x="470" y="208">crosses jω at k = 4</text></g>
+<text x="290" y="284" fill="#8a8a93" text-anchor="middle">Series loop R = 4, L = 1 H, C = 1/4 F with a dependent source k·I aiding the current</text>
+</svg>

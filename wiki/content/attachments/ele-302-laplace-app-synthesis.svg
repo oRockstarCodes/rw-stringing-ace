@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" font-family="DM Sans, system-ui, sans-serif" font-size="13">
+<g fill="none" stroke="#8a8a93" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 104 V50 H150"/>
+<path d="M150 50 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0"/>
+<path d="M230 50 H420 V90"/>
+<path d="M300 50 V106"/>
+<line x1="286" y1="106" x2="314" y2="106"/>
+<line x1="286" y1="118" x2="314" y2="118"/>
+<path d="M300 118 V170"/>
+<path d="M420 90 L427 96 L413 106 L427 116 L413 126 L427 136 L420 142"/>
+<path d="M420 142 V170 H60 V136"/>
+<circle cx="60" cy="120" r="16"/>
+</g>
+<g fill="#8a8a93"><circle cx="300" cy="50" r="3"/><circle cx="300" cy="170" r="3"/></g>
+<g fill="#8a8a93" font-size="14" text-anchor="middle"><text x="60" y="117">+</text><text x="60" y="132">−</text></g>
+<g fill="#c99a12" font-weight="600">
+<text x="36" y="124" text-anchor="end">v_i</text>
+<text x="190" y="32" text-anchor="middle">L = 1 H</text>
+<text x="324" y="116">C = ½ F</text>
+<text x="438" y="120">R = 1 Ω (load)</text>
+</g>
+<g fill="#2a9d8f" font-weight="600" text-anchor="middle"><text x="560" y="78">+</text><text x="560" y="120">v_o</text><text x="560" y="162">−</text></g>
+<path d="M540 50 H420 M540 170 H420" fill="none" stroke="#8a8a93" stroke-width="1" stroke-dasharray="4 4"/>
+<g fill="#8a8a93" text-anchor="middle">
+<text x="300" y="200">H = (1/LC) / [s² + (1/RC)s + 1/LC]  →  match 2/(s² + 2s + 2)</text>
+<text x="300" y="220">1/RC = 2, 1/LC = 2; choose R = 1 Ω → C = ½ F, L = 1 H</text>
+</g>
+</svg>

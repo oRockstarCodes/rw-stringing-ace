@@ -1,0 +1,422 @@
+# ELE 302 Ch 16: Applications of the Laplace Transform — tutoring notes
+
+Working notes from relearning sessions. Each concept records Rocky's questions, the explanations given, and a status.
+When a concept is marked **understood**, its notes get compared against `wiki/content/ece/courses/ele-302/ch16-laplace-applications.md` and anything missing gets added there.
+
+Status key: 🟡 in progress · 🟢 understood (not yet merged into wiki) · ✅ merged into wiki
+
+Format reminder: intro block (about / goal / connects to) first, then a real rendered visual with a "what you're looking at" walkthrough, a variable table before any calculation, short numbered steps, one check question.
+
+**Note (2026-12-06):** the wiki page for Ch 16 is still an empty template, so the concept plan follows Alexander & Sadiku Ch 16. Ch 15 already covered the element models with initial-condition sources (Ch 15 Concept 3) and "the transformed KVL is KVL on the s-circuit" (Ch 15 Concept 8), so Ch 16 starts from the drawing.
+
+## Concept plan (follows Alexander & Sadiku Ch 16)
+
+1. The s-domain workflow: ICs from the t < 0 DC circuit → draw the s-circuit → nodal/mesh → partial fractions → check both ends
+2. Every Ch 3–4 tool works in s: nodal, mesh, superposition, Thevenin/Norton with impedances in s
+3. Transfer function H(s) = output/input with zero ICs: the four types, poles and zeros, link to Ch 14 (s = jω, Bode) and Ch 15 Concept 7 (H(s) = L{h(t)})
+4. Zero-state + zero-input = complete response; which poles come from the circuit vs from the input
+5. Stability: all poles in the left half-plane; passive RLC is always stable; op-amp/dependent-source circuits can go unstable (find the gain range)
+6. Network synthesis (if covered): build an RLC/op-amp circuit that has a given H(s)
+7. State variables (if covered): writing the circuit as ẋ = Ax + Bu
+
+**Scope (2026-12-06):** Rocky: "let's skip them for now" → Concepts 6 and 7 skipped for now. Chapter = Concepts 1–5; revisit 6–7 only if he asks.
+**Scope update (2026-12-06, later):** Rocky: "lets do network synthesis and state variables" → Concepts 6 and 7 back on.
+
+---
+
+## Concept 7: State variables — 🟡 in progress (paused)
+
+**Paused (2026-12-06):** Rocky: "ok lets bank this concept for now and come back to it later." Taught through the worked example, the i_C/v_L rules, and how to stack into A, B, C, D. Check question (R = 2, L = 1, C = 1/5) not attempted yet. Not merged into the wiki. Resume here: recap stacking briefly, then the check question.
+
+### Rocky's question
+"Start Concept 7." (He asked for state variables earlier, together with network synthesis.)
+
+### Intro given (About / Goal / Connects to)
+- About: instead of one big nth-order equation (or one H), describe the circuit by its energy-storing quantities, the state variables: every capacitor voltage v_C and every inductor current i_L. Each gets its own first-order equation; stacked, they're ẋ = Ax + Bu, with output y = Cx + Du.
+- Goal: pick the states, write ẋ = Ax + Bu and y = Cx + Du for an RLC circuit, then use Laplace to get H(s) = C(sI − A)⁻¹B + D and the poles from det(sI − A) = 0.
+- Connects to: Concept 1 (the states are exactly the ICs v_C(0⁻), i_L(0⁻)), Concept 3 (H and its poles), Concept 5 (stability: eigenvalues of A = poles), Calc 3 / linear algebra (matrices, determinants, eigenvalues).
+
+### Explanation given
+- Why v_C and i_L: they hold the energy (½Cv², ½Li²), can't jump, and knowing them at one instant plus the input from then on fixes everything after. That's what "state" means.
+- Each element gives one first-order equation: C dv_C/dt = i_C (capacitor current), L di_L/dt = v_L (inductor voltage). Express i_C and v_L using KCL/KVL in terms of states and inputs only.
+- Worked: series RLC, v_s → R → L → C, output v_C. R = 3 Ω, L = 1 H, C = ½ F. States x₁ = i (inductor current), x₂ = v_C.
+  - KVL: L di/dt = v_s − Ri − v_C → di/dt = −3i − v_C + v_s.
+  - Capacitor: C dv_C/dt = i → dv_C/dt = 2i.
+  - A = [[−3, −1], [2, 0]], B = [1, 0]ᵀ, C = [0 1], D = 0.
+  - Laplace: sX − x(0) = AX + BU → X = (sI − A)⁻¹[x(0) + BU]. (Zero ICs → H = C(sI − A)⁻¹B + D.)
+  - det(sI − A) = det[[s+3, 1], [−2, s]] = s² + 3s + 2 → poles −1, −2 (eigenvalues of A).
+  - (sI − A)⁻¹ = (1/Δ)[[s, −1], [2, s+3]]; ×B → [s, 2]ᵀ/Δ; C picks row 2 → H = 2/(s² + 3s + 2).
+  - Check by divider: (2/s)/(3 + s + 2/s) = 2/(s² + 3s + 2) ✔.
+- Visual: sliders for R, L, C; live A matrix, det(sI − A), eigenvalues; state-plane trajectory (i vs v_C) from v_C(0) = 1 V, and the two states vs time.
+
+### Check question
+Series RLC: v_s → R → L → C, output v_C. R = 2 Ω, L = 1 H, C = 1/5 F. States x₁ = i, x₂ = v_C.
+(a) A and B. (b) det(sI − A) and the poles. (c) H(s) = V_C/V_s.
+(Answer key: A = [[−2, −1], [5, 0]], B = [1, 0]ᵀ; s² + 2s + 5 → −1 ± j2; H = 5/(s² + 2s + 5).)
+
+**Rocky's question:** "isnt the rule v_C = C di/dt"
+- No, that mixes the two. Capacitor: i_C = C dv_C/dt. Inductor: v_L = L di_L/dt. Each element's derivative is on its own state, the thing that can't jump (v for C, i for L).
+- Where they come from: C stores charge q = Cv, and current is the rate charge arrives, i = dq/dt = C dv/dt. L stores flux λ = Li, and the voltage is the rate flux changes (Faraday), v = dλ/dt = L di/dt.
+- Units check: C di/dt is F·A/s = (C/V)(A/s), not volts, so v_C = C di/dt can't be right.
+- Same thing he already knows from s: Z_C = 1/(sC) → I = sC·V ↔ i = C dv/dt; Z_L = sL → V = sL·I ↔ v = L di/dt (s ↔ d/dt).
+- Why it matters here: because each rule has the state differentiated, every element hands you exactly one "d(state)/dt = ..." line. That's why the state equations come out first-order.
+
+**Rocky's question:** "how did you do step 3" (stacking the two equations into ẋ = Ax + Bu)
+- Rewrite each equation so every state and the input appears in the same order, writing in the zero and one coefficients: di/dt = (−3)i + (−1)v_C + (1)v_s; dv_C/dt = (2)i + (0)v_C + (0)v_s.
+- Read the coefficients off as a grid: the coefficients on the states go into A (row = which equation, column = which state); the coefficients on the input go into B.
+- Check by multiplying back: row 1 of A · [i, v_C]ᵀ = −3i − v_C, plus B's 1·v_s → the original equation.
+- Output the same way: y = v_C = (0)i + (1)v_C + (0)v_s → C = [0 1], D = 0.
+- Also covered the other "step 3" (in the Laplace part): (sI − A)⁻¹B = [s, 2]ᵀ/Δ is [I/V_s, V_C/V_s]ᵀ; C = [0 1] keeps only the second entry → H = 2/Δ.
+
+---
+
+## Concept 6: Network synthesis — ✅ merged into wiki
+Merged into `ch16-laplace-applications.md` Notes: "Network synthesis" (intro callout, analysis vs synthesis table + "same equation read in opposite directions", layout-from-numerator table, symbolic H for series L / shunt C ∥ R, the five-step recipe with the free choice of R and the H(0) = 1 check, new diagram `ele-302-laplace-app-synthesis.svg`, tip on passive limits (LHP poles, gain ≤ 1, otherwise op-amp active filters) and scaled textbook values), both examples (2/(s² + 2s + 2) with R = 1; 6/(s² + 3s + 6) with R = 2), Key formulas, Common mistakes. Rocky said he understands (2026-12-06).
+
+### Rocky's question
+"lets do network synthesis and state variables" (sent while Concept 5 was being merged).
+
+### Intro given (About / Goal / Connects to)
+- About: analysis is circuit → H(s). Synthesis is the reverse: given a target H(s) (say, a filter spec), find a circuit and component values that produce it.
+- Goal: write H for a standard topology with symbols, match its coefficients to the target, choose one free value, solve for the rest, then check.
+- Connects to: Concept 3 (H from a divider), Concept 5 (the target's poles must be in the LHP, or no passive circuit can make it), Ch 14 filters.
+
+### Explanation given
+- Topology: series L from input, then shunt C ∥ load R to ground; output across R. H = Z_p/(sL + Z_p), Z_p = R ∥ 1/(sC) = R/(sRC + 1) → H = 1/(LC s² + (L/R)s + 1) = (1/LC)/(s² + s/(RC) + 1/(LC)).
+- Recipe: (1) pick a topology whose H has the target's form. (2) Write H with symbols, leading s² coefficient 1. (3) Match coefficients term by term. (4) More unknowns than equations → choose one (usually the load R). (5) Solve, then check by plugging back / DC gain.
+- Worked: target H = 2/(s² + 2s + 2) (poles −1 ± j1, Butterworth-shaped low-pass). Match: 1/(RC) = 2, 1/(LC) = 2. Choose R = 1 Ω → C = 1/2 F → L = 1 H. Check: H(0) = 1 (L short, C open at DC → v_o = v_i) ✔; numerator 1/LC = 2 matches ✔.
+- Visual: sliders for L and C (R = 1) trying to land the poles on the target poles; |H(jω)| overlay.
+
+### Check question
+Realize H(s) = 6/(s² + 3s + 6) with the same topology (series L, shunt C ∥ load R, output across R), using a load R = 2 Ω.
+(a) Which coefficient equations do you get? (b) C = ? (c) L = ? (d) Check: poles in the LHP? H(0)?
+(Answer key: 1/(RC) = 3, 1/(LC) = 6; C = 1/(3·2) = 1/6 F; L = 1/(6C) = 1 H; poles −1.5 ± j1.94 (LHP); H(0) = 1.)
+
+**Rocky's question:** "so this concept is just finding L and C using H(s)?"
+- Mostly yes: at this course's level, synthesis = pick a layout, write its H with symbols, match coefficients, solve for the component values.
+- Two pieces beyond "solve for L and C": (1) choosing the layout. The target's numerator tells you: constant on top → low-pass (series L, shunt C); s² on top → high-pass (swap: series C, shunt L); s on top → band-pass. (2) One free choice (more unknowns than equations), usually the load R.
+- Analysis and synthesis are the same equation read in opposite directions.
+- Rocky: "Yes, makes sense."
+
+**Rocky's answer:** C = 1/6, L = 1. ✔ (Units: F, H.)
+- Filled in (a) and (d), which he didn't write out: 1/(RC) = 3 → C = 1/(3·2) = 1/6 F; 1/(LC) = 6 → L = 1/(6·1/6) = 1 H. Poles: s² + 3s + 6 → −1.5 ± j1.94 (b = 3 > 0, LHP ✔). H(0) = 6/6 = 1 (L short, C open at DC, v_o = v_i).
+- Full check question done. Asked if he understands Concept 6.
+
+---
+
+## Concept 5: Stability — ✅ merged into wiki
+Merged into `ch16-laplace-applications.md` Notes: "Stability" (intro callout, rules table, zeros-don't-matter, passive vs dependent-source energy argument, quadratic b > 0 test, new diagram `ele-302-laplace-app-stability.svg` (pole path vs k), "what's oscillating at the edge" note with phases + energy trade + oscillators + saturation), both examples (R = 4 gain range, R = 2 check question table), Key formulas, Common mistakes. Rocky said he understands (2026-12-06).
+
+### Rocky's question
+"Start Concept 5."
+
+### Intro given (About / Goal / Connects to)
+- About: a circuit is stable if every bounded input gives a bounded output (BIBO). In s that's one rule: every pole of H(s) in the left half-plane. Passive RLC (with R) always is; dependent sources (op-amp/transistor models) can push poles right.
+- Goal: test stability from H's poles, and find the gain range k that keeps a circuit with a dependent source stable.
+- Connects to: σ (Concept 3: σ < 0 decays, > 0 grows), Ch 15 pole-location table (RHP = grows), Ch 8 damping α = R/2L.
+
+### Explanation given
+- Rule: all poles of H strictly in LHP → stable. Simple poles on the jω axis → marginally stable (rings forever; a source at that ω makes it grow like t·sin). Any RHP pole or repeated jω pole → unstable.
+- Zeros don't matter for stability.
+- Why passive RLC is stable: R only removes energy → α = R/2L > 0 → poles in LHP.
+- Worked example: series loop, V_s, R = 4 Ω, L = 1 H, C = 1/4 F, plus a CCVS k·I that aids the current (acts like a negative resistance −k). KVL: V_s + kI = (4 + s + 4/s)I → H = I/V_s = s/[s² + (4 − k)s + 4].
+  - Effective damping: α = (4 − k)/2. Stable iff 4 − k > 0 → k < 4.
+  - k = 0: double pole −2 (critically damped). 0 < k < 4: complex pair in LHP, decaying ring. k = 4: ±j2 → oscillates forever at 2 rad/s (oscillator). k > 4: RHP → grows.
+  - The dependent source pumps energy in; when it out-pumps R, the circuit goes unstable. That's how op-amp oscillators are designed (put poles exactly on jω).
+- Visual: slider for k; poles move on the s-plane; natural (impulse) response plot decays / rings / grows.
+
+### Check question
+Series loop: V_s, R = 2 Ω, L = 1 H, C = 1 F, CCVS k·I aiding the current.
+(a) H(s) = I/V_s. (b) Range of k for stability. (c) k at the edge, and the oscillation frequency there. (d) Pole locations and response shape at k = 3.
+(Answer key: H = s/[s² + (2 − k)s + 1]; stable k < 2; k = 2 → poles ±j1, rings at 1 rad/s; k = 3 → s² − s + 1 → poles 0.5 ± j0.866 → oscillation at 0.866 rad/s with a growing e^(0.5t) envelope: unstable.)
+
+**Rocky's answer (a)/(b):** H(s) = s/(s² + (2 − k)s + 1), stable for k < 2. ✔ Both.
+- Feedback: KVL V_s + kI = (2 + s + 1/s)I, ×s. Middle coefficient 2 − k = 2α must be > 0. For a quadratic s² + bs + c with c > 0, both roots are in the LHP exactly when b > 0 (sum of roots = −b, product = c). (c), (d) pending.
+
+**Rocky's answer (c):** k = 2, oscillates at 1 rad/s. ✔
+- Feedback: s² + 1 = 0 → s = ±j1. ω = 1/√(LC) = ω₀: with net resistance zero, it's a lossless LC ringing at its natural frequency. The dependent source exactly replaces what R removes each cycle. (d) pending.
+
+**Rocky's answer (d):** poles at 0.5 ± j0.866, grows while oscillating. ✔
+- Feedback: s² − s + 1 → s = [1 ± √(1 − 4)]/2 = 0.5 ± j0.866. σ = +0.5 → envelope e^(0.5t) (doubles about every 1.4 s), ω = 0.866 rad/s ringing. Unstable. In a real circuit the growth stops when the op amp/transistor saturates (hits its supply rails), so the "infinite" growth becomes clipping.
+- Full check question done. Asked if he understands Concept 5.
+
+**Rocky's side question:** "what's oscillating? the voltage?"
+- Everything in the loop. H = I/V_s, so the poles describe the loop current i(t) directly; every voltage is built from i (v_R = Ri, v_L = L di/dt, v_C = (1/C)∫i, dependent source = k·i), so they all oscillate at the same frequency. Same denominator = same poles for every quantity (Concept 3).
+- They differ in phase: v_L leads i by 90°, v_C lags i by 90°, v_R and k·i are in phase with i.
+- Physically: energy moving back and forth between C's electric field (½Cv_C²) and L's magnetic field (½Li²). At k = 2: total stays constant because the dependent source puts back exactly what R burns. Links to the LC oscillation concept page.
+- Visual: animated k = 2 loop: traces of i, v_C, v_L with a moving cursor, and energy bars for C and L trading off.
+- Rocky: "Yes, makes sense."
+
+---
+
+## Concept 4: Complete response = zero-input + zero-state — ✅ merged into wiki
+Merged into `ch16-laplace-applications.md` Notes: "Complete response = zero-input + zero-state" (intro callout, Y = HX + IC term, new diagram `ele-302-laplace-app-zi-zs.svg`, pieces table, cause-vs-pole split table + "zero-state has natural terms too", tip "zero-input is not H·v(0⁻)/s" with Rocky's flipped-polarity insight, "battery is bookkeeping" note), both examples (charged RC 5 V / 2 V, faster RC check question), Key formulas, Common mistakes. Rocky said he understands (2026-12-06).
+
+### Rocky's question
+"Start Concept 4."
+
+### Intro given (About / Goal / Connects to)
+- About: H(s) needs zero ICs, but real circuits often start charged. The complete response splits into two independent parts by superposition: zero-input (ICs only, sources off) + zero-state (sources only, ICs zero → H·X). This is a different slicing from Ch 15's forced + natural (sorted by pole origin); both add to the same total.
+- Goal: write Y(s) = H(s)X(s) + (IC term), get each piece, and say which pieces are forced vs natural.
+- Connects to: Ch 15 "forced vs natural, sorted by where each pole came from" (already covered, so not re-taught), Concept 1 IC sources, Concept 3 H(s), Ch 15 Concept 8 check question (same RC circuit).
+
+### Explanation given
+- Why it works: an IC is just a source in the s-circuit (Concept 1). Superposition: turn one set of sources on at a time.
+- Worked example (Ch 15 Concept 8's circuit, output v_C now): series RC, R = 1 Ω, C = 1 F, v_C(0⁻) = 2 V, 5u(t) source.
+  - Zero-input (source → short, battery 2/s left): V_ZI = 2/(s + 1) → 2e^(−t). The charge draining out.
+  - Zero-state (2/s battery off, H = 1/(s + 1)): V_ZS = H·X = 5/[s(s + 1)] = 5/s − 5/(s + 1) → 5 − 5e^(−t).
+  - Total: v_C = 5 − 3e^(−t). Check: 2 V at 0⁺ ✔, 5 V at ∞ ✔.
+  - Forced/natural slicing of the same total: forced = 5 (source's pole at 0), natural = −3e^(−t) (circuit's pole at −1) = −5e^(−t) (from ZS) + 2e^(−t) (from ZI).
+  - Key point: the zero-state part contains a natural term too. Every piece shares the circuit's pole (−1), so e^(−t) shows up in both.
+- Visual: sliders for v_C(0⁻) and the source voltage; toggle the split (ZI + ZS vs natural + forced); total stays the same.
+
+### Check question
+Series RC: R = 1 Ω, C = 1/2 F, v_C(0⁻) = 2 V, source 6u(t). Output v_C.
+(a) H(s) = V_C/V_s. (b) Zero-state v_ZS(t). (c) Zero-input v_ZI(t). (d) Total, then split it into forced + natural. (e) Check both ends.
+**Rocky's question (a):** "how do you compute a"
+- Steps: (1) ICs → 0 (H never includes the battery). (2) s-circuit: R and Z_C = 1/(sC) in series across V_s. (3) Output across C → voltage divider H = Z_C/(R + Z_C). (4) Clear the fraction-in-a-fraction by multiplying top and bottom by s.
+- Shown on the worked example (C = 1 F): Z_C = 1/s → H = (1/s)/(1 + 1/s) = 1/(s + 1). Left the C = 1/2 F version (Z_C = 2/s) to Rocky.
+- Shortcut seen: RC low-pass H = 1/(sRC + 1), pole at −1/RC.
+
+**Rocky's answer (a):** H(s) = 2/(s + 2). ✔ Z_C = 2/s; (2/s)/(1 + 2/s) → ×s → 2/(s + 2). Pole −2 = −1/RC, τ = 0.5 s; H(0) = 1 (DC passes), H(∞) = 0 → low-pass. (b)–(e) pending.
+
+**Rocky's answer (b)/(c):** v_ZS = 6 − 6e^(−2t), v_ZI = 2e^(−2t). ✔ Both.
+- Feedback: ZS = 12/[s(s + 2)] = 6/s − 6/(s + 2) (cover-up: s = 0 → 12/2 = 6; s = −2 → 12/(−2) = −6). Ends: starts at 0 (empty C), ends at 6 = H(0)·6. ZI: V_ZI = 2/(s + 2), starts at the stored 2 V, drains to 0. Both share e^(−2t), the circuit's pole. (d), (e) pending.
+
+**Rocky's question:** "when calculating zero input, its the same as zero state just with the charge voltage?"
+- Half right. Same: same circuit, same impedances, same denominator → same poles (e^(−2t) in both). Different: where the "source" sits. ZS: V_s at the input, no battery. ZI: V_s shorted, the 2/s battery sits inside the capacitor branch.
+- So you can't just do H·(2/s): that gives 4/[s(s + 2)] = 2 − 2e^(−2t), which charges up to 2 V instead of draining from it. Wrong.
+- Actual ZI: battery drives the loop R + Z_C. I = (2/s)/(R + Z_C); V_C = battery − I·Z_C = (2/s)·R/(R + Z_C) = (2/s)·s/(s + 2) = 2/(s + 2). Its "gain" is R/(R + Z_C) = 1 − H, not H: the source position changes the numerator, not the poles.
+- First-order shortcut: v_ZI = v_C(0⁻)·e^(−t/τ), drains from the stored value to 0.
+- Visual: side-by-side s-circuits for ZS and ZI.
+
+**Rocky's follow-up:** "from what i can tell isnt it just the same with the polarities swapped"
+- Yes for the **current**: one series loop, so where the source sits doesn't matter to I. The battery pushes the loop the opposite way to the input source → I_ZI = −(current a 2 V step at the input would drive). Discharging vs charging.
+- For the **voltage across C**, one extra piece: the terminal voltage includes the battery itself. So v_ZI = 2 − (zero-state response to a 2 V step) = 2 − (2 − 2e^(−2t)) = 2e^(−2t). In s: V_ZI = 2/s − H·(2/s) = (2/s)(1 − H). ✔ Matches.
+- Rocky's observation turned into a usable trick: zero-input voltage = stored value minus the "flipped" charging curve. Visual: plot of the constant 2, the flipped charging curve, and their sum 2e^(−2t).
+
+**Rocky (pacing feedback):** "again, stop pushing me to do the check questions before i fully understand everything." → Answer clarifying questions fully and stop; no redirecting to (d)/(e) until he's ready.
+
+**Rocky's question:** "so the difference is that the battery supplies constant dc voltage while the V_C doesnt"
+- Yes ✔. The capacitor model = constant battery v_C(0⁻)/s (2 V for all t ≥ 0) + an "empty" capacitor whose voltage changes as current flows. The battery never changes; the real terminal v_C = battery + empty-cap voltage does.
+- During discharge the empty part charges with the **opposite** sign: 0 → −2 V. That's exactly the orange "flipped charging curve" in the last plot. Terminal v_C = 2 + (−2 + 2e^(−2t)) = 2e^(−2t).
+- The battery isn't a physical battery: it's bookkeeping for "the charge that was already there at t = 0". It's how the transform carries the IC.
+- Rocky: "Yes, makes sense." (d), (e) still open, at his pace.
+
+**Rocky's answer (d):** total = 6 − 4e^(−2t), forced 6, natural −4e^(−2t). ✔
+- Feedback: natural −4e^(−2t) = −6e^(−2t) (from zero-state) + 2e^(−2t) (from zero-input), same bookkeeping as the worked example. Forced 6 = H(0)·6, the source's pole at 0. (e) pending.
+
+**Rocky's answer (e):** v_C(0⁺) = 2 V, v_C(∞) = 6 V. ✔
+- Formula: 6 − 4 = 2; 6 − 0 = 6. Circuit: C's voltage can't jump, so it holds 2 V; at DC C is open, no current, no drop on R, so C sits at the full 6 V.
+- Full check question done. Asked if he understands Concept 4.
+
+(Answer key: H = 2/(s + 2); ZS = 12/[s(s + 2)] = 6/s − 6/(s + 2) → 6 − 6e^(−2t); ZI = 2/(s + 2) → 2e^(−2t); total 6 − 4e^(−2t); forced 6, natural −4e^(−2t); v(0⁺) = 2 ✔, v(∞) = 6 ✔.)
+
+---
+
+## Concept 3: Transfer function H(s) — ✅ merged into wiki
+Merged into `ch16-laplace-applications.md` Notes: "The transfer function H(s)" (intro callout, definition + why zero ICs, four types, poles = circuit / zeros = output tap, new diagram `ele-302-laplace-app-pole-zero.svg`, three-uses table, "starts at H(∞), ends at H(0)" tip, phasor vs s vs time domain callout, what σ means, "inverting doesn't pick a frequency" callout with forced vs natural sources of frequency), both examples (one RLC three outputs table, RL high-pass check question), Key formulas, Common mistakes. Rocky said he understands (2026-12-06).
+
+### Rocky's question
+"Start Concept 3."
+
+### Intro given (About / Goal / Connects to)
+- About: H(s) = output/input with all ICs zero. One function that holds everything the circuit does to any input: Bode plot (s = jω), impulse response (inverse transform), any response (Y = H·X).
+- Goal: find H(s) for a chosen output, read its poles and zeros, and use it three ways.
+- Connects to: Ch 14 H(jω) and Bode (same function at s = jω), Ch 15 Concept 7 (h(t) = L⁻¹{H}), Ch 15 Concept 4 (poles = natural response).
+
+### Explanation given
+- Definition: H(s) = Y(s)/X(s), zero ICs (ICs would add terms not proportional to the input, so the ratio wouldn't be a property of the circuit alone). Four types by units: V/V gain, I/I gain, V/I transfer impedance, I/V transfer admittance.
+- Worked example: series RLC from Ch 15 (R = 3 Ω, L = 1 H, C = 1/2 F), input v_i. Divider for each output:
+  - across C: H_C = 2/(s² + 3s + 2), no finite zeros → low-pass
+  - across R: H_R = 3s/(s² + 3s + 2), zero at 0 → band-pass
+  - across L: H_L = s²/(s² + 3s + 2), double zero at 0 → high-pass
+  - Same denominator (s + 1)(s + 2) every time: **poles belong to the circuit, zeros depend on where you take the output.**
+- Uses: (1) s = jω → frequency response (Ch 14). (2) h(t) = L⁻¹{H}. (3) Y = H·X: step response = L⁻¹{H/s}. Step responses: v_C = 1 − 2e^(−t) + e^(−2t); v_R = 3e^(−t) − 3e^(−2t); v_L = −e^(−t) + 2e^(−2t). They add to 1 (KVL ✔).
+- End checks from H: H(0) = DC gain (s → 0), H(∞) = gain at the instant/high frequency.
+- Visual: output selector (R/L/C) with pole-zero map, |H(jω)| plot, step response.
+
+### Check question
+Series RL: v_i → R = 4 Ω → L = 2 H to ground; output v_o across L.
+(a) H(s). (b) Poles and zeros. (c) H(0) and H(∞): low- or high-pass? Check against the circuit. (d) Step response v_o(t) for v_i = u(t).
+(Answer key: H = 2s/(2s + 4) = s/(s + 2); zero at 0, pole at −2; H(0) = 0 (L short at DC), H(∞) = 1 (L open) → high-pass; V_o = H/s = 1/(s + 2) → v_o = e^(−2t)u(t): jumps to 1 V, decays with τ = 0.5 s.)
+
+**Rocky's side question:** "when we say ZL = jwC and ZC = 1/jwL is that in the s or t domain"
+- First, a swap: Z_L = jωL and Z_C = 1/(jωC) (L goes with L, C with C). L's impedance grows with ω (blocks high freq), C's shrinks.
+- Neither t nor general s: it's the **phasor (frequency) domain** from Ch 14 / ELE 202, which is the s-domain restricted to s = jω (the vertical axis of the s-plane).
+- Time domain has no impedance at all: v = L di/dt, i = C dv/dt (calculus, not a ratio).
+- s-domain: Z_L = sL, Z_C = 1/(sC); s = σ + jω covers growing/decaying signals too, so it handles switching transients.
+- When to use which: phasors for a sine that's been running forever (sinusoidal steady state, one frequency); s for switching, transients, steps, any input. H(jω) (Bode) = H(s) at s = jω.
+- Visual: s-plane with the jω axis highlighted as "phasor land" and the three domains side by side.
+
+**Rocky's question:** "what is sigma"
+- σ = the real part of s (s = σ + jω). Unit: 1/s (nepers per second).
+- Meaning: e^(st) = e^(σt) · e^(jωt). e^(jωt) only spins (oscillation, size always 1); e^(σt) is the **envelope**: σ < 0 decays, σ = 0 constant size (pure sine), σ > 0 grows. So σ = how fast the signal grows/dies, ω = how fast it wiggles.
+- τ = 1/|σ|. Examples: pole at s = −2 → σ = −2 → e^(−2t), τ = 0.5 s (this concept's check question). Ch 8 underdamped poles −α ± jω_d → σ = −α (the damping coefficient), ω = ω_d (the ringing).
+- Visual: sliders for σ and ω, the point on the s-plane, and the waveform e^(σt)cos(ωt) with its envelope.
+
+**Rocky's answer (a):** H(s) = s/(s + 2). ✔ Divider 2s/(4 + 2s), divide top and bottom by 2. (b)–(d) pending.
+
+**Rocky's answer (b)/(c):** zero at 0, pole at −2, both left half; high-pass. Mostly ✔.
+- Correction: the zero at s = 0 is **on** the jω axis (σ = 0, the boundary), not in the left half. The pole at −2 is in the left half (σ = −2 → decays, τ = 0.5 s) ✔.
+- Why it matters later (Concept 5): stability only cares about poles. Zeros can sit anywhere, so a zero on the axis is fine.
+- The zero at 0 is what makes it high-pass: H(0) = 0/2 = 0, so DC is blocked. Circuit: L is a short at DC, so 0 V across it. H(∞) → s/s = 1, so everything passes at high frequency. Circuit: L is open, so all of v_i lands across it. High-pass ✔ (he gave the label; I filled in the end values and the circuit check).
+- (d) pending.
+
+**Rocky's answer (d):** V_o = 1/(s + 2), so v_o(t) = e^(−2t). ✔ (Strictly ·u(t).)
+- Feedback: H·(1/s) = s/[(s + 2)s], and the zero at 0 cancels the step's pole at 0 → no DC piece, so the output dies.
+- End check (he skipped step 3; filled in): v_o(0⁺) = 1 V = H(∞) (L open, all of the 1 V across it); v_o(∞) = 0 = H(0) (L short). General rule for a unit step: **starts at H(∞), ends at H(0)**, the IVT/FVT applied to H/s.
+- Full check question done. Asked Rocky if he understands Concept 3.
+
+**Rocky's question:** "so when i convert it from the s to t domain, what frequency is it"
+- No single frequency is chosen. s is a variable, not a number you plug in; V_o(s) describes the signal across all s at once, and the inverse transform assembles them into one time signal. (Unlike phasors, where you pick ω = the source's frequency.)
+- A step has all frequencies in it (the sudden jump), so you need the whole s, not one ω.
+- The frequency that *shows up* in the time answer is read from the pole: s = σ + jω → e^(σt)·(oscillation at ω). Pole at −2 = −2 + j0 → σ = −2, ω = 0 → e^(−2t), pure decay, no oscillation.
+- Contrast: poles at −2 ± j3 → e^(−2t)cos(3t + φ): rings at 3 rad/s while decaying (Ch 8 underdamped, ω_d).
+- So: the pole's imaginary part = the ringing frequency; the real part = the decay rate. Ties to the σ/ω explorer.
+
+**Rocky's follow-up:** "so when i calculate that Vo is e^-2t, its the answer for when frequency is 0?"
+- No (misconception: "ω = 0" of the pole read as "evaluated at frequency 0"). e^(−2t) is the complete time answer, valid at every t, built from all frequencies. "ω = 0" only describes its shape (no wiggle).
+- Two different questions: (1) frequency response: "what does the circuit do to a steady sine of frequency ω?" → plug s = jω into H. At ω = 0: H(0) = 0 (DC blocked); that's a gain, not a waveform. (2) time response: "what does v_o do after the step?" → invert H·X, no ω chosen → e^(−2t).
+- How they connect: the step contains all frequencies. The high-pass passes the high ones (the sudden jump → v_o jumps to 1) and blocks the low ones (the steady DC part → v_o decays to 0). The time answer is the sum.
+- Visual: two panels, |H(jω)| vs ω (point at ω = 0 is 0) next to v_o(t) = e^(−2t), with arrows: high ω ↔ the jump at t = 0⁺, ω = 0 ↔ the t → ∞ value.
+
+**Rocky:** "ohhh so because the source was dc with a step function the frequency is 0"
+- Half right. ✔ The source's *steady part* after the switch is DC (ω = 0): that's its pole at s = 0 (the 1/s), and H(0) = 0 sets where the output ends up.
+- But the step isn't only ω = 0: the sudden jump at t = 0 carries high frequencies, which is why v_o jumps to 1.
+- And the no-wiggle shape of e^(−2t) comes from the **circuit's** pole (−2, on the real axis), not from the source. Even with a DC source, an RLC with complex poles would ring.
+- Two places frequencies come from: input poles (source: DC → s = 0; a 3 rad/s sine → ±j3) give the forced response; circuit poles (H's denominator) give the natural response. Here the source's pole at 0 got cancelled by H's zero, so only the natural e^(−2t) is left. Preview of Concept 4.
+
+---
+
+## Concept 2: Every Ch 3–4 tool works in s — ✅ merged into wiki
+Merged into `ch16-laplace-applications.md` Notes: "Every circuit tool works in s" (intro callout, time-law vs s-law table, fine print, Thevenin source/load table, redraw-after-killing tip, "s big, t small" callout, short-in-parallel note), both examples (capacitor Thevenin with new diagram `ele-302-laplace-app-thevenin-ex.svg`, inductor Thevenin check question), Key formulas (parallel, divider, Thevenin load current, s/t limits), Common mistakes. Rocky said he understands (2026-12-06). He didn't say how he got 2.5 A for i(0⁺); the "forgetting R1 at 0⁺" mistake was added as the likely cause.
+
+### Rocky's question
+"Yes, start it" (after Concept 1 was merged).
+
+### Intro given (About / Goal / Connects to)
+- About: once every element is an impedance Z(s) and every source a transform, the s-circuit is a "resistor circuit" whose resistances happen to depend on s. So nodal, mesh, voltage/current division, superposition, source transformation and Thevenin/Norton all work unchanged.
+- Goal: find a Thevenin equivalent in s (V_th(s), Z_th(s)) and use it to get a load current; cross-check with nodal.
+- Connects to: Thevenin from first-year circuits, phasor Thevenin in Ch 14 (that was s = jω), Concept 1's workflow.
+
+### Explanation given
+- Rule: anything you proved for resistors using only linearity + KVL/KCL carries over. Z(s) just replaces R.
+- Worked example (all ICs zero): v_s = 2u(t) V → 2/s; R1 = 1 Ω from source to node a; C = 1 F from a to ground (1/s); load R2 = 1 Ω from a to ground. Find i in R2.
+  - V_th = voltage divider = (2/s)·(1/s)/(1 + 1/s) = 2/[s(s + 1)].
+  - Z_th = R1 ∥ 1/(sC) = (1/s)/(1 + 1/s) = 1/(s + 1). Z_th depends on s: → 1 Ω at s = 0 (DC, C open), → 0 as s → ∞ (C short at the instant of switching).
+  - I = V_th/(Z_th + R2) = [2/(s(s+1))]·[(s+1)/(s+2)] = 2/[s(s + 2)] = 1/s − 1/(s + 2) → i = (1 − e^(−2t))u(t) A.
+  - Cross-check with nodal at a: (V_a − 2/s)/1 + sV_a + V_a/1 = 0 → V_a = 2/[s(s + 2)], I = V_a/1. Same.
+  - Checks: i(0⁺) = 0 (C uncharged shorts node a); i(∞) = 2/(1 + 1) = 1 A (C open).
+- Visual: stepper (original → kill source for Z_th → open load for V_th → reduced circuit) + i(t) plot.
+
+### Check question
+v_s = 6u(t) V, R1 = 2 Ω from source to node a, L = 2 H from a to ground, load R2 = 2 Ω from a to ground, i_L(0⁻) = 0.
+(a) V_th(s) seen by R2. (b) Z_th(s). (c) I(s) and i(t) in R2. (d) Check i(0⁺) and i(∞) with the circuit.
+(Answer key: V_th = (6/s)·2s/(2 + 2s) = 6/(s + 1); Z_th = 2∥2s = 2s/(s + 1); I = 6/(4s + 2) = 1.5/(s + 0.5) → i = 1.5e^(−t/2); i(0⁺) = 6/4 = 1.5 (L open), i(∞) = 0 (L shorts R2).)
+
+**Rocky's question:** "Zth is just R1 and C right?"
+- Yes for the example, with one key detail: they're in **parallel**, not series. Killing the source turns it into a wire, which ties R1's far end to ground. Then R1 and C both run from node a to ground → parallel. Z_th = R1 ∥ 1/(sC) = (1·1/s)/(1 + 1/s) = 1/(s + 1). (Series would give 1 + 1/s, wrong.)
+- The load is excluded (it's what we're finding the equivalent for).
+- For the check question there's no C: the element from a to ground is L, so Z_th = R1 ∥ sL. Left Rocky to compute it.
+- Visual: before/after killing the source, showing both elements hanging between a and ground.
+
+**Rocky's question:** "how was Vth calculated"
+- V_th = voltage at a with the load removed (open circuit), source left ON.
+- With the load gone, there's one loop: source → R1 → C → back. Same current I through R1 and C → series → voltage divider.
+- Derived the divider rather than quoting it: I = V_s/(R1 + Z_C) = (2/s)/(1 + 1/s); V_th = I·Z_C (voltage across C = voltage at a) → V_th = V_s · Z_C/(R1 + Z_C).
+- Algebra: (1/s)/(1 + 1/s), × s/s → 1/(s + 1). So V_th = (2/s)·1/(s + 1) = 2/[s(s + 1)].
+- Sanity check: FVT s·V_th → 2 V: long after, C is open, no current, no drop across R1, so a sits at the full 2 V. In time: v_th = 2(1 − e^(−t)), the C charging through R1 with τ = 1 s.
+- Contrast with Z_th: for Z_th R1 and C were parallel (source killed); for V_th they're series (source on, load off). Same two elements, different connection because the source is different.
+
+**Rocky's question:** "so when in the s domain, Zs can be treated like resistor values in the way that you can use v=ir?"
+- Yes: V(s) = Z(s)·I(s) for every element, so series adds, parallel is product/sum, dividers, nodal, mesh, Thevenin all work.
+- Why: in time, L and C laws have d/dt or ∫ (v = L di/dt). The transform turns d/dt into ×s, so v = L di/dt → V = sL·I: a plain multiplication, same shape as V = RI.
+- Two fine-print rules: (1) it holds for the transforms V(s), I(s), not the time signals: v(t) ≠ sL·i(t). Solve in s, then invert. (2) It assumes the element starts empty; with stored energy, keep the IC source next to it (V = sL·I − L·i(0⁻)), which is still "resistor + source", so the tools still work.
+- Units: Z(s) is in ohms (sL: 1/s × H = Ω).
+
+**Rocky's answer (a)/(b):** V_th = 6/(s + 1), Z_th = 2s/(s + 1). ✔ Both correct.
+- Feedback: the s cancels in V_th (6/s · 2s/(2s + 2) → 12/(2(s + 1))). Read both at the two ends: Z_th → 0 as s → 0 (L shorts at DC), → 2 as s → ∞ (L open at the switch). v_th = 6e^(−t): 6 V at 0⁺ (L open, no current, a at full 6 V), 0 later (L shorts a). The mirror image of the capacitor example. (c), (d) pending.
+
+**Rocky's question:** "shouldn't right after switch be s → 0 and vice versa?"
+- No: large s ↔ early time (just after the switch), s → 0 ↔ late time (DC). Inverse relationship, like frequency vs period.
+- Reason 1, the weight e^(−st): F(s) = ∫ f(t)e^(−st) dt. For big s, e^(−st) dies almost immediately, so F(s) only "sees" f near t = 0. For tiny s the weight stays ≈ 1 for a long time, so F mostly sees the long-run value. Visual: slider for s showing the weight window shrinking toward t = 0 as s grows.
+- Reason 2, the theorems already say so: IVT f(0⁺) = lim s→∞ sF(s); FVT f(∞) = lim s→0 sF(s).
+- Reason 3, frequency view (Ch 14): s = 0 is DC (steady state, long after). A switch is a sudden jump = very fast change = high frequency = large s. At high frequency sL → ∞ (inductor open) and 1/(sC) → 0 (capacitor short), the same "at the instant of switching" rules as Ch 7/8.
+- Memory hook: "s big, t small."
+
+**Rocky's answer (c):** I = 3/(2s + 1), so i(t) = 1.5e^(−t/2). ✔
+- Feedback: Z_th + 2 = (2s + 2s + 2)/(s + 1) = (4s + 2)/(s + 1); (s + 1) cancels → I = 6/(4s + 2) = 3/(2s + 1). Key step he did right: factor the 2 out of the denominator before using the table, 3/(2s + 1) = 1.5/(s + 0.5), since 1/(s + a) needs the s alone. Pole at −0.5 → τ = 2 s. Only one pole: the step's 1/s cancelled against the inductor's s (no forced/DC part, consistent with i(∞) = 0). (d) pending.
+
+**Rocky's answer (d):** 1. i(0⁺) = 2.5 A ✘. 2. L shorts so I = 0 ✔.
+- (1) Correct value is 1.5 A: at 0⁺ the inductor (empty, i_L(0⁻) = 0) acts open → its branch carries nothing → R1 and R2 are in series across 6 V → 6/(2 + 2) = 1.5 A. Matches the formula 1.5e^0 = 1.5. Likely slip: not putting R1 in series (6/2 = 3) or mixing numbers; asked Rocky how he got 2.5.
+- Also via V_th/Z_th at s → ∞: v_th(0⁺) = 6 V, Z_th → 2 Ω, so 6/(2 + 2) = 1.5 A.
+- (2) ✔: L short in parallel with R2 → all current bypasses R2. FVT: s·I = 3s/(2s + 1) → 0.
+- Visual: two-panel circuit, 0⁺ (L open, series path) vs ∞ (L short, R2 bypassed).
+
+**Rocky's question:** "so if current is split to 2 branches where one is a short while the other has load, it'll only go to the short?"
+- Yes (ideal short). Best reason is voltage, not "current is lazy": parallel branches share the same voltage. A short has 0 V across it (V = I·0), so R2 also has 0 V → i_R2 = 0/R2 = 0.
+- Current divider agrees: i_R2 = i_total · R_other/(R_other + R2) → 0 as R_other → 0.
+- It's a limit, not a switch: the smaller the other branch, the less R2 gets. Visual: slider for the other branch's resistance, showing the split go to 100/0 as it → 0.
+- In the check circuit this happens gradually: the inductor goes from open (0⁺) to short (∞), which is the e^(−t/2) decay of i_R2. Real wires have tiny R, so R2 gets a tiny but nonzero current.
+
+---
+
+## Concept 1: The s-domain workflow — ✅ merged into wiki
+Merged into `ch16-laplace-applications.md` Notes: "The s-domain workflow" (intro callout, 5-step recipe, KVL as rises = drops, "opposing" inductor-source tip, why the answer carries u(t) + all-time version), both examples (parallel LC with new diagram `ele-302-laplace-app-workflow-ex.svg`, series RL check question), Key formulas, Common mistakes. Rocky said he understands (2026-12-06).
+
+### Rocky's question
+"Can we continue learning the next chapter of ELE?" (Ch 15 is done, starting Ch 16.)
+
+### Intro given (About / Goal / Connects to)
+- About: Ch 15 showed that transforming the KVL equation is the same as doing KVL on the s-domain circuit. Ch 16 drops the equation entirely: draw the s-circuit, then use ordinary circuit analysis on it.
+- Goal: take a switched circuit, get the initial conditions from the t < 0 DC circuit, draw the t > 0 s-circuit with the IC sources, solve with nodal analysis, invert, and check both ends.
+- Connects to: DC steady state (Ch 7/8: C = open, L = short), IC sources (Ch 15 Concept 3), partial fractions (Ch 15 Concept 5), IVT/FVT checks (Ch 15 Concept 6).
+
+### Explanation given
+- Five-step recipe: (1) t < 0 DC circuit → v_C(0⁻), i_L(0⁻). (2) Redraw for t > 0 in s: R → R, L → sL (+ IC source), C → 1/(sC) (+ IC source), sources → transforms. (3) Nodal/mesh in s. (4) Partial fractions → time. (5) Check t = 0⁺ and t = ∞ against the circuit.
+- Worked example: 12 V source in series with R = 1 Ω feeds a node with C = 1/3 F and L = 3/2 H to ground in parallel. Source on for a long time, then replaced by a short at t = 0.
+  - t < 0: C open, L short → v_C(0⁻) = 0, i_L(0⁻) = 12 A (down through L).
+  - s-circuit for t > 0: R = 1, C → 3/s (no source, empty), L → 3s/2 in parallel with a 12/s current source pointing down (same direction as i_L).
+  - KCL leaving node V: V/1 + sV/3 + 2V/(3s) + 12/s = 0 → ×3s: V(s² + 3s + 2) = −36 → V = −36/[(s + 1)(s + 2)] = −36/(s + 1) + 36/(s + 2).
+  - v(t) = −36e^(−t) + 36e^(−2t) V. Checks: v(0⁺) = 0 ✔ (cap can't jump), v(∞) = 0 ✔ (no source left). Minimum −9 V at t = ln 2.
+  - The 12/s current source is the only thing driving the circuit: all the response comes from energy stored in L.
+- Visuals: three-panel circuit (t < 0 DC / t > 0 time / t > 0 s-domain) with a v(t) plot of both pieces + total and a time slider.
+
+### Check question
+Series RL, inductor already carrying current. Given: v_s = 6u(t) V, R = 2 Ω, L = 1 H, i(0⁻) = 1 A (same direction as the source pushes).
+(a) Draw the s-circuit with the series-form IC source (value and polarity). (b) KVL → I(s). (c) i(t). (d) Check i(0⁺) and i(∞).
+(Answer key: 6/s = 2I + sI − 1 → I = (s + 6)/[s(s + 2)] = 3/s − 2/(s + 2) → i = 3 − 2e^(−2t); i(0) = 1, i(∞) = 3.)
+
+**Rocky's answer (a):** source is L·i(0⁻) = 1, opposing. ✔
+- Feedback: "opposing" means opposite to the sL·I drop, not opposite to the current. Walking around the loop in the direction of i, you go up 1 at the IC source, so it pushes current the same way i(0⁻) already flows. That's why it shows up as −1 next to sI in KVL (or as +1 on the source side).
+- Units: 1 is 1 V·s, not 1 V. There's no /s, so it's an impulse 1·δ(t), a kick that loads the starting 1 A into the inductor at t = 0.
+- (b)–(d) pending.
+
+**Rocky's question (b):** "how do i solve it" (from 6/s + 1 = 2I + sI)
+- Walked through: (1) factor I on the right: I(s + 2). (2) Combine the left over one denominator: 6/s + 1 = (6 + s)/s. (3) Divide: I = (s + 6)/[s(s + 2)]. Same algebra as Ch 8 coefficient matching, but no derivatives anywhere.
+- Partial fractions by cover-up: I = A/s + B/(s + 2). A: cover s, plug s = 0 → 6/2 = 3. B: cover (s + 2), plug s = −2 → 4/(−2) = −2. Left the final step (B, and reading off i(t)) to Rocky.
+
+**Rocky's question:** "how did you get the equation" (where 6/s + 1 = 2I + sI comes from)
+- KVL on the s-circuit = the same KVL as a resistor circuit: walk once around the loop in the direction of I; sum of rises (sources) = sum of drops (impedance × I).
+- Element by element (stepper visual): 6/s source − to + = rise of 6/s; resistor = drop 2·I (Ohm's law with Z = R); inductor = drop sL·I = s·I (Ohm's law with Z = sL); IC source − to + = rise of 1.
+- Rises on the left, drops on the right → 6/s + 1 = 2I + sI. Key point: in s, every element obeys V = Z·I, so it's Ohm's law + KVL, nothing new.
+
+**Rocky's answer (b)/(c):** B = −2, so i(t) = 3 − 2e^(−2t). ✔
+- Feedback: B = (−2 + 6)/(−2) = −2. 3/s → 3 (the forced/DC part, from the source's pole at s = 0); −2/(s + 2) → −2e^(−2t) (the natural part, from the circuit's pole at s = −2, τ = L/R = 0.5 s). Strictly i(t) = (3 − 2e^(−2t))u(t). (d) pending.
+
+**Rocky's question:** "why do we times it by u(t)"
+- The transform is one-sided (∫ from 0⁻): it only ever looked at t ≥ 0, so the inverse only tells you about t > 0. The u(t) is a label meaning "this formula is valid from t = 0 on".
+- Without it the formula claims values before the switch: at t = −1 s, 3 − 2e² ≈ −11.8 A, which never happened (the inductor sat at 1 A).
+- Subtlety: u(t) makes the expression 0 for t < 0, which isn't the real past either (it was 1 A). It doesn't describe the past at all; the past is summarised by the IC (i(0⁻) = 1 A), which entered as the source. A&S often write "t > 0" instead of u(t); same meaning.
+- Visual: plot of the formula extended into t < 0 vs the actual 1 A before the switch.
+
+**Rocky's question:** "don't we need a part for when t < 0 to be equal to 1? or is that a later step"
+- Only if you want one formula for all time. It's not a step of the Laplace method: the method never produces the t < 0 part, because ∫ from 0⁻ to ∞ can't see it (L{1·u(−t)} = 0). The past is an input (the IC), not an output.
+- All-time version, if asked: i(t) = 1 A for t < 0, 3 − 2e^(−2t) A for t > 0. In one line: i(t) = u(−t) + (3 − 2e^(−2t))u(t), where u(−t) is 1 before 0 and 0 after.
+- The two pieces meet at 1 A at t = 0: no jump, as an inductor current requires. That's exactly the i(0⁺) check in (d).
+- Convention: "find i(t)" in A&S / exams means for t > 0, so the answer with u(t) (or "t > 0") is complete.
+
+**Rocky's answer (d):** i(∞) = 3 A; inductor is a short, so 6/2 = 3. ✔ (i(0⁺) = 3 − 2 = 1 A matched i(0⁻) in the previous exchange.)
+- Feedback: the formula and the DC circuit agree at both ends. FVT agrees too: s·I(s) = (s + 6)/(s + 2) → 6/2 = 3 as s → 0. The 3 is the forced piece (pole at 0 from the step); the e^(−2t) piece is the one that dies.
+- Full check question done. Rocky: "Yes, merge it."
