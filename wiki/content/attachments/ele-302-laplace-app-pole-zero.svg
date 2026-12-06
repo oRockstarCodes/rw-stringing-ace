@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" font-family="DM Sans, system-ui, sans-serif" font-size="13">
+<g fill="none" stroke="#8a8a93" stroke-width="1">
+<rect x="20" y="40" width="190" height="140" rx="4"/>
+<rect x="235" y="40" width="190" height="140" rx="4"/>
+<rect x="450" y="40" width="190" height="140" rx="4"/>
+<line x1="20" y1="110" x2="210" y2="110"/><line x1="170" y1="40" x2="170" y2="180"/>
+<line x1="235" y1="110" x2="425" y2="110"/><line x1="385" y1="40" x2="385" y2="180"/>
+<line x1="450" y1="110" x2="640" y2="110"/><line x1="600" y1="40" x2="600" y2="180"/>
+</g>
+<g stroke="#e76f51" stroke-width="2.5" fill="none">
+<path d="M124 104 L136 116 M124 116 L136 104"/><path d="M84 104 L96 116 M84 116 L96 104"/>
+<path d="M339 104 L351 116 M339 116 L351 104"/><path d="M299 104 L311 116 M299 116 L311 104"/>
+<path d="M554 104 L566 116 M554 116 L566 104"/><path d="M514 104 L526 116 M514 116 L526 104"/>
+</g>
+<g stroke="#2a9d8f" stroke-width="2.5" fill="none">
+<circle cx="385" cy="110" r="7"/>
+<circle cx="600" cy="110" r="7"/><circle cx="600" cy="110" r="11" stroke-width="1.5"/>
+</g>
+<g fill="#8a8a93" font-size="11" text-anchor="middle">
+<text x="130" y="132">−1</text><text x="90" y="132">−2</text>
+<text x="345" y="132">−1</text><text x="305" y="132">−2</text>
+<text x="560" y="132">−1</text><text x="520" y="132">−2</text>
+</g>
+<g fill="#7b5ea7" font-weight="600" text-anchor="middle">
+<text x="115" y="28">Output across C</text>
+<text x="330" y="28">Output across R</text>
+<text x="545" y="28">Output across L</text>
+</g>
+<g fill="#c99a12" font-weight="600" text-anchor="middle">
+<text x="115" y="202">2 / (s² + 3s + 2)</text>
+<text x="330" y="202">3s / (s² + 3s + 2)</text>
+<text x="545" y="202">s² / (s² + 3s + 2)</text>
+</g>
+<g fill="#8a8a93" text-anchor="middle">
+<text x="115" y="222">no zeros · low-pass</text>
+<text x="330" y="222">zero at 0 · band-pass</text>
+<text x="545" y="222">double zero at 0 · high-pass</text>
+<text x="330" y="244">× poles: the same for every output (the circuit)   ○ zeros: set by where the output is taken</text>
+</g>
+</svg>

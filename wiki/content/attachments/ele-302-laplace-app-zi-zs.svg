@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 270" width="670" height="270" font-family="DM Sans, system-ui, sans-serif" font-size="13">
+<g fill="none" stroke="#8a8a93" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 106 V60 H110"/>
+<path d="M110 60 L115 53 L125 67 L135 53 L145 67 L155 53 L160 60"/>
+<path d="M160 60 H260 V110"/>
+<path d="M260 122 V200 H60 V146"/>
+<circle cx="60" cy="126" r="16"/>
+<line x1="246" y1="110" x2="274" y2="110"/>
+<line x1="246" y1="122" x2="274" y2="122"/>
+<path d="M440 60 H490"/>
+<path d="M490 60 L495 53 L505 67 L515 53 L525 67 L535 53 L540 60"/>
+<path d="M540 60 H600 V84"/>
+<line x1="586" y1="84" x2="614" y2="84"/>
+<line x1="586" y1="96" x2="614" y2="96"/>
+<path d="M600 96 V136"/>
+<circle cx="600" cy="152" r="16"/>
+<path d="M600 168 V200 H440"/>
+</g>
+<path d="M440 60 V200" fill="none" stroke="#e76f51" stroke-width="2.5"/>
+<g fill="#8a8a93" font-size="14" text-anchor="middle"><text x="60" y="123">+</text><text x="60" y="138">−</text><text x="600" y="149">+</text><text x="600" y="164">−</text></g>
+<g fill="#c99a12" font-weight="600">
+<text x="36" y="131" text-anchor="end" fill="#2a9d8f">5/s</text>
+<text x="135" y="42" text-anchor="middle">R = 1</text>
+<text x="284" y="120">1/s</text>
+<text x="515" y="42" text-anchor="middle">R = 1</text>
+<text x="624" y="94">1/s</text>
+<text x="624" y="157" fill="#2a9d8f">2/s</text>
+<text x="430" y="134" text-anchor="end" fill="#e76f51">short</text>
+</g>
+<g fill="#8a8a93" font-size="12">
+<text x="284" y="138">empty</text>
+<text x="624" y="173">battery</text>
+</g>
+<g fill="#7b5ea7" font-weight="600" text-anchor="middle">
+<text x="165" y="20">Zero-state: source on, C empty</text>
+<text x="520" y="20">Zero-input: source off, C charged</text>
+</g>
+<g fill="#8a8a93" text-anchor="middle">
+<text x="165" y="232">V = H · 5/s, H = 1/(s+1)</text>
+<text x="165" y="250">5 − 5e⁻ᵗ: charges from 0 to 5 V</text>
+<text x="520" y="232">V = 2/(s+1), not H · 2/s</text>
+<text x="520" y="250">2e⁻ᵗ: drains from 2 V to 0</text>
+</g>
+</svg>
