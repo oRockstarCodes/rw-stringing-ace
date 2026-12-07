@@ -13,6 +13,7 @@ Why three instead of one?
 
 - **The total power is constant.** One phase delivers power in pulses at twice the line frequency. Three phases add up to a steady flow, so motors run smoothly without vibrating.
 - **Less copper.** In a balanced system the three return currents add to zero, so the neutral wire carries little or nothing. Three wires deliver three times the power of a single-phase pair.
+- **Motors that start themselves.** Three coils driven a third of a cycle apart make a magnetic field that rotates on its own, so a three-phase motor turns smoothly and self-starts. A single-phase motor needs an extra trick (a start winding or capacitor) to get going.
 
 The analysis is phasor circuit analysis (ELE 202) with one shortcut: **in a balanced system you solve one phase and get the other two by shifting $\pm 120^\circ$.** The chapter is about when that shortcut works, how the Y and Δ connections change the voltages and currents, and what to do when the system isn't balanced.
 
@@ -29,6 +30,14 @@ The analysis is phasor circuit analysis (ELE 202) with one shortcut: **in a bala
 
 > [!tip] Background
 > This chapter leans on ELE 202's phasor tools: impedance, complex power $S = VI^* = P + jQ$, and rms values. Every voltage and current in this chapter is an **rms phasor** unless it says otherwise.
+>
+> | Symbol | Name | Meaning | Unit |
+> |---|---|---|---|
+> | $P$ | Real (average) power | Used up as heat or work | W |
+> | $Q$ | Reactive power | Sloshes between source and L/C, none used on average | VAR |
+> | $S = P + jQ$ | Complex power | Both together; $\lvert S\rvert$ is the apparent power | VA |
+>
+> W is a *unit*, not a quantity. All three units are volts × amps; the name tells you which kind of power the number is. They form the **power triangle**: $P = |S|\cos\theta$, $Q = |S|\sin\theta$, $|S|^2 = P^2 + Q^2$, and the power factor is $\cos\theta = P/|S|$.
 
 > [!note] Worked examples sit right after the concept they use. Try each one on paper before opening the answer. Every three-phase example ends with a **power balance**: the power absorbed by the source, the lines and the load must add to zero. It takes one line and catches most mistakes.
 
@@ -59,6 +68,17 @@ For the **negative (acb) sequence**, b and c swap places: $V_{cn} = V_p\angle -1
 
 **The sequence is just the order the peaks arrive in.** In the positive sequence $v_b$ peaks a third of a cycle after $v_a$, and $v_c$ a third of a cycle after that. It's set by which way the generator spins, and it decides which way a three-phase motor turns. Swapping any two wires reverses it.
 
+**Finding the other two phases from any $V_{an}$.** "Comes after" means *lags*, and lagging means a *smaller* angle. In the positive sequence b comes after a, so subtract $120^\circ$:
+
+| Sequence | $V_{bn}$ | $V_{cn}$ |
+|---|---|---|
+| abc (positive) | $\angle V_{an} - 120^\circ$ | $\angle V_{an} + 120^\circ$ |
+| acb (negative) | $\angle V_{an} + 120^\circ$ | $\angle V_{an} - 120^\circ$ |
+
+It's tempting to *add* $120^\circ$ for the "next" phase because the phasors rotate counter-clockwise. That's backwards. The phasor sitting $120^\circ$ *clockwise* of $V_{an}$ is the one that reaches $V_{an}$'s position next, so it's the one trailing behind. In the time domain, $v_b(t) = \sqrt{2}V_p\cos(\omega t + \theta_a - 120^\circ)$: the $-120^\circ$ delays the peak by a third of a cycle.
+
+> [!example] $V_{an} = 100\angle -50^\circ$ V, positive sequence: $V_{bn} = 100\angle -170^\circ$ V and $V_{cn} = 100\angle 70^\circ$ V. ($-50^\circ + 120^\circ = 70^\circ$ is the same angle as $-50^\circ - 240^\circ$, written within $\pm 180^\circ$.)
+
 **Balanced voltages add to zero:**
 
 $$
@@ -86,6 +106,13 @@ Three sources (or three loads) can be joined in two ways:
 
 A **balanced load** has three equal impedances: $Z_Y$ in each arm of a Y, or $Z_\Delta$ in each side of a Δ.
 
+> [!tip] Which pair is equal, and why
+> - **Y is a junction.** Line a runs into arm A and nowhere else, so the current in the wire *is* the current in the arm: $I_L = I_p$. A line voltage spans two arms (A → N → B), so it differs from the phase voltage.
+> - **Δ is a bridge.** Each side is connected straight across two lines, so a voltmeter across one element and a voltmeter across the two wires read the same: $V_L = V_p$. A line current splits into two sides at a corner, so it differs from the phase current.
+> - **No neutral in a Δ.** A neutral wire needs a common point to connect to, and a ring has none.
+>
+> In the lab: a *phase* reading puts the meter on one element (across it for voltage, in series for current); a *line* reading puts it on the wires (between two wires for voltage, a clamp on one wire for current).
+
 #### Line voltage in a Y: $\sqrt{3}$ bigger, $30^\circ$ ahead
 
 The line voltage is the difference of two phase voltages. For the positive sequence:
@@ -102,6 +129,16 @@ $$
 
 That's why a 120 V household phase gives $\sqrt{3} \times 120 = 208$ V between two phases.
 
+**Why it's a minus.** Walk from line a to line b through the neutral (KVL). The a → n leg is $V_{an}$. The n → b leg crosses phase b backwards from how $V_{bn}$ is defined, so it's $-V_{bn}$. Adding the legs gives $V_{ab} = V_{an} - V_{bn}$.
+
+**Drawing it.** Tip-to-tail always *adds*. Putting $V_{bn}$ itself on the tip of $V_{an}$ draws $V_{an} + V_{bn}$, which for a balanced set is $-V_{cn} = V_p\angle -60^\circ$: the wrong length and the wrong angle. To subtract, put $-V_{bn}$ on the tip instead (it points at $-120^\circ + 180^\circ = 60^\circ$). Or draw both from the origin, and $V_{an} - V_{bn}$ is the arrow from the tip of $V_{bn}$ to the tip of $V_{an}$.
+
+**The triangle.** $V_{an}$, $-V_{bn}$ and $V_{ab}$ form an isosceles triangle. The two equal sides are $V_p$, and the corner between them is $120^\circ$, so the other two corners are $30^\circ$ each. That gives both results at once: the base is $2V_p\cos 30^\circ = \sqrt{3}V_p$, and it sits $30^\circ$ above $V_{an}$.
+
+**All three line voltages.** Each line voltage is built from the phase voltage of its *first* letter: $V_{ab}$ from $V_{an}$, $V_{bc}$ from $V_{bn}$, $V_{ca}$ from $V_{cn}$. Multiply by $\sqrt{3}$ and add $30^\circ$ (positive sequence).
+
+> [!example] $V_{an} = 200\angle 0^\circ$ V, positive sequence. Then $V_{bn} = 200\angle -120^\circ$ V, so $V_{bc} = \sqrt{3}(200)\angle(-120^\circ + 30^\circ) = 346.4\angle -90^\circ$ V.
+
 #### Line current in a Δ: $\sqrt{3}$ bigger, $30^\circ$ behind
 
 At corner A of a Δ load, the line current splits into the two phase currents. KCL gives
@@ -115,6 +152,21 @@ It's the mirror image of (12.3). So in a Δ:
 $$
 I_L = \sqrt{3}\,I_p, \qquad \text{line current lags its phase current by } 30^\circ
 $$
+
+**Where the minus comes from.** The phase currents are defined around the ring: A → B, B → C, C → A. At corner A, current leaves towards B ($I_{AB}$) and towards C. The current towards C runs against $I_{CA}$'s defined direction, so it's $-I_{CA}$. KCL gives $I_a = I_{AB} - I_{CA}$, just as KVL gave $V_{ab} = V_{an} - V_{bn}$.
+
+**Why it lags instead of leads.** It's the same 30–120–30 triangle, flipped:
+
+| | Y voltage | Δ current |
+|---|---|---|
+| Formula | $V_{an} - V_{bn}$ | $I_{AB} - I_{CA}$ |
+| The one subtracted | $V_{bn}$, the phase that **lags** ($-120^\circ$) | $I_{CA}$, the phase that **leads** ($+120^\circ$) |
+| After flipping | $+60^\circ$, points up | $-60^\circ$, points down |
+| Result | $\sqrt{3}$ bigger, $+30^\circ$ | $\sqrt{3}$ bigger, $-30^\circ$ |
+
+**All three line currents.** Each line current is built from the phase current that *starts* at its corner: $I_a$ from $I_{AB}$, $I_b$ from $I_{BC}$, $I_c$ from $I_{CA}$. Multiply by $\sqrt{3}$ and subtract $30^\circ$ (positive sequence).
+
+> [!example] Balanced Δ, positive sequence, $I_{AB} = 10\angle 20^\circ$ A. Then $I_a = 17.32\angle -10^\circ$ A. With $I_{BC} = 10\angle -100^\circ$ A, $I_b = 17.32\angle -130^\circ$ A, which is $120^\circ$ behind $I_a$ as it should be.
 
 > [!important] The two $\sqrt{3}$ rules in one table
 > | Connection | Voltage | Current |
@@ -131,6 +183,20 @@ Three equal impedances in a Δ behave, from the outside, exactly like three impe
 $$
 Z_Y = \frac{Z_\Delta}{3} \tag{12.5}
 $$
+
+**Why a third: the ohmmeter test.** "Equivalent" means no meter on the three terminals can tell the two apart. Put an ohmmeter between A and B and leave C open. In the Δ, current has two routes: the side AB directly ($Z_\Delta$) and the two sides through C ($2Z_\Delta$), in parallel, so the meter reads $Z_\Delta \parallel 2Z_\Delta = \frac{2}{3}Z_\Delta$. In the Y there's one route, arm A then arm B, so it reads $2Z_Y$. Setting $\frac{2}{3}Z_\Delta = 2Z_Y$ gives (12.5).
+
+**Why a third: the two $\sqrt{3}$s.** Each Δ element sits across a *line* voltage ($\sqrt{3}$ times the Y arm's phase voltage), and the line current is $\sqrt{3}$ times the element current. Together:
+
+$$
+I_a = \sqrt{3}\,I_{AB}\angle -30^\circ = \sqrt{3}\cdot\frac{\sqrt{3}\,V_{AN}\angle 30^\circ}{Z_\Delta}\angle -30^\circ = \frac{3V_{AN}}{Z_\Delta}
+$$
+
+A Y arm draws $I_a = V_{AN}/Z_Y$, so the two match when $Z_Y = Z_\Delta/3$. For a complex $Z_\Delta$, divide the whole number by 3: the angle is unchanged (e.g. $12 + j9 \to 4 + j3\ \Omega$).
+
+> [!example] Positive sequence, $V_{an} = 120\angle 0^\circ$ V, Δ load $Z_\Delta = 30\ \Omega$, no line impedance.
+> - **Long way:** $V_{AB} = 207.8\angle 30^\circ$ V, $I_{AB} = 207.8\angle 30^\circ / 30 = 6.93\angle 30^\circ$ A, $I_a = \sqrt{3}(6.93)\angle(30^\circ - 30^\circ) = 12\angle 0^\circ$ A.
+> - **Convert first:** $Z_Y = 30/3 = 10\ \Omega$, so $I_a = 120\angle 0^\circ / 10 = 12\angle 0^\circ$ A. One division instead of three steps.
 
 A balanced Δ **source** can also be replaced by a Y source with $V_{an} = \frac{V_{ab}}{\sqrt{3}}\angle -30^\circ$ (undoing (12.3)). Together these let you turn any balanced circuit into Y-Y.
 
@@ -163,6 +229,17 @@ That gives the **per-phase (single-phase) equivalent**:
 $$
 I_a = \frac{V_{an}}{Z_Y}, \qquad I_b = I_a\angle -120^\circ, \qquad I_c = I_a\angle 120^\circ \tag{12.6}
 $$
+
+> [!note] Load vs impedance
+> A **load** is a device the system exists to power (a motor, a heater). **Impedance** is a number every component has, loads and wires alike. $Z_L$ is the load's impedance, where the power does useful work. $Z_\ell$ is the wires' impedance, where power is lost as heat. $Z_Y = Z_\ell + Z_L$ is neither one alone: it's the total that phase a's source pushes current through.
+
+> [!example] Positive sequence, $V_{an} = 120\angle 0^\circ$ V, lines $Z_\ell = 1 + j2\ \Omega$, Δ load $Z_\Delta = 60 + j30\ \Omega$.
+> 1. Convert the load: $Z_L = (60 + j30)/3 = 20 + j10\ \Omega$.
+> 2. Add the line: $Z_Y = 21 + j12 = 24.19\angle 29.74^\circ\ \Omega$.
+> 3. Divide: $I_a = 120\angle 0^\circ / 24.19\angle 29.74^\circ = 4.96\angle -29.74^\circ$ A.
+> 4. Shift: $I_b = 4.96\angle -149.74^\circ$ A, $I_c = 4.96\angle 90.26^\circ$ A. A neutral wire would carry $I_a + I_b + I_c = 0$.
+>
+> The current lags $V_{an}$ by the impedance angle because the total impedance is inductive.
 
 > [!important] The per-phase equivalent only works when the system is **balanced**. If the loads differ, $V_N \ne 0$ and each phase affects the others (see [[#Unbalanced Systems]]).
 
@@ -215,6 +292,17 @@ $$
 
 > [!warning] $\theta$ is the angle between a **phase** voltage and its **phase** current (the load impedance angle), even in the $\sqrt{3}V_LI_L$ form. It is **not** the angle between $V_L$ and $I_L$, which are $30^\circ$ further apart.
 
+**Why both forms agree.** In a Y, $V_p = V_L/\sqrt{3}$ and $I_p = I_L$, so $3V_pI_p = 3\frac{V_L}{\sqrt{3}}I_L = \sqrt{3}V_LI_L$. In a Δ, $V_p = V_L$ and $I_p = I_L/\sqrt{3}$, which gives the same product. The $\sqrt{3}$ already handles the switch to line quantities, so the angle must stay the phase angle $\theta$.
+
+**Why not the line angle.** In a Y, the gap between $V_{ab}$ and $I_a$ is $\theta + 30^\circ$. The extra $30^\circ$ comes from measuring between two wires (line voltage leads phase voltage), not from the load. A pure resistor shows the problem: $\theta = 0$, yet $V_{ab}$ is still $30^\circ$ ahead of $I_a$, which would wrongly give it a power factor of $0.866$. $V_{ab}$ and $I_a$ also don't belong to the same element, so their product isn't any element's power.
+
+**What the curves look like.** Each phase's power is $p_a = V_pI_p\cos\theta + V_pI_p\cos(2\omega t - \theta)$: an average plus a pulse at twice the line frequency. When $\theta > 0$ the pulse dips below zero for part of each cycle, meaning that phase's load briefly pushes energy back to the source. At $\theta = 90^\circ$ (pure L or C) the average is zero: all the energy sloshes back and forth and none is used. The three pulses always cancel, so the total is flat.
+
+> [!example] Balanced Y load, positive sequence, $V_{ab} = 208\angle 30^\circ$ V, $I_a = 10\angle -30^\circ$ A.
+> 1. **Find $\theta$.** $I_a$ is already a phase current (Y), but $V_{ab}$ is a line voltage. Undo (12.3): $V_{an} = \frac{208}{\sqrt{3}}\angle(30^\circ - 30^\circ) = 120\angle 0^\circ$ V. Then $\theta = \angle V_{an} - \angle I_a = 0^\circ - (-30^\circ) = 30^\circ$ (inductive). Check: $Z_Y = V_{an}/I_a = 12\angle 30^\circ\ \Omega$.
+> 2. **Power.** $P = \sqrt{3}(208)(10)\cos 30^\circ = 3120$ W and $Q = \sqrt{3}(208)(10)\sin 30^\circ = 1801$ VAR. The phase form $3(120)(10)\cos 30^\circ$ gives the same.
+> 3. **The trap.** Using the $60^\circ$ gap between $V_{ab}$ and $I_a$ would give $P = 1801$ W, which is 40% too low.
+
 #### The sign convention in these notes
 
 The notes find two powers for every example:
@@ -229,6 +317,18 @@ S_s + S_{\text{lines}} + S_L = 0 \tag{12.11}
 $$
 
 That's the check used in every example below.
+
+**Where the minus comes from.** This is the passive sign convention from ELE 202. Absorbed power is $VI^*$ when the current *enters* the $+$ terminal, which is the case for every line and load element ($S = |I|^2Z$). In the source the current *leaves* $+$, so its absorbed power is $-VI^*$. A negative real part means the source delivers real power. A negative imaginary part means it supplies reactive power, which is what an inductive load needs.
+
+**How to get $S_s$ honestly.** Use the source phase's own voltage and current: find $I_a = V_{an}/Z_Y$, conjugate it (same size, angle sign flipped), and multiply: $S_s = -3V_{an}I_a^*$. The shortcut $S_s = -3|I_a|^2Z_Y = -(S_{\text{lines}} + S_L)$ gives the same number, but if you only use it, the balance check is true by construction and can't catch anything. Use it to confirm, not to compute.
+
+> [!example] Positive sequence, $V_{an} = 100\angle 0^\circ$ V, lines $Z_\ell = 2\ \Omega$, Y load $Z_L = 8 + j6\ \Omega$.
+> - $Z_Y = 10 + j6 = 11.66\angle 30.96^\circ\ \Omega$, so $I_a = 8.575\angle -30.96^\circ$ A and $|I_a|^2 = 73.53$.
+> - Source: $S_s = -3(100\angle 0^\circ)(8.575\angle 30.96^\circ) = -2205.9 - j1323.5$ VA
+> - Lines: $S_{\text{lines}} = 3(73.53)(2) = 441.2$ VA (pure resistance, so no reactive power)
+> - Load: $S_L = 3(73.53)(8 + j6) = 1764.7 + j1323.5$ VA
+> - Check: $-2205.9 + 441.2 + 1764.7 = 0$ and $-1323.5 + 0 + 1323.5 = 0$ ✓
+> - Efficiency: $P_L / P_{\text{delivered}} = 1764.7 / 2205.9 = 80\%$. A fifth of the power heats the wires.
 
 #### Example 12.1: Balanced Y-Y with line impedance
 
@@ -407,6 +507,25 @@ $$
 > - $I_b = I_a\angle -120^\circ$ is at $-182^\circ$, which is $+178^\circ$, not $-178^\circ$.
 > - The notes' $S_s = 3(-254.1 - j476.7)$ doesn't balance the load. With the Y-equivalent phase voltage it's $-3(264.2 + j165.2)$. The load power, $3(264.68 + j165.42)$, is right.
 
+### All four combinations at a glance
+
+Every balanced combination is solved the same way: convert each Δ to its Y equivalent, solve phase a with the per-phase circuit, then convert back if the question asks for Δ quantities.
+
+| Tool | Formula | Comes from |
+|---|---|---|
+| Δ load → Y | $Z_Y = Z_\Delta/3$ | (12.5) |
+| Δ source → Y | $V_{an} = \frac{V_{ab}}{\sqrt{3}}\angle -30^\circ$ | Undoing (12.3): the line voltage leads by $30^\circ$, so step back $30^\circ$ |
+| Back to Δ load currents | $I_{AB} = \frac{I_a}{\sqrt{3}}\angle +30^\circ$ | Undoing (12.4): the line current lags by $30^\circ$, so step forward $30^\circ$ |
+
+With **no line impedance** a Δ load needs no conversion at all: each side sits across a line voltage, so $I_{AB} = V_{AB}/Z_\Delta$ (in Δ-Δ, $V_{AB}$ is just the source's $V_{ab}$).
+
+> [!warning] Pair each current with its own impedance: $3|I_{AB}|^2Z_\Delta$ or $3|I_a|^2Z_Y$. Never $3|I_a|^2Z_\Delta$ (a line current through a Δ side), and never a line voltage times a line current.
+
+> [!example] Δ-Δ, positive sequence, $V_{ab} = 240\angle 0^\circ$ V, $Z_\Delta = 24 + j18 = 30\angle 36.87^\circ\ \Omega$, no line impedance.
+> - **Shortcut:** $I_{AB} = 240\angle 0^\circ / 30\angle 36.87^\circ = 8\angle -36.87^\circ$ A, then $I_a = \sqrt{3}(8)\angle(-36.87^\circ - 30^\circ) = 13.86\angle -66.87^\circ$ A.
+> - **Power:** $P = 3|I_{AB}|^2R = 3(64)(24) = 4608$ W. Cross-check: $\sqrt{3}(240)(13.86)\cos 36.87^\circ = 4608$ W, with $V_L = V_{ab}$ because it's a Δ.
+> - **Y-Y route:** $V_{an} = 138.56\angle -30^\circ$ V and $Z_Y = 8 + j6 = 10\angle 36.87^\circ\ \Omega$, so $I_a = 13.86\angle -66.87^\circ$ A. Both routes agree.
+
 ### Unbalanced Systems
 
 > [!info] What you're learning
@@ -426,6 +545,28 @@ and $V_N \ne 0$. The load's neutral **floats** away from the source's, the phase
 *Figure 12.7: Unbalanced Y load with no neutral wire. Without a wire to pin it, $V_N$ settles wherever KCL puts it.*
 
 > [!note] With a neutral wire (and no impedance in it), $V_N = 0$ is forced, each phase is its own loop again ($I_a = V_{an}/Z_A$), and the neutral carries $I_a + I_b + I_c \ne 0$. The examples below have no neutral wire, which is the harder case.
+
+**Solving (12.14) in one line.** Collect the $V_N$ terms:
+
+$$
+V_N = \frac{\dfrac{V_{an}}{Z_A} + \dfrac{V_{bn}}{Z_B} + \dfrac{V_{cn}}{Z_C}}{\dfrac{1}{Z_A} + \dfrac{1}{Z_B} + \dfrac{1}{Z_C}}
+$$
+
+Each source voltage is weighted by how easily its arm conducts ($1/Z$). So $N$ drifts *towards* the tips of the arms that conduct best and *away from* the weakest one. The arm voltages are $V_{AN} = V_{an} - V_N$ and so on, so the weakly loaded arm ends up with **more** than $V_p$. That's why a broken neutral in a building can burn out the devices on the lightly loaded phase.
+
+**Link to the neutral current.** The numerator is exactly the current a neutral wire would carry ($I_n = \sum V_{xn}/Z_x$ when $V_N = 0$). So $V_N$ without the wire $= I_n$ with the wire $\div \sum 1/Z_x$. They always have the same angle.
+
+> [!example] $V_{an} = 120\angle 0^\circ$ V (positive sequence), $Z_A = Z_B = 10\ \Omega$, $Z_C = 20\ \Omega$.
+>
+> | | No neutral wire | With neutral wire |
+> |---|---|---|
+> | $V_N$ | $\frac{12 + 12\angle -120^\circ + 6\angle 120^\circ}{0.25} = 24\angle -60^\circ$ V | $0$ |
+> | Currents | $I_a = 11.0\angle 10.9^\circ$, $I_b = 11.0\angle -130.9^\circ$, $I_c = 7.2\angle 120^\circ$ A (sum to 0 ✓) | $I_a = 12\angle 0^\circ$, $I_b = 12\angle -120^\circ$, $I_c = 6\angle 120^\circ$ A |
+> | Arm voltages | 110 V, 110 V, **144 V** | 120 V each |
+> | Neutral | — | $I_n = 6\angle -60^\circ$ A |
+> | Total $P$ | $1209.6 + 1209.6 + 1036.8 = 3456$ W | $1440 + 1440 + 720 = 3600$ W |
+>
+> With the wire, each phase is its own loop and each current takes its own voltage's angle (the arms are resistive). Watch for the balanced-system habit here: $I_c = 120/20 = 6$ A, not 12 A.
 
 #### Example 12.5: Unbalanced load, three wires
 
