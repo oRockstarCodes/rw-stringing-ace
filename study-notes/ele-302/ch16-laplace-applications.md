@@ -24,6 +24,130 @@ Format reminder: intro block (about / goal / connects to) first, then a real ren
 
 ---
 
+## Practice: Prob. 16.64, charged C dumped into an L (initial-condition source) — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"What about 16.64" (Fig. 16.87: switch at position 1 connects the 15 V source across the 10 mF capacitor; at t = 0 it moves to position 2, connecting the capacitor across the 0.25 H inductor instead).
+
+### Explanation given
+- t < 0: the capacitor charges to v(0⁻) = 15 V. The inductor isn't connected, so i_L(0⁻) = 0.
+- t > 0: the source is gone, and the circuit is just C ∥ L with no resistor. The only "input" is the capacitor's stored charge.
+- s-domain: capacitor = 1/(sC) = 100/s in parallel with a current source C·v(0) = 0.15 A (pointing into the + node). Inductor = sL = 0.25s, with no IC source because i_L(0) = 0.
+- Nodal: V(0.01s + 4/s) = 0.15, so V = 15s/(s² + 400).
+- v(t) = 15cos(20t)u(t) V, with ω₀ = 1/√(LC) = 1/√(0.25 × 0.01) = 20 rad/s.
+- Checks: v(0⁺) = 15 ✔ (capacitor voltage can't jump); v′(0⁺) = 0 ✔ (i_C = −i_L = 0); no R, so it's undamped and oscillates forever (poles on the jω axis, ±j20). Even-numbered, so no book answer.
+- Rocky: "Can you explain how you converted it to the s-domain?" Derived the capacitor model from i = C dv/dt → I = sCV − Cv(0⁻). Read as KCL, that's a parallel current source Cv(0⁻) = 0.15 A pushing into the + node. Solved for V: V = I/(sC) + v(0⁻)/s, which is the series 15/s source. Inductor: V = sLI − Li(0⁻), and the source term vanishes because i(0⁻) = 0. Recipe: (1) find v_C(0⁻), i_L(0⁻) from the t < 0 circuit, (2) redraw the t > 0 circuit, (3) R → R, L → sL (+ IC source), C → 1/(sC) (+ IC source), sources → transforms, (4) analyze as a DC-style circuit. Drew the s-domain circuit.
+- Rocky: "What about a charged inductor?" An inductor "charged" = carrying an initial current i(0⁻), with energy ½Li² stored in its magnetic field. v = L di/dt → V = sLI − Li(0⁻). Series model: sL in series with a voltage source Li(0⁻) (polarity chosen so it keeps i flowing the same way). Parallel model (solve for I): I = V/(sL) + i(0⁻)/s, i.e. sL in parallel with a current source i(0⁻)/s pointing in the direction i was flowing. Units differ from the capacitor's: the capacitor gives a constant Cv(0) (an impulse of charge), while the inductor gives i(0)/s (a step of current that just continues). Physical reason (no flywheel): the field can't change instantly; if the circuit tries to stop the current, the collapsing field induces a voltage that keeps it going. Example: same LC as 16.64 but v_C(0) = 0 and i_L(0) = 2 A downward → V(0.01s + 4/s) = −2/s → V = −200/(s² + 400) → v = −10 sin 20t; check v′(0⁺) = i_C/C = −2/0.01 = −200 ✔.
+- Rocky: "So both can use voltage source in series or current source in parallel?" Yes. The two forms are a source transformation (Thevenin ↔ Norton): I_source = V_source/Z. Capacitor: (v(0)/s)/(1/(sC)) = Cv(0). Inductor: Li(0)/(sL) = i(0)/s. Pick series for mesh, parallel for nodal. Don't use both forms at once.
+- Rocky: "For v(0⁻)/s, is the s seconds?" No. s is the complex frequency σ + jω, measured in 1/second (like rad/s); it's not the unit "s". The /s comes from L{constant·u(t)} = constant/s: the source is a constant 15 V step for t > 0. Units of V(s) are V·s (volt-seconds), because the transform integrates over time (∫v·e^(−st)dt). The units come back to plain volts when you invert. Notation clash to watch: "s" the variable vs "s" the unit, e.g. 15/s (variable) vs 15 V·s (unit).
+- Rocky: "How do you get the current from a voltage source?" (In the source transformation.) Short the terminals of the series V_s + Z: the current that flows is V_s/Z, and that's the Norton current source. Both versions must behave identically at the terminals (same open-circuit voltage V_s, same short-circuit current V_s/Z), and Z stays the same. Direction: the arrow points toward the end where the + terminal was. Worked through the capacitor: (15/s) ÷ (100/s) = 0.15 A. Also noted the other meaning: the current through an ideal voltage source isn't set by the source; you get it from KCL with the rest of the circuit.
+- Rocky: "Can I add 2 voltage sources in series in the s-domain?" Yes, by KVL, just like DC: add the transforms, and subtract if the polarities oppose. They only need to be in the same series string (same current). Order in a series string doesn't matter, so you can slide them next to each other past impedances. Works for different waveforms too, e.g. 10/(s + 2) + 15/s. Typical use: the capacitor IC source v(0)/s in series with a real source in the same loop. Duals: current sources in parallel add; voltage sources in parallel and current sources in series aren't allowed (unless equal).
+- Rocky: "What if the voltage sources were in parallel or current sources in series?" Ideal ones contradict each other. Parallel V₁ ≠ V₂: KVL around the two-source loop gives V₁ − V₂ = 0, which is impossible (in reality, a huge current until something gives). If V₁ = V₂, they're redundant: replace them with one, and how the current splits between them is undefined. Series I₁ ≠ I₂: KCL at the node between them is impossible. If equal, the voltage across each is undefined. Fix with real sources: each has a series R (V source) or parallel R (I source), so source-transform and then combine (e.g. two Thevenins in parallel → two Nortons → add the currents). Related shortcuts: anything in parallel with an ideal V source doesn't affect the rest of the circuit, and anything in series with an ideal I source doesn't either (the 1 Ω in 16.61). s-domain trap: a charged C put directly across an ideal V source with a different voltage gives an impulse current (a spark).
+- Same answer with the series model: 15/s source in series with 100/s and 0.25s; I = 15/s ÷ (100/s + 0.25s), and V = 0.25s·I.
+
+---
+
+## Practice: Prob. 16.61, 3-node ladder (book answer doesn't match the figure) — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"Can you show me how you did 16.61" (first asked as 12.61 by mistake; that one was logged in the Ch 12 notes). Fig. 16.84: 3.5u(t) A source with 1 Ω in series → node V₁ (0.5 F to ground) → 1 H → node V_o (2 Ω and 1 F to ground).
+
+### Explanation given
+- The 1 Ω in series with an ideal current source does nothing: the source fixes the current anyway.
+- Node V_o: (V_o − V₁)/s + V_o/2 + s·V_o = 0, so V₁ = V_o(s² + 0.5s + 1).
+- Node V₁: 0.5s·V₁ + (V₁ − V_o)/s = 3.5/s. Multiply by s, substitute, collect V_o (the 16.30 lesson): V_o = 7/[s(s³ + 0.5s² + 3s + 1)].
+- Cubic roots: s = −0.3395 and s = −0.0803 ± j1.7144, i.e. s³ + … = (s + 0.3395)(s² + 0.1605s + 2.9455).
+- Partial fractions: 7/s − 6.8585/(s + 0.3395) + (−0.1415s − 2.3512)/(s² + 0.1605s + 2.9455).
+- v_o(t) = [7 − 6.859e^(−0.3395t) − e^(−0.0803t)(0.1415cos 1.7144t + 1.3648 sin 1.7144t)]u(t) V = [7 − 6.859e^(−0.3395t) + 1.372e^(−0.0803t)cos(1.7144t + 95.9°)]u(t) V.
+- Checks: v_o(0) = 0 ✔; v_o′(0) = 0 ✔ (i_L(0⁺) = 0, so i_C = 0); v_o(∞) = 7 V ✔ (DC: capacitors open, so all 3.5 A goes through 2 Ω). A Runge–Kutta simulation of the circuit ODEs agrees to 4 decimal places from t = 2 to 20 s.
+- The book's answer key (2.333 − 2.38e^(−1.2306t) + 2.033e^(−0.6347t)cos(1.4265t + 88.68°)) settles to 7/3 V, which this figure can't produce: at DC the only path for the 3.5 A is the 2 Ω. Its poles come from s³ + 2.5s² + 4s + 3, so it was probably solved for a different version of the circuit. The simulation agrees with my answer, not the book's.
+
+---
+
+## Practice: Prob. 16.46, current divider where (2s + 1) really cancels — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"Can you give me the answer for 16.46" (Fig. 16.69: 5e^(−2t)u(t) A source into a middle node. Left branch: 1 F in series with 2 Ω. Right branch: 2 H in series with 1 Ω, where i_o flows.)
+
+### Explanation given
+- Two branches in parallel across the source, so use a current divider: Z_left = 2 + 1/s = (2s + 1)/s, Z_right = 2s + 1.
+- I_o = I_s·Z_left/(Z_left + Z_right) = I_s·(2s + 1)/(2s² + 3s + 1) = I_s·(2s + 1)/[(2s + 1)(s + 1)] = I_s/(s + 1).
+- Here (2s + 1) does cancel legitimately: it's a factor of the whole numerator and the whole denominator. This contrasts with 16.30.
+- I_o = 5/[(s + 1)(s + 2)] = 5/(s + 1) − 5/(s + 2), so i_o(t) = 5(e^(−t) − e^(−2t))u(t) A.
+- Checks: i_o(0⁺) = 0 (inductor current starts at 0). i_o(∞) = 0 (source dies out). Initial slope 5 A/s = v_L/L, with v_L = 10 V because at t = 0⁺ the L is open and the C is a short, so all 5 A goes through 2 Ω. Even-numbered, so no book answer.
+
+---
+
+## Practice: Prob. 16.30, two sources (nodal, no superposition needed) — 🟡 in progress (2026-12-07)
+
+### Rocky's question
+"Do I need to do superposition for 16.30?" (Fig. 16.53: 7u(t) V → 1 Ω → node V₁ (1 H to ground) → 1 Ω → node V_o (0.5 F to ground, 3.5u(t) A source into it).)
+
+### Explanation given
+- No. Superposition is allowed but optional. Nodal analysis takes both sources in one pass: a voltage source enters through its branch current, and a current source is a known term on the right-hand side.
+- Both sources are u(t), so everything is zero for t < 0: i_L(0⁻) = 0 and v_C(0⁻) = 0, which means no initial-condition sources.
+- Node V₁: (V₁ − 7/s) + V₁/s + (V₁ − V_o) = 0
+- Node V_o: (V_o − V₁) + 0.5s·V_o = 3.5/s
+- Solving gives V_o = (14s + 3.5)/[s(s² + 1.5s + 1)].
+- Partial fractions: 3.5/s + (−3.5s + 8.75)/(s² + 1.5s + 1), with (s + 0.75)² + 0.4375 and ω = 0.6614.
+- v_o(t) = [3.5 − 3.5e^(−0.75t)cos(0.6614t) + 17.2e^(−0.75t)sin(0.6614t)]u(t) V
+- Checks: v_o(0⁺) = 0 (uncharged C). Initial slope 14 V/s = i_C/C, with i_C = 3.5 A (7 V across 2 Ω, since L is open and C is a short) + 3.5 A from the source = 7 A. Final value 3.5 V (L shorts V₁ to ground, so 3.5 A flows through 1 Ω). Even-numbered problem, so there's no book answer to compare against.
+
+### Rocky's attempt (2026-12-08)
+"How did I get 3.5 + 4.9e^(−2t) + 5.6e^(0.5t) u(t)?"
+- Real poles at −2 and −0.5 mean his denominator was (s + 2)(s + 0.5) = s² + 2.5s + 1. The correct one is s² + 1.5s + 1 (complex poles, so it oscillates).
+- s² + 2.5s + 1 is exactly (2s + 1)(1 + 0.5s), the product of the two node "self" terms before subtracting the coupling. The −s comes from the shared 1 Ω between V₁ and V_o: substituting V₁ = (7 + s·V_o)/(2s + 1) brings in −s·V_o. Likely slip: treating V₁ as not depending on V_o, or dropping that cross term.
+- The residues are off too: v_o(0) = 3.5 + 4.9 + 5.6 = 14 ≠ 0, which fails the uncharged-capacitor check. e^(+0.5t) would grow forever, which is impossible in a passive RLC (probably a sign typo for e^(−0.5t)).
+- Asked for his node equations to find the exact line.
+
+### Rocky's node equations
+V₁ = V_o(1 − s/2) − 3.5/s  and  V_o = V₁(2 + 1/s) − 7/s
+- The second (node V₁) is correct.
+- The first has a sign error on the capacitor term: it should be V₁ = V_o(1 + s/2) − 3.5/s. From KCL at V_o (currents leaving = currents entering): (V_o − V₁)/1 + 0.5s·V_o = 3.5/s. The capacitor current 0.5s·V_o leaves the node, just like the resistor current, so it has the same sign as V_o.
+- Solving his equations exactly gives a denominator of s² − 0.5s − 1, with poles at +1.28 and −0.78. The positive pole grows forever, which matches the e^(+…) in his answer. His final numbers (poles −2, −0.5) don't follow from his own equations either, so there's a second slip later in the algebra. The sign error is the main one.
+- Rocky's second attempt: 3.5 + 2.1e^(−2t) + (71/6)e^(−0.5t). Still poles −2 and −0.5, so the denominator is still s² + 2.5s + 1. Cause: when substituting, V_o appears on both sides, V_o = V_o(s + 2.5 + 1/s) − …, and the V_o on the left has to be subtracted over: (s + 2.5 + 1/s − 1) = s + 1.5 + 1/s. Dropping that "−1" gives exactly s² + 2.5s + 1. Also v_o(0) = 17.43 ≠ 0. Even with his denominator the residues should be 3.5, −49/6 and 14/3, so the partial fractions slipped as well.
+- Rocky had cancelled (2s + 1). Explained that neither the final numerator 3.5(4s + 1) nor the denominator s² + 1.5s + 1 has that factor. It only exists inside (1 + s/2)(2 + 1/s) = (s + 2)(2s + 1)/(2s) before subtracting the V_o term. Only cancel once each side is a single product.
+- Rocky's line: s·V_o = [V_o(1 + s/2) − 3.5/s](2s + 1) − 7. ✔ Correct (the node equation multiplied by s). Next steps: expand to s·V_o = V_o(s² + 2.5s + 1) − 3.5(2s + 1)/s − 7, then move s·V_o right, giving V_o(s² + 1.5s + 1) = (14s + 3.5)/s. The s·V_o on the left is the "−s". The (2s + 1) sits only in the 3.5 term, so it can't cancel.
+- Found the root slip: Rocky divided both sides by s(1 + s/2)(2s + 1) while s·V_o was still on the left, i.e. he treated the left side as if it were 0. That's where the (2s + 1) cancellation and the (s + 2)(2s + 1) poles came from. Rule: collect every V_o term on one side first, factor out V_o, then divide by the whole bracket (s² + 2.5s + 1 − s). Also flagged a typo (1 + 2/s instead of 1 + s/2) and the sign (moving terms across flips them to +).
+- Tip: write each node as "sum of currents leaving = 0" with every term as (V_node − V_other)/Z. Then every self term is positive, and a sign error shows up immediately.
+
+### Rocky's follow-up
+"When would I need superposition then in these types of questions?"
+
+### Explanation given
+- In the s-domain it's almost never required. Its "must use" case from Ch 10 (sources at different frequencies, so no single phasor ω works) goes away, because Laplace handles any mix of waveforms (DC, e^(−at), sin, delayed steps) in one s-domain circuit.
+- Use it when: (1) the question asks for it; (2) it's genuinely easier, because killing one source collapses the circuit to a plain divider or series/parallel combination; (3) you want a separate contribution from each source, e.g. "how much of v_o comes from the current source"; (4) zero-input + zero-state (Concept 4) is superposition, with the initial-condition sources as one group and the real sources as the other.
+- Rules when you do use it: dependent sources stay on; killed voltage source → short, current source → open; it adds voltages and currents, never powers.
+- Rule of thumb: count the nodal or mesh equations. If it's 1–2, just do nodal. Superposition doubles the solving work.
+
+---
+
+## Practice: Prob. 16.17, current divider with L ∥ R ∥ C — 🟡 in progress (2026-12-07)
+
+### Rocky's question
+"How come for 16.17 I get 7.5e^(−2t)u(t)?" (Fig. 16.40: i_s = 7.5e^(−2t)u(t) A feeding 1 H ∥ 2 Ω ∥ 0.5 F; find the capacitor current i_o.)
+
+### Explanation given
+- Current divider with admittances: Y_L = 1/s, Y_R = 1/2, Y_C = s/2, so Y_total = (s² + s + 2)/(2s).
+- I_o = I_s·Y_C/Y_total = I_s·s²/(s² + s + 2), with I_s = 7.5/(s + 2).
+- Partial fractions: 7.5s²/[(s+2)(s²+s+2)] = A/(s+2) + (Bs + C)/(s²+s+2). Cover-up gives A = 7.5·4/4 = 7.5. Matching coefficients gives B = 0 and C = −7.5.
+- Rocky's 7.5e^(−2t) is the A term. The likely slip is stopping after the cover-up, or reading B = 0 as "the whole quadratic term is 0". C = −7.5 isn't zero.
+- Second term: s² + s + 2 = (s + ½)² + 7/4, ω_d = √7/2, giving −(15/√7)e^(−t/2)sin(√7 t/2) ≈ −5.67e^(−0.5t)sin(1.323t).
+- Answer: i_o = 7.5[e^(−2t) − (2/√7)e^(−0.5t)sin(√7 t/2)]u(t) A, which matches the book's answer (p. 948 in the answer key).
+- Physical check: 7.5e^(−2t) alone would mean i_o = i_s forever, so L and R would never carry current. That's impossible: once the capacitor charges, the resistor sees a voltage. Both answers agree at t = 0⁺ (7.5 A, with C acting as a short), so an i(0⁺) check alone won't catch the slip.
+
+### Rocky's follow-up
+"I tried doing mesh analysis."
+
+### Explanation given
+- Three meshes, left to right: I₁ (source + L), I₂ (L + R), I₃ (R + C). i_o = I₃. Z_L = s, Z_R = 2, Z_C = 1/(0.5s) = 2/s.
+- The current source sits alone on mesh 1's outer edge, so I₁ = I_s. No KVL equation for mesh 1.
+- Mesh 3: 2(I₃ − I₂) + (2/s)I₃ = 0, so I₂ = I₃(s + 1)/s.
+- Mesh 2: s(I₂ − I₁) + 2(I₂ − I₃) = 0. Substituting gives I₃(s² + s + 2)/s = s·I₁, so I₃ = I_s·s²/(s² + s + 2). Same as the current divider.
+- Getting exactly 7.5e^(−2t) means the transfer came out as 1 (I₃ = I₁). Likely slips: writing a KVL equation for mesh 1 (a current source has no fixed voltage), sharing the wrong branch between meshes, or Z_C = 0.5/s instead of 2/s. Asked Rocky for his equations.
+
+---
+
 ## Concept 7: State variables — 🟡 in progress (paused)
 
 **Paused (2026-12-06):** Rocky: "ok lets bank this concept for now and come back to it later." Taught through the worked example, the i_C/v_L rules, and how to stack into A, B, C, D. Check question (R = 2, L = 1, C = 1/5) not attempted yet. Not merged into the wiki. Resume here: recap stacking briefly, then the check question.

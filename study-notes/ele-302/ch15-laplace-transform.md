@@ -28,6 +28,63 @@ Format reminder: short chunks, numbered steps, tables and diagrams.
 
 **Chapter status (2026-11-30):** all concepts 1–8 ✅. Wiki page also got an Overview, background links, full Key formulas, an Examples index and a Common mistakes list drawn from this log. Next: Ch 16 (wiki page also empty).
 
+## Practice: Prob. 15.19, infinite impulse train — 🟡 in progress (2026-12-07)
+
+### Rocky's question
+"How do you do 15.19" (Fig. 15.31: unit impulses at t = 0, 2, 4, 6, 8, …, period T = 2; the figure includes the impulse at t = 0).
+
+### Explanation given
+- Write it as a sum: f(t) = δ(t) + δ(t−2) + δ(t−4) + … = Σ δ(t−2n), n = 0 to ∞.
+- Each impulse transforms to e^(−2ns) (shift rule with L{δ} = 1), so F(s) = 1 + e^(−2s) + e^(−4s) + …
+- That's a geometric series with ratio r = e^(−2s), and |r| < 1 for σ > 0, so F(s) = 1/(1 − e^(−2s)).
+- Same answer from the periodic formula: one period holds just δ(t), so F₁ = 1, and F = F₁/(1 − e^(−Ts)) with T = 2.
+- This shows where the 1/(1 − e^(−Ts)) factor in Prob. 15.15 comes from: it's this geometric series.
+- The impulse at t = 0 counts because the transform integrates from 0⁻ (Concept 1).
+
+---
+
+## Practice: Prob. 15.15, periodic sawtooth pulses — 🟡 in progress (2026-12-07)
+
+### Rocky's question
+"Can you explain to me how to solve problem 15.15" (textbook p. 708, Fig. 15.27).
+
+### The problem
+Find the Laplace transform of Fig. 15.27: a ramp from 0 to 5 over 0 < t < 1, then zero until t = 3. The same pulse repeats at 3–4 and 6–7, so it's periodic with T = 3 s. The figure shows no "…", but the problems around it (15.19, 15.20) are about periodic signals, so the periodic reading is the intended one.
+
+### Explanation given
+1. **Spot the period:** T = 3 s. The time-periodicity property says F(s) = F₁(s) / (1 − e^(−Ts)), where F₁ is the transform of one period only.
+2. **Write one period with steps:** f₁(t) = 5t[u(t) − u(t−1)].
+3. **Rewrite it so every t matches its shift:** 5t·u(t−1) = 5(t−1)u(t−1) + 5u(t−1). So f₁ = 5t·u(t) − 5(t−1)u(t−1) − 5u(t−1). In words: start a ramp, start an opposite ramp at t = 1 to flatten it, then step down by 5 at t = 1 to drop to zero.
+4. **Transform term by term:** F₁(s) = 5/s² − 5e^(−s)/s² − 5e^(−s)/s = (5/s²)(1 − e^(−s) − s·e^(−s)).
+5. **Divide by (1 − e^(−3s)):** F(s) = 5(1 − e^(−s) − s·e^(−s)) / [s²(1 − e^(−3s))].
+
+### Checks
+- Direct integral ∫₀¹ 5t·e^(−st) dt (by parts) gives the same F₁(s).
+- Small-s check: F(s) → (average value)/s. Average = area/T = 2.5/3 = 5/6. Expanding: numerator ≈ 5(s²/2), denominator ≈ s²·3s, so F ≈ 5/(6s). ✔
+- If the figure meant only three pulses, the answer would be F₁(s)(1 + e^(−3s) + e^(−6s)) instead.
+
+### Rocky's question
+"Can you explain step 2" (rewriting the 5t·u(t−1) term).
+
+### Explanation given (6-slide Back/Next widget with a building graph)
+- The shift rule L{g(t−a)u(t−a)} = e^(−as)G(s) needs the front to use the same (t−1) as the step. In 5t·u(t−1) the step says (t−1) but the front says t, so the rule can't be used yet.
+- Fix: t = (t−1) + 1, so 5t = 5(t−1) + 5. That gives 5t·u(t−1) = 5(t−1)u(t−1) + 5u(t−1), and both pieces now match.
+- Built the pulse graphically: ramp 5t·u(t) → add −5(t−1)u(t−1), so the slopes cancel and it holds at 5 → add −5u(t−1), which drops it to 0.
+- Common mistake: transforming 5t·u(t−1) as 5e^(−s)/s².
+
+### Rocky's question
+"How did the last part go from +5u(t−1) to −5u(t−1)?"
+
+### Explanation given
+- The + belongs to the expansion of 5t·u(t−1) on its own. In f₁, that whole term is subtracted: f₁ = 5t·u(t) − 5t·u(t−1).
+- Substituting in brackets: f₁ = 5t·u(t) − [5(t−1)u(t−1) + 5u(t−1)]. The minus distributes over both pieces, so both become negative.
+- Graph check: at t = 1 the pulse drops from 5 to 0, which is a step of −5, so a negative step makes sense. That's the transform of 5(t−1)u(t−1) and misses the 5u(t−1) step.
+
+### Wiki gap
+The wiki Ch 15 page doesn't cover the periodic-function property yet. Merge it once Rocky understands this.
+
+---
+
 ## Concept 8: Solving integrodifferential circuit equations — ✅ merged into wiki
 Merged into `ch15-laplace-transform.md`: "Solving integrodifferential circuit equations" (intro callout, series RLC KVL, term → transform → model table, "the transformed equation is KVL around the s-domain circuit"), both examples (RLC with i(0) = 1 A, charged RC meets a 5 V step). Rocky said he understands.
 

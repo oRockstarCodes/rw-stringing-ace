@@ -337,3 +337,13 @@ Rocky: "can you explain what a three phase ciruit is"
 - Why separate units: all are V×A dimensionally, but the label tells you which kind.
 - Tied to Ch 12: S = 3V_pI_p*, P = √3V_LI_L cos θ; source S_s negative.
 - Rocky: "Makes sense" → ✅ merged into wiki Background tip: P/Q/S table with units, "W is a unit", power-triangle relations and power factor.
+
+## Practice: Prob. 12.61 by hand (2026-12-08) — 🟡 in progress
+Rocky: "Can you show me how you did 12.61" (Fig. 12.67: balanced Y source 240 V/phase, positive sequence, lines 4 + j3 Ω; load = Δ of −j36 Ω capacitors in parallel with a Y of 10 + j15 Ω; find I_aA and V_BN). The book says to use PSpice, but the circuit is balanced, so it's a per-phase hand calculation.
+- Balanced → N and n are at the same potential, so solve phase a alone (per-phase equivalent).
+- Δ → Y: Z_Y = Z_Δ/3 = −j12 Ω, which sits in parallel with 10 + j15 in each phase.
+- Z_p = (10 + j15)(−j12)/(10 + j3) = (180 − j120)/(10 + j3) = 13.21 − j15.96 Ω (20.72∠−50.4°).
+- Z_total = 4 + j3 + Z_p = 17.21 − j12.96 = 21.55∠−37.0° Ω.
+- I_aA = 240∠0°/21.55∠−37.0° = 11.14∠37.0° A.
+- V_AN = I_aA·Z_p = 230.8∠−13.4° V; V_BN = V_AN shifted −120° = 230.8∠−133.4° V.
+- Matches the book's answer key (11.15∠37° A, 230.8∠−133.4° V; the book notes "assuming N is grounded").
