@@ -2921,6 +2921,170 @@ article > * {
   .sm-bar-n {
     fill: var(--gray);
   }
+
+  // ----- The plotted views (Ch 1, 2, 3, 8, 9, 10, 11) -----
+  .sm-guide-strong {
+    stroke: var(--gray);
+    stroke-dasharray: 5 4;
+    fill: none;
+  }
+  text.sm-accent {
+    fill: var(--secondary);
+  }
+  .sm-faint {
+    fill: none;
+    stroke: var(--gray);
+    stroke-width: 1.2;
+    opacity: 0.4;
+  }
+  .sm-curve-dash {
+    stroke-dasharray: 7 5;
+  }
+  .sm-curve.is-dim {
+    stroke: var(--gray);
+    stroke-width: 1.5;
+    opacity: 0.45;
+  }
+  .sm-mark-hollow {
+    fill: var(--light);
+  }
+  .sm-wire-bold {
+    stroke-width: 4;
+  }
+  .sm-force-g {
+    stroke: var(--gray);
+    stroke-width: 2.5;
+  }
+  .sm-plate {
+    fill: var(--gray);
+    transition: fill 0.15s;
+  }
+  .sm-plate.is-hit {
+    fill: var(--secondary);
+  }
+  text.sm-qsign {
+    fill: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .sm-kbar {
+    stroke: var(--secondary);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  text.sm-klab {
+    fill: var(--secondary);
+    font-weight: 700;
+  }
+  // photoelectric tube
+  .sm-beam {
+    stroke: none;
+  }
+  .sm-tube {
+    fill: color-mix(in srgb, var(--gray) 5%, transparent);
+    stroke: var(--lightgray);
+    stroke-width: 2;
+  }
+  .sm-visband {
+    fill: var(--secondary);
+    opacity: 0.35;
+  }
+  // drift arrows: electrons in the electron colour, holes in the hole colour
+  .sm-arr {
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .sm-arr-e {
+    stroke: var(--sm-neg);
+  }
+  .sm-arr-h {
+    stroke: var(--sm-pos);
+  }
+  .sm-ah-ne {
+    fill: var(--sm-neg);
+  }
+  .sm-ah-nh {
+    fill: var(--sm-pos);
+  }
+  // solar cell
+  .sm-light {
+    stroke: #8a5cf6;
+    stroke-width: 2;
+  }
+  .sm-ah-l {
+    fill: #8a5cf6;
+  }
+  .sm-diode {
+    fill: var(--light);
+    stroke: var(--gray);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .sm-power {
+    fill: color-mix(in srgb, var(--secondary) 16%, transparent);
+    stroke: var(--secondary);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+  }
+  .sm-load {
+    stroke: var(--tertiary);
+    stroke-width: 1.8;
+  }
+  // MOS structures: n+ regions, channel, depletion, oxide and gate
+  .sm-nplus {
+    fill: color-mix(in srgb, var(--sm-neg) 22%, transparent);
+    stroke: var(--sm-neg);
+    stroke-width: 1.2;
+  }
+  .sm-chan {
+    fill: var(--sm-neg);
+    opacity: 0.5;
+  }
+  // one opacity on the group, so overlapping depletion shapes don't stack darker
+  .sm-depl {
+    fill: var(--tertiary);
+    opacity: 0.18;
+  }
+  .sm-deplbox {
+    fill: color-mix(in srgb, var(--tertiary) 16%, transparent);
+  }
+  .sm-oxide {
+    fill: color-mix(in srgb, var(--gray) 22%, transparent);
+    stroke: var(--gray);
+    stroke-width: 1;
+  }
+  .sm-metal {
+    fill: color-mix(in srgb, var(--darkgray) 45%, transparent);
+  }
+  text.sm-ion-t {
+    fill: var(--sm-neg);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  // CMOS inverter
+  .sm-dev {
+    fill: var(--light);
+    stroke: var(--lightgray);
+    stroke-width: 2;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+  .sm-dev.is-on {
+    fill: var(--melon-soft);
+    stroke: var(--secondary);
+  }
+  .sm-prof-n {
+    stroke: var(--sm-neg);
+  }
+  .sm-prof-p {
+    stroke: var(--sm-pos);
+  }
+  text.sm-ncol {
+    fill: var(--sm-neg);
+  }
+  text.sm-pcol {
+    fill: var(--sm-pos);
+  }
 }
 
 // ---------- Mirror and lens ray diagram: the parts that are its own ----------

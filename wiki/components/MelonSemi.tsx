@@ -29,6 +29,34 @@ import { QuartzComponent, QuartzComponentConstructor } from "../types"
 //     and potential profiles and the band diagram all follow, and carriers cross the barrier
 //     in forward bias.
 //
+//   <div class="melon-semi" data-view="plates"></div>
+//     A charge crossing two plates (Ch 1). Pick electron or proton, the plate voltage, gap and
+//     starting energy; it speeds up, slows or turns around, next to U, K and K + U along the way.
+//
+//   <div class="melon-semi" data-view="photo"></div>
+//     The photoelectric effect (Ch 2). Wavelength, brightness, collector voltage and work
+//     function; electrons fly (or turn back), with the I-V curve and K_max against f.
+//
+//   <div class="melon-semi" data-view="drift"></div>
+//     Drift in a silicon bar (Ch 3). Random thermal motion plus a slow drift, electrons against
+//     E and holes along it, with v_d, sigma and J for the chosen doping and field.
+//
+//   <div class="melon-semi" data-view="solar"></div>
+//     A solar cell and its load (Ch 8). Light and R move the operating point where the load line
+//     crosses the I-V curve; the power rectangle and the maximum power point are shown.
+//
+//   <div class="melon-semi" data-view="mosfet"></div>
+//     An NMOS (Ch 9). V_GS and V_DS shape the channel (tapering, then pinching off) and move the
+//     point on the I_D-V_DS curves.
+//
+//   <div class="melon-semi" data-view="cmos"></div>
+//     The CMOS inverter (Ch 10). Slide V_I: which transistor is on and in which region, the point
+//     on the transfer curve, and the two current curves crossing at V_O.
+//
+//   <div class="melon-semi" data-view="mosc"></div>
+//     The MOS capacitor (Ch 11). Slide V_G through accumulation, depletion and inversion: band
+//     bending, charges, x_d and the high / low frequency C-V curves.
+//
 // The script below fills them in on every page load (the text inside the div is only a
 // fallback for Obsidian and link previews). Styles are in wiki/custom.scss, which shares the
 // op amp diagrams' oa-* classes and adds the sm-* ones.
@@ -1182,6 +1210,1052 @@ MelonSemi.afterDOMLoaded = `
     })
   }
 
+  // =====================================================================================
+  // Shared bits for the plotted views below (Chapters 1, 2, 3, 8, 9, 10, 11)
+  // =====================================================================================
+
+  // A straight-line map from data to pixels, and a list of [x, y] pixels as SVG points
+  const lin = (d0, d1, p0, p1) => (v) => p0 + ((v - d0) / (d1 - d0)) * (p1 - p0)
+  const ptsOf = (arr) => arr.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")
+  // A fixed-decimal number with a real minus sign (and no "-0.00")
+  const fx = (x, d) => minus((Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d))
+  const ticks = (a, b, step, d) => {
+    const out = []
+    for (let v = a; v <= b + 1e-9; v += step) out.push([v, fx(v, d || 0)])
+    return out
+  }
+  // Axes for a plot box (y0 is the top); ticks are [value, label] pairs
+  function axesSvg(X, Y, x0, x1, y0, y1, xt, yt, xlab) {
+    let s = '<line class="sm-axis" x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '"/>' +
+      '<line class="sm-axis" x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '"/>'
+    xt.forEach(([v, l]) => {
+      const x = X(v).toFixed(1)
+      s += '<line class="sm-axis" x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + (y1 + 4) + '"/>' +
+        '<text class="oa-small" x="' + x + '" y="' + (y1 + 16) + '" text-anchor="middle">' + l + '</text>'
+    })
+    yt.forEach(([v, l]) => {
+      const y = Y(v)
+      s += '<line class="sm-axis" x1="' + (x0 - 4) + '" y1="' + y.toFixed(1) + '" x2="' + x0 + '" y2="' + y.toFixed(1) + '"/>' +
+        '<text class="oa-small" x="' + (x0 - 7) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + l + '</text>'
+    })
+    if (xlab) s += '<text class="oa-small" x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 31) + '" text-anchor="middle">' + xlab + '</text>'
+    return s
+  }
+  // The info panel (title, what's going on) and the numbers under the sliders
+  const say = (root, title, text, read) => {
+    put(root.querySelector(".oa-info-title"), "html", title)
+    put(root.querySelector(".oa-info-text"), "html", text)
+    put(root.querySelector(".oa-readout"), "html", read)
+  }
+  const flag = (s) => '<span class="oa-flag">' + s + "</span>"
+  const signed = (x, d) => (x > 0 ? "+" : "") + fx(x, d)
+  // An arrowhead marker for this diagram, coloured by the class on its path
+  const arrowDefs = (id, kinds) =>
+    "<defs>" + kinds.map((k) => '<marker id="' + id + k + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="sm-ah sm-ah-' + k + '" d="M0 0 L10 5 L0 10 z"/></marker>').join("") + "</defs>"
+
+  // =====================================================================================
+  // Chapter 1: a charge crossing the gap between two plates
+  // =====================================================================================
+
+  function buildPlates(root) {
+    const id = "sm" + ++uid
+    const AX = 70, BX = 290, TOP = 60, BOT = 230, MID = 145
+    const PX0 = 385, PX1 = 600, PY0 = 50, PY1 = 230
+    const X = lin(0, 1, PX0, PX1)
+    const MASS = { e: 9.11e-31, p: 1.673e-27 }
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 300" role="img" aria-label="Two charged plates with a particle crossing the gap, next to its energy along the way">' +
+      arrowDefs(id, ["e"]) +
+      '<text class="oa-caption" x="180" y="24" text-anchor="middle">the plates</text>' +
+      '<text class="oa-caption" x="492" y="24" text-anchor="middle">energy along the way</text>' +
+      '<g class="sm-field"></g>' +
+      '<rect class="sm-plate" x="' + (AX - 10) + '" y="' + TOP + '" width="10" height="' + (BOT - TOP) + '"/>' +
+      '<rect class="sm-plate" x="' + BX + '" y="' + TOP + '" width="10" height="' + (BOT - TOP) + '"/>' +
+      '<text class="oa-label" x="' + (AX - 5) + '" y="' + (TOP - 10) + '" text-anchor="middle">A</text>' +
+      '<text class="oa-label" x="' + (BX + 5) + '" y="' + (TOP - 10) + '" text-anchor="middle">B</text>' +
+      '<text class="oa-sign" data-val="sa" x="' + (AX - 26) + '" y="' + (MID + 5) + '" text-anchor="middle"></text>' +
+      '<text class="oa-sign" data-val="sb" x="' + (BX + 26) + '" y="' + (MID + 5) + '" text-anchor="middle"></text>' +
+      '<text class="oa-val" x="' + (AX - 5) + '" y="' + (BOT + 18) + '" text-anchor="middle">0 V</text>' +
+      '<text class="oa-val" data-val="vb" x="' + (BX + 5) + '" y="' + (BOT + 18) + '" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="elab" x="180" y="' + (BOT + 44) + '" text-anchor="middle"></text>' +
+      '<line class="sm-guide sm-guide-strong" data-val="turn" x1="0" y1="' + (TOP + 8) + '" x2="0" y2="' + (BOT - 8) + '"/>' +
+      '<circle class="sm-dot" data-val="q" cx="' + AX + '" cy="' + MID + '" r="9"/>' +
+      '<text class="sm-qsign" data-val="qs" x="' + AX + '" y="' + (MID + 4) + '" text-anchor="middle"></text>' +
+      // energy plot: U(x) against position, the constant total K + U, and K as the gap between
+      axesSvg(X, null, PX0, PX1, PY0, PY1, [[0, "A"], [1, "B"]], [], "position") +
+      '<text class="oa-small" x="' + PX0 + '" y="' + (PY0 - 12) + '">energy (eV), with U = 0 at A</text>' +
+      '<line class="sm-zero" data-val="u0" x1="' + PX0 + '" x2="' + PX1 + '" y1="0" y2="0"/>' +
+      '<line class="sm-guide sm-guide-strong" data-val="tot" x1="' + PX0 + '" x2="' + PX1 + '" y1="0" y2="0"/>' +
+      '<line class="sm-prof sm-prof-v" data-val="uline" x1="0" y1="0" x2="0" y2="0"/>' +
+      '<line class="sm-kbar" data-val="kbar" x1="0" y1="0" x2="0" y2="0"/>' +
+      '<circle class="sm-mark" data-val="umark" r="4.5"/>' +
+      '<text class="oa-small sm-accent" data-val="totlab" x="' + (PX1 + 5) + '" y="0">K + U</text>' +
+      '<text class="oa-small" data-val="ulab" x="' + (PX1 + 5) + '" y="0">U</text>' +
+      '<text class="oa-small sm-klab" data-val="klab" x="0" y="0">K</text>' +
+      '<text class="oa-small" data-val="ytop" x="' + (PX0 - 7) + '" y="0" text-anchor="end"></text>' +
+      '<text class="oa-small" data-val="ybot" x="' + (PX0 - 7) + '" y="0" text-anchor="end"></text>' +
+      '<text class="oa-small" data-val="yzero" x="' + (PX0 - 7) + '" y="0" text-anchor="end">0</text>' +
+      "</svg>" +
+      chipRow([["e", "Electron (&minus;e)"], ["p", "Proton (+e)"]], "Particle", "kind") +
+      chipRow([["ex4", "Example 1.4"], ["ex5", "Example 1.5"], ["go", "Release again"]], "Presets", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' +
+      slider("dv", "V<sub>B</sub>&minus;V<sub>A</sub>", -400, 400, 1, 300) +
+      slider("d", "gap d", 1, 50, 0.5, 8) +
+      slider("k0", "K at A", 0, 400, 1, 0) +
+      "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const dvIn = root.querySelector('input[data-k="dv"]'), dIn = root.querySelector('input[data-k="d"]'), kIn = root.querySelector('input[data-k="k0"]')
+    const outs = root.querySelectorAll("output")
+    const fieldG = root.querySelector(".sm-field")
+    const arrows = []
+    for (let k = 0; k < 9; k++) arrows.push(mk("line", { class: "sm-force sm-force-e", "marker-end": "url(#" + id + "e)" }, fieldG))
+
+    const st = { kind: "e", f: 0, dir: 1, wait: 0.4, done: false }
+    const sgn = () => (st.kind === "p" ? 1 : -1) // the charge, in units of e
+    const dU = () => sgn() * +dvIn.value // U at B minus U at A, in eV
+    const K = (f) => +kIn.value - dU() * f // kinetic energy (eV) a fraction f of the way across
+    const stuck = () => +kIn.value === 0 && dU() >= 0
+    const turnAt = () => {
+      const du = dU()
+      if (du <= 0 || stuck()) return null
+      const f = +kIn.value / du
+      return f < 1 ? f : null
+    }
+    const restart = () => { st.f = 0; st.dir = 1; st.wait = 0.4; st.done = false }
+
+    const draw = () => {
+      const k0 = +kIn.value, du = dU()
+      const px = AX + st.f * (BX - AX)
+      put($("q"), "cx", px.toFixed(1)); put($("qs"), "x", px.toFixed(1))
+      const lo = Math.min(0, du), hi = Math.max(k0, du, 1)
+      const pad = (hi - lo) * 0.1
+      const Y = lin(lo - pad, hi + pad, PY1 - 4, PY0 + 4)
+      ;["u0", "tot"].forEach((k, i) => { const y = Y(i ? k0 : 0).toFixed(1); put($(k), "y1", y); put($(k), "y2", y) })
+      put($("totlab"), "y", (Y(k0) + 4).toFixed(1))
+      put($("uline"), "x1", X(0)); put($("uline"), "y1", Y(0).toFixed(1)); put($("uline"), "x2", X(1)); put($("uline"), "y2", Y(du).toFixed(1))
+      put($("ulab"), "y", (Y(du) + (Math.abs(Y(du) - Y(k0)) < 13 ? 15 : 4)).toFixed(1))
+      const ux = X(st.f), uy = Y(du * st.f), ky = Y(k0)
+      put($("umark"), "cx", ux.toFixed(1)); put($("umark"), "cy", uy.toFixed(1))
+      put($("kbar"), "x1", ux.toFixed(1)); put($("kbar"), "x2", ux.toFixed(1)); put($("kbar"), "y1", uy.toFixed(1)); put($("kbar"), "y2", ky.toFixed(1))
+      put($("klab"), "x", (ux + 7).toFixed(1)); put($("klab"), "y", ((uy + ky) / 2 + 4).toFixed(1))
+      put($("klab"), "style.opacity", Math.abs(uy - ky) > 14 ? 1 : 0)
+      put($("ytop"), "y", (Y(hi) + 4).toFixed(1)); put($("ytop"), "text", fx(hi, 0))
+      put($("ybot"), "y", (Y(lo) + 4).toFixed(1)); put($("ybot"), "text", lo < 0 ? fx(lo, 0) : "")
+      put($("yzero"), "y", (Y(0) + 4).toFixed(1)); put($("yzero"), "style.opacity", lo < 0 && hi > 0 ? 1 : 0)
+      const t = turnAt()
+      put($("turn"), "style.opacity", t === null ? 0 : 1)
+      if (t !== null) { const tx = (AX + t * (BX - AX)).toFixed(1); put($("turn"), "x1", tx); put($("turn"), "x2", tx) }
+    }
+
+    const refresh = () => {
+      const dv = +dvIn.value, d = +dIn.value, k0 = +kIn.value, s = sgn(), du = dU()
+      outs[0].textContent = signed(dv, 0) + " V"
+      outs[1].textContent = d.toFixed(1) + " mm"
+      outs[2].textContent = k0 + " eV"
+      const E = Math.abs(dv) / (d * 1e-3)
+      put($("q"), "class", "sm-dot " + (s > 0 ? "sm-hole" : "sm-elec"))
+      put($("qs"), "text", s > 0 ? "+" : "\\u2212")
+      put($("vb"), "text", signed(dv, 0) + " V")
+      // the plate at the higher potential is the + plate, and E points away from it
+      put($("sa"), "text", dv < 0 ? "+" : dv > 0 ? "\\u2212" : "")
+      put($("sb"), "text", dv > 0 ? "+" : dv < 0 ? "\\u2212" : "")
+      const dir = dv > 0 ? -1 : 1 // +1: E points from A to B
+      const len = 34 + 22 * Math.min(1, E / 4e4)
+      arrows.forEach((a, k) => {
+        const cx = AX + ((k % 3) + 0.5) * ((BX - AX) / 3), cy = TOP + 28 + Math.floor(k / 3) * 57
+        put(a, "x1", (cx - (dir * len) / 2).toFixed(1)); put(a, "x2", (cx + (dir * len) / 2).toFixed(1))
+        put(a, "y1", cy); put(a, "y2", cy)
+        put(a, "style.opacity", dv === 0 ? 0 : 0.75)
+      })
+      put($("elab"), "html", dv === 0 ? "E = 0" : "E = " + sci(E, 2) + " V/m, pointing " + (dir > 0 ? "A &rarr; B" : "B &rarr; A"))
+      draw()
+
+      const who = s > 0 ? "proton" : "electron"
+      const t = turnAt()
+      let read = "E = |&Delta;V|/d = " + Math.abs(dv) + " V / " + d.toFixed(1) + " mm = <b>" + sci(E, 2) + " V/m</b>. " +
+        "&Delta;U<sub>A&rarr;B</sub> = q&Delta;V = (" + (s > 0 ? "+e" : "&minus;e") + ")(" + signed(dv, 0) + " V) = " + signed(du, 0) + " eV. "
+      if (stuck()) read += "From rest, the force pushes it back into A, so it never leaves."
+      else if (t !== null) read += "It runs out of kinetic energy " + flag((t * d).toFixed(1) + " mm from A") + " (where U = " + k0 + " eV), then turns back."
+      else {
+        const kb = k0 - du
+        read += "K at B = " + k0 + " &minus; (" + signed(du, 0) + ") = <b>" + kb + " eV</b>, so v = &radic;(2K/m) = <b>" + sci(Math.sqrt((2 * kb * 1.602e-19) / MASS[st.kind]), 2) + " m/s</b>."
+      }
+      let title, text
+      if (dv === 0) { title = "No field"; text = "Both plates are at the same potential, so E = 0 and nothing pushes the " + who + ". Its kinetic energy never changes." }
+      else if (du < 0) { title = "Downhill: U falls, K rises"; text = "The " + who + "&rsquo;s potential energy U = qV falls from A to B (the solid line slopes down), so its kinetic energy grows by the same amount and K + U stays on the dashed line. K is the gap between them. " + (s < 0 ? "An electron speeds up going toward <b>higher</b> potential, against E." : "A positive charge speeds up going toward <b>lower</b> potential, along E.") }
+      else if (t !== null || stuck()) { title = "Uphill: it turns around"; text = "Going from A to B raises U by " + du + " eV, but the " + who + " only has " + k0 + " eV of kinetic energy. Where the solid U line meets the dashed total, K = 0 and it turns back (the dashed line between the plates)." }
+      else { title = "Uphill: it slows but makes it"; text = "U rises by " + du + " eV from A to B, so K falls by the same amount. It starts with " + k0 + " eV, enough to reach B with " + (k0 - du) + " eV left." }
+      say(root, title, text, read)
+    }
+
+    const markKind = chipGroup(root, "kind", (k, mark) => { st.kind = k; mark(k); restart(); refresh() })
+    chipGroup(root, "pre", (k) => {
+      if (k === "ex4") { st.kind = "e"; markKind("e"); dvIn.value = 300; dIn.value = 8; kIn.value = 0 }
+      if (k === "ex5") { st.kind = "p"; markKind("p"); dvIn.value = 12; dIn.value = 40; kIn.value = 10 }
+      restart(); refresh()
+    })
+    markKind("e")
+    ;[dvIn, dIn, kIn].forEach((s) => s.addEventListener("input", () => { restart(); refresh() }))
+    root.addEventListener("sm-visible", restart)
+    refresh()
+
+    animate(root, (dt) => {
+      if (calm || stuck()) {
+        const t = turnAt()
+        st.f = stuck() ? 0 : t === null ? 1 : t
+        draw()
+        return
+      }
+      if (st.wait > 0) { st.wait -= dt; if (st.wait <= 0 && st.done) restart(); return }
+      const k0 = +kIn.value, du = dU()
+      const kmax = Math.max(k0, k0 - du, 1)
+      st.f += st.dir * (0.06 + 0.7 * Math.sqrt(Math.max(0, K(st.f)) / kmax)) * dt
+      if (st.dir > 0 && K(st.f) <= 0) st.dir = -1
+      if (st.f >= 1) { st.f = 1; st.done = true; st.wait = 0.9 }
+      if (st.f <= 0 && st.dir < 0) { st.f = 0; st.done = true; st.wait = 0.9 }
+      draw()
+    })
+  }
+
+  // =====================================================================================
+  // Chapter 2: the photoelectric effect
+  // =====================================================================================
+
+  function buildPhoto(root) {
+    const EX = 74, CX = 262, TOP = 100, BOT = 220
+    const IX0 = 400, IX1 = 615, IY0 = 48, IY1 = 136
+    const FX0 = 400, FX1 = 615, FY0 = 196, FY1 = 286
+    const XV = lin(-3, 3, IX0, IX1), YI = lin(0, 1.1, IY1, IY0)
+    const XF = lin(0, 2.1, FX0, FX1), YK = lin(-5, 7, FY1, FY0) // f in units of 10^15 Hz, K in eV
+    const H = 4.136e-15 // Planck's constant in eV s
+    // A wavelength (nm) as a hue you can see; ultraviolet is drawn violet
+    const hue = (l) => l < 440 ? 270 - Math.max(0, l - 380) * 0.5 : l < 490 ? 240 - (l - 440) * 1.2 : l < 510 ? 180 - (l - 490) * 3 : l < 580 ? 120 - (l - 510) * (60 / 70) : l < 645 ? 60 - (l - 580) * (60 / 65) : 0
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 330" role="img" aria-label="A photoelectric tube with light on the emitter, next to the current against voltage and the maximum kinetic energy against frequency">' +
+      '<text class="oa-caption" x="168" y="24" text-anchor="middle">the tube</text>' +
+      '<polygon class="sm-beam" data-val="beam" points="14,42 50,30 ' + (EX - 2) + "," + (TOP + 16) + " " + (EX - 2) + "," + (BOT - 28) + '"/>' +
+      '<text class="oa-small" data-val="uv" x="22" y="76"></text>' +
+      '<rect class="sm-tube" x="44" y="' + (TOP - 22) + '" width="248" height="' + (BOT - TOP + 44) + '" rx="34"/>' +
+      '<rect class="sm-plate" x="' + (EX - 8) + '" y="' + TOP + '" width="8" height="' + (BOT - TOP) + '"/>' +
+      '<rect class="sm-plate" data-val="col" x="' + CX + '" y="' + TOP + '" width="8" height="' + (BOT - TOP) + '"/>' +
+      '<text class="oa-small" x="' + (EX - 4) + '" y="' + (TOP - 30) + '" text-anchor="middle">emitter</text>' +
+      '<text class="oa-small" x="' + (CX + 4) + '" y="' + (TOP - 30) + '" text-anchor="middle">collector</text>' +
+      '<g class="sm-carriers"></g>' +
+      // the circuit under the tube: emitter, battery, ammeter, collector
+      '<polyline class="sm-wire" points="' + (EX - 4) + "," + BOT + " " + (EX - 4) + ',290 140,290"/>' +
+      '<line class="sm-wire" x1="140" y1="279" x2="140" y2="301"/><line class="sm-wire sm-wire-bold" x1="150" y1="285" x2="150" y2="295"/>' +
+      '<polyline class="sm-wire" points="150,290 197,290"/>' +
+      '<circle class="sm-meter" cx="214" cy="290" r="17"/><text class="oa-label" x="214" y="295" text-anchor="middle">A</text>' +
+      '<polyline class="sm-wire" points="231,290 ' + (CX + 4) + ",290 " + (CX + 4) + "," + BOT + '"/>' +
+      '<text class="oa-val" data-val="vlab" x="100" y="320" text-anchor="middle"></text>' +
+      '<text class="oa-val" data-val="ilab" x="226" y="320" text-anchor="middle"></text>' +
+      // I against V
+      axesSvg(XV, YI, IX0, IX1, IY0, IY1, ticks(-3, 3, 1), [], "V (collector &minus; emitter)") +
+      '<text class="oa-small" x="' + IX0 + '" y="' + (IY0 - 12) + '">current I</text>' +
+      '<line class="sm-guide" x1="' + XV(0) + '" y1="' + IY0 + '" x2="' + XV(0) + '" y2="' + IY1 + '"/>' +
+      '<polyline class="sm-curve" data-val="iv" points=""/>' +
+      '<line class="sm-guide sm-guide-strong" data-val="vsline" x1="0" y1="' + IY1 + '" x2="0" y2="' + (IY0 + 10) + '"/>' +
+      '<text class="oa-small sm-accent" data-val="vslab" x="0" y="' + (IY0 + 4) + '" text-anchor="middle"></text>' +
+      '<circle class="sm-mark" data-val="iop" r="5"/>' +
+      // K_max against f
+      axesSvg(XF, YK, FX0, FX1, FY0, FY1, [[0, "0"], [0.5, "0.5"], [1, "1.0"], [1.5, "1.5"], [2, "2.0"]], [[-4, minus("-4")], [0, "0"], [4, "4"]], "f (&times;10&sup1;&#8309; Hz)") +
+      '<text class="oa-small" x="' + FX0 + '" y="' + (FY0 - 12) + '">' + sub("K", "max") + " (eV)</text>" +
+      '<rect class="sm-visband" x="' + XF(0.43).toFixed(1) + '" y="' + (FY1 - 4) + '" width="' + (XF(0.75) - XF(0.43)).toFixed(1) + '" height="4"/>' +
+      '<line class="sm-zero" x1="' + FX0 + '" y1="' + YK(0) + '" x2="' + FX1 + '" y2="' + YK(0) + '"/>' +
+      '<line class="sm-guide" data-val="kext" x1="0" y1="0" x2="0" y2="0"/>' +
+      '<line class="sm-curve" data-val="kline" x1="0" y1="0" x2="0" y2="0"/>' +
+      '<text class="oa-small sm-accent" data-val="f0lab" x="0" y="' + (YK(0) + 15) + '" text-anchor="middle">' + sub("f", "0") + "</text>" +
+      '<text class="oa-small" data-val="philab" x="' + (FX0 + 6) + '" y="0"></text>' +
+      '<circle class="sm-mark" data-val="kop" r="5"/>' +
+      "</svg>" +
+      chipRow([["2.10", "&phi; = 2.10 eV (Example 2.5)"], ["3.10", "&phi; = 3.10 eV (Example 2.4)"], ["4.50", "&phi; = 4.50 eV"]], "Work function", "metal") +
+      infoPanel +
+      '<div class="oa-controls">' +
+      slider("lam", "&lambda;", 150, 700, 1, 250) +
+      slider("int", "light", 0, 100, 1, 60) +
+      slider("v", "V", -3, 3, 0.01, 0) +
+      "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const lIn = root.querySelector('input[data-k="lam"]'), bIn = root.querySelector('input[data-k="int"]'), vIn = root.querySelector('input[data-k="v"]')
+    const outs = root.querySelectorAll("output")
+    const carG = root.querySelector(".sm-carriers")
+    const st = { phi: 3.1, flash: 0, acc: 0 }
+    const dots = []
+    for (let k = 0; k < 48; k++) dots.push({ el: mk("circle", { class: "sm-dot sm-elec", r: 4, opacity: 0 }, carG), live: false, x: 0, y: 0, k0: 0, dir: 1 })
+
+    const E = () => 1240 / +lIn.value // photon energy, eV
+    const kmax = () => E() - st.phi
+    // Fraction of the emitted electrons that reach the collector: K is spread evenly from 0 to K_max
+    const frac = (v) => { const km = kmax(); if (km <= 0) return 0; return v >= 0 ? 1 : clamp(1 + v / km, 0, 1) }
+    const current = () => (+bIn.value / 100) * frac(+vIn.value) // in µA, 1 µA at full brightness
+
+    const refresh = () => {
+      const lam = +lIn.value, b = +bIn.value / 100, v = +vIn.value
+      outs[0].textContent = lam + " nm"; outs[1].textContent = Math.round(b * 100) + " %"; outs[2].textContent = signed(v, 2) + " V"
+      const e = E(), km = kmax()
+      const f = 2.998e8 / (lam * 1e-9) / 1e15 // in 10^15 Hz
+      const f0 = st.phi / H / 1e15
+      put($("beam"), "style.fill", "hsl(" + hue(lam).toFixed(0) + ", 85%, 55%)")
+      put($("beam"), "style.opacity", (0.06 + 0.45 * b).toFixed(2))
+      put($("uv"), "text", lam < 380 ? "UV" : "")
+      put($("vlab"), "text", "V = " + signed(v, 2) + " V")
+      put($("ilab"), "text", "I = " + current().toFixed(2) + " \\u00b5A")
+      // I against V: the plateau is set by the brightness, the foot at -|V_s| by K_max
+      const pts = []
+      for (let x = -3; x <= 3.0001; x += 0.02) pts.push([XV(x), YI(b * frac(x))])
+      put($("iv"), "points", ptsOf(pts))
+      put($("iop"), "cx", XV(v).toFixed(1)); put($("iop"), "cy", YI(current()).toFixed(1))
+      const vsOn = km > 0 && km <= 3
+      const vsx = XV(Math.max(-3, -km)).toFixed(1)
+      put($("vsline"), "x1", vsx); put($("vsline"), "x2", vsx); put($("vsline"), "style.opacity", vsOn ? 1 : 0)
+      put($("vslab"), "x", vsx); put($("vslab"), "html", vsOn ? "&minus;|" + sub("V", "s") + "|" : "")
+      // K_max against f: a line of slope h through f0, dashed back to -phi at f = 0
+      const fEnd = Math.min(2.1, (7 + st.phi) / (H * 1e15))
+      const kAt = (q) => q * 1e15 * H - st.phi
+      put($("kline"), "x1", XF(f0).toFixed(1)); put($("kline"), "y1", YK(0).toFixed(1)); put($("kline"), "x2", XF(fEnd).toFixed(1)); put($("kline"), "y2", YK(kAt(fEnd)).toFixed(1))
+      put($("kext"), "x1", XF(0).toFixed(1)); put($("kext"), "y1", YK(-st.phi).toFixed(1)); put($("kext"), "x2", XF(f0).toFixed(1)); put($("kext"), "y2", YK(0).toFixed(1))
+      put($("f0lab"), "x", XF(f0).toFixed(1))
+      put($("philab"), "y", (YK(-st.phi) + 4).toFixed(1)); put($("philab"), "html", "&minus;&phi; = &minus;" + st.phi.toFixed(2))
+      put($("kop"), "cx", XF(Math.min(2.1, f)).toFixed(1)); put($("kop"), "cy", YK(Math.max(0, km)).toFixed(1))
+      put($("kop"), "class", km > 0 ? "sm-mark" : "sm-mark sm-mark-hollow")
+
+      const lam0 = 1240 / st.phi
+      let read = "E = 1240/&lambda; = 1240/" + lam + " = <b>" + e.toFixed(2) + " eV</b> per photon (f = " + sci(f * 1e15, 2) + " Hz). "
+      if (km > 0) read += "K<sub>max</sub> = E &minus; &phi; = " + e.toFixed(2) + " &minus; " + st.phi.toFixed(2) + " = <b>" + km.toFixed(2) + " eV</b>, so |V<sub>s</sub>| = <b>" + km.toFixed(2) + " V</b>."
+      else read += "That&rsquo;s below &phi; = " + st.phi.toFixed(2) + " eV: " + flag("no emission") + " Threshold: &lambda;<sub>0</sub> = 1240/&phi; = " + lam0.toFixed(0) + " nm, f<sub>0</sub> = &phi;/h = " + sci(f0 * 1e15, 2) + " Hz."
+      let title, text
+      if (km <= 0) { title = "Below threshold: nothing comes out"; text = "Each photon carries only " + e.toFixed(2) + " eV, less than the " + st.phi.toFixed(2) + " eV it costs to free an electron. Photons can&rsquo;t team up, so turning up the brightness does nothing. Shorten &lambda; below " + lam0.toFixed(0) + " nm." }
+      else if (b === 0) { title = "No light"; text = "Brightness 0 means no photons, so no electrons. Turn it up: the current rises, but K<sub>max</sub> stays where it is." }
+      else if (v >= 0) { title = "Every electron is collected"; text = "The collector is at the same or a higher potential, so every electron that escapes reaches it, and the current sits on its plateau (the saturation current). Brighter light means more photons, so more electrons and a taller plateau, but the foot of the curve at &minus;|V<sub>s</sub>| doesn&rsquo;t move." }
+      else if (-v < km) { title = "Some electrons are turned back"; text = "The collector is " + fx(-v, 2) + " V below the emitter: a hill " + fx(-v, 2) + " eV high. Electrons that left with less kinetic energy than that turn around before reaching it (watch some reverse), so only part of the current gets through. At V = &minus;" + km.toFixed(2) + " V even the fastest are stopped." }
+      else { title = "Stopped: past the stopping potential"; text = "The hill is " + fx(-v, 2) + " eV high, more than K<sub>max</sub> = " + km.toFixed(2) + " eV, so every electron turns back and I = 0. That&rsquo;s how K<sub>max</sub> is measured: K<sub>max</sub> = e|V<sub>s</sub>|." }
+      say(root, title, text, read)
+    }
+
+    const markMetal = chipGroup(root, "metal", (k, mark) => { st.phi = +k; mark(k); refresh() })
+    markMetal("3.10")
+    ;[lIn, bIn, vIn].forEach((s) => s.addEventListener("input", refresh))
+    refresh()
+
+    animate(root, (dt) => {
+      if (calm) return
+      const km = kmax(), b = +bIn.value / 100, v = +vIn.value
+      // the emission rate follows the brightness, and is zero below threshold
+      st.acc += (km > 0 ? b * 26 : 0) * dt
+      while (st.acc >= 1) {
+        st.acc -= 1
+        const d = dots.find((q) => !q.live)
+        if (d) { d.live = true; d.x = EX + 2; d.y = TOP + 18 + Math.random() * (BOT - TOP - 36); d.k0 = km * Math.random(); d.dir = 1 }
+      }
+      dots.forEach((d) => {
+        if (d.live) {
+          const k = d.k0 + v * ((d.x - EX) / (CX - EX)) // gains e|V| on the way to a higher-potential collector
+          if (d.dir > 0 && k <= 0) d.dir = -1
+          d.x += d.dir * (16 + 120 * Math.sqrt(Math.max(0, k) / 3)) * dt
+          if (d.x >= CX - 3) { d.live = false; st.flash = 0.2 }
+          if (d.x <= EX) d.live = false
+        }
+        put(d.el, "cx", d.x.toFixed(1)); put(d.el, "cy", d.y.toFixed(1)); put(d.el, "opacity", d.live ? 1 : 0)
+      })
+      st.flash = Math.max(0, st.flash - dt)
+      put($("col"), "class", "sm-plate" + (st.flash > 0 ? " is-hit" : ""))
+    })
+  }
+
+  // =====================================================================================
+  // Chapter 3: drift current in a silicon bar
+  // =====================================================================================
+
+  function buildDrift(root) {
+    const id = "sm" + ++uid
+    const BX0 = 70, BX1 = 570, BY0 = 78, BY1 = 198
+    const MUN = 1350, MUP = 480, NI = 1.5e10, QE = 1.602e-19
+    const PXS = 60 / (MUN * 200) // pixels per second of drift, per cm/s (an electron at 200 V/cm moves 60 px/s)
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 280" role="img" aria-label="Electrons and holes drifting in a silicon bar with a field across it">' +
+      arrowDefs(id, ["e", "ne", "nh"]) +
+      '<rect class="sm-strip" x="' + BX0 + '" y="' + BY0 + '" width="' + (BX1 - BX0) + '" height="' + (BY1 - BY0) + '"/>' +
+      '<rect class="sm-plate" x="' + (BX0 - 12) + '" y="' + (BY0 - 8) + '" width="12" height="' + (BY1 - BY0 + 16) + '"/>' +
+      '<rect class="sm-plate" x="' + BX1 + '" y="' + (BY0 - 8) + '" width="12" height="' + (BY1 - BY0 + 16) + '"/>' +
+      '<text class="oa-sign" x="' + (BX0 - 28) + '" y="' + ((BY0 + BY1) / 2 + 6) + '" text-anchor="middle">+</text>' +
+      '<text class="oa-sign" x="' + (BX1 + 28) + '" y="' + ((BY0 + BY1) / 2 + 6) + '" text-anchor="middle">&minus;</text>' +
+      '<line class="sm-force sm-force-e" data-val="earrow" x1="320" y1="44" x2="320" y2="44" marker-end="url(#' + id + 'e)"/>' +
+      '<text class="oa-label sm-lab-e" data-val="elab" x="320" y="34" text-anchor="middle">E</text>' +
+      '<text class="sm-ptitle" data-val="tlab" x="' + BX0 + '" y="' + (BY0 - 18) + '"></text>' +
+      '<g class="sm-carriers"></g>' +
+      // the drift velocities and the current
+      '<line class="sm-arr sm-arr-e" data-val="ve" x1="0" y1="226" x2="0" y2="226" marker-end="url(#' + id + 'ne)"/>' +
+      '<text class="oa-small" data-val="velab" x="0" y="230"></text>' +
+      '<line class="sm-arr sm-arr-h" data-val="vh" x1="0" y1="250" x2="0" y2="250" marker-end="url(#' + id + 'nh)"/>' +
+      '<text class="oa-small" data-val="vhlab" x="0" y="254"></text>' +
+      "</svg>" +
+      chipRow([["n", "n-type"], ["p", "p-type"], ["i", "Intrinsic (undoped)"], ["ex", "Example 3.7"]], "Doping", "type") +
+      chipRow([["on", "Random thermal motion on"], ["off", "Drift only"]], "Motion", "motion") +
+      infoPanel +
+      '<div class="oa-controls">' +
+      slider("e", "E", 0, 200, 1, 100) +
+      slider("n", "log N", 14, 17, 0.1, 16) +
+      "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const eIn = root.querySelector('input[data-k="e"]'), nIn = root.querySelector('input[data-k="n"]')
+    const outs = root.querySelectorAll("output")
+    const carG = root.querySelector(".sm-carriers")
+    const st = { type: "n", thermal: true }
+    const dots = []
+    for (let k = 0; k < 34; k++) {
+      const a = Math.random() * 6.283
+      dots.push({ el: mk("circle", { class: "sm-dot", r: 5 }, carG), x: BX0 + 8 + Math.random() * (BX1 - BX0 - 16), y: BY0 + 8 + Math.random() * (BY1 - BY0 - 16), a, q: 1 })
+    }
+    const conc = () => {
+      const N = Math.pow(10, +nIn.value)
+      if (st.type === "i") return { n: NI, p: NI }
+      return st.type === "n" ? { n: N, p: (NI * NI) / N } : { n: (NI * NI) / N, p: N }
+    }
+    // How many of the dots are electrons: the majority fill the bar, the minority are far too few to draw
+    const assign = () => {
+      const ne = st.type === "n" ? dots.length : st.type === "p" ? 0 : dots.length / 2
+      dots.forEach((d, k) => { d.q = k < ne ? -1 : 1; put(d.el, "class", "sm-dot " + (d.q < 0 ? "sm-elec" : "sm-hole")) })
+    }
+
+    const refresh = () => {
+      const E = +eIn.value
+      const c = conc()
+      outs[0].textContent = E + " V/cm"
+      outs[1].innerHTML = st.type === "i" ? "(n<sub>i</sub>)" : sci(Math.pow(10, +nIn.value), 1) + " cm<sup>&minus;3</sup>"
+      const L = E === 0 ? 0 : 24 + 70 * (E / 200)
+      put($("earrow"), "x1", (320 - L / 2).toFixed(1)); put($("earrow"), "x2", (320 + L / 2).toFixed(1)); put($("earrow"), "style.opacity", E === 0 ? 0 : 1)
+      put($("elab"), "html", E === 0 ? "E = 0" : "E = " + E + " V/cm")
+      put($("tlab"), "text", st.type === "n" ? "n-type silicon: electrons are the majority" : st.type === "p" ? "p-type silicon: holes are the majority" : "intrinsic silicon: n₀ = p₀ = nᵢ")
+      const vn = MUN * E, vp = MUP * E
+      // arrows: electrons drift left (against E), holes right (along E), both currents point right
+      const lv = (v) => (v === 0 ? 0 : 10 + 130 * (v / (MUN * 200)))
+      put($("ve"), "x1", 300); put($("ve"), "x2", (300 - lv(vn)).toFixed(1)); put($("ve"), "style.opacity", E ? 1 : 0)
+      put($("velab"), "x", 310); put($("velab"), "html", E ? "electrons drift against E: " + sci(vn, 2) + " cm/s" : "")
+      put($("vh"), "x1", 300); put($("vh"), "x2", (300 + lv(vp)).toFixed(1)); put($("vh"), "style.opacity", E ? 1 : 0)
+      put($("vhlab"), "x", (308 + lv(vp)).toFixed(1)); put($("vhlab"), "html", E ? "holes drift along E: " + sci(vp, 2) + " cm/s" : "")
+      const sn = QE * MUN * c.n, sp = QE * MUP * c.p, sig = sn + sp
+      const J = sig * E
+      const cm3 = " cm<sup>&minus;3</sup>"
+      const read = "v<sub>dn</sub> = &mu;<sub>n</sub>E = 1350 &times; " + E + " = " + sci(vn, 2) + " cm/s &nbsp;&middot;&nbsp; v<sub>dp</sub> = &mu;<sub>p</sub>E = 480 &times; " + E + " = " + sci(vp, 2) + " cm/s<br>" +
+        "n<sub>0</sub> = " + sci(c.n, 2) + cm3 + ", p<sub>0</sub> = " + sci(c.p, 2) + cm3 + " &nbsp;&middot;&nbsp; &sigma; = e(&mu;<sub>n</sub>n<sub>0</sub> + &mu;<sub>p</sub>p<sub>0</sub>) = " + sci(sig, 3) + " S/cm (&rho; = " + sci(1 / sig, 3) + " &Omega;&middot;cm)<br>" +
+        "J = &sigma;E = <b>" + sci(J, 3) + " A/cm<sup>2</sup></b>, " + flag("electrons carry " + (sn / sig > 0.999 ? "&asymp;100" : sn / sig < 0.001 ? "&asymp;0" : (100 * sn / sig).toFixed(0)) + "%")
+      let title, text
+      if (E === 0) { title = "No field: motion but no current"; text = "Every carrier zips around at its thermal speed (about 10<sup>7</sup> cm/s), but in random directions that average to zero, so no net charge crosses the bar. Turn on a field." }
+      else { title = "Drift: electrons go left, holes go right, current goes right"; text = "The field pushes holes along E and electrons against it. A negative charge moving left is the same current as a positive charge moving right, so <b>both currents point along E and add</b>. Each carrier still bounces off the lattice constantly; the drift is a slow average sideways creep on top of that random motion (try &ldquo;Drift only&rdquo; to see it alone). Electrons drift " + (MUN / MUP).toFixed(1) + "&times; faster than holes, the ratio of their mobilities." }
+      if (st.type !== "i") text += " The minority carriers (" + sci(st.type === "n" ? c.p : c.n, 1) + cm3 + ") are far too few to draw."
+      say(root, title, text, read)
+    }
+
+    const markType = chipGroup(root, "type", (k, mark) => {
+      if (k === "ex") { st.type = "n"; nIn.value = 16; eIn.value = 20; mark("n") }
+      else { st.type = k; mark(k) }
+      assign(); refresh()
+    })
+    const markMotion = chipGroup(root, "motion", (k, mark) => { st.thermal = k === "on"; mark(k) })
+    markType("n"); markMotion("on")
+    assign()
+    ;[eIn, nIn].forEach((s) => s.addEventListener("input", refresh))
+    refresh()
+
+    const place = () => dots.forEach((d) => { put(d.el, "cx", d.x.toFixed(1)); put(d.el, "cy", d.y.toFixed(1)) })
+    place()
+    animate(root, (dt) => {
+      if (calm) return
+      const E = +eIn.value
+      dots.forEach((d) => {
+        if (Math.random() < 7 * dt) d.a = Math.random() * 6.283 // a collision sends it off in a new direction
+        const vt = st.thermal ? 110 : 0
+        const vd = (d.q > 0 ? MUP : -MUN) * E * PXS
+        d.x += (vt * Math.cos(d.a) + vd) * dt
+        d.y += vt * Math.sin(d.a) * dt
+        if (d.y < BY0 + 6) { d.y = BY0 + 6; d.a = -d.a }
+        if (d.y > BY1 - 6) { d.y = BY1 - 6; d.a = -d.a }
+        // carriers leaving one end are replaced at the other, as the contacts do
+        if (d.x > BX1 - 6) d.x = BX0 + 6
+        if (d.x < BX0 + 6) d.x = BX1 - 6
+      })
+      place()
+    })
+  }
+
+  // =====================================================================================
+  // Chapter 8: a solar cell driving a load
+  // =====================================================================================
+
+  function buildSolar(root) {
+    const id = "sm" + ++uid
+    const IS = 1e-9, VT = 0.02586, EPH = 3.1 // A, V, and eV per 400 nm photon (Example 8.8)
+    const PX0 = 285, PX1 = 610, PY0 = 46, PY1 = 262
+    const X = lin(0, 0.4, PX0, PX1), Y = lin(0, 0.7, PY1, PY0) // V in volts, I in mA
+    const IL = (p) => (p * 1e-3) / EPH // mW of light to amps of photocurrent
+    const I = (il, v) => il - IS * (Math.exp(v / VT) - 1)
+    const VOC = (il) => VT * Math.log(il / IS + 1)
+    const opPoint = (il, r) => {
+      let a = 0, b = VOC(il)
+      for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (I(il, m) - m / r > 0) a = m; else b = m }
+      return a
+    }
+    const mpp = (il) => {
+      const voc = VOC(il)
+      let best = 0, vb = 0
+      for (let k = 1; k < 600; k++) { const v = (voc * k) / 600, p = v * I(il, v); if (p > best) { best = p; vb = v } }
+      return vb
+    }
+    const fmtR = (r) => (r >= 1000 ? (r / 1000).toFixed(r >= 10000 ? 1 : 2) + " k&Omega;" : r.toFixed(0) + " &Omega;")
+    const zig = []
+    for (let k = 0; k <= 8; k++) zig.push([200 + (k === 0 || k === 8 ? 0 : k % 2 ? 9 : -9), 118 + k * 9])
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 310" role="img" aria-label="A solar cell connected to a load resistor, next to its current against voltage with the load line">' +
+      arrowDefs(id, ["g", "l"]) +
+      '<text class="oa-caption" x="135" y="24" text-anchor="middle">the circuit</text>' +
+      // light falling on the cell
+      [0, 1, 2].map((k) => '<line class="sm-light" x1="' + (14 + k * 6) + '" y1="' + (96 + k * 22) + '" x2="' + (50 + k * 2) + '" y2="' + (124 + k * 14) + '" marker-end="url(#' + id + 'l)"/>').join("") +
+      '<text class="oa-small" data-val="plab" x="12" y="62"></text>' +
+      // the cell as a diode, p on top, and the load
+      '<polyline class="sm-wire" points="70,124 70,80 200,80 200,118"/>' +
+      '<polyline class="sm-wire" points="70,158 70,222 200,222 200,190"/>' +
+      '<polygon class="sm-diode" points="54,126 86,126 70,156"/><line class="sm-wire" x1="54" y1="157" x2="86" y2="157"/>' +
+      '<text class="oa-small" x="92" y="130">p</text><text class="oa-small" x="92" y="160">n</text>' +
+      '<polyline class="sm-wire" points="' + ptsOf(zig) + '"/>' +
+      '<text class="oa-label" x="216" y="146">R</text>' +
+      '<text class="oa-val" data-val="rlab" x="216" y="162"></text>' +
+      '<line class="sm-force sm-force-g" data-val="iarr" x1="112" y1="80" x2="160" y2="80" marker-end="url(#' + id + 'g)"/>' +
+      '<text class="oa-label" x="136" y="70" text-anchor="middle">I</text>' +
+      '<text class="oa-val" data-val="ilab" x="136" y="100" text-anchor="middle"></text>' +
+      '<text class="oa-sign" x="180" y="104">+</text><text class="oa-sign" x="180" y="214">&minus;</text>' +
+      '<text class="oa-val" data-val="vlab" x="135" y="196" text-anchor="middle"></text>' +
+      '<text class="oa-small" x="135" y="250" text-anchor="middle">no battery: the cell makes its own V</text>' +
+      // the I-V plot
+      axesSvg(X, Y, PX0, PX1, PY0, PY1, ticks(0, 0.4, 0.1, 1), ticks(0, 0.6, 0.2, 1), "V across the cell (V)") +
+      '<text class="oa-small" x="' + PX0 + '" y="' + (PY0 - 12) + '">I (mA), photocurrent direction</text>' +
+      '<rect class="sm-power" data-val="prect" x="' + PX0 + '" y="0" width="0" height="0"/>' +
+      '<polyline class="sm-curve" data-val="iv" points=""/>' +
+      '<line class="sm-load" data-val="load" x1="' + PX0 + '" y1="' + PY1 + '" x2="0" y2="0"/>' +
+      '<text class="oa-small sm-accent" data-val="loadlab" x="0" y="0">load line I = V/R</text>' +
+      '<circle class="sm-mark sm-mark-hollow" data-val="mpp" r="4.5"/>' +
+      '<text class="oa-small" data-val="mpplab" x="0" y="0" text-anchor="end">max power</text>' +
+      '<text class="oa-small" data-val="isclab" x="' + (PX0 + 6) + '" y="0"></text>' +
+      '<text class="oa-small" data-val="voclab" x="0" y="' + (PY1 - 8) + '" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="plab2" x="0" y="0" text-anchor="middle"></text>' +
+      '<circle class="sm-mark" data-val="op" r="6"/>' +
+      "</svg>" +
+      chipRow([["ex", "Example 8.8: V = 0.9 V<sub>OC</sub>"], ["mp", "Maximum power"], ["sc", "Short circuit"], ["oc", "Open circuit"]], "Presets", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' +
+      slider("p", "light", 0.1, 2, 0.05, 1) +
+      slider("r", "R", 1.5, 4.5, 0.005, Math.log10(1270)) +
+      "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const pIn = root.querySelector('input[data-k="p"]'), rIn = root.querySelector('input[data-k="r"]')
+    const outs = root.querySelectorAll("output")
+    const markPre = chipGroup(root, "pre", (k, mark) => {
+      if (k === "ex") { pIn.value = 1; rIn.value = Math.log10(1270) }
+      const il = IL(+pIn.value)
+      if (k === "mp") { const v = mpp(il); rIn.value = Math.log10(v / I(il, v)) }
+      if (k === "sc") rIn.value = rIn.min
+      if (k === "oc") rIn.value = rIn.max
+      refresh(); mark(k)
+    })
+
+    function refresh() {
+      const p = +pIn.value, r = Math.pow(10, +rIn.value)
+      const il = IL(p), voc = VOC(il)
+      outs[0].textContent = p.toFixed(2) + " mW"
+      outs[1].innerHTML = fmtR(r)
+      const v = opPoint(il, r), i = I(il, v)
+      const vm = mpp(il), im = I(il, vm)
+      const pts = []
+      for (let k = 0; k <= 120; k++) { const x = (voc * k) / 120; pts.push([X(x), Y(Math.max(0, I(il, x)) * 1e3)]) }
+      put($("iv"), "points", ptsOf(pts))
+      // load line from the origin, clipped to the plot
+      let lx = 0.4, ly = (0.4 / r) * 1e3
+      if (ly > 0.7) { ly = 0.7; lx = (0.7e-3) * r }
+      put($("load"), "x2", X(lx).toFixed(1)); put($("load"), "y2", Y(ly).toFixed(1))
+      put($("loadlab"), "x", (X(lx) + (lx > 0.3 ? 0 : 6)).toFixed(1)); put($("loadlab"), "y", (Y(ly) + (lx > 0.3 ? 30 : 12)).toFixed(1)); put($("loadlab"), "text-anchor", lx > 0.3 ? "end" : "start")
+      put($("prect"), "y", Y(i * 1e3).toFixed(1)); put($("prect"), "width", (X(v) - PX0).toFixed(1)); put($("prect"), "height", (PY1 - Y(i * 1e3)).toFixed(1))
+      put($("plab2"), "x", ((PX0 + X(v)) / 2).toFixed(1)); put($("plab2"), "y", ((PY1 + Y(i * 1e3)) / 2 + 4).toFixed(1))
+      put($("plab2"), "html", X(v) - PX0 > 60 && PY1 - Y(i * 1e3) > 24 ? "P = VI" : "")
+      put($("op"), "cx", X(v).toFixed(1)); put($("op"), "cy", Y(i * 1e3).toFixed(1))
+      put($("mpp"), "cx", X(vm).toFixed(1)); put($("mpp"), "cy", Y(im * 1e3).toFixed(1))
+      put($("mpplab"), "x", (X(vm) - 8).toFixed(1)); put($("mpplab"), "y", (Y(im * 1e3) - 8).toFixed(1))
+      put($("isclab"), "y", (Y(il * 1e3) - 8).toFixed(1)); put($("isclab"), "html", sub("I", "SC") + " = " + (il * 1e3).toFixed(3) + " mA")
+      put($("voclab"), "x", (X(voc) + 14).toFixed(1)); put($("voclab"), "html", sub("V", "OC"))
+      put($("plab"), "text", p.toFixed(2) + " mW, 400 nm")
+      put($("rlab"), "html", fmtR(r))
+      put($("ilab"), "text", (i * 1e3).toFixed(3) + " mA")
+      put($("vlab"), "text", "V = " + v.toFixed(3) + " V")
+      put($("iarr"), "style.opacity", i * 1e3 > 0.005 ? 1 : 0.2)
+
+      const pw = v * i
+      const read = "I<sub>L</sub> = I<sub>SC</sub> = e&middot;P/(3.10 eV) = <b>" + (il * 1e3).toFixed(3) + " mA</b> &nbsp;&middot;&nbsp; V<sub>OC</sub> = V<sub>t</sub> ln(I<sub>L</sub>/I<sub>S</sub> + 1) = <b>" + voc.toFixed(3) + " V</b> (I<sub>S</sub> = 1 nA)<br>" +
+        "R = " + fmtR(r) + ": V = <b>" + v.toFixed(3) + " V</b> (" + ((100 * v) / voc).toFixed(0) + "% of V<sub>OC</sub>), I = I<sub>L</sub> &minus; I<sub>S</sub>(e<sup>V/V<sub>t</sub></sup> &minus; 1) = <b>" + (i * 1e3).toFixed(3) + " mA</b>, P = VI = <b>" + (pw * 1e6).toFixed(0) + " &micro;W</b> (" + ((100 * pw) / (p * 1e-3)).toFixed(1) + "% of the light). Best: " + (vm * im * 1e6).toFixed(0) + " &micro;W at " + vm.toFixed(3) + " V, R = " + fmtR(vm / im) + "."
+      let title, text
+      if (v < 0.25 * voc) { title = "Near short circuit: lots of current, little voltage"; text = "A small R barely lets a voltage build up, so the diode is hardly forward-biased and almost all the photocurrent flows: I &asymp; I<sub>SC</sub> = I<sub>L</sub>. But with V so small, the power rectangle is a thin sliver." }
+      else if (i < 0.15 * il) { title = "Near open circuit: lots of voltage, little current"; text = "A large R lets the voltage climb until the diode&rsquo;s forward current eats almost all of the photocurrent. V approaches V<sub>OC</sub> but the current, and so the power, is small." }
+      else if (Math.abs(v - vm) < 0.008) { title = "At the maximum power point"; text = "This load makes the rectangle under the operating point as big as it can be. Any other R gives a rectangle that is either too thin (more current, less voltage) or too short (more voltage, less current)." }
+      else { title = "Where the load line crosses the curve"; text = "The cell and the resistor share one current and one voltage, so the operating point is where the cell&rsquo;s curve meets the load line I = V/R. The voltage the cell makes forward-biases its own junction, and that forward current is what bends the curve down near V<sub>OC</sub>. Raise the light: I<sub>SC</sub> grows in proportion, V<sub>OC</sub> only logarithmically." }
+      say(root, title, text, read)
+    }
+
+    ;[pIn, rIn].forEach((s) => s.addEventListener("input", () => { markPre(""); refresh() }))
+    refresh()
+    markPre("ex")
+  }
+
+  // =====================================================================================
+  // Chapter 9: an NMOS, its channel and its I_D-V_DS curve
+  // =====================================================================================
+
+  function buildMosfet(root) {
+    const KN = 0.52, VT = 0.6 // mA/V^2 and V, from Example 9.8
+    const SY = 150, GX0 = 100, GX1 = 250
+    const PX0 = 395, PX1 = 615, PY0 = 50, PY1 = 268
+    const X = lin(0, 5, PX0, PX1), Y = lin(0, 3.2, PY1, PY0)
+    const ID = (vgs, vds) => {
+      const ov = vgs - VT
+      if (ov <= 0 || vds <= 0) return 0
+      return vds < ov ? KN * (2 * ov * vds - vds * vds) : KN * ov * ov
+    }
+    const curve = (vgs) => { const a = []; for (let v = 0; v <= 5.0001; v += 0.05) a.push([X(v), Y(ID(vgs, v))]); return ptsOf(a) }
+    const bound = []
+    for (let v = 0; v <= 2.48; v += 0.04) bound.push([X(v), Y(KN * v * v)])
+    const XC = (u) => GX0 + u * (GX1 - GX0)
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 320" role="img" aria-label="An NMOS cross-section showing the channel, next to its drain current against drain voltage">' +
+      '<text class="oa-caption" x="175" y="22" text-anchor="middle">the transistor</text>' +
+      '<rect class="sm-strip" x="20" y="' + SY + '" width="310" height="140"/>' +
+      '<text class="oa-caption" x="175" y="282" text-anchor="middle">p substrate (body), grounded</text>' +
+      '<g class="sm-depl"><rect data-val="hs" rx="8"/><rect data-val="hd" rx="8"/><path data-val="dg"/></g>' +
+      '<rect class="sm-nplus" x="20" y="' + SY + '" width="88" height="46" rx="6"/>' +
+      '<rect class="sm-nplus" x="242" y="' + SY + '" width="88" height="46" rx="6"/>' +
+      '<text class="oa-label" x="56" y="' + (SY + 29) + '" text-anchor="middle">n&#8314;</text>' +
+      '<text class="oa-label" x="294" y="' + (SY + 29) + '" text-anchor="middle">n&#8314;</text>' +
+      '<polygon class="sm-chan" data-val="chan" points=""/>' +
+      '<g class="sm-carriers"></g>' +
+      '<rect class="sm-oxide" x="' + GX0 + '" y="' + (SY - 9) + '" width="' + (GX1 - GX0) + '" height="9"/>' +
+      '<rect class="sm-metal" x="' + GX0 + '" y="' + (SY - 31) + '" width="' + (GX1 - GX0) + '" height="22"/>' +
+      '<text class="oa-small" x="' + (GX1 + 6) + '" y="' + (SY - 2) + '">oxide</text>' +
+      '<line class="sm-wire" x1="56" y1="' + SY + '" x2="56" y2="76"/>' +
+      '<line class="sm-wire" x1="175" y1="' + (SY - 31) + '" x2="175" y2="76"/>' +
+      '<line class="sm-wire" x1="294" y1="' + SY + '" x2="294" y2="76"/>' +
+      ["56", "175", "294"].map((x) => '<circle class="sm-probe" cx="' + x + '" cy="76" r="3.5"/>').join("") +
+      '<text class="oa-label" x="56" y="66" text-anchor="middle">S</text>' +
+      '<text class="oa-label" x="175" y="66" text-anchor="middle">G</text>' +
+      '<text class="oa-label" x="294" y="66" text-anchor="middle">D</text>' +
+      '<text class="oa-val" x="56" y="48" text-anchor="middle">0 V</text>' +
+      '<text class="oa-val" data-val="vg" x="175" y="48" text-anchor="middle"></text>' +
+      '<text class="oa-val" data-val="vd" x="294" y="48" text-anchor="middle"></text>' +
+      '<text class="oa-small sm-accent" data-val="pinch" x="0" y="' + (SY + 70) + '" text-anchor="middle"></text>' +
+      // the I_D-V_DS plot
+      axesSvg(X, Y, PX0, PX1, PY0, PY1, ticks(0, 5, 1), ticks(0, 3, 1), sub("V", "DS") + " (V)") +
+      '<text class="oa-small" x="' + PX0 + '" y="' + (PY0 - 12) + '">' + sub("I", "D") + " (mA)</text>" +
+      [1, 1.5, 2, 2.5, 3].map((g) => '<polyline class="sm-faint" points="' + curve(g) + '"/>').join("") +
+      '<polyline class="sm-guide sm-guide-strong" points="' + ptsOf(bound) + '"/>' +
+      '<text class="oa-small sm-accent" x="' + (X(2.45) + 6) + '" y="' + (PY0 + 6) + '">' + sub("V", "DS") + " = " + sub("V", "GS") + " &minus; " + sub("V", "T") + "</text>" +
+      '<text class="oa-small" x="' + X(0.25) + '" y="' + (PY0 + 30) + '">non-sat.</text>' +
+      '<text class="oa-small" x="' + X(3.6) + '" y="' + (PY0 + 30) + '">saturation</text>' +
+      '<polyline class="sm-curve" data-val="cur" points=""/>' +
+      '<circle class="sm-mark sm-mark-hollow" data-val="satpt" r="4"/>' +
+      '<circle class="sm-mark" data-val="op" r="6"/>' +
+      "</svg>" +
+      chipRow([["lin", "Example 9.8: V<sub>DS</sub> = 0.1 V"], ["sat", "Example 9.8: saturation"], ["off", "Below threshold"]], "Presets", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' +
+      slider("vgs", "V<sub>GS</sub>", 0, 3, 0.05, 2) +
+      slider("vds", "V<sub>DS</sub>", 0, 5, 0.05, 1) +
+      "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const gIn = root.querySelector('input[data-k="vgs"]'), dIn = root.querySelector('input[data-k="vds"]')
+    const outs = root.querySelectorAll("output")
+    const carG = root.querySelector(".sm-carriers")
+    const N = 40
+    const dots = []
+    for (let k = 0; k < N; k++) dots.push({ el: mk("circle", { class: "sm-dot sm-elec", r: 2.6 }, carG), u: k / N, r: Math.random() })
+
+    // The channel: q(u) is the charge (in volts of V_GS - V_T - V(x)) a fraction u of the way to the drain.
+    // Past pinch-off the channel ends at lp < 1 and a short depleted gap carries the electrons to the drain.
+    const shape = () => {
+      const vgs = +gIn.value, vds = +dIn.value
+      const ov = vgs - VT
+      const ve = Math.min(vds, Math.max(ov, 0))
+      const lp = ov > 0 && vds > ov ? 1 - Math.min(0.16, 0.06 * (vds - ov)) : 1
+      const q = (u) => (ov <= 0 || u >= lp ? 0 : Math.sqrt(Math.max(0, ov * ov - (u / lp) * (2 * ov * ve - ve * ve))))
+      return { vgs, vds, ov, lp, q }
+    }
+    const T = 6 // pixels of channel per volt
+
+    const draw = () => {
+      const { vgs, vds, ov, lp, q } = shape()
+      const top = [], bot = []
+      for (let i = 0; i <= 48; i++) { const u = i / 48; top.push([XC(u), SY]); bot.push([XC(u), SY + q(u) * T]) }
+      put($("chan"), "points", ov > 0 ? ptsOf(top.concat(bot.reverse())) : "")
+      // depletion: under the gate it deepens until threshold, then stops; around the drain it widens with V_DS
+      const dg = vgs <= 0 ? 0 : 36 * Math.sqrt(Math.min(vgs, VT) / VT)
+      const hd = 7 * Math.sqrt(1 + vds / 0.7)
+      const gap = (1 - lp) * (GX1 - GX0)
+      put($("hs"), "x", 20); put($("hs"), "y", SY); put($("hs"), "width", 95); put($("hs"), "height", 53)
+      put($("hd"), "x", (242 - hd - gap).toFixed(1)); put($("hd"), "y", SY); put($("hd"), "width", (88 + hd + gap).toFixed(1)); put($("hd"), "height", (46 + hd).toFixed(1))
+      put($("dg"), "d", dg > 0 ? "M" + GX0 + " " + SY + " H" + GX1 + " V" + (SY + dg).toFixed(1) + " H" + GX0 + " Z" : "")
+      put($("pinch"), "x", XC(lp).toFixed(1))
+      put($("pinch"), "text", ov > 0 && vds >= ov ? "pinch-off" : "")
+    }
+
+    const refresh = () => {
+      const vgs = +gIn.value, vds = +dIn.value
+      outs[0].textContent = vgs.toFixed(2) + " V"; outs[1].textContent = vds.toFixed(2) + " V"
+      put($("vg"), "html", sub("V", "GS") + " = " + vgs.toFixed(2) + " V")
+      put($("vd"), "html", sub("V", "DS") + " = " + vds.toFixed(2) + " V")
+      const ov = vgs - VT, id = ID(vgs, vds)
+      put($("cur"), "points", curve(vgs))
+      put($("op"), "cx", X(vds).toFixed(1)); put($("op"), "cy", Y(id).toFixed(1))
+      put($("satpt"), "style.opacity", ov > 0 ? 1 : 0)
+      if (ov > 0) { put($("satpt"), "cx", X(ov).toFixed(1)); put($("satpt"), "cy", Y(KN * ov * ov).toFixed(1)) }
+      draw()
+
+      const base = "K<sub>n</sub> = 0.52 mA/V<sup>2</sup>, V<sub>T</sub> = 0.6 V (Example 9.8). "
+      let read, title, text
+      if (ov <= 0) {
+        read = base + "V<sub>GS</sub> = " + vgs.toFixed(2) + " V &le; V<sub>T</sub>: " + flag("off") + " I<sub>D</sub> = 0."
+        title = "Off: no channel"
+        text = "V<sub>GS</sub> is below the threshold voltage, so the surface under the gate is at most depleted (the shaded band of exposed acceptor ions), not inverted. Source to drain is n&#8314;, p, n&#8314;: two back-to-back junctions, and the drain one is reverse biased. Only its tiny leakage flows."
+      } else if (vds < ov) {
+        read = base + "V<sub>DS</sub>(sat) = V<sub>GS</sub> &minus; V<sub>T</sub> = " + ov.toFixed(2) + " V &gt; V<sub>DS</sub>, so " + flag("non-saturation") + " I<sub>D</sub> = K<sub>n</sub>[2(" + ov.toFixed(2) + ")(" + vds.toFixed(2) + ") &minus; (" + vds.toFixed(2) + ")<sup>2</sup>] = <b>" + id.toFixed(3) + " mA</b>"
+        if (vds < 0.2 * ov) {
+          title = "Non-saturation: the channel is a resistor"
+          text = "The gate has pulled a layer of electrons (the channel) up against the oxide, joining source to drain. With a small V<sub>DS</sub> the channel is about as thick at the drain as at the source, so it acts like a resistor: I<sub>D</sub> &prop; V<sub>DS</sub>. More V<sub>GS</sub> means more channel electrons and a steeper line."
+        } else {
+          title = "Non-saturation: the channel tapers"
+          text = "The channel&rsquo;s potential rises from 0 at the source to V<sub>DS</sub> at the drain, so near the drain the oxide only sees V<sub>GD</sub> = " + (vgs - vds).toFixed(2) + " V instead of " + vgs.toFixed(2) + " V. Less oxide voltage, less channel charge: the channel thins toward the drain and the curve bends over."
+        }
+      } else {
+        read = base + "V<sub>DS</sub> &ge; V<sub>DS</sub>(sat) = " + ov.toFixed(2) + " V, so " + flag("saturation") + " I<sub>D</sub> = K<sub>n</sub>(" + ov.toFixed(2) + ")<sup>2</sup> = <b>" + id.toFixed(3) + " mA</b>"
+        title = "Saturation: pinched off at the drain"
+        text = "At the drain end V<sub>GD</sub> has dropped to V<sub>T</sub> or below, so the channel charge there is zero: the channel is pinched off. Electrons still reach the pinch-off point, and the strong field in the depleted gap sweeps them into the drain (they speed up there). The channel still has " + ov.toFixed(2) + " V across it, so the current stays at K<sub>n</sub>(V<sub>GS</sub> &minus; V<sub>T</sub>)<sup>2</sup>; extra V<sub>DS</sub> just drops across the gap."
+      }
+      say(root, title, text, read)
+    }
+
+    const markPre = chipGroup(root, "pre", (k, mark) => {
+      if (k === "lin") { gIn.value = 2; dIn.value = 0.1 }
+      if (k === "sat") { gIn.value = 2; dIn.value = 2.5 }
+      if (k === "off") { gIn.value = 0.4; dIn.value = 2 }
+      mark(k); refresh()
+    })
+    ;[gIn, dIn].forEach((s) => s.addEventListener("input", () => { markPre(""); refresh() }))
+    refresh()
+
+    animate(root, (dt) => {
+      const { vgs, vds, ov, lp, q } = shape()
+      const id = ID(vgs, vds)
+      const show = ov > 0 ? Math.max(8, Math.round(N * Math.min(1, ov / 2.4))) : 0
+      dots.forEach((d, k) => {
+        if (k >= show) { put(d.el, "opacity", 0); return }
+        // continuity: the same current through a thinner channel means faster electrons
+        if (!calm && id > 0) {
+          const du = d.u < lp ? Math.min(1.2, (0.35 * id) / Math.max(0.08, q(d.u))) : 1.2
+          d.u += du * dt
+          if (d.u >= 1) { d.u -= 1; d.r = Math.random() }
+        }
+        let y
+        if (d.u < lp) y = SY + 1.5 + d.r * Math.max(0, q(d.u) * T - 3)
+        else y = SY + 2 + ((d.u - lp) / Math.max(1e-3, 1 - lp)) * 9
+        put(d.el, "cx", XC(Math.min(d.u, 1)).toFixed(1)); put(d.el, "cy", y.toFixed(1)); put(d.el, "opacity", 1)
+      })
+    })
+  }
+
+  // =====================================================================================
+  // Chapter 10: the CMOS inverter
+  // =====================================================================================
+
+  function buildCMOS(root) {
+    const id = "sm" + ++uid
+    const VDD = 5, VTN = 1, VTP = 1 // |V_TP|; matched K_n = K_p = K
+    const f = (ov, v) => (ov <= 0 ? 0 : v < ov ? 2 * ov * v - v * v : ov * ov) // current / K
+    const In = (vi, vo) => f(vi - VTN, vo)
+    const Ip = (vi, vo) => f(VDD - vi - VTP, VDD - vo)
+    const solve = (vi) => {
+      if (Math.abs(vi - VDD / 2) < 0.004) return VDD / 2
+      let a = 0, b = VDD
+      for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (In(vi, m) - Ip(vi, m) < 0) a = m; else b = m }
+      return (a + b) / 2
+    }
+    const region = (ov, v) => (ov <= 0 ? "off" : v < ov ? "non-saturation" : "saturation")
+    const AX0 = 330, AX1 = 615, AY0 = 44, AY1 = 150
+    const BX0 = 330, BX1 = 615, BY0 = 222, BY1 = 300
+    const XA = lin(0, 5, AX0, AX1), YA = lin(0, 5, AY1, AY0)
+    const XB = lin(0, 5, BX0, BX1)
+    const vtc = []
+    for (let k = 0; k <= 500; k++) { const vi = (5 * k) / 500; vtc.push([XA(vi), YA(solve(vi))]) }
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 340" role="img" aria-label="A CMOS inverter, its transfer curve, and the two transistor currents against the output voltage">' +
+      arrowDefs(id, ["g"]) +
+      '<text class="oa-caption" x="130" y="22" text-anchor="middle">the inverter</text>' +
+      '<line class="sm-wire sm-wire-bold" x1="80" y1="44" x2="200" y2="44"/><text class="oa-small" x="140" y="36" text-anchor="middle">' + sub("V", "DD") + " = 5 V</text>" +
+      '<line class="sm-wire" x1="140" y1="44" x2="140" y2="74"/>' +
+      '<rect class="sm-dev" data-val="pbox" x="84" y="74" width="112" height="58" rx="8"/>' +
+      '<text class="oa-label" x="140" y="98" text-anchor="middle">PMOS</text>' +
+      '<text class="oa-small" data-val="preg" x="140" y="118" text-anchor="middle"></text>' +
+      '<line class="sm-wire" x1="140" y1="132" x2="140" y2="182"/>' +
+      '<circle class="sm-probe" cx="140" cy="157" r="3.5"/>' +
+      '<line class="sm-wire" x1="140" y1="157" x2="236" y2="157"/><circle class="sm-probe" cx="236" cy="157" r="3.5"/>' +
+      '<text class="oa-label" x="244" y="153">' + sub("V", "O") + "</text>" +
+      '<text class="oa-val" data-val="volab" x="244" y="172"></text>' +
+      '<rect class="sm-dev" data-val="nbox" x="84" y="182" width="112" height="58" rx="8"/>' +
+      '<text class="oa-label" x="140" y="206" text-anchor="middle">NMOS</text>' +
+      '<text class="oa-small" data-val="nreg" x="140" y="226" text-anchor="middle"></text>' +
+      '<line class="sm-wire" x1="140" y1="240" x2="140" y2="272"/>' +
+      '<line class="sm-wire sm-wire-bold" x1="116" y1="272" x2="164" y2="272"/><line class="sm-wire" x1="124" y1="279" x2="156" y2="279"/><line class="sm-wire" x1="132" y1="286" x2="148" y2="286"/>' +
+      // gates tied to the input
+      '<polyline class="sm-wire" points="84,103 60,103 60,211 84,211"/>' +
+      '<line class="sm-wire" x1="30" y1="157" x2="60" y2="157"/><circle class="sm-probe" cx="30" cy="157" r="3.5"/>' +
+      '<text class="oa-label" x="22" y="146">' + sub("V", "I") + "</text>" +
+      '<text class="oa-val" data-val="vilab" x="14" y="176"></text>' +
+      '<line class="sm-force sm-force-g" data-val="iarr" x1="212" y1="88" x2="212" y2="226" marker-end="url(#' + id + 'g)"/>' +
+      '<text class="oa-small" data-val="ilab" x="218" y="214"></text>' +
+      // transfer characteristic
+      '<rect class="sm-band" x="' + XA(1) + '" y="' + AY0 + '" width="' + (XA(4) - XA(1)) + '" height="' + (AY1 - AY0) + '"/>' +
+      axesSvg(XA, YA, AX0, AX1, AY0, AY1, ticks(0, 5, 1), [[0, "0"], [2.5, "2.5"], [5, "5"]], sub("V", "I") + " (V)") +
+      '<text class="oa-small" x="' + AX0 + '" y="' + (AY0 - 12) + '">' + sub("V", "O") + " (V): transfer characteristic</text>" +
+      '<text class="oa-small" x="' + XA(1.75) + '" y="' + YA(2) + '" text-anchor="middle">both on</text>' +
+      '<polyline class="sm-curve" points="' + ptsOf(vtc) + '"/>' +
+      '<circle class="sm-mark" data-val="aop" r="6"/>' +
+      // the two currents against V_O at this V_I
+      axesSvg(XB, null, BX0, BX1, BY0, BY1, ticks(0, 5, 1), [], sub("V", "O") + " (V)") +
+      '<text class="oa-small" x="' + BX0 + '" y="' + (BY0 - 12) + '">current, NMOS and PMOS, at this ' + sub("V", "I") + "</text>" +
+      '<polyline class="sm-prof sm-prof-n" data-val="ncur" points=""/>' +
+      '<polyline class="sm-prof sm-prof-p" data-val="pcur" points=""/>' +
+      '<text class="oa-small sm-ncol" data-val="nl" x="0" y="0">NMOS</text>' +
+      '<text class="oa-small sm-pcol" data-val="pl" x="0" y="0">PMOS</text>' +
+      '<circle class="sm-mark" data-val="bop" r="5"/>' +
+      "</svg>" +
+      chipRow([["0.5", "V<sub>I</sub> = 0.5"], ["1.5", "1.5"], ["2.5", "2.5"], ["3.5", "3.5"], ["4.5", "4.5 V"]], "Examples 10.1 and 10.2", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' + slider("vi", "V<sub>I</sub>", 0, 5, 0.01, 1.5) + "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const vIn = root.querySelector('input[data-k="vi"]')
+    const out = root.querySelector("output")
+
+    const refresh = () => {
+      const vi = +vIn.value, vo = solve(vi)
+      const ovn = vi - VTN, ovp = VDD - vi - VTP
+      const i = In(vi, vo)
+      out.textContent = vi.toFixed(2) + " V"
+      const rn = region(ovn, vo), rp = region(ovp, VDD - vo)
+      put($("vilab"), "text", vi.toFixed(2) + " V"); put($("volab"), "text", vo.toFixed(2) + " V")
+      put($("nreg"), "text", rn); put($("preg"), "text", rp)
+      put($("nbox"), "class", "sm-dev" + (rn === "off" ? "" : " is-on"))
+      put($("pbox"), "class", "sm-dev" + (rp === "off" ? "" : " is-on"))
+      put($("iarr"), "style.opacity", i > 0.01 ? 1 : 0)
+      put($("iarr"), "style.strokeWidth", (1.5 + Math.min(4, i)).toFixed(1))
+      put($("ilab"), "html", i > 0.01 ? "I = " + i.toFixed(2) + "K" : "")
+      put($("aop"), "cx", XA(vi).toFixed(1)); put($("aop"), "cy", YA(vo).toFixed(1))
+      // currents: scale the plot to the larger of the two curves
+      const top = Math.max(0.25, f(ovn, VDD), f(ovp, VDD)) * 1.1
+      const YB = lin(0, top, BY1, BY0)
+      const np = [], pp = []
+      for (let k = 0; k <= 100; k++) { const v = (5 * k) / 100; np.push([XB(v), YB(In(vi, v))]); pp.push([XB(v), YB(Ip(vi, v))]) }
+      put($("ncur"), "points", ptsOf(np)); put($("pcur"), "points", ptsOf(pp))
+      put($("nl"), "x", XB(3.2).toFixed(1)); put($("nl"), "y", (YB(In(vi, 3.2)) - 6).toFixed(1))
+      put($("pl"), "x", XB(0.15).toFixed(1)); put($("pl"), "y", (YB(Ip(vi, 0.15)) - 6).toFixed(1))
+      put($("bop"), "cx", XB(vo).toFixed(1)); put($("bop"), "cy", YB(i).toFixed(1))
+      put($("bop"), "style.opacity", 1)
+
+      const read = "NMOS: V<sub>GS</sub> = " + vi.toFixed(2) + " V, overdrive " + fx(ovn, 2) + " V, V<sub>DS</sub> = " + vo.toFixed(2) + " V &rarr; <b>" + rn + "</b> &nbsp;&middot;&nbsp; " +
+        "PMOS: V<sub>SG</sub> = " + (VDD - vi).toFixed(2) + " V, overdrive " + fx(ovp, 2) + " V, V<sub>SD</sub> = " + (VDD - vo).toFixed(2) + " V &rarr; <b>" + rp + "</b><br>" +
+        "V<sub>O</sub> = <b>" + vo.toFixed(2) + " V</b>, I<sub>Dn</sub> = I<sub>Dp</sub> = " + i.toFixed(3) + " K (K in A/V<sup>2</sup>; V<sub>DD</sub> = 5 V, V<sub>TN</sub> = 1 V, V<sub>TP</sub> = &minus;1 V, K<sub>n</sub> = K<sub>p</sub>)"
+      let title, text
+      if (rn === "off") { title = "Input low: NMOS off, output high"; text = "V<sub>I</sub> &lt; V<sub>TN</sub>, so the NMOS is off and blocks the path to ground. The PMOS is on but carries no current (the curves only meet at zero current), so it drops no voltage: V<sub>O</sub> = V<sub>DD</sub>. No current flows from V<sub>DD</sub> to ground." }
+      else if (rp === "off") { title = "Input high: PMOS off, output low"; text = "V<sub>I</sub> &gt; V<sub>DD</sub> &minus; |V<sub>TP</sub>|, so the PMOS is off. The NMOS is on with no current through it, so V<sub>O</sub> = 0. Again no current flows from V<sub>DD</sub> to ground: that&rsquo;s why CMOS uses almost no power holding a value." }
+      else if (Math.abs(vi - 2.5) < 0.004) { title = "The switching point: both saturated"; text = "Both transistors have 1.5 V of overdrive and the same K, so both are saturated with the same current for any V<sub>O</sub> from 1.5 to 3.5 V: the two flat lines in the lower plot lie on top of each other. That&rsquo;s why the ideal transfer curve drops vertically here." }
+      else { title = "Both on: the output is where the currents match"; text = "The transistors are in series, so they carry the same current. The lower plot shows each one&rsquo;s current against V<sub>O</sub> at this input; the output sits where the curves cross. The more strongly-on transistor (" + (ovn > ovp ? "NMOS" : "PMOS") + ") has the smaller voltage across it and is in non-saturation; the weaker one takes most of V<sub>DD</sub> and saturates." }
+      say(root, title, text, read)
+    }
+
+    const markPre = chipGroup(root, "pre", (k, mark) => { vIn.value = k; mark(k); refresh() })
+    vIn.addEventListener("input", () => { markPre(""); refresh() })
+    markPre("1.5")
+    refresh()
+  }
+
+  // =====================================================================================
+  // Chapter 11: the MOS capacitor, its bands, charges and C-V curve
+  // =====================================================================================
+
+  function buildMOSC(root) {
+    // Example 11.4: p substrate, N_a = 3e16, 20 nm oxide, V_FB = -1.05 V
+    const ES = 1.04e-12, QE = 1.602e-19, NA = 3e16, TOX = 20e-7, COX = (3.9 * 8.85e-14) / TOX
+    const VFB = -1.05, VTH = 0.02586, PF = VTH * Math.log(NA / 1.5e10)
+    const G = Math.sqrt(2 * ES * QE * NA) / COX
+    const VT = VFB + 2 * PF + G * Math.sqrt(2 * PF)
+    const XDB = Math.sqrt((VTH * ES) / (QE * NA)), XDT = Math.sqrt((4 * ES * PF) / (QE * NA)) // cm
+    const cOf = (x) => TOX / (TOX + x / 3) // C'/C'ox for depletion depth x (cm); eps_ox/eps_s = 1/3
+    const CMIN = cOf(Math.sqrt(XDT * XDT + XDB * XDB))
+    // The surface for gate voltage v. The depletion part is exact (Eq. 11.11); accumulation and the
+    // rise of the low-frequency curve in inversion are drawn with simple smooth shapes.
+    const at = (v) => {
+      if (v <= VFB) {
+        const c = cOf(XDB * Math.exp((v - VFB) / 0.25))
+        return { mode: v > VFB - 0.02 ? "fb" : "acc", phis: -2 * VTH * Math.log(1 + (VFB - v) / 0.3), xd: 0, hf: c, lf: c }
+      }
+      if (v <= VT) {
+        const r = (-G + Math.sqrt(G * G + 4 * (v - VFB))) / 2
+        const phis = r * r
+        const xd = Math.sqrt((2 * ES * phis) / (QE * NA))
+        const c = cOf(Math.sqrt(xd * xd + XDB * XDB))
+        return { mode: v > VFB + 0.02 ? "dep" : "fb", phis, xd, hf: c, lf: c }
+      }
+      return { mode: "inv", phis: 2 * PF + 2 * VTH * Math.log(1 + (v - VT) / 0.1), xd: XDT, hf: CMIN, lf: CMIN + (1 - CMIN) * (1 - Math.exp(-(v - VT) / 0.3)) }
+    }
+    // left: bands (top) and charges (bottom); right: C-V
+    const MX = 22, OX0 = 62, OX1 = 80, SX1 = 330 // metal, oxide, substrate
+    const UM = 250 / 0.3e-4 // pixels per cm of depth (0.3 um across the substrate panel)
+    const EY = 120, S = 55 // E_i in the bulk, and pixels per eV
+    const CX0 = 395, CX1 = 615, CY0 = 46, CY1 = 268
+    const XV = lin(-3, 2, CX0, CX1), YC = lin(0, 1.05, CY1, CY0)
+    const hfPts = [], lfPts = []
+    for (let v = -3; v <= 2.0001; v += 0.01) { const s = at(v); hfPts.push([XV(v), YC(s.hf)]); lfPts.push([XV(v), YC(s.lf)]) }
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 330" role="img" aria-label="Band diagram and charges of an MOS capacitor, next to its capacitance against gate voltage">' +
+      '<text class="oa-caption" x="175" y="22" text-anchor="middle">bands at the surface</text>' +
+      '<rect class="sm-metal" x="' + MX + '" y="44" width="' + (OX0 - MX) + '" height="150"/>' +
+      '<rect class="sm-oxide" x="' + OX0 + '" y="44" width="' + (OX1 - OX0) + '" height="150"/>' +
+      '<text class="oa-small" x="' + ((MX + OX0) / 2) + '" y="208" text-anchor="middle">gate</text>' +
+      '<text class="oa-small" x="' + ((OX0 + OX1) / 2) + '" y="208" text-anchor="middle">ox</text>' +
+      '<text class="oa-small" x="' + ((OX1 + SX1) / 2) + '" y="208" text-anchor="middle">p substrate &rarr;</text>' +
+      '<polyline class="sm-bandline" data-val="ec" points=""/>' +
+      '<polyline class="sm-guide sm-guide-strong" data-val="ei" points=""/>' +
+      '<polyline class="sm-bandline" data-val="ev" points=""/>' +
+      '<line class="sm-ef-line" x1="' + OX1 + '" x2="' + SX1 + '" y1="' + (EY + PF * S).toFixed(1) + '" y2="' + (EY + PF * S).toFixed(1) + '"/>' +
+      '<text class="oa-small" x="' + (SX1 + 4) + '" y="' + (EY - 0.56 * S + 4).toFixed(1) + '">' + sub("E", "c") + "</text>" +
+      '<text class="oa-small" x="' + (SX1 + 4) + '" y="' + (EY - 2) + '">' + sub("E", "i") + "</text>" +
+      '<text class="oa-small sm-ef" x="' + (SX1 + 4) + '" y="' + (EY + PF * S - 1).toFixed(1) + '">' + sub("E", "F") + "</text>" +
+      '<text class="oa-small" x="' + (SX1 + 4) + '" y="' + (EY + 0.56 * S + 4).toFixed(1) + '">' + sub("E", "v") + "</text>" +
+      // charges
+      '<text class="oa-caption" x="175" y="232" text-anchor="middle">charges</text>' +
+      '<rect class="sm-metal" x="' + MX + '" y="244" width="' + (OX0 - MX) + '" height="62"/>' +
+      '<rect class="sm-oxide" x="' + OX0 + '" y="244" width="' + (OX1 - OX0) + '" height="62"/>' +
+      '<rect class="sm-strip" x="' + OX1 + '" y="244" width="' + (SX1 - OX1) + '" height="62"/>' +
+      '<rect class="sm-deplbox" data-val="dbox" x="' + OX1 + '" y="244" width="0" height="62"/>' +
+      '<g class="sm-gate-q"></g><g class="sm-ions"></g><g class="sm-carriers"></g>' +
+      '<line class="sm-guide sm-guide-strong" data-val="xdline" x1="0" y1="240" x2="0" y2="310"/>' +
+      '<text class="oa-small sm-accent" data-val="xdlab" x="0" y="320" text-anchor="middle"></text>' +
+      // C-V
+      axesSvg(XV, YC, CX0, CX1, CY0, CY1, ticks(-3, 2, 1), [[0, "0"], [0.5, "0.5"], [1, "1"]], sub("V", "G") + " (V)") +
+      '<text class="oa-small" x="' + CX0 + '" y="' + (CY0 - 12) + '">C&prime;/C&prime;<tspan class="oa-sub" dy="4">ox</tspan></text>' +
+      '<line class="sm-guide" x1="' + XV(VFB) + '" y1="' + CY0 + '" x2="' + XV(VFB) + '" y2="' + CY1 + '"/>' +
+      '<line class="sm-guide" x1="' + XV(VT) + '" y1="' + CY0 + '" x2="' + XV(VT) + '" y2="' + CY1 + '"/>' +
+      '<text class="oa-small" x="' + XV(VFB) + '" y="' + (CY1 - 6) + '" text-anchor="middle">' + sub("V", "FB") + "</text>" +
+      '<text class="oa-small" x="' + (XV(VT) + 4) + '" y="' + (CY1 - 6) + '">' + sub("V", "T") + "</text>" +
+      '<polyline class="sm-curve" data-val="hfc" points="' + ptsOf(hfPts) + '"/>' +
+      '<polyline class="sm-curve sm-curve-dash" data-val="lfc" points="' + ptsOf(lfPts) + '"/>' +
+      '<text class="oa-small" data-val="hfl" x="' + (XV(2) - 2) + '" y="' + (YC(CMIN) - 6) + '" text-anchor="end">high f</text>' +
+      '<text class="oa-small" data-val="lfl" x="' + (XV(2) - 2) + '" y="' + (YC(at(2).lf) + 14) + '" text-anchor="end">low f</text>' +
+      '<circle class="sm-mark" data-val="op" r="6"/>' +
+      "</svg>" +
+      chipRow([["hf", "High frequency"], ["lf", "Low frequency"]], "Signal frequency", "freq") +
+      chipRow([["acc", "Accumulation"], ["fb", "Flat band"], ["dep", "Depletion"], ["vt", "Threshold"], ["inv", "Inversion"]], "Jump to", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' + slider("vg", "V<sub>G</sub>", -3, 2, 0.01, -0.5) + "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const vIn = root.querySelector('input[data-k="vg"]')
+    const out = root.querySelector("output")
+    const st = { lf: false }
+    const gateG = root.querySelector(".sm-gate-q"), ionG = root.querySelector(".sm-ions"), carG = root.querySelector(".sm-carriers")
+    const gq = []
+    for (let k = 0; k < 8; k++) gq.push(mk("text", { class: "sm-sym", x: OX0 - 9, y: 254 + k * 7.4, "text-anchor": "middle" }, gateG))
+    const ions = []
+    for (let c = 0; c < 10; c++) for (let r = 0; r < 4; r++) {
+      const x = OX1 + 9 + c * 15.5 + (r % 2) * 7
+      ions.push({ x, el: mk("text", { class: "sm-sym sm-ion-t", x, y: 258 + r * 14, "text-anchor": "middle" }, ionG) })
+    }
+    ions.forEach((i) => (i.el.textContent = "\\u2212"))
+    const acc = [], inv = [], bulk = []
+    for (let k = 0; k < 7; k++) acc.push(mk("circle", { class: "sm-dot sm-hole", cx: OX1 + 4, cy: 250 + k * 8.5, r: 3.5 }, carG))
+    for (let k = 0; k < 7; k++) inv.push(mk("circle", { class: "sm-dot sm-elec", cx: OX1 + 4, cy: 250 + k * 8.5, r: 3.5 }, carG))
+    for (let k = 0; k < 22; k++) {
+      const x = OX1 + 14 + ((k * 37) % 236), y = 252 + ((k * 23) % 48)
+      bulk.push({ x, el: mk("circle", { class: "sm-dot sm-hole", cx: x, cy: y, r: 3 }, carG) })
+    }
+
+    const refresh = () => {
+      const v = +vIn.value, s = at(v)
+      const c = st.lf ? s.lf : s.hf
+      out.textContent = signed(v, 2) + " V"
+      // bands: bent by phis near the surface (down for phis > 0), over the depletion depth or a Debye length
+      const reach = s.mode === "acc" || s.xd < XDB ? XDB * 2 : s.xd
+      const ec = [], ei = [], ev = []
+      for (let k = 0; k <= 60; k++) {
+        const x = (0.3e-4 * k) / 60
+        const bend = s.mode === "acc" || s.xd < XDB ? s.phis * Math.exp(-x / XDB) : x < reach ? s.phis * Math.pow(1 - x / reach, 2) : 0
+        const px = OX1 + x * UM, y = EY + bend * S
+        ec.push([px, y - 0.56 * S]); ei.push([px, y]); ev.push([px, y + 0.56 * S])
+      }
+      put($("ec"), "points", ptsOf(ec)); put($("ei"), "points", ptsOf(ei)); put($("ev"), "points", ptsOf(ev))
+      // charges: gate sheet, depletion ions, accumulated holes or inversion electrons, bulk holes
+      const xdpx = s.xd * UM
+      put($("dbox"), "width", xdpx.toFixed(1))
+      ions.forEach((i) => put(i.el, "style.opacity", i.x - OX1 < xdpx ? 1 : 0))
+      bulk.forEach((b) => put(b.el, "style.opacity", b.x - OX1 > xdpx + 4 ? 0.75 : 0))
+      const nAcc = s.mode === "acc" ? Math.min(7, Math.ceil((VFB - v) * 4)) : 0
+      const nInv = s.mode === "inv" ? Math.min(7, Math.ceil((v - VT) * 6)) : 0
+      acc.forEach((d, k) => put(d, "style.opacity", k < nAcc ? 1 : 0))
+      inv.forEach((d, k) => put(d, "style.opacity", k < nInv ? 1 : 0))
+      const nG = Math.min(8, Math.round(Math.abs(v - VFB) * 2.5))
+      gq.forEach((g, k) => { put(g, "text", v > VFB ? "+" : "\\u2212"); put(g, "style.opacity", k < nG ? 1 : 0); put(g, "style.fill", v > VFB ? "var(--sm-pos)" : "var(--sm-neg)") })
+      const xdOn = s.xd > XDB
+      put($("xdline"), "x1", (OX1 + xdpx).toFixed(1)); put($("xdline"), "x2", (OX1 + xdpx).toFixed(1)); put($("xdline"), "style.opacity", xdOn ? 1 : 0)
+      put($("xdlab"), "x", (OX1 + xdpx).toFixed(1)); put($("xdlab"), "html", xdOn ? sub("x", "d") + " = " + (s.xd * 1e4).toFixed(3) + " &micro;m" : "")
+      // C-V
+      put($("op"), "cx", XV(v).toFixed(1)); put($("op"), "cy", YC(c).toFixed(1))
+      put($("hfc"), "class", "sm-curve" + (st.lf ? " is-dim" : ""))
+      put($("lfc"), "class", "sm-curve sm-curve-dash" + (st.lf ? "" : " is-dim"))
+
+      const read = "V<sub>FB</sub> = &minus;1.05 V, V<sub>T</sub> = " + VT.toFixed(2) + " V, 2|&phi;<sub>Fp</sub>| = " + (2 * PF).toFixed(3) + " V (Example 11.4). " +
+        "&phi;<sub>s</sub> = " + fx(s.phis, 3) + " V, x<sub>d</sub> = " + (s.xd * 1e4).toFixed(3) + " &micro;m<br>" +
+        "C&prime;/C&prime;<sub>ox</sub> = <b>" + c.toFixed(3) + "</b> &rarr; C&prime; = " + sci(c * COX, 2) + " F/cm<sup>2</sup> (C&prime;<sub>ox</sub> = " + sci(COX, 2) + ", C&prime;<sub>min</sub> = " + CMIN.toFixed(2) + " C&prime;<sub>ox</sub>)"
+      let title, text
+      if (s.mode === "acc") { title = "Accumulation: C = C&prime;<sub>ox</sub>"; text = "The gate is below V<sub>FB</sub>, so it&rsquo;s negative and pulls extra holes up against the oxide; the bands bend <b>up</b> and E<sub>v</sub> nears E<sub>F</sub>. The charge that wiggles with the AC signal sits right at the oxide, so the capacitor is just the oxide: C&prime; = C&prime;<sub>ox</sub>." }
+      else if (s.mode === "fb") { title = "Flat band"; text = "At V<sub>FB</sub> the bands are flat and there&rsquo;s no net charge. The capacitance is already a little below C&prime;<sub>ox</sub> (here " + c.toFixed(2) + "), because the AC field still reaches about a Debye length (" + (XDB * 1e4).toFixed(3) + " &micro;m) into the silicon." }
+      else if (s.mode === "dep" && v > VT - 0.015) { title = "Threshold: x<sub>d</sub> at its maximum"; text = "The bands have bent down by 2|&phi;<sub>Fp</sub>| = " + (2 * PF).toFixed(2) + " V, so E<sub>i</sub> at the surface sits as far below E<sub>F</sub> as it sits above it in the bulk: the surface is exactly as n-type as the bulk is p-type. The depletion region has reached x<sub>dT</sub> = " + (XDT * 1e4).toFixed(3) + " &micro;m and the capacitance its minimum, C&prime;<sub>min</sub> = " + CMIN.toFixed(2) + " C&prime;<sub>ox</sub>." }
+      else if (s.mode === "dep") { title = "Depletion: C falls as x<sub>d</sub> grows"; text = "The positive gate pushes holes away and exposes negative acceptor ions to a depth x<sub>d</sub>; the bands bend <b>down</b>. The AC charge now changes at the depletion edge, so C&prime;<sub>ox</sub> and the depletion layer&rsquo;s &epsilon;<sub>s</sub>/x<sub>d</sub> are in series. A higher V<sub>G</sub> widens x<sub>d</sub> and lowers C, down to C&prime;<sub>min</sub> at threshold." }
+      else if (st.lf) { title = "Inversion, low frequency: back up to C&prime;<sub>ox</sub>"; text = "Past V<sub>T</sub>, E<sub>i</sub> at the surface has dropped below E<sub>F</sub>: the surface is n-type and an electron layer forms. x<sub>d</sub> is frozen at its maximum " + (XDT * 1e4).toFixed(3) + " &micro;m. With a slow signal, thermal generation and diffusion keep up, the inversion electrons follow the signal right at the oxide, and C climbs back toward C&prime;<sub>ox</sub>." }
+      else { title = "Inversion, high frequency: stuck at C&prime;<sub>min</sub>"; text = "Past V<sub>T</sub> the surface is inverted (E<sub>i</sub> below E<sub>F</sub>) and x<sub>d</sub> is frozen at " + (XDT * 1e4).toFixed(3) + " &micro;m. The inversion electrons come from slow generation and diffusion, so they can&rsquo;t follow a fast signal. The AC charge still moves at the depletion edge, and C stays at C&prime;<sub>min</sub>. Switch to low frequency to compare." }
+      say(root, title, text, read)
+    }
+
+    const markF = chipGroup(root, "freq", (k, mark) => { st.lf = k === "lf"; mark(k); refresh() })
+    const markPre = chipGroup(root, "pre", (k, mark) => {
+      vIn.value = k === "acc" ? -2.2 : k === "fb" ? VFB : k === "dep" ? -0.4 : k === "vt" ? VT : 1.3
+      mark(k); refresh()
+    })
+    vIn.addEventListener("input", () => { markPre(""); refresh() })
+    markF("hf")
+    refresh()
+  }
+
   document.addEventListener("nav", () => {
     document.querySelectorAll(".melon-semi:not([data-ready])").forEach((root) => {
       root.dataset.ready = "true"
@@ -1190,7 +2264,15 @@ MelonSemi.afterDOMLoaded = `
       else if (v === "fermi") buildFermi(root)
       else if (v === "pn") buildPN(root)
       else if (v === "pnform") buildPNForm(root)
-      else buildHall(root)
+      else if (v === "plates") buildPlates(root)
+      else if (v === "photo") buildPhoto(root)
+      else if (v === "drift") buildDrift(root)
+      else if (v === "solar") buildSolar(root)
+      else if (v === "mosfet") buildMosfet(root)
+      else if (v === "cmos") buildCMOS(root)
+      else if (v === "mosc") buildMOSC(root)
+      else if (v === "hall") buildHall(root)
+      else root.textContent = "Unknown diagram: " + v
     })
   })
 })()

@@ -324,6 +324,9 @@ $$
 
 These are the numbers marked on Figure 11.1.
 
+<div class="melon-semi" data-view="mosc">Interactive MOS capacitor and C–V diagram (open this page on the site to use it).</div>
+*Figure 11.2: The MOS capacitor of Example 11.4. Slide $V_G$ from accumulation through depletion to inversion. Top left, the bands near the surface bend up (accumulation) or down (depletion and inversion) until $E_i$ crosses $E_F$. Bottom left, the charges: the gate sheet, accumulated holes, the block of exposed acceptor ions of depth $x_d$, and the inversion electrons. Right, the point on the C–V curve at high or low frequency. Depletion follows Eq. (11.11) exactly; the accumulation tail and the low-frequency rise are drawn as simple smooth shapes.*
+
 #### Example 11.10: C–V concept checks
 
 **(a) How is C–V measured?** Superimpose a **small AC voltage** on a chosen DC gate voltage and measure the AC capacitance. Repeat across DC voltages.
