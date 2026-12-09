@@ -20,6 +20,24 @@ Format reminder: short chunks, numbered steps, tables and diagrams.
 
 ---
 
+## Practice: Q5, complex power from each Δ source (Δ-Y with line impedance) — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"Find the complex power produced by each power source in the delta configuration." Δ source: V_ab = 23∠30°, V_bc = 23∠150°, V_ca = 23∠−90° (read from the + marks). Lines Z_T = 13 − j5 Ω, Y load Z_L = 8 + j21 Ω.
+
+### Explanation given
+- Polarities: a–b source + at a → V_ab = 23∠30°. b–c source + at b → V_bc = 23∠150°. c–a source + at c → V_ca = 23∠−90°. Spaced 120° apart and sum to zero, so balanced. bc leads ab by 120°, so it's **negative (acb) sequence**.
+- Convert the Δ source to Y. Negative sequence: V_an = (V_ab/√3)∠+30° = 13.28∠60° (check: (V_ab − V_ca)/3 = 6.64 + j11.5 ✔).
+- Per phase: Z = Z_T + Z_L = 21 + j16 = 26.40∠37.30°. I₁ = V_an/Z = 0.503∠22.70° A; I₂ = 0.503∠142.70°, I₃ = 0.503∠−97.30°.
+- Current inside each Δ source = line current/√3 (KCL: I₁ = J_ab − J_ca = J_ab·√3∠30° for acb). J_ab = 0.2904∠−7.30° A, J_bc = 0.2904∠112.70°, J_ca = 0.2904∠−127.30°, each flowing out of its source's + terminal.
+- Each source: S = V·J* = 23∠30° × 0.2904∠7.30° = 6.68∠37.30° = 5.31 + j4.05 VA. Same for all three (balanced).
+- Check: total 3 × (5.313 + j4.048) = 15.94 + j12.14 VA = 3|I₁|²(21 + j16) = 3(0.253)(21 + j16) ✔. Angle 37.30° = angle of Z, as expected.
+- Rocky: "I1 is Ip correct?" It depends which side you mean. I₁ is a line current (it flows in the line, between source and load). At the Y load, each Z_L sits in series with its line, so I_p = I_L = I₁ = 0.503 A. At the Δ source, the phase current is the current through each source, J = I₁/√3 = 0.290 A, because each line current is the difference of two Δ phase currents. For the source power you need the Δ phase current (0.290 A), not I₁. Using I₁ with the 23 V line voltage would make each source √3 too big (11.57 VA instead of 6.68 VA).
+- Rocky: "Why does my solution sheet have 1/2 in the S formula?" Because the sheet treats 23 V as a **peak** (amplitude) phasor, not RMS. S = V_rms·I_rms*, and V_rms = V_m/√2, I_rms = I_m/√2, so with peak phasors S = ½·V_m·I_m*. My answer used S = VI* (treating 23 V as RMS), so it's 2× too big for this course's convention. Corrected per source: S = ½(23∠30°)(0.2904∠7.30°) = 3.34∠37.30° = 2.66 + j2.02 VA. Total 7.97 + j6.07 VA. How to tell: the problem doesn't say "rms", and the sheet uses ½. Same for the check: S_total = ½·3|I|²Z.
+- Rocky: "Can you create an interactive diagram showing this?" (Alexander & Sadiku Table 12.1.) Built an explorer: Y-Y / Y-Δ / Δ-Δ / Δ-Y buttons; a schematic highlighting one phase element (purple) and one line (teal); a phasor diagram (voltages or currents) with sliders for V_p, |Z| and θ; and the table's formulas with live values. Takeaway: the √3 and ±30° appear only where a quantity is shared between two phases. A Y source gives V_L = √3V_p∠+30°; a Δ load gives I_L = √3I_p∠−30°. Δ-Y is the one case where both conversions happen in one formula: I_a = V_p∠−30°/(√3Z_Y). The table assumes positive (abc) sequence; for acb (like Q5) the ±30° signs flip.
+
+---
+
 ## Concept 1 (first pass, 2026-11-25) — superseded by the restart below
 
 ### Explanation given
@@ -263,6 +281,15 @@ abc, V_an = 100∠0° V, Z_ℓ = 2 Ω, Z_L = 8 + j6 Ω (Y). Find S_s, S_lines, S
 - Route 2 (shortcut): the source delivers to the whole per-phase impedance, so S_s = −3|I_a|²Z_Y = −(S_lines + S_L). Good as a cross-check, but using it as the main method makes the balance check circular.
 - Rocky: "Got it" (finding S_s). Re-posed the part 2 check.
 - Rocky: S_s = −2205.99 − j1323.4 VA ✔ (exact −2205.9 − j1323.5; rounding). S_lines, S_L, balance, efficiency still to do.
+- Revisit (2026-12-08). Rocky: "Can you explain power to me in terms of 3 phase?" Re-taught after Q5, using peak phasors (the course's ½ convention).
+  - Big idea: three-phase power = three single-phase powers added up. Each phase's p(t) pulses at 2ω, but the three pulses are 120° apart in time and cancel, so the total is flat: p(t) = (3/2)V_mI_m cos θ. Widget: p_a, p_b, p_c and the flat total with Q5's numbers (V_m = 13.28 V, I_m = 0.503 A) and a θ slider.
+  - Formula table: per phase S_p = ½V_pI_p*; total ×3; line form |S| = (√3/2)V_LI_L (because 3V_pI_p = √3V_LI_L in both Y and Δ). With RMS values, drop the ½.
+  - θ = angle of the per-phase Z (phase V to phase I), never the V_ab-to-I_a angle.
+  - Q5 power map (½ convention): source total 7.97 + j6.07 VA; lines ½·3|I|²Z_T = 4.93 − j1.90 VA (capacitive line, so it supplies VARs); load ½·3|I|²Z_L = 3.04 + j7.97 VA; sum checks ✔. Line form check: (√3/2)(23)(0.503) = 10.02 = |S| ✔.
+  - Rocky: "What is I*?" The complex conjugate: same magnitude, opposite angle (rectangular: flip the sign of the imaginary part). Q5: J = 0.2904∠−7.30° = 0.288 − j0.0369 → J* = 0.2904∠+7.30° = 0.288 + j0.0369. Why it's in S: multiplying phasors adds angles, so V·I would give θ_v + θ_i, which depends on the arbitrary reference. V·I* gives θ_v − θ_i = θ (the Z angle, which is physical), so Re = ½V_mI_m cos θ = P and Im = Q. Q5: (23∠30°)(0.2904∠+7.30°) → angle 37.30° = ∠Z ✔; without the conjugate you'd get 22.7°, which is meaningless. Also |I|² = I·I*, which is why S = ½|I|²Z.
+  - Rocky: "So no matter whether it's Y or delta the equation is the same?" Yes: S_total = 3·½V_pI_p* and P = (√3/2)V_LI_L cos θ hold for both. What changes is which numbers count as V_p and I_p: Y → V_p = V_L/√3, I_p = I_L; Δ → V_p = V_L, I_p = I_L/√3. In both cases 3V_pI_p = √3V_LI_L. Q5's Δ source: 3·½·23·0.2904 = 10.02 VA; as an equivalent Y: 3·½·13.28·0.503 = 10.02 VA ✔. Trap: mixing a line value with a phase value (23 × 0.503) is off by √3. θ is the Z angle in both.
+  - Rocky: "Are there any shortcut formulas I should know?" Gave a cheat sheet (peak convention). Conversions: Y V_L = √3V_p∠+30°, Δ I_L = √3I_p∠−30° (abc; flip for acb), Z_Y = Z_Δ/3, Δ source → V_an = V_ab/√3∠−30° (abc). Per-phase: I_a = V_an/(Z_line + Z_Y). Power without angle work: S = (3/2)|I_p|²Z_p = (3/2)|V_p|²/Z_p*. Line form P = (√3/2)V_LI_L cos θ. Each balanced source/phase = S_total/3. Line loss (3/2)|I_L|²R_line; efficiency P_load/P_source. Balanced: I_n = 0, so the neutral wire doesn't matter. Two-wattmeter (if covered): P = W₁ + W₂, Q = √3(W₂ − W₁). Q5 one-liners: S = 1.5·0.253·(21 + j16) = 7.97 + j6.07 ✔; S = 1.5·176.3/(21 − j16) = 10.02∠37.3° ✔.
+  - Check question: Q5 with Z_T = 0 (load only). Total P? (Answer: |I| = 13.28/22.47 = 0.591 A; P = ½·3·0.591²·8 = 4.19 W.)
 - Rocky: S_lines = 441.2 VA ✔, S_L = 1764.7 + j1323.5 VA ✔, efficiency 80% ✔. Balance: real −2205.9 + 441.2 + 1764.7 = 0, imag −1323.5 + 0 + 1323.5 = 0 ✔. Asked if Concept 6 is fully understood before merging.
 
 ---
@@ -347,3 +374,64 @@ Rocky: "Can you show me how you did 12.61" (Fig. 12.67: balanced Y source 240 V/
 - I_aA = 240∠0°/21.55∠−37.0° = 11.14∠37.0° A.
 - V_AN = I_aA·Z_p = 230.8∠−13.4° V; V_BN = V_AN shifted −120° = 230.8∠−133.4° V.
 - Matches the book's answer key (11.15∠37° A, 230.8∠−133.4° V; the book notes "assuming N is grounded").
+
+## Practice: Prob. 12.9 visual (2026-12-08) — 🟡 in progress
+Rocky: "Can you create a visual for what 12.9 looks like" (balanced Y-Y four-wire, V_an = 120∠0°, V_bn = 120∠−120°, V_cn = 120∠120°; load 19 + j13 Ω, line 1 + j2 Ω per phase; find the line currents and the neutral current). The problem has no figure, only words.
+- Per phase: Z = (1 + j2) + (19 + j13) = 20 + j15 = 25∠36.87° Ω.
+- I_a = 120/25∠−36.87° = 4.8∠−36.87° A; I_b = 4.8∠−156.87° A; I_c = 4.8∠83.13° A (each lags its voltage by 36.87°).
+- I_n = I_a + I_b + I_c = 0: three equal phasors 120° apart close into a triangle tip-to-tail. Matches the book.
+- Built a widget: circuit drawing, a rotating phasor diagram with an ωt slider, a tip-to-tail sum, and waveforms showing i_a + i_b + i_c = 0 at every instant.
+- Rocky: "Does the neutral wire ever carry a current?" Yes, whenever the three currents don't cancel: (1) unbalanced loads (Concept 8): I_n = I_a + I_b + I_c ≠ 0, the common real case (a building's single-phase loads are spread unevenly over the phases); (2) unbalanced sources; (3) harmonics from nonlinear loads (computers, LED drivers, VFDs): 3rd-harmonic currents are 3 × 120° = 360° apart, i.e. in phase, so they add in the neutral instead of cancelling. The neutral can carry more than a phase wire even with balanced loads, which is why neutrals in office buildings are oversized. (4) Faults. Why have it then: with unbalanced loads it holds N at n, so each load keeps its proper 120 V. Without it (3-wire), the load neutral shifts and the phase voltages become unequal (some loads over-volted).
+- Rocky: "Is line impedance just impedance caused by the wire itself?" Basically yes: the series impedance of the conductors between source and load. R = the wire's resistance (length, material, cross-section) → I²R loss as heat. jX = inductive reactance: current in the wire makes a magnetic field around it and the return conductors, which induces a voltage opposing changes in current. That's why line impedances are written R + jX with a positive j part. It can also lump in connections, switchgear and transformer leakage. Not included in this model: shunt capacitance between conductors/to ground (matters for long transmission lines, a later power-systems course). Effect: the load sees less voltage than the source (12.61: 230.8 V vs 240 V) and power is lost in the lines; it's a series impedance per phase, so it adds straight to the load impedance in the per-phase circuit.
+- Rocky: "How come I get 5.82∠−14° for I_a?" (12.9). Worked backwards: 120/5.82 = 20.6 Ω at 14.04°, i.e. Z_tot = 20 + j5. That's exactly (1 + j2) + (19 + j3), so he probably read the load as 19 + j3 instead of 19 + j13. Correct: 20 + j15 = 25∠36.87°, giving 4.8∠−36.87°. Tip: back-solve Z = V/I from a wrong answer to find which impedance was used.
+
+## Practice: Prob. 12.11, Y-Δ line current (2026-12-08) — 🟡 in progress
+Rocky: "How did you get I_L for 12.11?" (Fig. 12.44: Y source V_an = 440∠0°, positive sequence, Δ load Z_p = 2 − j3 Ω, no line impedance.) Book: V_L = 762.1 V, I_L = 366.1 A.
+- V_L = √3 × 440 = 762.1 V; V_AB = 762.1∠30°.
+- Route 1 (stay in Δ): |Z_p| = √(4 + 9) = 3.606∠−56.31°. Phase current I_AB = 762.1∠30° / 3.606∠−56.31° = 211.4∠86.31° A. Line current = √3 × phase current, 30° behind: I_a = 366.1∠56.31° A.
+- Route 2 (convert Δ → Y): Z_Y = Z_Δ/3 = 1.202∠−56.31°. I_a = 440∠0° / 1.202∠−56.31° = 366.1∠56.31° A. Same answer, one step.
+- Common slip: dividing V_an (phase-to-neutral) by Z_Δ. The Δ impedance sits across line-to-line, so it gets V_L, not V_p.
+- Rocky: "Why does multiplying by √3 get me V_L?" V_ab = V_an − V_bn; adding −V_bn (at +60°) tip-to-tail gives an isosceles triangle with a 120° apex; split it into two 30-60-90 halves, each 440cos30° = 440·√3/2, so the total is 440√3 at 30°. Algebra: 440[1 − (−0.5 − j0.866)] = 440(1.5 + j0.866) = 440√3∠30°. Drew the phasor triangle.
+- Rocky: "Why do I divide Z_Δ by 3?" Two explanations: (1) Ohm's law per element: the Y element sees V_L/√3 (√3 less voltage) and carries √3·I_Δ (√3 more current), so Z_Y = (V_L/√3)/(√3·I_Δ) = Z_Δ/3. (2) Terminal check: between A and B, the Δ gives Z ∥ 2Z = 2Z/3 and the Y gives Z_Y + Z_Y, so Z_Y = Z/3. The general Δ→Y formula Z₁ = Z_bZ_c/(Z_a + Z_b + Z_c) with all equal gives Z²/3Z = Z/3. Only valid for a balanced load.
+
+## Practice: Prob. 12.13, Y-Δ with line impedance (2026-12-08) — ✅ merged into wiki (Rocky: "Yes, add them")
+Merged into `ch12-three-phase-circuits.md` power section: "Power from the resistance alone" (P = 3|I_p|²R_p, R/current pairing table), "With line impedance, the load means the load only" (leave out R_ℓ, use V_L at the load), a 12.13 worked example, two new Balanced-power steps and three common mistakes.
+Rocky: "Can you show me how 12.13 is done" (Fig. 12.46: Y source 110 V rms per phase, positive sequence; line 2 Ω; Δ load 9 − j6 Ω; find I_L and the average power to the load). Book: 20.43 A, 3.744 kW.
+- Δ → Y: Z_Y = (9 − j6)/3 = 3 − j2.
+- Per phase: Z_tot = 2 + (3 − j2) = 5 − j2 = 5.385∠−21.80°. I_a = 110/5.385∠−21.80° = 20.43∠21.80° A → I_L = 20.43 A ✔.
+- Power to the load only (not the line): P = 3·I_L²·R_Y = 3(20.43)²(3) = 3.755 kW (exact: 3·12100/29·3 = 3755 W). Book's 3.744 kW is a rounding difference (20.4²·9 = 3745).
+- Same via √3V_LI_Lcosθ, but V_L must be at the load: V_AN = 20.43 × |3 − j2| = 73.66 V → V_L = 127.6 V; θ = ∠(3 − j2) = −33.69°; P = √3(127.6)(20.43)(0.832) = 3.756 kW. Using the source's 110√3 here would wrongly include the line drop.
+- Check: line loss 3·20.43²·2 = 2.50 kW, so the source delivers 6.26 kW total.
+
+## Practice: Prob. 12.14, Y-Δ line currents (2026-12-08) — 🟡 in progress
+Rocky wanted the answer to compare with his (even-numbered, so no book answer). Fig. 12.47: Y source 100 V per phase (0°, −120°, 120°), line 1 + j2 Ω, Δ load Z_L = 12 + j12 Ω.
+- Z_Y = (12 + j12)/3 = 4 + j4; Z_tot = (1 + j2) + (4 + j4) = 5 + j6 = 7.810∠50.19° Ω.
+- I_a = 100/7.810∠−50.19° = 12.80∠−50.19° A; I_b = 12.80∠−170.19° A; I_c = 12.80∠69.81° A.
+- (Δ phase currents, if needed: I_AB = I_a/√3 ∠+30° = 7.39∠−20.19° A.)
+- Figure quirk: the b source is drawn with + toward n, which taken literally makes V_bn = 100∠60°, not a balanced set. The label 100∠−120° and the problem's intent (balanced) say to use V_bn = 100∠−120°.
+
+## Practice: Prob. 12.15, two loads in parallel after the line (2026-12-08) — 🟡 in progress
+Rocky: "How do you do 12.15" (Fig. 12.48: balanced source, V_L = 210 V; Z_ℓ = 1 + j1 Ω; Δ load 24 − j30 Ω and Y load 12 + j5 Ω both connected at the end of the line; find |I_L|). Book: 13.66 A ✔.
+- Δ → Y: (24 − j30)/3 = 8 − j10.
+- The two loads sit across the same three line ends, so per phase they're in parallel: (8 − j10) ∥ (12 + j5) = (146 − j80)/(20 − j5) = 7.812 − j2.047 Ω.
+- Add the line in series: Z_tot = 8.812 − j1.047 = 8.874∠−6.78° Ω.
+- V_p = 210/√3 = 121.2 V (the source is given as a line voltage).
+- I_L = 121.2/8.874 = 13.66 A ✔.
+- Traps: using 210 V directly (gives 23.7 A), forgetting Z_Δ/3, adding the loads in series instead of parallel.
+
+## Practice: Prob. 12.29, complex power to a Δ load through a line (2026-12-08) — 🟡 in progress
+Rocky: "How do you do 12.29" (balanced Y-Δ, V_an = 240∠0° V rms, Z_Δ = 51 + j45 Ω, line 0.4 + j1.2 Ω; find the total complex power delivered to the load). Book: 5.197 + j4.586 kVA ✔.
+- Z_Y = (51 + j45)/3 = 17 + j15. Z_tot = (0.4 + j1.2) + (17 + j15) = 17.4 + j16.2, |Z_tot|² = 565.2.
+- |I_L|² = 240²/565.2 = 101.9 (I_L = 10.10 A). Only |I|² is needed, so skip the angle.
+- S_load = 3|I_L|²Z_Y = 3(101.9)(17 + j15) = 5197 + j4586 VA ✔. Use Z_Y (the load only), not Z_tot.
+- Check via the Δ: I_Δ² = 101.9/3, so 3·I_Δ²·Z_Δ = 101.9(51 + j45) = same.
+- Line: 3(101.9)(0.4 + j1.2) = 122 + j367 VA; the source supplies the sum.
+
+## Practice: Prob. 12.31, Δ load from power data + pf correction (2026-12-08) — ✅ merged into wiki (Rocky: "add what isnt on the wiki to the wiki")
+Merged into `ch12-three-phase-circuits.md`: new "Power factor and correction" subsection (pf = P/|S| = R/|Z|, three-phase pf, lagging/leading table, Q = P tan θ, Q_C and C = Q_C/(ωV²), Δ vs Y voltage for the capacitor), a 12.31 worked example with the book-key note, a Key formulas entry and a common mistake.
+Rocky: "How do you do 12.31" (balanced Δ load, 60 Hz, V_L = 480 V, each phase draws 24 kW at 0.8 lagging; find (a) Z per phase, (b) the line current, (c) the C in parallel with each phase to minimize the source current). Book: (a) 6.144 + j4.608 Ω, (b) 36.08 A, (c) 207.2 µF.
+- Δ, so each phase sees V_L = 480 V.
+- Per phase: |S_p| = 24k/0.8 = 30 kVA, θ = cos⁻¹0.8 = 36.87°, Q_p = 30k·sin θ = 18 kVAR.
+- (a) I_p = 30000/480 = 62.5 A; |Z| = 480/62.5 = 7.68 Ω; Z = 7.68∠36.87° = 6.144 + j4.608 Ω ✔ (or Z = V²/S*).
+- (b) I_L = √3·62.5 = 108.3 A. The book's 36.08 A = 62.5/√3 looks like a key error (divided instead of multiplied). Check: P_total = √3(480)(108.3)(0.8) = 72 kW = 3 × 24 kW ✔, while 36.08 A would give only 24 kW in total.
+- (c) Minimum current ⇔ pf = 1 ⇔ cancel all Q. Each C supplies 18 kVAR at 480 V: C = Q/(ωV²) = 18000/(377 × 480²) = 207.2 µF ✔. After correction, I_L = √3·(24000/480) = 86.6 A.

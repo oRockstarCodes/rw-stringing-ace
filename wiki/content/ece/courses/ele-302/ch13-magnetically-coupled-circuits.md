@@ -44,7 +44,7 @@ A transformer is exactly this: two coils on a shared core. Transformers step the
 > [!example] First: what is flux?
 > Draw a magnetic field as **field lines**: the closer together they are, the stronger the field $B$. **Flux $\phi$ is how much of that field passes *through* a loop**, like how much wind passes through a hoop you hold up.
 >
-> $$\phi = B\,A\cos\theta \quad \text{(webers, Wb = T·m²)}$$
+> $$\phi = B\,A\cos\theta \quad \text{(webers, Wb = T}\cdot\text{m}^2\text{)}$$
 >
 > - $\theta = 0^\circ$: the loop faces the field head-on, so all of $B\,A$ passes through. $\theta = 90^\circ$: the loop is edge-on, so $\phi = 0$.
 > - An iron core carries field far more easily than air, so it **traps the field lines inside it**, like a pipe guiding water. Every turn wound on the core sees the **same** $\phi$.

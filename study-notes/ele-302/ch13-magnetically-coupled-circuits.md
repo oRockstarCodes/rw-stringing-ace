@@ -24,6 +24,21 @@ Context: started from the Lab 5 (Mutual Inductance) pre-lab. Rocky asked: "can y
 
 ---
 
+## Practice: mesh equation for the left loop with coupled coils (screenshot problem) — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"(i) Write the mesh current equation for the left hand side loop." Circuit: 8 V source → 8 Ω → j8 Ω coil (dot on top) → 5 Ω (shared) back to the source. Right loop: j3 Ω coil (dot on top) → −j3 Ω → 7 Ω → back through 5 Ω. Coil bottoms joined; ωM = j2 Ω. Both mesh currents clockwise.
+
+### Explanation given
+- Self terms in mesh 1: 8 + j8 + 5.
+- Shared 5 Ω: I₁ goes down through it and I₂ goes up, so the voltage is 5(I₁ − I₂).
+- Mutual term: I₁ enters L₁'s dot (it flows down from the top). I₂ flows **up** through L₂, so it leaves L₂'s dot. One current enters a dot and the other leaves one, so the mutual term is negative: −j2·I₂.
+- KVL: −8 + 8I₁ + j8I₁ − j2I₂ + 5(I₁ − I₂) = 0 → (13 + j8)I₁ − (5 + j2)I₂ = 8.
+- Rocky: "What if the right dot was at the bottom?" Then I₂ (flowing up through L₂) enters L₂'s dot. Both currents enter dots, so the mutual term flips to +j2I₂: −8 + (13 + j8)I₁ + j2I₂ − 5I₂ = 0 → (13 + j8)I₁ − (5 − j2)I₂ = 8. Only the mutual sign changes; the self terms and the 5 Ω term stay the same. Moving either dot flips the sign; moving both leaves it unchanged.
+- Rocky: "Can you go over these dots with the interactive diagram one more time?" Built an interactive version of the circuit: click a dot to move it, or flip I₂'s direction. It shows whether each current enters or leaves its dot, the +/− rule, the mutual-voltage polarity on L₁ (+ at L₁'s dot when I₂ enters L₂'s dot), and the live mesh 1 equation. Why the rule works: current entering one coil's dot makes the other coil's dot the + end of the induced voltage. Then it's ordinary KVL: if I₁ walks from + to −, that's a drop (+ term). Flipping I₂ also changes the 5 Ω term to 5(I₁ + I₂) and the 5 in the I₂ coefficient to +5.
+
+---
+
 ## Concept 1: Where the voltage in the second coil comes from — ✅ merged into wiki
 
 ### Rocky's question
@@ -303,3 +318,81 @@ Rocky's answer: "a) 4Ω, 8-j6 b) 6∠36.87° A c) -2 A d) 288 W". (a) ✓ (b) �
 Rocky: "Yes, merge it" → 🟢 understood → ✅ merged. Added to the wiki's Ideal Transformers section: the ×n / ÷n / ×1 scaling table + step-up/step-down, the 1:4 / 120 V / 960 Ω quick example (with the 60 Ω preview), a "Deciding enters or leaves for I2" tip, a "What a minus sign means" note with the 1:3 dot example, the step-up/down impedance table, an impedance-matching example (n = √(R_L/R_s), 800 Ω amp → 8 Ω speaker), a 4-step method tip (incl. I2 keeps I1's angle), and a common mistake about dropping I2's angle.
 
 All Ch 13 concepts (0–9) merged.
+
+---
+
+## Review session (2026-12-08)
+
+- Rocky: "can you remind me of the relationship of magnetically couples inductors". Gave a one-page recap: self + mutual terms (time and phasor), M = k√(L1L2) with the k table, the dot-rule sign table, and a consequences table (series ±2M, energy, Z_R, T-equivalent, ideal transformer ratios).
+- Rocky sent a circuit fragment (cropped; only the coupled pair visible): left coil j6 Ω with dot at the TOP, right coil j4 Ω with dot at the BOTTOM, coupling j1 Ω. A resistor feeds the left coil from the left; a wire leaves the right coil to the right. Rest of circuit not shown.
+  - Read off: ωL1 = 6 Ω, ωL2 = 4 Ω, ωM = 1 Ω (all reactances, so no ω needed). Dots on opposite ends.
+  - Assuming clockwise mesh currents: I1 flows down through the left coil (right side of mesh 1) → enters the top = its dot. I2 flows up through the right coil (left side of mesh 2) → enters the bottom = its dot. Both enter → mutual terms +j1.
+  - Loop 1: (Z_left + j6)I1 + j1·I2 = V. Loop 2: j1·I1 + (j4 + Z_right)I2 = 0.
+  - If I2 is drawn the other way, both mutual terms become −j1. Sign is the same in both equations.
+  - Extras: k = 1/√(6·4) = 0.204 (loose); Z_R = 1/(j4 + Z_right) since X_M² = 1; T-equivalent with opposite-end dots: Lc → −j1, La → j7, Lb → j5.
+  - Check question: if I2 were drawn counter-clockwise, write loop 2. (Expected: −j1·I1 + (j4 + Z_right)I2 = 0, and loop 1's mutual term also −j1·I2.)
+- Rocky: "can you show me how to find Vo this is question 13.7 in the textbook". Then shared the textbook PDF; copied to `wiki/content/private/textbooks/` (gitignored + Quartz-ignored, since the repo is public). Prob 13.7 = PDF page 620 (book p. 597), Fig. 13.76.
+  - Circuit: 24∠0° V, 2 Ω, coil j6 (dot top) | j1 coupling | coil j4 (dot bottom), then 1 Ω, −j1 Ω, and Vo across a 1 Ω load (+ at top).
+  - Clockwise I1, I2: both enter their dots → +j1.
+  - Loop 1: (2 + j6)I1 + j1·I2 = 24. Loop 2: j1·I1 + (j4 + 1 − j1 + 1)I2 = 0 → j·I1 + (2 + j3)I2 = 0.
+  - Z_R = 1/(2 + j3) = (2 − j3)/13; Z_in = (28 + j75)/13 = 2.154 + j5.769 Ω.
+  - I1 = 312/(28 + j75) = 1.363 − j3.651 A = 3.897∠−69.53° A.
+  - I2 = −j·I1/(2 + j3) = (−432 + j312)/493 = −0.876 + j0.633 A.
+  - Vo = 1 Ω × I2 (I2 flows down through the load, into its + end) = 1.081∠144.16° V.
+  - Power check: P_source = 24 × 1.363 = 32.71 W; resistors 2|I1|² + 2|I2|² = 30.38 + 2.34 = 32.71 W ✓.
+  - Rocky: "what did you do in step 4". Step 4 = eliminate I2: put I2 = −j·I1/(2 + j3) from loop 2 into loop 1 → j1·I2 becomes (−j·j)·I1/(2 + j3) = +1·I1/(2 + j3). So loop 1 = (2 + j6 + 1/(2 + j3))·I1 = 24. The extra term is Z_R (Concept 6 shortcut ω²M²/Z22 = X_M²/Z22 = 1²/(2 + j3)). Divided by the conjugate: (2 − j3)/(4 + 9) = 0.154 − j0.231. Meaning: the source "sees" the whole right loop as an extra 0.154 − j0.231 Ω in series with its own 2 + j6. Its −j part: the secondary's opposing flux cancels a bit of the primary's inductance.
+  - Rocky: "why can ti just divide 23 by Zin to get I1" (meant 24). Because after substituting, loop 1 is literally Z_in·I1 = 24 — one equation, one unknown, so I1 = 24/Z_in. Same as Ohm's law V = I·Z: the source only sees its two terminals, and everything past them (2 Ω, coil, and the whole coupled right loop) acts like one impedance Z_in = V/I1. I2 isn't lost: it's folded into Z_R, and you get it back afterwards from loop 2. Only valid because loop 2 has no source (it sums to 0); with a source in loop 2 you'd have to solve both equations together.
+  - Rocky: "do i look at phase angles for this chapter". Yes: every V and I is a phasor (size + angle); the angle comes along automatically if you do the complex arithmetic. Where it matters: (1) final answers in polar form (Vo = 1.081∠144.16°, not 1.081 V); (2) energy questions: convert to cos(ωt + θ) at the given t; (3) ideal transformer: I2 keeps I1's angle, a dot minus adds 180°; (4) dot sign = a 180° flip of the mutual voltage; (5) jωM: mutual voltage is 90° ahead of the other coil's current; (6) Lab 5: the scope phase φ splits Z into R and X. Tips: calculator in degrees; check the quadrant (−0.876 + j0.633 is Q2 → 144.16°, not −35.84°).
+  - Rocky: "do i use it in KVL and KCL". Yes: KVL/KCL hold for phasors, so you add complex numbers (angles included), never just magnitudes. Add in rectangular form (real + real, imag + imag); multiply/divide is easier in polar. Demo with 13.7 loop 2: coil 2 voltage = j1·I1 + j4·I2 = 1.119 − j2.141 (2.416∠−62.4°); the rest (2 − j1)·I2 = −1.119 + j2.142 (2.416∠117.6°). Complex sum = 0 ✓; magnitudes would give 4.83 ≠ 0 ✗. In KVL you don't need to write angles: keep the j's and they carry the phase. Mutual term is just one more complex voltage in the KVL sum.
+  - Rocky: "2<0 is equivilent to just 2 right". Yes: 2∠0° = 2cos0° + j2sin0° = 2 + j0 = 2. That's why 24∠0° V was used as plain 24 in 13.7. Related: 2∠180° = −2, 2∠90° = j2, 2∠−90° = −j2. In time, 2∠0° is 2cos(ωt): the 0° source is the phase reference everything else is measured from.
+- Rocky: "can you show me how to do 13.9". Fig. 13.78 (PDF p. 620, rendered at 300 dpi to read the dots).
+  - Circuit: 8∠30° V, 2 Ω, coil j4 (dot BOTTOM) | j1 | coil j4 (dot BOTTOM), then 2 Ω on top (Vx: + left, − right), −j1 Ω cap to ground, 2∠0° A current source (arrow up) in parallel with the cap.
+  - Step 1, deal with the current source: source-transform the 2 A ∥ −j1 into a −j2 V source (+ at top) in series with −j1 (V = I·Z = 2·(−j1)). Equivalent: mesh 3 = −2 A, cap current = I2 + 2.
+  - Step 2, dots (clockwise I1, I2): I1 flows down through coil 1 → leaves at the bottom = leaves its dot. I2 flows up through coil 2 → enters at the bottom = enters its dot. Different → −j1.
+  - Loop 1: (2 + j4)I1 − j1·I2 = 8∠30° = 6.928 + j4.
+  - Loop 2: −j1·I1 + (j4 + 2 − j1)I2 − j2 = 0 → −j·I1 + (2 + j3)I2 = j2.
+  - Loop 2 has a source now, so Z_in/reflection shortcut doesn't apply; solved by substitution: I1 = (8∠30° + j·I2)/(2 + j4) → (−7 + j14)I2 = −12 + j10.928 → I2 = 0.967 + j0.373 A.
+  - Vx = 2·I2 = 1.935 + j0.747 = 2.074∠21.12° V. I1 = 1.649 − j0.814 A.
+  - Checks: loop 2 residual ≈ 0 ✓; power: V source 8.167 W + current source 0.747 W = 8.914 W = 2|I1|² + 2|I2|² = 6.764 + 2.150 ✓.
+  - Rocky: "why is it -j1 for loop 2 even though it enters the dot". Misconception: thought the sign is set by the current in the loop's own coil. Clarified: the mutual sign is a *comparison of both currents*, not one coil's current alone. I2 enters coil 2's dot, but the mutual term in loop 2 is caused by I1, and I1 leaves coil 1's dot → different → −. Physical version: I1 leaving its dot makes coil 2's dot the − end of the induced voltage; I2 enters at that dot, so coil 2's + reference is at the dot → induced voltage counts as −j1·I1. Same comparison gives −j1·I2 in loop 1 (one sign per pair). Table of the 4 combinations given.
+  - Rocky: "why do i get I2=0.3167,-80.36". Diagnosed by solving all four sign combos of (mutual sign a, current-source term sign b) in (−7 + j14)I2 = b(−8 + j4) − a·jV: only a = −1 (mutual −j1, correct), b = −1 (loop 2 RHS = −j2, wrong) gives 0.3167∠−80.36°. So his dot sign was right; the current-source sign was flipped. Cause: the 2 A arrow points UP, but clockwise mesh 3 goes DOWN through that branch → I3 = −2 A (not +2). Cap current down = I2 − I3 = I2 + 2 → cap voltage −j1(I2 + 2) = −j1·I2 − j2 → moving −j2 across gives +j2. Same as source transform with + at the top. Tip: write I3 = −2 explicitly before KVL.
+  - Rocky: "can i turn a curret ciurce parallel with a resistor to a voltage in series with a resistor". Yes: source transformation (Ch 4/10 tool). V = I·Z, same Z moved to series; + at the terminal the current arrow points toward. Reverse: I = V/Z, arrow toward +. Works for impedances (13.9: 2 A ∥ −j1 → −j2 V in series with −j1). Limits: Z must be directly in parallel (series for the reverse); a lone ideal source can't be transformed; the outside is unchanged, but the current inside Z isn't (it's not the original element's current anymore), so don't ask for quantities of the transformed Z itself; a dependent source is fine unless its controlling variable is inside the transformed part.
+  - Rocky: "how do i convert cos to phasor". A·cos(ωt + θ) → A∠θ; keep ω aside (needed for jωL, 1/(jωC)). sin → cos first: sin(x) = cos(x − 90°). Negative amplitude: −A·cos(x) = A·cos(x ± 180°). Back: A∠θ → A·cos(ωt + θ). Examples: 10cos(4t + 30°) → 10∠30°; 5sin(100t) → 5∠−90°; −3cos(2t) → 3∠180°; Prob 13.8's 2cos(10t) → 2∠0°, ω = 10 → 10 H = j100, 5 H = j50, M = 5 H → j50. Tips: one ω per circuit (all sources same ω); peak vs rms: textbook problems default to rms (footnote p. 597), but a written cos(·) gives the peak.
+- Rocky: "an you show me how to do 13.11". Fig. 13.80 (PDF p. 621, book p. 598), rendered at 400 dpi.
+  - Circuit: i_s = 4cos(600t) A (arrow up) ∥ 200 Ω on the left; 800 mH along the top (dot at LEFT end); 1200 mH down the middle (dot at BOTTOM), i_x downward through it; M = 600 mH; then 12 µF and 150 Ω along the top to v_s = 110cos(600t + 30°) (+ at top) on the right.
+  - Phasors, ω = 600: i_s → 4∠0°, v_s → 110∠30° = 95.26 + j55; 800 mH → j480, 1200 mH → j720, M → j360, 12 µF → −j138.89.
+  - Source transform: 4 A ∥ 200 Ω → 800∠0° V (+ top) in series with 200 Ω.
+  - Dots: in loop 1 the current through the 800 mH (I1, left→right) enters its dot; through the 1200 mH (I1 − I2, down) leaves its dot → −j360. Loop 2 walking up the 1200 mH: (I2 − I1) enters its dot, I1 enters the 800 mH dot → +j360·I1. Collected, both off-diagonals come out −j360 (symmetry check).
+  - Loop 1: (200 + j480)I1 − j360·I2 = 800 (check: I1 alone sees series-opposing 480 + 720 − 2·360 = 480 ✓).
+  - Loop 2: −j360·I1 + (150 + j581.11)I2 = −110∠30°.
+  - Cramer: Δ = −119 333 + j188 222. I1 = 1.296 − j1.564, I2 = 0.859 − j0.584. i_x = I1 − I2 = 0.437 − j0.981 = 1.074∠−65.97° A → i_x(t) = 1.074cos(600t − 65.97°) A.
+  - Checks: both KVL residuals ≈ 0; T-equivalent (common node = junction, both dots on the far ends → +M: j120, j360, Lc = j360) gives identical mesh equations.
+  - Rocky: "can you create the visual slides showing how you set up the mesh equations". Built a 10-step Back/Next widget on the transformed circuit (highlighted elements + active mesh per step): phasors → source transform → mesh currents (shared branch I1 − I2) → loop 1 dot check → loop 1 term table → collect (+ series-opposing check) → loop 2 dot check (only one mutual term, since the 800 mH isn't in loop 2) → loop 2 term table → collect (+ symmetry check) → solve for i_x.
+  - Rocky: "shouldnt vs oppose the current since it goes from positive to negative". Yes, and the equation already says so. Convention: sum of drops around the loop = 0. Walking + → − through a source is a drop → +vs on the left side (like a resistor's IR drop). Moving it to the right gives −110∠30°: that minus IS the opposition (v_s pushes counter-clockwise, against I2). Compare the 800 V source in loop 1: walked − → + = a rise → −800 on the left → +800 on the right (it pushes I1 along). Rule: right side = + if the source pushes the mesh current along (exit at +), − if it opposes (enter at +).
+  - Rocky: "should it be negative on the left side though". Only if every drop is negative too. Two valid conventions: (A) drops +, rises − (used here): +150·I2 … + 110∠30° = 0; (B) rises +, drops −: −150·I2 … − 110∠30° = 0. B is A × (−1), same solution. What matters: the source's sign matches the resistors' signs when walking the same way through them (+ → − is a drop for both). Mixing (resistors +, v_s −) gives a wrong equation. Showed both versions reducing to −j360·I1 + (150 + j581.11)I2 = −110∠30°.
+- Rocky: "in 13.13 what does it mean by impedance seen by the source". Fig. 13.82: 80∠0° V, 4 Ω, coil j5 (dot bottom) | j2 | coil j5 (dot top), 4 Ω, −j1 Ω, j2 Ω in the secondary loop.
+  - Meaning: Z_in = V/I1 — replace everything connected to the source's two terminals with the one impedance that would draw the same current. The 80 V value doesn't matter (Z_in is a property of the circuit, not the source).
+  - Method: Z_in = Z1 + jX1 + X_M²/Z22 (reflected impedance, same as 13.7 Step 4). Z1 = 4, jX1 = j5, X_M = 2, Z22 = j5 + 4 − j1 + j2 = 4 + j6. Dots don't matter (M²).
+  - Z_R = 4/(4 + j6) = 0.308 − j0.462; Z_in = 4.308 + j4.538 Ω = 6.257∠46.49° Ω. Then I1 = 80/Z_in if needed.
+- Rocky: "is ti the same for 13.33". Yes. Fig. 13.102 (PDF p. 624, book p. 601): no source drawn, just open terminals with a Z_in arrow (same meaning: what a source connected there would see). 10 Ω, j12 (dot top) | j15 | j40 (dot bottom), 20 Ω, −j5 Ω.
+  - Z22 = j40 + 20 − j5 = 20 + j35; X_M² = 225; Z_R = 225(20 − j35)/1625 = 2.769 − j4.846.
+  - Z_in = 10 + j12 + Z_R = 12.769 + j7.154 Ω = 14.64∠29.26° Ω. Dots irrelevant again.
+
+## Review session (2026-12-09): linear vs ideal transformers — 🟡 in progress
+
+### Rocky's question
+"can you explain linear and ideal transformers"
+
+### Explanation given
+- Both are covered already (Concepts 6 and 9 ✅); this was a side-by-side review of how they relate.
+- Linear: finite L1, L2, M, any k < 1. Method = two KVL equations, or Z_in = Z1 + jωL1 + ω²M²/(jωL2 + Z_L). Needs ω and the dots for I2's sign.
+- Ideal: k = 1, L → ∞, no losses. Only n = N2/N1 survives. V2 = ±nV1, I2 = ±I1/n, Z_in = Z_L/n².
+- New link: the ideal is literally the limit of the linear formula. With k = 1 (M² = L1L2), Z_in (no Z1) simplifies to jωL1·Z_L/(jωL2 + Z_L). Divide top and bottom by jωL2 and let L2 → ∞ with L1/L2 = 1/n² fixed → Z_L/n².
+- Extra intuition: at k = 1 but finite L, that same expression = jωL1 in parallel with Z_L/n². So a real (tightly coupled) transformer = ideal transformer + a "magnetizing" inductance L1 across the primary. Making L1 huge makes that parallel branch disappear.
+- When to use which: problem gives L1, L2, M (or ωL, ωM in Ω) → linear. Problem gives a turns ratio (N1 : N2, iron-core double line) → ideal.
+
+### Check question
+L1 = 2 mH, L2 = 8 mH, M = 2 mH, load Z_L = 10 Ω on the secondary.
+(a) Find k. (b) Can you use the ideal model here? Why or why not? (c) A different transformer is ideal with N1 : N2 = 1 : 2 and the same 10 Ω load. What impedance does the source see?
+(Expected: (a) k = 2/√16 = 0.5; (b) no: k = 0.5 is far from 1 (lots of leakage) and L is finite, so use the linear model / reflected impedance; (c) n = 2 → 10/4 = 2.5 Ω.)
+- Rocky answered: "a) 0.5 b) no, k isn't 1 c) 2.5 Ω". All correct. Added to (b): k = 1 is only half the requirement; the L's also have to be huge compared with the load. Asked whether the linear-vs-ideal link is fully understood before merging.

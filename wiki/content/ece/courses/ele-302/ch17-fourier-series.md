@@ -489,6 +489,18 @@ $$
 > [!warning] Peak or rms?
 > In (17.5) and (17.6), $V_n$ and $I_n$ are **peak** amplitudes; the $\frac{1}{2}$ turns each into rms squared. If you use rms values instead, drop the $\frac{1}{2}$: $P = V_{dc}I_{dc} + \sum V_{n,\text{rms}}I_{n,\text{rms}}\cos(\theta_n - \phi_n)$. The notes' boxed formula keeps the $\frac{1}{2}$ but labels $V_n$ and $I_n$ "RMS phasor values". With the $\frac{1}{2}$, they must be peak.
 
+> [!tip] 1, ½ or 3/2 in front of the power?
+> The coefficient is the number of sinusoids delivering power together, times $\frac{1}{2}$ for peak amplitudes or 1 for rms. The $\frac{1}{2}$ is the average of $\cos^2$, the same factor that makes $V_{\text{rms}}I_{\text{rms}} = \frac{V_m}{\sqrt{2}}\cdot\frac{I_m}{\sqrt{2}} = \frac{1}{2}V_mI_m$.
+>
+> | Situation | Peak amplitudes | rms values |
+> |---|---|---|
+> | DC | $VI$ | $VI$ (no peak/rms difference) |
+> | One sinusoid | $\frac{1}{2}V_mI_m\cos\theta$ | $VI\cos\theta$ |
+> | Balanced three-phase ([[ch12-three-phase-circuits|Ch 12]]) | $\frac{3}{2}V_mI_m\cos\theta$, per-phase peaks | $3V_pI_p\cos\theta = \sqrt{3}V_LI_L\cos\theta$ |
+> | Fourier series | DC: 1, each harmonic: $\frac{1}{2}$ | DC: 1, each harmonic: 1 |
+>
+> A Fourier series never gives $\frac{3}{2}$: the harmonics are at different frequencies, so each keeps its own $\frac{1}{2}$ and the powers just add. A formula with a $\frac{1}{2}$ or $\frac{3}{2}$ always means peak amplitudes.
+
 #### Example 17.5: Power from a square wave
 
 In Figure 17.6, the source is a square wave of $+3$ V for $0 < t < \frac{1}{2}$ and $-1$ V for $\frac{1}{2} < t < 1$ (period $T = 1$ s), and $R = 10\ \Omega$. Find the Fourier series of $v_s(t)$, its rms value, $i(t)$, and the average power delivered to $R$.

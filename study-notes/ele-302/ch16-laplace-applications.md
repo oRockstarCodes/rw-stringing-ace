@@ -24,6 +24,88 @@ Format reminder: intro block (about / goal / connects to) first, then a real ren
 
 ---
 
+## Practice: source-free RLC after a switch opens (screenshot problem) — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"Derive an equation for i(t) and explain how you got it" (screenshot: node V(t) with 2 Ω to ground, 2 Ω + 2 H series to ground carrying i(t), 1 F to ground, and an 8 V source connected through a switch that acts at t = 0).
+
+### Explanation given
+- Read the switch as **opening** at t = 0 (source connected before, removed after). If it closed instead, the ideal 8 V source would pin V = 8 and the capacitor would do nothing, leaving a plain RL answer i = 4(1 − e^(−t)).
+- t < 0 (DC steady state, L short, C open): V = 8 V, so v_C(0) = 8 V and i(0) = 8/2 = 4 A.
+- t > 0, s-domain: C → 1/s with a parallel source Cv(0) = 8 into the node; L → 2s with a series source Li(0) = 8.
+- KCL at V (leaving): V/2 + I + sV − 8 = 0. Branch: V = (2 + 2s)I − 8.
+- Substitute: I(2s² + 3s + 2) = 8s + 12 → I = (4s + 6)/(s² + 1.5s + 1). Same denominator as 16.30.
+- Complete the square: (s + 0.75)² + 7/16, ω_d = √7/4 = 0.6614. Numerator 4(s + 0.75) + 3.
+- i(t) = e^(−0.75t)[4cos(0.6614t) + 4.536 sin(0.6614t)] A, t ≥ 0 (4.536 = 12/√7). Underdamped.
+- Checks: i(0⁺) = 4 ✔; di/dt(0⁺) = (v − 2i)/L = (8 − 8)/2 = 0, formula −3 + 3 = 0 ✔; i(∞) = 0 (no source left) ✔.
+
+---
+
+## Practice: Prob. 16.83, impulse and step response of series RL — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"How do I do 16.83" (Fig. 16.101: v_s → L → R to ground, v_o across R; find (a) the impulse response h(t), (b) the unit step response).
+
+### Explanation given
+- H(s) by voltage divider: R/(R + sL) = (R/L)/(s + R/L).
+- (a) Impulse: input δ(t) → V_s = 1, so the output is H(s) itself. h(t) = (R/L)e^(−Rt/L)u(t).
+- (b) Step: V_s = 1/s → H/s = (R/L)/[s(s + R/L)] = 1/s − 1/(s + R/L) (cover-up: both residues ±1). Step response = (1 − e^(−Rt/L))u(t).
+- Matches the book. Link: step response = ∫ impulse response (dividing by s = integrating).
+- Checks: step at 0⁺ = 0 (L blocks a sudden jump in current) ✔; at ∞ = 1 (L is a short at DC, so all of v_s lands on R) ✔; time constant L/R ✔ (Ch 7).
+
+---
+
+## Practice: Prob. 16.77, transfer function with a dependent source — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"How do I do 16.77" (Fig. 16.96: V_s → 0.5 F (current i) → node V_x; dependent source 2i pushing up into V_x; 1 H from V_x to V_o; 3 Ω from V_o to ground. Find H = V_o/V_s).
+
+### Explanation given
+- Transfer function → zero initial conditions, then find V_o/V_s.
+- KCL at V_x: i in through the capacitor + 2i in from the source = 3i, which all leaves through the 1 H into the 3 Ω. So V_o = 3·(3i) = 9i.
+- V_x = V_o + s·(3i) = 9i + 3si.
+- Capacitor branch defines i: i = 0.5s(V_s − V_x) = 0.5s(V_s − 9i − 3si) → i(1.5s² + 4.5s + 1) = 0.5s·V_s → i = s·V_s/(3s² + 9s + 2).
+- H(s) = V_o/V_s = 9s/(3s² + 9s + 2). Matches the book.
+- Dependent-source method: treat 2i like a normal source in KCL, then add one extra equation that defines i in terms of node voltages. Never turn it off.
+- Checks: H(0) = 0 (DC: the capacitor blocks, so i = 0, the source is off, and v_o = 0) ✔. H(∞) → 0 (the inductor blocks at high frequency) ✔. Band-pass shape.
+
+---
+
+## Practice: Prob. 16.66, inverting op amp with RC feedback — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"What's the answer for 16.66" (Fig. 16.89: v_s = 12e^(−5t)u(t) V → 20 kΩ → inverting input; feedback 10 kΩ ∥ 50 µF; + input grounded).
+
+### Explanation given
+- Inverting amp in the s-domain: V_o = −(Z_f/Z_in)·V_s. Z_f = R ∥ 1/(sC) = R/(1 + sRC), RC = 10k × 50µ = 0.5 s.
+- Z_f/Z_in = (10k/20k)/(1 + 0.5s) = 1/(s + 2). So H(s) = −1/(s + 2).
+- V_o = −12/[(s + 5)(s + 2)] = −4/(s + 2) + 4/(s + 5), so v_o(t) = 4(e^(−5t) − e^(−2t))u(t) V.
+- Assumed the capacitor starts uncharged (not stated; standard for op amp problems).
+- Rocky: "Can you do it via nodal analysis?" Ideal op-amp rules: V₋ = V₊ = 0 (virtual ground), and no current into the inputs. KCL at the − node only (currents leaving): (0 − V_s)/20k + (0 − V_o)/10k + (0 − V_o)·s(50µ) = 0 → V_o(10⁻⁴ + 5×10⁻⁵ s) = −V_s/20k → V_o = −V_s/(s + 2). Same as the formula. Don't write KCL at the output node: the op amp supplies whatever current is needed there (unknown). Tip: multiply through by 20k to clear the tiny numbers.
+- Checks: v_o(0⁺) = 0 ✔ (the capacitor voltage is v_o). Slope: input current 12/20k = 0.6 mA goes into C at t = 0⁺, so dv_o/dt = −0.6m/50µ = −12 V/s; formula: −20 + 8 = −12 ✔. v_o(∞) = 0 ✔. Even-numbered, so no book answer.
+
+---
+
+## Practice: Prob. 16.65, series RLC with AC source + charged C — 🟡 in progress (2026-12-08)
+
+### Rocky's question
+"Can you explain 16.65" (Fig. 16.88: 100cos4t V source, switch closes at t = 0, series 6 Ω, 1 H, 1/9 F; v(0) = 100 V; find the complete response v(t)).
+
+### Explanation given
+- ICs: v(0) = 100 V, i(0) = 0 (switch open before t = 0, so no current).
+- s-domain (series models, since it's one loop): source 100s/(s² + 16); 6; s; 9/s in series with a 100/s source (+ at the top).
+- KVL: I(6 + s + 9/s) = 100s/(s² + 16) − 100/s, so I = −1600/[(s² + 16)(s + 3)²]. The (s + 3)² means critically damped.
+- V = 100/s + (9/s)·I = 100/s − 14400/[s(s² + 16)(s + 3)²]. The 1/s terms cancel (residue 100 at s = 0).
+- Partial fractions: V = 110.08/(s + 3) + 192/(s + 3)² − (10.08s − 138.24)/(s² + 16). Residue at j4 is computed with complex numbers: (3 + j4)² = −7 + j24.
+- v(t) = [110.1e^(−3t) + 192te^(−3t) − 10.08cos4t + 34.56 sin4t]u(t) V. Matches the book.
+- Rocky: "Can't I do V = IZ once I got the current?" Yes, but for a charged capacitor V = I·(9/s) + 100/s. The capacitor's terminal voltage includes its IC source; I·Z_C alone is only the voltage across the impedance part. Missing the 100/s would give v(0) = 0 instead of 100. Alternative without the IC source: KVL the other way round the loop, V = V_s − I(6 + s) (the L has no IC source, since i(0) = 0). Same V(s).
+- Rocky: "How did you do the partial fractions for s = j4?" Complex cover-up for a quadratic factor: multiply W by (s² + 16), then set s = j4 so that s² + 16 = 0 and every other term dies. That gives D(j4) + E = 14400/[j4(3 + j4)²]. Arithmetic: (3 + j4)² = −7 + j24; j4(−7 + j24) = −96 − j28; multiply by the conjugate over 96² + 28² = 10000 → −138.24 + j40.32. D and E are real, so match real parts (E = −138.24) and imaginary parts (4D = 40.32, D = 10.08): one complex equation gives two real unknowns. Inverting: s/(s² + 16) → cos4t, 4/(s² + 16) → sin4t, so 138.24/(s² + 16) = 34.56·4/(s² + 16). The minus sign comes from V = 100/s − W.
+- Rocky: "How did you do the s + 3 term?" Repeated pole. C (over (s + 3)²): cover-up, multiply by (s + 3)² and set s = −3 → 14400/[(−3)(25)] = −192. B (over (s + 3)): plain cover-up fails (s = −3 still blows up). Two ways: (1) large-s trick: multiply W by s and let s → ∞; the left side → 0 (W ~ 1/s⁵), the right side → A + B + D, so B = −100 − 10.08 = −110.08; (2) derivative rule: B = d/ds[14400/(s³ + 16s)] at s = −3 = −14400(3s² + 16)/(s³ + 16s)² = −14400·43/5625 = −110.08 ✔ both agree. V = 100/s − W flips the signs: +110.08/(s + 3) → 110.08e^(−3t), +192/(s + 3)² → 192te^(−3t).
+- Complete response = transient (e^(−3t), te^(−3t)) + steady state (4 rad/s sinusoid).
+- Checks: v(0) = 110.08 − 10.08 = 100 ✔. v′(0) = i(0)/C = 0: −330.24 + 192 + 138.24 = 0 ✔. Steady state by phasors: Z = 6 + j1.75, V_C = 100·(−j2.25)/(6 + j1.75) = 36∠−106.26° → −10.08cos4t + 34.56 sin4t ✔.
+
+---
+
 ## Practice: Prob. 16.64, charged C dumped into an L (initial-condition source) — 🟡 in progress (2026-12-08)
 
 ### Rocky's question

@@ -157,7 +157,7 @@ $Q'_{ss}$ is normally quoted as a number of electronic charges per cm². "$Q'_{s
 **The unit trick.** Dividing a charge by a capacitance gives a voltage. If you write the permittivity as
 
 $$
-\varepsilon_0 = 5.52\times10^{5}\ \frac{e}{\text{V·cm}}
+\varepsilon_0 = 5.52\times10^{5}\ \frac{e}{\text{V}\cdot\text{cm}}
 $$
 
 then a charge given in "$e$ per cm²" divided by $C'_{ox} = 3.9\varepsilon_0/t_{ox}$ comes out in volts directly, and the $e$ cancels:

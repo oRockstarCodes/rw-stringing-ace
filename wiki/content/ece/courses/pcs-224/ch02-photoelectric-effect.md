@@ -124,7 +124,7 @@ $$
 E = \frac{1240}{650} = 1.91\ \text{eV}, \qquad f = \frac{c}{\lambda} = \frac{3.00\times10^{8}}{650\times10^{-9}} = 4.62\times10^{14}\ \text{Hz}
 $$
 
-Check with $E = hf$: $(4.136\times10^{-15}\ \text{eV·s})(4.62\times10^{14}\ \text{Hz}) = 1.91$ eV ✓.
+Check with $E = hf$: $(4.136\times10^{-15}\ \text{eV}\cdot\text{s})(4.62\times10^{14}\ \text{Hz}) = 1.91$ eV ✓.
 
 #### Example 2.3: Photons per second
 
