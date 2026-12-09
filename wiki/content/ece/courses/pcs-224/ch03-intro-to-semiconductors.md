@@ -311,6 +311,9 @@ $$
 
 (Units: C · cm²/(V·s) · cm⁻³ · V/cm = C/(s·cm²) = A/cm² ✓.)
 
+<div class="melon-semi" data-view="drift">Interactive drift diagram (open this page on the site to use it).</div>
+*Figure 3.2: Drift in a silicon bar with the field pointing right. Every carrier moves randomly at its thermal speed and keeps changing direction as it collides with the lattice. The field adds a slow drift on top: electrons to the left, holes to the right, and both currents to the right. Pick "Drift only" to see the drift by itself. The numbers use $mu_n = 1350$ and $mu_p = 480$ cm²/V·s at every doping, and the Example 3.7 preset gives its $43.3$ A/cm². The dots aren't to scale: the minority carriers are far too few to draw.*
+
 **Ohm's law for a bar.** Take a bar with length $L$ and cross-section $A$, with current flowing along the length. Then $V = EL$ and $I = JA$, so
 
 $$

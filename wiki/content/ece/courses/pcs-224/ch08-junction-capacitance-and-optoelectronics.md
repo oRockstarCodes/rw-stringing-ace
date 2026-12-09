@@ -330,6 +330,9 @@ $$
 
 The cell delivers $P = VI = 68\ \mu$W out of the $1000\ \mu$W of light. Most of the loss is that each $3.1$ eV photon only returns $e\times0.3$ V of energy. (The true maximum power point is at about $0.27$ V with a $900\ \Omega$ load, giving $78\ \mu$W.)
 
+<div class="melon-semi" data-view="solar">Interactive solar cell and load diagram (open this page on the site to use it).</div>
+*Figure 8.2: The solar cell of Example 8.8 driving a load. The light power sets $I_L$, the resistor sets the slope of the load line $I = V/R$, and the cell sits where the line crosses its I–V curve. The shaded rectangle is the power $P = VI$, and the hollow dot is the maximum power point. The presets give Example 8.8 ($V = 0.9V_{OC}$ with $1.27$ kΩ), maximum power, short circuit and open circuit.*
+
 **Heterojunction solar cells.** Only EHPs made in or near the depletion region produce useful current. Light that's absorbed near the top surface, far from the junction, is mostly wasted. A **heterojunction** uses two different semiconductors on the two sides. If the n side (on top, facing the light) has a **wider** gap than the photon energy, it doesn't absorb the light and acts as a transparent **window**, letting the photons reach the junction. The p side has a narrower gap and absorbs them:
 
 $$

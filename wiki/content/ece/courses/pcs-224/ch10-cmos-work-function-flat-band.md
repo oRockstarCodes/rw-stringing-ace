@@ -95,6 +95,9 @@ Check: NMOS $V_{DS} = 0.05 < 2.5$ ✓ non-saturated; PMOS $V_{SD} = 4.95 > 0.5$ 
 
 > [!tip] A quick way to guess the regions: the transistor that is *more* strongly on has the *smaller* voltage across it, so it's the one in non-saturation. The weakly-on one takes most of $V_{DD}$ and saturates.
 
+<div class="melon-semi" data-view="cmos">Interactive CMOS inverter diagram (open this page on the site to use it).</div>
+*Figure 10.2: The inverter of Examples 10.1 and 10.2 ($V_{DD} = 5$ V, $V_{TN} = 1$ V, $V_{TP} = -1$ V, $K_n = K_p$). Slide $V_I$. Left, which transistor is on and in which region, and the current from $V_{DD}$ to ground. Top right, the point on the transfer characteristic of Figure 10.1. Bottom right, the NMOS and PMOS currents against $V_O$ at this input: the output sits where they cross, because the two transistors carry the same current.*
+
 ### Metal–semiconductor work function
 
 > [!info] What you're learning
@@ -111,7 +114,7 @@ Check: NMOS $V_{DS} = 0.05 < 2.5$ ✓ non-saturated; PMOS $V_{SD} = 4.95 > 0.5$ 
 - **Electron affinity:** $e\chi = E_{vac} - E_c$, the energy from the conduction-band edge up to vacuum. It's a fixed property of the material and doesn't depend on doping.
 
 ![[pcs-224-work-functions.svg]]
-*Figure 10.2: A metal and a p-type semiconductor before contact, on a shared vacuum level. The metal's Fermi level is $e\phi_m$ below vacuum; the semiconductor's conduction band is $e\chi$ below vacuum and its Fermi level $e\phi_{semi}$ below. The difference between the two Fermi levels is the work-function difference $e\phi_{ms}$.*
+*Figure 10.3: A metal and a p-type semiconductor before contact, on a shared vacuum level. The metal's Fermi level is $e\phi_m$ below vacuum; the semiconductor's conduction band is $e\chi$ below vacuum and its Fermi level $e\phi_{semi}$ below. The difference between the two Fermi levels is the work-function difference $e\phi_{ms}$.*
 
 **Work-function difference:**
 

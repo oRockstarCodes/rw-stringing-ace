@@ -269,6 +269,9 @@ $$
 ![[pcs-224-mosfet-id-vds.svg]]
 *Figure 9.2: $I_D$ against $V_{DS}$ for an NMOS with $V_T = 1$ V at three gate voltages. Each curve rises like a parabola (non-saturation, Eq. 9.8) until it meets the dashed curve $I_D = K_nV_{DS}^2$, which is where $V_{DS} = V_{GS} - V_T$. After that it's flat (saturation, Eq. 9.9). The saturation current grows as $(V_{GS} - V_T)^2$: $1$, $4$ and $9$ units.*
 
+<div class="melon-semi" data-view="mosfet">Interactive MOSFET channel and I–V diagram (open this page on the site to use it).</div>
+*Figure 9.3: An NMOS with Example 9.8's numbers ($K_n = 0.52$ mA/V², $V_T = 0.6$ V). Left, the cross-section: the gate pulls up a channel of electrons between the n⁺ source and drain, over a depletion region (shaded). Raise $V_{DS}$ and the channel thins toward the drain, then pinches off at $V_{DS} = V_{GS} - V_T$; past that, electrons cross a short depleted gap into the drain. Right, the operating point on $I_D$ against $V_{DS}$, with other gate voltages faint and the dashed edge of saturation. The channel and depletion shapes are schematic, not to scale.*
+
 **NMOS summary:**
 
 1. $V_{GS} < V_{TN}$: **off**, $I_D = 0$.
