@@ -169,7 +169,7 @@ Every device in the rest of this chapter rests on two processes between the [[ch
 **The gap sets the threshold.** A photon with $hf < E_g$ can't lift an electron across the gap, because there are no allowed states inside it. It passes straight through, and the material is **transparent** to it. Using $E = hc/\lambda$ with $hc = 1240$ eV·nm ([[ch02-photoelectric-effect#Example 2.2: Photon energy from wavelength|Chapter 2]]), the longest wavelength a material absorbs is
 
 $$
-\lambda_{\max} = \frac{1240\ \text{eV·nm}}{E_g} \tag{8.7}
+\lambda_{\max} = \frac{1240\ \text{eV}\cdot\text{nm}}{E_g} \tag{8.7}
 $$
 
 | Material | $E_g$ (eV) | $\lambda_{\max}$ | Meaning |
@@ -383,7 +383,7 @@ $$
 **Absorption edge**
 
 $$
-hf \ge E_g, \qquad \lambda_{\max} = \frac{1240\ \text{eV·nm}}{E_g} \tag{8.7}
+hf \ge E_g, \qquad \lambda_{\max} = \frac{1240\ \text{eV}\cdot\text{nm}}{E_g} \tag{8.7}
 $$
 
 **Solar cell** (photocurrent positive)

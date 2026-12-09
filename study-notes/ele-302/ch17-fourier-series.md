@@ -20,6 +20,49 @@ Format reminder: intro block (about / goal / connects to) first, then a real ren
 
 ---
 
+## Review question (2026-12-09): using v_s to get v_o — 🟡 in progress
+Concept 5 territory (already merged). Asked after the chapter was complete.
+
+### Rocky's question
+"can you explain how to use Vs to get vo in fourier series"
+
+### Explanation given
+- Idea: v_s's series is a stack of sources in series (DC + one sinusoid per harmonic). Linear circuit → superposition: push each term through the circuit on its own, then add the outputs in time.
+- Recipe: (1) read the DC term, ω₀ and the nth term off v_s. (2) find H(jnω₀) = V_o/V_s with n as a letter (Z_L = jnω₀L, Z_C = 1/(jnω₀C)). (3) DC: L short, C open (or H at n = 0). (4) harmonic n: source term → phasor (sin → ∠−90°), multiply by H (magnitudes multiply, angles add). (5) each output phasor → cos at its own nω₀, add with DC.
+- Fresh worked example: v_s = 2 + Σ_odd (4/(nπ)) sin nt (ω₀ = 1), R = 1 Ω in series, L = 1 H, output across R. H = 1/(1 + jn) → 1/√(1 + n²) ∠ −tan⁻¹n. DC: L short → v_o = 2. n = 1: 1.273∠−90° × 0.7071∠−45° = 0.900∠−135°. n = 3: 0.4244∠−90° × 0.3162∠−71.57° = 0.1342∠−161.57°. General: V_o,n = 4/(nπ√(1 + n²)) ∠(−90° − tan⁻¹n). v_o = 2 + 0.900cos(t − 135°) + 0.134cos(3t − 161.57°) + …
+
+### Check question
+Same source, output across L instead of R. (a) DC output. (b) H(jn), magnitude and angle. (c) n = 1 output phasor. (d) First two terms of v_o.
+**Rocky's answer (a):** 0 V, L is a short at DC. ✔
+- Feedback: a short has no voltage across it, so all 2 V drops on R and none reaches the output. Same as plugging n = 0 into H = jn/(1 + jn) → 0. The output across L is a high-pass: it blocks the average. (b)–(d) pending.
+
+**Rocky's answer (b):** H = jn/(1 + jn), |H| = n/√(1 + n²), ∠H = 90° − tan⁻¹n. ✔ All three.
+- Working: divider Z_L/(R + Z_L) = jn/(1 + jn). Top jn = n∠90° (straight up); bottom √(1 + n²)∠tan⁻¹n. Divide magnitudes, subtract angles.
+- Ends check: n = 0 → |H| = 0 (matches (a)); n → ∞ → |H| → 1, ∠H → 0° (high harmonics pass unchanged). (c), (d) pending.
+
+**Rocky's answer (c):** 0.900∠−45°. ✔
+- Working: n = 1 → |H| = 1/√2 = 0.7071, ∠H = 90° − 45° = 45°. 1.273 × 0.7071 = 0.900; −90° + 45° = −45°.
+- Compared with the R-output example: same size (0.900) at n = 1, since |H_R| = |H_L| = 0.7071 there (the corner, R = ωL); the angles differ by 90° (−135° vs −45°) because V_L leads V_R by 90°. (d) pending.
+
+**Rocky's question:** "what about power" (asked before (d))
+- Same idea as the voltage: each harmonic delivers its own power, and different harmonics never trade power (Concept 6). So find the current at each harmonic, then add the powers.
+- Current: I = V_s/(1 + jn), so |I_n| = |V_s,n|/√(1 + n²). DC: L short → I = 2/1 = 2 A.
+- Power in R (peak amplitudes, so ½): DC 2²·1 = 4 W; n = 1: |I| = 1.273/√2 = 0.900 A → ½(0.900)²(1) = 0.405 W; n = 3: |I| = 0.4244/√10 = 0.1342 A → 0.0090 W; n = 5: |I| = 0.2546/√26 = 0.0499 A → 0.0012 W. Total ≈ 4.415 W.
+- Power in L = 0 at every harmonic: V_L leads I by exactly 90°, cos 90° = 0 (and at DC V_L = 0). So the source delivers the same ≈ 4.415 W, all of it into R.
+- Same fact as the voltage example: DC and the fundamental carry almost everything; harmonic n's share falls fast (input ∝ 1/n, and the RL cuts the current further).
+- Rocky's (d) still pending.
+
+**Rocky's question:** "so when is it 1/2, 3/2 and 1 coefficient for power"
+- Rule: coefficient = (how many sinusoids are adding power) × (½ if amplitudes are peak, 1 if rms). DC always 1.
+- Where ½ comes from: a sinusoid squared averages to half its peak squared (cos² averages to ½); same reason V_rms = V_m/√2, so V_rms·I_rms = ½V_m·I_m.
+- Table: DC → 1·VI. One sinusoid: peak → ½V_mI_m cos θ; rms → 1·V I cos θ. Balanced three-phase (Ch 12): 3 phases × ½ → (3/2)V_mI_m cos θ with per-phase peaks; 3V_pI_p cos θ with per-phase rms (the wiki's form); √3V_LI_L cos θ with line rms. Fourier: DC term 1, each harmonic ½ (peak, as the series gives them); harmonics are different frequencies, so they don't combine into 3/2: each gets its own ½.
+- Quick check: if a formula has the ½ (or 3/2), the amplitudes must be peak.
+- Rocky: "Yes, makes sense." → ✅ Merged into the wiki: a "1, ½ or 3/2 in front of the power?" tip after the "Peak or rms?" warning in Average Power and RMS (rule, where ½ comes from, the DC / one sinusoid / three-phase / Fourier table, why Fourier never gives 3/2). The v_s → v_o question stays 🟡 until (d) is done.
+
+(Answer key: (a) 0 V (L short). (b) jn/(1 + jn) → n/√(1 + n²) ∠(90° − tan⁻¹n). (c) 1.273∠−90° × 0.7071∠45° = 0.900∠−45°. (d) n = 3: |H| = 3/√10 = 0.9487, ∠H = 18.43° → 0.4244 × 0.9487 = 0.4026, −90° + 18.43° = −71.57°. v_o = 0.900cos(t − 45°) + 0.403cos(3t − 71.57°) + … V.)
+
+---
+
 ## Concept 6: Average power and rms — ✅ merged into wiki
 Merged into `ch17-fourier-series.md` Notes, "Average Power and RMS": one-line definition; bullets on one-sided harmonics delivering no power and the phase-difference order not mattering; a "What rms is" paragraph (equal-power DC value, square-mean-root, why square, sine = peak/√2, 170 V / 120 V outlet); a power-per-piece table for Example 17.5 (85% from DC + fundamental, 1/n² falloff); a "Practice: only matching harmonics deliver power" callout (the check question as a harmonic table, P = 28.49 W, V_rms = 11.83 V with n = 3 counting in rms only). Rocky said he understands (2026-12-06).
 

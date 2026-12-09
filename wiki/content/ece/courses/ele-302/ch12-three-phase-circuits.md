@@ -298,10 +298,71 @@ $$
 
 **What the curves look like.** Each phase's power is $p_a = V_pI_p\cos\theta + V_pI_p\cos(2\omega t - \theta)$: an average plus a pulse at twice the line frequency. When $\theta > 0$ the pulse dips below zero for part of each cycle, meaning that phase's load briefly pushes energy back to the source. At $\theta = 90^\circ$ (pure L or C) the average is zero: all the energy sloshes back and forth and none is used. The three pulses always cancel, so the total is flat.
 
+**Power from the resistance alone.** The real part of (12.10) is
+
+$$
+P = 3|I_p|^2R_p
+$$
+
+Only the resistance uses power. The reactance stores energy and hands it back every cycle, so it's $I^2R$, never $I^2|Z|$. Pair each resistance with the current that actually flows through it:
+
+| Form | Resistance | Current | Total |
+|---|---|---|---|
+| Y equivalent | $R_Y = \operatorname{Re}(Z_\Delta)/3$ | $I_L$ | $3I_L^2R_Y$ |
+| Real Δ | $R_\Delta$ | $I_\Delta = I_L/\sqrt{3}$ | $3I_\Delta^2R_\Delta$ |
+
+Both rows give the same number. Mixing them ($R_\Delta$ with $I_L$) comes out 3 times too big.
+
+**With line impedance, "the load" means the load only.** Two things change:
+
+- Leave the line's $R_\ell$ out of $3I^2R$. $3I_L^2R_\ell$ is the **line loss**, a separate number.
+- In $\sqrt{3}V_LI_L\cos\theta$, $V_L$ is the line voltage **at the load**, not at the source. Part of the source voltage drops across the lines, so using the source's $V_L$ overstates the load power. Get the load voltage from $V_{AN} = I_aZ_Y$ first.
+
+> [!example] Prob. 12.13: Y source $110$ V rms per phase, line $Z_\ell = 2\ \Omega$, Δ load $9 - j6\ \Omega$.
+> 1. **Δ → Y.** $Z_Y = (9 - j6)/3 = 3 - j2\ \Omega$.
+> 2. **Line current.** $Z_\ell + Z_Y = 5 - j2 = 5.385\angle{-21.8^\circ}$, so $I_a = 110/5.385\angle{-21.8^\circ} = 20.43\angle 21.8^\circ$ A.
+> 3. **Load power.** $P = 3(20.43)^2(3) = 3.76$ kW. The Δ form agrees: $I_\Delta = 20.43/\sqrt{3} = 11.80$ A and $3(11.80)^2(9) = 3.76$ kW.
+> 4. **Same with $\sqrt{3}V_LI_L\cos\theta$.** At the load, $V_{AN} = 20.43 \times |3 - j2| = 73.7$ V, so $V_L = 127.6$ V. With $\theta = \angle(3 - j2) = -33.7^\circ$: $P = \sqrt{3}(127.6)(20.43)\cos 33.7^\circ = 3.76$ kW. The source's $110\sqrt{3} = 190.5$ V would give 5.6 kW, which is wrong.
+> 5. **Where the rest goes.** Line loss $= 3(20.43)^2(2) = 2.50$ kW, so the source delivers 6.26 kW in total.
+
 > [!example] Balanced Y load, positive sequence, $V_{ab} = 208\angle 30^\circ$ V, $I_a = 10\angle -30^\circ$ A.
 > 1. **Find $\theta$.** $I_a$ is already a phase current (Y), but $V_{ab}$ is a line voltage. Undo (12.3): $V_{an} = \frac{208}{\sqrt{3}}\angle(30^\circ - 30^\circ) = 120\angle 0^\circ$ V. Then $\theta = \angle V_{an} - \angle I_a = 0^\circ - (-30^\circ) = 30^\circ$ (inductive). Check: $Z_Y = V_{an}/I_a = 12\angle 30^\circ\ \Omega$.
 > 2. **Power.** $P = \sqrt{3}(208)(10)\cos 30^\circ = 3120$ W and $Q = \sqrt{3}(208)(10)\sin 30^\circ = 1801$ VAR. The phase form $3(120)(10)\cos 30^\circ$ gives the same.
 > 3. **The trap.** Using the $60^\circ$ gap between $V_{ab}$ and $I_a$ would give $P = 1801$ W, which is 40% too low.
+
+#### Power factor and correction
+
+The power factor is the share of the apparent power that does real work:
+
+$$
+\text{pf} = \cos\theta = \frac{P}{|S|} = \frac{R}{|Z|}, \qquad \text{pf} = \frac{P}{\sqrt{3}V_LI_L} \ \text{(three-phase total)}
+$$
+
+$\theta = \theta_v - \theta_i = \angle Z_p$, the same load angle as above. Its sign only says which way the current is shifted, because $\cos(-\theta) = \cos\theta$:
+
+| $\theta$ | Load | pf | Current |
+|---|---|---|---|
+| $> 0$ | Inductive ($+j$) | Lagging | Lags the voltage |
+| $< 0$ | Capacitive ($-j$) | Leading | Leads the voltage |
+| $0$ | Resistive | 1 | In phase |
+
+With $P$ and the pf known, the rest of the power triangle follows: $|S| = P/\text{pf}$ and $Q = P\tan\theta$.
+
+**Correcting the power factor.** A capacitor across each load phase supplies reactive power, which lowers $Q$ while $P$ stays the same. Less $Q$ means less $|S|$, so less line current for the same work. To go from $\theta_\text{old}$ to $\theta_\text{new}$, each phase's capacitor must supply
+
+$$
+Q_C = P_p\left(\tan\theta_\text{old} - \tan\theta_\text{new}\right), \qquad C = \frac{Q_C}{\omega V^2}
+$$
+
+- "Minimize the source current" means pf $= 1$: $\theta_\text{new} = 0$, so $Q_C = Q_p$ (cancel all of it).
+- $V$ is the voltage across the capacitor: $V_L$ for capacitors in Δ, $V_p$ for capacitors in Y.
+
+> [!example] Prob. 12.31: balanced Δ load, 60 Hz, $V_L = 480$ V, each phase draws 24 kW at 0.8 lagging.
+> 1. **Power triangle per phase.** $\theta = \cos^{-1}0.8 = 36.87^\circ$, $|S_p| = 24/0.8 = 30$ kVA, $Q_p = 30 \times 0.6 = 18$ kVAR.
+> 2. **Impedance.** In a Δ each phase sees $V_L$: $I_p = 30000/480 = 62.5$ A, $|Z| = 480/62.5 = 7.68\ \Omega$, so $Z = 7.68\angle 36.87^\circ = 6.144 + j4.608\ \Omega$.
+> 3. **Line current.** $I_L = \sqrt{3}(62.5) = 108.3$ A. Check: $\sqrt{3}(480)(108.3)(0.8) = 72$ kW $= 3 \times 24$ kW. (The book's key lists 36.08 A, which is $62.5/\sqrt{3}$: divided instead of multiplied.)
+> 4. **Capacitor for minimum current.** Cancel all 18 kVAR per phase, with each capacitor across 480 V: $C = \frac{18000}{(2\pi \cdot 60)(480)^2} = 207.2\ \mu$F.
+> 5. **After correction** only $P$ flows: $I_L = \sqrt{3}(24000/480) = 86.6$ A, down from 108.3 A.
 
 #### The sign convention in these notes
 
@@ -653,6 +714,15 @@ $$
 - $\theta$ = load impedance angle (phase voltage to phase current)
 - All values rms
 
+**Power factor and correction**
+
+$$
+\text{pf} = \cos\theta = \frac{P}{|S|} = \frac{R}{|Z|}, \qquad Q_C = P_p(\tan\theta_\text{old} - \tan\theta_\text{new}), \qquad C = \frac{Q_C}{\omega V^2}
+$$
+
+- Lagging = inductive ($\theta > 0$), leading = capacitive ($\theta < 0$)
+- $V$ = voltage across the capacitor ($V_L$ in Δ, $V_p$ in Y)
+
 **Power check**
 
 $$
@@ -686,8 +756,9 @@ $$
 
 1. Pick **one element** and use its own voltage and current: $S_p = V_pI_p^* = |I_p|^2Z_p$.
 2. Multiply by 3 **once**. If a number is already a total, don't multiply it again.
-3. Or use $P = \sqrt{3}V_LI_L\cos\theta$, with $\theta$ the load impedance angle.
-4. **Balance check:** source $+$ lines $+$ load $= 0$.
+3. Or use $P = \sqrt{3}V_LI_L\cos\theta$, with $\theta$ the load impedance angle and $V_L$ measured **at the load**.
+4. Or use $P = 3I_L^2R_Y$, with only the load's resistance (not the line's).
+5. **Balance check:** source $+$ lines $+$ load $= 0$.
 
 ### Unbalanced
 
@@ -705,6 +776,10 @@ $$
 - Getting the $30^\circ$ backwards: Y line voltage **leads**, Δ line current **lags** (positive sequence)
 - Using $Z_\Delta$ instead of $Z_\Delta/3$ in the per-phase equivalent
 - Taking $\theta$ in $\sqrt{3}V_LI_L\cos\theta$ as the angle between line voltage and line current
+- Using the **source's** line voltage in $\sqrt{3}V_LI_L\cos\theta$ when there's line impedance. Use the voltage at the load
+- Including the line resistance in "power delivered to the load", or using $I^2|Z|$ instead of $I^2R$
+- Pairing $R_\Delta$ with the line current. Use $R_Y$ with $I_L$, or $R_\Delta$ with $I_\Delta$
+- In $C = Q_C/(\omega V^2)$, using $V_p$ for capacitors connected in Δ (they see $V_L$), or the total $Q$ instead of the per-phase $Q$
 - Using the per-phase shortcut on an **unbalanced** load. Solve for $V_N$ first
 - Mixing rms and peak. Everything in this chapter is rms unless it's written as $\sqrt{2}V_p\cos\omega t$
 - Rounding an angle like $-182^\circ$ to $-178^\circ$. Add or subtract $360^\circ$ to tidy an angle ($-182^\circ = 178^\circ$)
