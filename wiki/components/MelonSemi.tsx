@@ -45,6 +45,47 @@ import { QuartzComponent, QuartzComponentConstructor } from "../types"
 //     A solar cell and its load (Ch 8). Light and R move the operating point where the load line
 //     crosses the I-V curve; the power rectangle and the maximum power point are shown.
 //
+//   <div class="melon-semi" data-view="solaranim"></div>
+//     The solar cell process, animated (Ch 8). Photons make pairs in the depletion region, the
+//     field splits them, and each electron either goes round the wire through R (useful current)
+//     or leaks back across the self-forward-biased junction. Short circuit, load or open circuit.
+//
+//   <div class="melon-semi" data-view="jcap"></div>
+//     Junction capacitance (Ch 8). Slide V_R on a p+n junction: the depletion gap w widens,
+//     C' = eps_s/w falls, and 1/C'^2 against V_R is a straight line whose slope gives N_d.
+//
+//   <div class="melon-semi" data-view="ek"></div>
+//     Absorption on an E-k plot (Ch 8). Si or GaAs and a photon energy: the photon arrow points
+//     straight up, below the gap it passes through, and in Si a phonon supplies the momentum.
+//
+//   <div class="melon-semi" data-view="pin"></div>
+//     A reverse-biased photodiode (Ch 8). Fire photons: pairs in the depletion region are swept
+//     out at once (prompt), pairs in the neutral regions diffuse (delayed) or recombine (lost).
+//     Switch to a PIN diode and the wide intrinsic layer makes almost everything prompt.
+//
+//   <div class="melon-semi" data-view="neutral"></div>
+//     Static (Ch 7): neutral p and n regions, each ion beside its carrier, vs the depletion region
+//     of bare ions, with the field drawn only over the depletion region.
+//
+//   <div class="melon-semi" data-view="pnsteps"></div>
+//     A junction forming in six slow-motion steps (Ch 7): touch, diffuse, recombine, bare ions,
+//     field pushes back, equilibrium with the V_bi voltage step. Back / Next / Replay step.
+//
+//   <div class="melon-semi" data-view="revbias"></div>
+//     A junction with a battery (Ch 7). Reverse bias pulls carriers out to the contacts and widens
+//     the depletion region (orange leak pairs); forward bias narrows it and carriers cross.
+//
+//   <div class="melon-semi" data-view="hill"></div>
+//     The battery and the electron energy hill (Ch 7): counts of uphill climbers vs the downhill
+//     leak over the last 5 s; the hill is e(V_bi - V_a) tall.
+//
+//   <div class="melon-semi" data-view="dopant"></div>
+//     Why doped silicon is neutral (Ch 4): boron or phosphorus in three steps, with a charge count.
+//
+//   <div class="melon-semi" data-view="capsteps"></div>
+//     Junction capacitance in six steps (Ch 8): parallel plates, a narrower gap, the depletion
+//     slabs as plates, the new-charge slivers dQ for a 1 V step, thinner slivers at high bias, C = eps/w.
+//
 //   <div class="melon-semi" data-view="mosfet"></div>
 //     An NMOS (Ch 9). V_GS and V_DS shape the channel (tapering, then pinching off) and move the
 //     point on the I_D-V_DS curves.
@@ -1816,6 +1857,976 @@ MelonSemi.afterDOMLoaded = `
   }
 
   // =====================================================================================
+  // Chapter 8: the solar cell process, animated (photon -> EHP -> round the load, or leak back)
+  // =====================================================================================
+
+  function buildSolarAnim(root) {
+    const IS = 1e-9, VT = 0.02586, EPH = 3.1 // same cell as Example 8.8
+    const PX0 = 110, DX0 = 290, DX1 = 350, PX1 = 530, CY0 = 90, CY1 = 200, CM = 145, WY = 290
+    const IL = (p) => (p * 1e-3) / EPH
+    const VOC = (il) => VT * Math.log(il / IS + 1)
+    const fmtR = (r) => (r >= 1000 ? (r / 1000).toFixed(r >= 10000 ? 1 : 2) + " k&Omega;" : r.toFixed(0) + " &Omega;")
+    // the outside loop, from the n contact round through R to the p contact
+    const loop = [[PX1, CM], [590, CM], [590, WY], [50, WY], [50, CM], [PX0, CM]]
+    const segL = [], total = loop.slice(1).reduce((s, p, k) => { const l = Math.hypot(p[0] - loop[k][0], p[1] - loop[k][1]); segL.push(l); return s + l }, 0)
+    const along = (s) => {
+      for (let k = 0; k < segL.length; k++) {
+        if (s <= segL[k]) { const f = s / segL[k]; return [loop[k][0] + f * (loop[k + 1][0] - loop[k][0]), loop[k][1] + f * (loop[k + 1][1] - loop[k][1])] }
+        s -= segL[k]
+      }
+      return loop[loop.length - 1]
+    }
+    const zig = []
+    for (let k = 0; k <= 8; k++) zig.push([270 + k * 12.5, WY + (k === 0 || k === 8 ? 0 : k % 2 ? -9 : 9)])
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 330" role="img" aria-label="Animated solar cell: photons make electron-hole pairs, the field splits them, and electrons either go round the load resistor or leak back across the junction">' +
+      '<text class="oa-caption" x="320" y="24" text-anchor="middle">light in, current out</text>' +
+      '<rect class="sm-zn sm-zn-p" x="' + PX0 + '" y="' + CY0 + '" width="' + (DX0 - PX0) + '" height="' + (CY1 - CY0) + '"/>' +
+      '<rect class="sm-zn sm-zn-n" x="' + DX1 + '" y="' + CY0 + '" width="' + (PX1 - DX1) + '" height="' + (CY1 - CY0) + '"/>' +
+      '<rect class="sm-strip" x="' + DX0 + '" y="' + CY0 + '" width="' + (DX1 - DX0) + '" height="' + (CY1 - CY0) + '"/>' +
+      '<text class="oa-label" x="' + ((PX0 + DX0) / 2) + '" y="' + (CY1 + 20) + '" text-anchor="middle">p</text>' +
+      '<text class="oa-label" x="' + ((DX1 + PX1) / 2) + '" y="' + (CY1 + 20) + '" text-anchor="middle">n</text>' +
+      '<text class="oa-small" x="' + ((DX0 + DX1) / 2) + '" y="' + (CY1 + 20) + '" text-anchor="middle">depletion</text>' +
+      '<polyline class="sm-wire" points="' + PX1 + ',' + CM + ' 590,' + CM + ' 590,' + WY + ' 370,' + WY + '"/>' +
+      '<polyline class="sm-wire" points="270,' + WY + ' 50,' + WY + ' 50,' + CM + ' ' + PX0 + ',' + CM + '"/>' +
+      '<polyline class="sm-wire" data-val="zig" points="' + ptsOf(zig) + '"/>' +
+      '<line class="sm-wire" data-val="short" x1="270" y1="' + WY + '" x2="370" y2="' + WY + '"/>' +
+      '<line class="sm-load" data-val="cut1" x1="262" y1="' + (WY - 14) + '" x2="276" y2="' + (WY + 14) + '"/>' +
+      '<text class="oa-val" data-val="rlab" x="320" y="' + (WY + 30) + '" text-anchor="middle"></text>' +
+      '<text class="oa-sign" x="34" y="' + (CM + 6) + '" text-anchor="middle">+</text>' +
+      '<text class="oa-sign" x="606" y="' + (CM + 6) + '" text-anchor="middle">&minus;</text>' +
+      '<g class="sm-parts"></g>' +
+      "</svg>" +
+      chipRow([["sc", "Short circuit (R = 0)"], ["ex", "Example 8.8 load (1.27 k&Omega;)"], ["oc", "Open circuit (R = &infin;)"]], "Load", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' +
+      slider("p", "light", 0.1, 2, 0.05, 1) +
+      slider("r", "R", 1.5, 4.5, 0.005, Math.log10(1270)) +
+      "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const pIn = root.querySelector('input[data-k="p"]'), rIn = root.querySelector('input[data-k="r"]')
+    const outs = root.querySelectorAll("output")
+    const partG = root.querySelector(".sm-parts")
+    const st = { mode: "", leak: 0 }
+    let parts = []
+
+    const markPre = chipGroup(root, "pre", (k, mark) => {
+      st.mode = k === "ex" ? "" : k
+      if (k === "ex") { pIn.value = 1; rIn.value = Math.log10(1270) }
+      refresh(); mark(k)
+    })
+
+    function refresh() {
+      const p = +pIn.value, il = IL(p), voc = VOC(il)
+      const r = st.mode === "sc" ? 0 : st.mode === "oc" ? Infinity : Math.pow(10, +rIn.value)
+      let v = 0
+      if (r === Infinity) v = voc
+      else if (r > 0) {
+        let a = 0, b = voc
+        for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (il - IS * (Math.exp(m / VT) - 1) - m / r > 0) a = m; else b = m }
+        v = a
+      }
+      const ifw = r === Infinity ? il : IS * (Math.exp(v / VT) - 1)
+      const i = Math.max(0, il - ifw) // open circuit: exactly zero, not a rounding "-0.000"
+      st.leak = Math.min(1, ifw / il)
+      outs[0].textContent = p.toFixed(2) + " mW"
+      outs[1].innerHTML = r === 0 ? "0 (wire)" : r === Infinity ? "&infin; (cut)" : fmtR(r)
+      put($("zig"), "style.opacity", r === 0 ? 0 : 1)
+      put($("short"), "style.opacity", r === 0 ? 1 : 0)
+      put($("cut1"), "style.opacity", r === Infinity ? 1 : 0)
+      put($("rlab"), "html", r === 0 ? "a plain wire" : r === Infinity ? "wire cut" : "load R = " + fmtR(r))
+      const read = "I<sub>L</sub> = " + (il * 1e3).toFixed(3) + " mA made by the light &nbsp;&middot;&nbsp; V = <b>" + v.toFixed(3) + " V</b> forward bias across the cell<br>" +
+        "through the load: I = <b>" + (i * 1e3).toFixed(3) + " mA</b> &nbsp;&middot;&nbsp; leaking back: I<sub>S</sub>(e<sup>V/V<sub>t</sub></sup> &minus; 1) = <b>" + (ifw * 1e3).toFixed(3) + " mA</b> (" + (100 * st.leak).toFixed(0) + "%) &nbsp;&middot;&nbsp; P = VI = " + (v * i * 1e6).toFixed(0) + " &micro;W"
+      let title, text
+      if (r === 0) { title = "Short circuit: every electron goes round the loop"; text = "A plain wire lets no voltage build up, so the junction isn&rsquo;t forward-biased and no electron leaks back. All of the photocurrent flows: I = I<sub>SC</sub> = I<sub>L</sub>. But with V = 0 the load gets no power." }
+      else if (r === Infinity) { title = "Open circuit: every electron leaks back"; text = "With the wire cut, electrons pile up on the n side until the voltage reaches V<sub>OC</sub>. That forward bias is just big enough that every photo-electron crosses back over the junction (grey) and recombines. No current leaves the cell, so no power." }
+      else { title = "With a load: most go round, some leak back"; text = "Electrons that go round the wire and through R (coloured) are the useful current. The current through R makes a voltage, and that voltage forward-biases the cell&rsquo;s own junction, so some electrons turn back and cross the junction instead (grey). That is the forward diode current eating into I<sub>L</sub>. A bigger R means more voltage and more leaking." }
+      say(root, title, text, read)
+    }
+
+    const dot = (cls) => mk("circle", { class: "sm-dot " + cls, r: 4.5 }, partG)
+    const spawn = () => {
+      const x = DX0 + 4 + Math.random() * (DX1 - DX0 - 8), ty = CY0 + 8 + Math.random() * (CY1 - CY0 - 16)
+      parts.push({ k: "ph", x, y: 40, ty, el: mk("line", { class: "sm-light" }, partG) })
+    }
+    const drop = (q) => { q.dead = true; q.el.remove() }
+
+    animate(root, (dt) => {
+      if (calm) return
+      if (Math.random() < 3.2 * +pIn.value * dt) spawn()
+      parts.forEach((q) => {
+        if (q.dead) return
+        if (q.k === "ph") {
+          q.y += 260 * dt
+          put(q.el, "x1", q.x.toFixed(1)); put(q.el, "y1", (q.y - 14).toFixed(1)); put(q.el, "x2", q.x.toFixed(1)); put(q.el, "y2", q.y.toFixed(1))
+          if (q.y >= q.ty) {
+            drop(q)
+            parts.push({ k: "e", s: "split", x: q.x, y: q.ty, lim: DX1 + 15 + Math.random() * 70, el: dot("sm-elec") })
+            parts.push({ k: "h", x: q.x, y: q.ty, lim: PX0 + 20 + Math.random() * (DX0 - PX0 - 40), life: 0, el: dot("sm-hole") })
+          }
+          return
+        }
+        if (q.k === "h") {
+          if (q.x > q.lim) q.x -= 90 * dt
+          else { q.life += dt; put(q.el, "style.opacity", Math.max(0, 1 - q.life / 1.4).toFixed(2)); if (q.life > 1.4) drop(q) }
+        } else if (q.s === "split") {
+          q.x += 110 * dt
+          if (q.x >= q.lim) { q.s = st.mode === "oc" || Math.random() < st.leak ? "back" : "out"; if (q.s === "back") put(q.el, "style.fill", "var(--gray)") }
+        } else if (q.s === "back") {
+          q.x -= 80 * dt
+          if (q.x < DX0 - 10) { put(q.el, "style.opacity", Math.max(0, (q.x - (DX0 - 60)) / 50).toFixed(2)); if (q.x < DX0 - 60) drop(q) }
+        } else if (q.s === "out") {
+          const dx = PX1 - q.x, dy = CM - q.y, d = Math.hypot(dx, dy)
+          if (d < 4) { q.s = "wire"; q.d = 0 } else { q.x += (dx / d) * 130 * dt; q.y += (dy / d) * 130 * dt }
+        } else if (q.s === "wire") {
+          q.d += 170 * dt
+          const pt = along(q.d); q.x = pt[0]; q.y = pt[1]
+          if (q.d >= total) q.s = "in"
+        } else if (q.s === "in") {
+          q.x += 80 * dt
+          if (q.x > PX0 + 40) { put(q.el, "style.opacity", Math.max(0, (PX0 + 90 - q.x) / 50).toFixed(2)); if (q.x > PX0 + 90) drop(q) }
+        }
+        if (!q.dead) { put(q.el, "cx", q.x.toFixed(1)); put(q.el, "cy", q.y.toFixed(1)) }
+      })
+      parts = parts.filter((q) => !q.dead)
+    })
+
+    pIn.addEventListener("input", refresh)
+    rIn.addEventListener("input", () => { st.mode = ""; markPre(""); refresh() })
+    markPre("ex")
+    refresh()
+  }
+
+  // =====================================================================================
+  // Chapter 8: junction capacitance of a p+n junction against reverse bias
+  // =====================================================================================
+
+  function buildJCap(root) {
+    const ES = 1.04e-12, QE = 1.602e-19, ND = 1e16, VBI = 0.81
+    const W = (vr) => Math.sqrt((2 * ES * (VBI + vr)) / (QE * ND)) // cm
+    const CP = (vr) => ES / W(vr) // F/cm2
+    const JX = 200, BY0 = 46, BY1 = 106, PXU = 300 // pixels per micrometre of depletion width
+    const AX0 = 70, AX1 = 290, BX0 = 390, BX1 = 610, PY0 = 170, PY1 = 290
+    const XA = lin(0, 10, AX0, AX1), YA = lin(0, 35, PY1, PY0) // C' in nF/cm2
+    const XB = lin(0, 10, BX0, BX1), YB = lin(0, 14, PY1, PY0) // 1/C'2 in 1e15 cm4/F2
+
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 340" role="img" aria-label="A p-plus-n junction whose depletion width grows with reverse bias, next to plots of its capacitance and of one over the capacitance squared">' +
+      '<rect class="sm-zn sm-zn-p" x="40" y="' + BY0 + '" width="' + (JX - 40) + '" height="' + (BY1 - BY0) + '"/>' +
+      '<rect class="sm-zn sm-zn-n" x="' + JX + '" y="' + BY0 + '" width="' + (600 - JX) + '" height="' + (BY1 - BY0) + '"/>' +
+      '<rect class="sm-strip" data-val="dep" x="' + JX + '" y="' + BY0 + '" width="0" height="' + (BY1 - BY0) + '"/>' +
+      '<rect class="sm-rho-p" x="' + (JX - 6) + '" y="' + BY0 + '" width="6" height="' + (BY1 - BY0) + '"/>' +
+      '<g class="sm-jions"></g>' +
+      '<text class="oa-small" x="120" y="' + (BY0 - 10) + '" text-anchor="middle">p&#8314; side (heavy)</text>' +
+      '<text class="oa-small" x="420" y="' + (BY0 - 10) + '" text-anchor="middle">n side (light, N<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = 10&#185;&#8310; cm&#8315;&#179;)</tspan></text>' +
+      '<line class="sm-guide-strong" data-val="wl" x1="' + JX + '" y1="' + (BY1 + 14) + '" x2="' + JX + '" y2="' + (BY1 + 14) + '"/>' +
+      '<text class="oa-val" data-val="wt" x="' + JX + '" y="' + (BY1 + 30) + '" text-anchor="middle"></text>' +
+      axesSvg(XA, YA, AX0, AX1, PY0, PY1, ticks(0, 10, 2, 0), ticks(0, 30, 10, 0), 'V<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> (V)</tspan>') +
+      axesSvg(XB, YB, BX0, BX1, PY0, PY1, ticks(0, 10, 2, 0), ticks(0, 12, 4, 0), 'V<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> (V)</tspan>') +
+      '<text class="oa-small" x="' + AX0 + '" y="' + (PY0 - 10) + '">C&#8242; (nF/cm&#178;): curves down</text>' +
+      '<text class="oa-small" x="' + BX0 + '" y="' + (PY0 - 10) + '">1/C&#8242;&#178; (10&#185;&#8309; cm&#8308;/F&#178;): a straight line</text>' +
+      '<polyline class="sm-curve" data-val="ca" points=""/>' +
+      '<polyline class="sm-curve" data-val="cb" points=""/>' +
+      '<circle class="sm-mark" data-val="da" r="5"/>' +
+      '<circle class="sm-mark" data-val="db" r="5"/>' +
+      "</svg>" +
+      chipRow([["0", "No bias"], ["2", "V<sub>R</sub> = 2 V"], ["10", "V<sub>R</sub> = 10 V"]], "Presets", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' + slider("v", "V<sub>R</sub>", 0, 10, 0.1, 0) + "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const vIn = root.querySelector('input[data-k="v"]')
+    const out = root.querySelector("output")
+    const ionG = root.querySelector(".sm-jions")
+    const pa = [], pb = []
+    for (let k = 0; k <= 50; k++) { const v = k / 5; pa.push([XA(v), YA(CP(v) * 1e9)]); pb.push([XB(v), YB(1 / (CP(v) * CP(v)) / 1e15)]) }
+    put($("ca"), "points", ptsOf(pa)); put($("cb"), "points", ptsOf(pb))
+
+    function refresh() {
+      const v = +vIn.value, w = W(v), um = w * 1e4, cp = CP(v), inv = 1 / (cp * cp)
+      out.textContent = v.toFixed(1) + " V"
+      const px = um * PXU
+      put($("dep"), "width", px.toFixed(1))
+      put($("wl"), "x2", (JX + px).toFixed(1))
+      put($("wt"), "x", (JX + px / 2).toFixed(1)); put($("wt"), "html", "w = " + um.toFixed(2) + " &micro;m")
+      let g = ""
+      for (let x = JX + 12; x < JX + px - 6; x += 24) for (let y = BY0 + 16; y < BY1; y += 22) g += '<text class="oa-small" x="' + x + '" y="' + y + '" text-anchor="middle">+</text>'
+      put(ionG, "html", g)
+      put($("da"), "cx", XA(v).toFixed(1)); put($("da"), "cy", YA(cp * 1e9).toFixed(1))
+      put($("db"), "cx", XB(v).toFixed(1)); put($("db"), "cy", YB(inv / 1e15).toFixed(1))
+      const read = "w = &radic;(2&epsilon;<sub>s</sub>(V<sub>bi</sub> + V<sub>R</sub>)/(eN<sub>d</sub>)) = <b>" + um.toFixed(3) + " &micro;m</b> &nbsp;&middot;&nbsp; C&#8242; = &epsilon;<sub>s</sub>/w = <b>" + (cp * 1e9).toFixed(1) + " nF/cm&#178;</b> &nbsp;&middot;&nbsp; 1/C&#8242;&#178; = " + sci(inv, 2) + " cm&#8308;/F&#178;<br>" +
+        "slope of the line = 2/(e&epsilon;<sub>s</sub>N<sub>d</sub>) = " + sci(2 / (QE * ES * ND), 2) + " cm&#8308;/(F&#178;&middot;V), which gives back N<sub>d</sub> = 10&#185;&#8310; cm&#8315;&#179;; it reaches zero at V<sub>R</sub> = &minus;V<sub>bi</sub> = &minus;0.81 V"
+      say(root, v < 0.05 ? "No bias: the narrowest gap and the biggest capacitance" : "Reverse bias widens the gap and lowers the capacitance",
+        "The two plates are the thin sheet of &minus; charge on the heavy p&#8314; side and the + donor ions on the light n side. More reverse bias uncovers more donors, so the gap w grows like &radic;(V<sub>bi</sub> + V<sub>R</sub>) and C&#8242; = &epsilon;<sub>s</sub>/w falls. Plotted as 1/C&#8242;&#178; the same data is a straight line, and its slope gives the doping of the light side.", read)
+    }
+    const markPre = chipGroup(root, "pre", (k, mark) => { vIn.value = k; mark(k); refresh() })
+    vIn.addEventListener("input", () => { markPre(""); refresh() })
+    markPre("0")
+    refresh()
+  }
+
+  // =====================================================================================
+  // Chapter 8: absorption in a direct (GaAs) and an indirect (Si) gap, on an E-k plot
+  // =====================================================================================
+
+  function buildEK(root) {
+    const id = "sm" + ++uid
+    const MAT = { si: { eg: 1.12, xc: 470, name: "Si" }, ga: { eg: 1.42, xc: 300, name: "GaAs" } }
+    const X0 = 300, Y0 = 250, S = 95, A = 0.004
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 320" role="img" aria-label="Electron energy against momentum for silicon or gallium arsenide, with a photon lifting an electron from the valence band">' +
+      arrowDefs(id, ["l", "g"]) +
+      '<line class="sm-axis" x1="70" y1="305" x2="70" y2="20"/>' +
+      '<line class="sm-axis" x1="70" y1="305" x2="610" y2="305"/>' +
+      '<text class="oa-small" x="78" y="28">electron energy</text>' +
+      '<text class="oa-small" x="606" y="296" text-anchor="end">momentum k</text>' +
+      '<path class="sm-bandline" data-val="cb" d=""/>' +
+      '<path class="sm-bandline" data-val="vb" d=""/>' +
+      '<text class="oa-small" x="560" y="46" text-anchor="end">conduction band</text>' +
+      '<text class="oa-small" x="430" y="292">valence band</text>' +
+      '<line class="sm-light" data-val="ph" x1="' + X0 + '" y1="' + Y0 + '" x2="' + X0 + '" y2="' + Y0 + '" marker-end="url(#' + id + 'l)"/>' +
+      '<text class="oa-small" data-val="phl" x="0" y="0" text-anchor="end">photon: hf, straight up</text>' +
+      '<line class="sm-force sm-force-g" data-val="pn" x1="0" y1="0" x2="0" y2="0" stroke-dasharray="6 4" marker-end="url(#' + id + 'g)"/>' +
+      '<text class="oa-small" data-val="pnl" x="0" y="0" text-anchor="middle">phonon supplies momentum</text>' +
+      '<circle class="sm-dot sm-elec" data-val="el" r="5"/>' +
+      '<circle class="sm-mark sm-mark-hollow" data-val="ho" r="5" cx="' + X0 + '" cy="' + Y0 + '"/>' +
+      "</svg>" +
+      chipRow([["si", "Si (indirect, 1.12 eV)"], ["ga", "GaAs (direct, 1.42 eV)"]], "Material", "mat") +
+      infoPanel +
+      '<div class="oa-controls">' + slider("h", "hf", 0.5, 2.4, 0.01, 0.9) + "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const hIn = root.querySelector('input[data-k="h"]')
+    const out = root.querySelector("output")
+    const st = { m: "si" }
+
+    function refresh() {
+      const g = MAT[st.m], hf = +hIn.value, yc = Y0 - g.eg * S
+      out.textContent = hf.toFixed(2) + " eV"
+      let c = "", v = ""
+      for (let x = 100; x <= 600; x += 5) {
+        c += (c ? "L" : "M") + x + " " + Math.max(34, yc - A * (x - g.xc) * (x - g.xc)).toFixed(1)
+        v += (v ? "L" : "M") + x + " " + Math.min(300, Y0 + A * (x - X0) * (x - X0)).toFixed(1)
+      }
+      put($("cb"), "d", c); put($("vb"), "d", v)
+      const ok = hf >= g.eg, ind = ok && st.m === "si"
+      const yt = ind ? yc : Y0 - hf * S
+      put($("ph"), "y2", yt.toFixed(1)); put($("ph"), "style.opacity", ok ? 1 : 0.35)
+      put($("phl"), "x", X0 - 10); put($("phl"), "y", ((Y0 + yt) / 2 + 4).toFixed(1))
+      put($("pn"), "x1", X0 + 4); put($("pn"), "y1", yc.toFixed(1)); put($("pn"), "x2", g.xc - 10); put($("pn"), "y2", yc.toFixed(1))
+      put($("pn"), "style.opacity", ind ? 1 : 0); put($("pnl"), "style.opacity", ind ? 1 : 0)
+      put($("pnl"), "x", ((X0 + g.xc) / 2).toFixed(1)); put($("pnl"), "y", (yc + 22).toFixed(1))
+      put($("el"), "cx", ind ? g.xc : X0); put($("el"), "cy", (ok ? (ind ? yc : yt) : Y0).toFixed(1)); put($("el"), "style.opacity", ok ? 1 : 0)
+      put($("ho"), "style.opacity", ok ? 1 : 0)
+      const lam = 1240 / hf, lmax = 1240 / g.eg
+      const read = "&lambda; = 1240/hf = <b>" + lam.toFixed(0) + " nm</b> &nbsp;&middot;&nbsp; " + g.name + ": E<sub>g</sub> = " + g.eg + " eV, &lambda;<sub>max</sub> = 1240/E<sub>g</sub> = " + lmax.toFixed(0) + " nm &nbsp;&middot;&nbsp; " +
+        (ok ? "hf &ge; E<sub>g</sub> (&lambda; &le; &lambda;<sub>max</sub>): absorbed" : "hf &lt; E<sub>g</sub> (&lambda; &gt; &lambda;<sub>max</sub>): transparent")
+      let title, text
+      if (!ok) { title = "Below the gap: the photon passes through"; text = "The arrow of length hf stops inside the gap, where there are no states, so the electron can&rsquo;t take the energy. The photon isn&rsquo;t absorbed (and doesn&rsquo;t heat the material either). Brighter light doesn&rsquo;t help: one photon gives all its energy to one electron or none." }
+      else if (ind) { title = "Silicon: absorbed, with help from a phonon"; text = "A photon carries energy but almost no momentum, so its arrow points straight up. In silicon the bottom of the conduction band sits at a different momentum, so a lattice vibration (a phonon) has to supply the sideways step. That makes recombination unlikely to give light: silicon absorbs fine but emits mostly heat." }
+      else { title = st.m === "ga" ? "GaAs: a direct gap" : "Absorbed"; text = "The bottom of the conduction band sits right above the top of the valence band, so the photon lifts the electron straight up and no phonon is needed. The reverse works just as well: an electron can drop straight down and emit a photon of energy about E<sub>g</sub>, which is why LEDs use direct-gap materials. Any energy above E<sub>g</sub> is lost as heat as the electron settles to the band edge." }
+      say(root, title, text, read)
+    }
+    const markMat = chipGroup(root, "mat", (k, mark) => { st.m = k; mark(k); refresh() })
+    hIn.addEventListener("input", refresh)
+    markMat("si")
+    refresh()
+  }
+
+  // =====================================================================================
+  // Chapter 8: a reverse-biased photodiode, prompt vs delayed photocurrent, and the PIN diode
+  // =====================================================================================
+
+  function buildPIN(root) {
+    const BX0 = 40, BX1 = 600, BY0 = 54, BY1 = 174
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 230" role="img" aria-label="Cross-section of a reverse-biased photodiode: pairs made in the depletion region are swept out at once, pairs made in the neutral regions diffuse slowly or recombine">' +
+      '<rect class="sm-zn sm-zn-p" data-val="pr" x="' + BX0 + '" y="' + BY0 + '" width="0" height="' + (BY1 - BY0) + '"/>' +
+      '<rect class="sm-zn sm-zn-n" data-val="nr" x="0" y="' + BY0 + '" width="0" height="' + (BY1 - BY0) + '"/>' +
+      '<rect class="sm-strip" data-val="dr" x="0" y="' + BY0 + '" width="0" height="' + (BY1 - BY0) + '"/>' +
+      '<text class="oa-small" data-val="pl" x="0" y="' + (BY0 - 10) + '" text-anchor="middle">p (neutral, no field)</text>' +
+      '<text class="oa-small" data-val="dl" x="0" y="' + (BY0 - 10) + '" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="nl" x="0" y="' + (BY0 - 10) + '" text-anchor="middle">n (neutral, no field)</text>' +
+      '<text class="oa-small" data-val="fl" x="0" y="' + (BY1 + 18) + '" text-anchor="middle">field n &rarr; p</text>' +
+      '<text class="oa-small" x="' + BX0 + '" y="' + (BY1 + 42) + '">reverse biased: + on n, &minus; on p</text>' +
+      '<g class="sm-parts"></g>' +
+      "</svg>" +
+      chipRow([["pn", "Ordinary p-n photodiode"], ["pin", "PIN photodiode"]], "Device", "dev") +
+      '<div class="oa-chips" role="group" aria-label="Actions"><button type="button" class="oa-chip" data-act="fire">Fire 15 photons</button><button type="button" class="oa-chip" data-act="reset">Reset counts</button></div>' +
+      infoPanel +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const partG = root.querySelector(".sm-parts")
+    const st = { pin: false, L: 290, R: 350 }
+    const cnt = { f: 0, s: 0, l: 0 }
+    let parts = []
+
+    function geo() {
+      st.L = st.pin ? 150 : 290; st.R = st.pin ? 490 : 350
+      put($("pr"), "width", st.L - BX0)
+      put($("dr"), "x", st.L); put($("dr"), "width", st.R - st.L)
+      put($("nr"), "x", st.R); put($("nr"), "width", BX1 - st.R)
+      put($("pl"), "x", (BX0 + st.L) / 2); put($("nl"), "x", (st.R + BX1) / 2)
+      put($("dl"), "x", (st.L + st.R) / 2); put($("fl"), "x", (st.L + st.R) / 2)
+      put($("dl"), "text", st.pin ? "depletion (the whole i layer)" : "depletion")
+    }
+    function show() {
+      const tot = cnt.f + cnt.s + cnt.l
+      const pc = (n) => (tot ? ((100 * n) / tot).toFixed(0) + "%" : "&ndash;")
+      const read = "prompt (swept out at once): <b>" + cnt.f + "</b> (" + pc(cnt.f) + ") &nbsp;&middot;&nbsp; delayed (diffused in first): <b>" + cnt.s + "</b> (" + pc(cnt.s) + ") &nbsp;&middot;&nbsp; lost (recombined): <b>" + cnt.l + "</b> (" + pc(cnt.l) + ")"
+      say(root, st.pin ? "PIN: the depletion region fills the whole intrinsic layer" : "Ordinary p-n: a thin depletion region",
+        (st.pin ? "The undoped i layer depletes completely under reverse bias, so most photons land where there is a field and are swept out at once. Almost all the current is prompt, which is what makes a PIN diode fast." :
+          "Only photons absorbed in the thin dashed strip are swept out at once by the field. A pair made in a neutral region feels no field: its minority carrier has to wander (diffuse) to the strip before it counts, which is slow, and some recombine on the way and are lost.") +
+        " Fire a few volleys, then switch device and compare the counts.", read)
+    }
+    const dot = (cls) => mk("circle", { class: "sm-dot " + cls, r: 4.5 }, partG)
+    function fire() {
+      for (let k = 0; k < 15; k++) {
+        const x = BX0 + 6 + Math.random() * (BX1 - BX0 - 12), y = BY0 + 12 + Math.random() * (BY1 - BY0 - 24)
+        const dep = x > st.L && x < st.R
+        parts.push({ x0: x, ex: x, hx: x, y, dep, s: dep ? "sweep" : "diff", e: dot("sm-elec"), h: dot("sm-hole") })
+      }
+    }
+    const kill = (q, k) => {
+      q.dead = true; cnt[k]++
+      put(q.e, "style.opacity", 0.2); put(q.h, "style.opacity", 0.2)
+      setTimeout(() => { q.e.remove(); q.h.remove() }, 400)
+      show()
+    }
+    root.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.act === "fire") fire()
+      else { cnt.f = cnt.s = cnt.l = 0; show() }
+    }))
+    const markDev = chipGroup(root, "dev", (k, mark) => {
+      st.pin = k === "pin"; mark(k)
+      parts.forEach((q) => { q.e.remove(); q.h.remove() }); parts = []
+      geo(); show()
+    })
+    markDev("pn"); geo(); show()
+
+    animate(root, (dt) => {
+      parts.forEach((q) => {
+        if (q.dead) return
+        if (q.s === "sweep") {
+          if (q.ex < st.R + 6) q.ex += 240 * dt
+          if (q.hx > st.L - 6) q.hx -= 240 * dt
+          if (q.ex >= st.R + 6 && q.hx <= st.L - 6) kill(q, q.dep ? "f" : "s")
+        } else {
+          const fromP = q.x0 < st.L
+          const mv = (Math.random() - 0.5) * 420 * dt + (fromP ? 9 : -9) * dt
+          if (fromP) q.ex = clamp(q.ex + mv, BX0 + 2, BX1 - 2); else q.hx = clamp(q.hx + mv, BX0 + 2, BX1 - 2)
+          if (Math.random() < 0.36 * dt) { kill(q, "l"); return }
+          const m = fromP ? q.ex : q.hx
+          if (m > st.L && m < st.R) { q.s = "sweep"; if (fromP) q.hx = st.L - 6; else q.ex = st.R + 6 }
+        }
+        put(q.e, "cx", q.ex.toFixed(1)); put(q.e, "cy", (q.y - 5).toFixed(1))
+        put(q.h, "cx", q.hx.toFixed(1)); put(q.h, "cy", (q.y + 5).toFixed(1))
+      })
+      parts = parts.filter((q) => !q.dead)
+    })
+  }
+
+  // =====================================================================================
+  // Chapter 7 (and 4) teaching views: neutral regions, formation step by step, reverse bias,
+  // the energy hill, and why doped silicon is neutral. They share these two helpers.
+  // =====================================================================================
+
+  // A fixed ion: a small square with its sign; side < 0 is an acceptor (p), side > 0 a donor (n)
+  const ionMk = (g, x, y, side) => {
+    const rect = mk("rect", { class: "sm-ion " + (side < 0 ? "sm-ion-p" : "sm-ion-n"), x: x - 6, y: y - 6, width: 12, height: 12, rx: 2 }, g)
+    const sign = mk("text", { class: "sm-ion-sign", x, y: y + 4.5 }, g)
+    sign.textContent = side < 0 ? "\\u2212" : "+"
+    return { rect, sign, side, x, y }
+  }
+  // Bare (no carrier beside it) ions are drawn filled
+  const ionBare = (i, on) => {
+    put(i.rect, "class", "sm-ion " + (i.side < 0 ? "sm-ion-p" : "sm-ion-n") + (on ? " is-on" : ""))
+    put(i.sign, "class", "sm-ion-sign" + (on ? " is-on" : ""))
+  }
+  const easeIO = (u) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)
+  // Back / Next / Replay buttons and progress dots for the step-by-step views
+  const stepBar = (n) =>
+    '<div class="oa-chips" role="group" aria-label="Steps">' +
+    '<button type="button" class="oa-chip" data-act="back">Back</button>' +
+    '<button type="button" class="oa-chip" data-act="next">Next</button>' +
+    '<button type="button" class="oa-chip" data-act="replay">Replay step</button>' +
+    '<span class="sm-stepdots" aria-hidden="true">' + Array.from({ length: n }, () => "<i></i>").join("") + "</span>" +
+    "</div>"
+
+  // ----- Neutral regions vs the depletion region (static) -----
+  function buildNeutral(root) {
+    const id = "sm" + ++uid
+    const PX0 = 40, DX0 = 250, DX1 = 390, PX1 = 600, Y0 = 40, Y1 = 170
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 260" role="img" aria-label="In the neutral p and n regions every fixed ion has a free carrier beside it, so there is no net charge and no field; in the depletion region only bare ions remain and the field lives there">' +
+      arrowDefs(id, ["e"]) +
+      '<rect class="sm-zn sm-zn-p" x="' + PX0 + '" y="' + Y0 + '" width="' + (DX0 - PX0) + '" height="' + (Y1 - Y0) + '"/>' +
+      '<rect class="sm-zn sm-zn-n" x="' + DX1 + '" y="' + Y0 + '" width="' + (PX1 - DX1) + '" height="' + (Y1 - Y0) + '"/>' +
+      '<rect class="sm-strip" x="' + DX0 + '" y="' + Y0 + '" width="' + (DX1 - DX0) + '" height="' + (Y1 - Y0) + '"/>' +
+      '<text class="oa-caption" x="' + ((PX0 + DX0) / 2) + '" y="28" text-anchor="middle">p region (neutral)</text>' +
+      '<text class="oa-caption" x="' + ((DX0 + DX1) / 2) + '" y="28" text-anchor="middle">depletion</text>' +
+      '<text class="oa-caption" x="' + ((DX1 + PX1) / 2) + '" y="28" text-anchor="middle">n region (neutral)</text>' +
+      '<g class="sm-ions"></g><g class="sm-carriers"></g>' +
+      '<line class="sm-force sm-force-e" x1="' + (DX1 - 12) + '" y1="198" x2="' + (DX0 + 12) + '" y2="198" marker-end="url(#' + id + 'e)"/>' +
+      '<text class="oa-small sm-lab-e" x="' + ((DX0 + DX1) / 2) + '" y="220" text-anchor="middle">field only here (n &rarr; p)</text>' +
+      '<text class="oa-small" x="' + ((PX0 + DX0) / 2) + '" y="198" text-anchor="middle">&minus; ion + hole = 0</text>' +
+      '<text class="oa-small" x="' + ((PX0 + DX0) / 2) + '" y="216" text-anchor="middle">no field</text>' +
+      '<text class="oa-small" x="' + ((DX1 + PX1) / 2) + '" y="198" text-anchor="middle">+ ion + electron = 0</text>' +
+      '<text class="oa-small" x="' + ((DX1 + PX1) / 2) + '" y="216" text-anchor="middle">no field</text>' +
+      '<rect class="sm-ion sm-ion-n is-on" x="40" y="236" width="10" height="10" rx="2"/><text class="oa-small" x="56" y="245">bare ion</text>' +
+      '<rect class="sm-ion sm-ion-n" x="130" y="236" width="10" height="10" rx="2"/><text class="oa-small" x="146" y="245">ion with its carrier</text>' +
+      '<circle class="sm-dot sm-hole" cx="268" cy="241" r="5"/><text class="oa-small" x="278" y="245">hole</text>' +
+      '<circle class="sm-dot sm-elec" cx="330" cy="241" r="5"/><text class="oa-small" x="340" y="245">electron</text>' +
+      "</svg>"
+    const ionsG = root.querySelector(".sm-ions"), carG = root.querySelector(".sm-carriers")
+    for (let y = 66; y < Y1; y += 36) {
+      for (let x = 66; x < DX0; x += 46) { ionMk(ionsG, x, y, -1); mk("circle", { class: "sm-dot sm-hole", cx: x + 16, cy: y + 2, r: 5 }, carG) }
+      for (let x = DX1 + 26; x < PX1; x += 46) { ionMk(ionsG, x, y, 1); mk("circle", { class: "sm-dot sm-elec", cx: x + 16, cy: y + 2, r: 5 }, carG) }
+      ;[DX0 + 22, DX0 + 52].forEach((x) => ionBare(ionMk(ionsG, x, y, -1), true))
+      ;[DX1 - 52, DX1 - 22].forEach((x) => ionBare(ionMk(ionsG, x, y, 1), true))
+    }
+  }
+
+  // ----- A p-n junction forming, step by step in slow motion -----
+  function buildPNSteps(root) {
+    const id = "sm" + ++uid
+    const J = 320, Y0 = 70, Y1 = 185
+    const PC = [110, 140, 170, 200, 230, 260, 290], NC = [350, 380, 410, 440, 470, 500, 530], ROWS = [92, 127, 162]
+    const depX = (x) => x >= 260 && x <= 380
+    const STEPS = [
+      ["1. Two separate pieces", "Each block is neutral on its own. Every &minus; acceptor ion in the p block has a hole beside it, and every + donor ion in the n block has an electron beside it. There is no field anywhere."],
+      ["2. They touch", "The blocks join into one crystal. Now holes are crowded on the left and almost absent on the right, and electrons are the other way round."],
+      ["3. Diffusion: carriers spread across", "Nothing pulls them yet. They just spread from crowded to empty, like a gas filling a room. Holes wander into n and electrons wander into p."],
+      ["4. Recombination leaves bare ions", "Each carrier that crossed meets one of the opposite kind and both vanish (the flashes). The ions near the junction lose their partners and are left bare: &minus; on the p side, + on the n side. That strip is the depletion region."],
+      ["5. The bare ions make a field", "The + ions on the right and the &minus; ions on the left create a field pointing from n to p. Watch the next hole and electron try to cross: the field shoves them back."],
+      ["6. Equilibrium: the barrier V<sub>bi</sub>", "More crossing would mean more bare ions and a stronger push back, so it stops when the push back balances the spreading. The field across the strip makes a voltage step, the built-in potential V<sub>bi</sub>. No battery was involved."]]
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 330" role="img" aria-label="A p-n junction forming in six steps: two neutral blocks touch, carriers diffuse across and recombine, bare ions are left behind, a field builds, and a voltage step results">' +
+      arrowDefs(id, ["e", "g"]) +
+      '<rect class="sm-zn sm-zn-p" data-val="pb" y="' + Y0 + '" width="220" height="' + (Y1 - Y0) + '"/>' +
+      '<rect class="sm-zn sm-zn-n" data-val="nb" y="' + Y0 + '" width="220" height="' + (Y1 - Y0) + '"/>' +
+      '<rect class="sm-strip" data-val="dep" x="245" y="' + Y0 + '" width="150" height="' + (Y1 - Y0) + '" style="opacity:0"/>' +
+      '<text class="oa-caption" data-val="plab" y="58" text-anchor="middle">p-type</text>' +
+      '<text class="oa-caption" data-val="nlab" y="58" text-anchor="middle">n-type</text>' +
+      '<text class="oa-small" data-val="dlab" x="' + J + '" y="202" text-anchor="middle" style="opacity:0">depletion region</text>' +
+      '<g class="sm-ions"></g><g class="sm-carriers"></g>' +
+      '<line class="sm-force sm-force-e" data-val="fld" x1="380" y1="34" x2="380" y2="34" marker-end="url(#' + id + 'e)" style="opacity:0"/>' +
+      '<text class="oa-small sm-lab-e" data-val="fldl" x="' + J + '" y="24" text-anchor="middle" style="opacity:0">field from the bare ions (n &rarr; p)</text>' +
+      '<g data-val="prof" style="opacity:0">' +
+      '<text class="oa-small" x="40" y="236">voltage</text>' +
+      '<path class="sm-curve" d="M90 300 H245 C300 300 340 258 395 258 H550"/>' +
+      '<line class="sm-force sm-force-g" x1="575" y1="298" x2="575" y2="262" marker-end="url(#' + id + 'g)"/>' +
+      '<text class="oa-label" x="585" y="284">V<tspan class="oa-sub" dy="4">bi</tspan></text>' +
+      '<text class="oa-small" x="' + J + '" y="322" text-anchor="middle">the barrier: a voltage step built by the ions</text>' +
+      "</g>" +
+      "</svg>" +
+      stepBar(STEPS.length) +
+      infoPanel + '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const ionsG = root.querySelector(".sm-ions"), carG = root.querySelector(".sm-carriers")
+    const ions = [], cars = [], flashes = []
+    ROWS.forEach((y) => PC.concat(NC).forEach((x) => ions.push(ionMk(ionsG, x, y, x < J ? -1 : 1))))
+    ROWS.forEach((y, r) => {
+      PC.forEach((x) => {
+        const c = { side: -1, hx: x + 9, hy: y + 10, mode: "stay", el: mk("circle", { class: "sm-dot sm-hole", r: 4.5 }, carG) }
+        if (depX(x) && r !== 1) { c.mode = "cross"; c.tx = (x === 290 ? 350 : 380) + 9 }
+        if (depX(x) && r === 1) c.mode = "eaten"
+        if (x === 230 && r === 1) c.mode = "bounce"
+        cars.push(c)
+      })
+      NC.forEach((x) => {
+        const c = { side: 1, hx: x + 9, hy: y + 10, mode: "stay", el: mk("circle", { class: "sm-dot sm-elec", r: 4.5 }, carG) }
+        if (depX(x) && r === 1) { c.mode = "cross"; c.tx = (x === 350 ? 290 : 260) + 9 }
+        if (depX(x) && r !== 1) c.mode = "eaten"
+        if (x === 410 && r === 1) c.mode = "bounce"
+        cars.push(c)
+      })
+      ;[260, 290, 350, 380].forEach((x) => flashes.push(mk("circle", { class: "sm-flash", cx: x + 9, cy: y + 10, r: 4 }, carG)))
+    })
+
+    const st = { s: 0, u: 1 }
+    const render = () => {
+      const s = st.s, u = st.u, e = easeIO(u)
+      const o = s === 0 ? 34 : s === 1 ? 34 * (1 - e) : 0
+      put($("pb"), "x", (80 - o).toFixed(1)); put($("nb"), "x", (340 + o).toFixed(1))
+      put($("pb"), "width", 240)
+      put($("plab"), "x", (190 - o).toFixed(1)); put($("nlab"), "x", (450 + o).toFixed(1))
+      ions.forEach((i) => {
+        put(i.rect, "x", (i.x - 6 + i.side * o).toFixed(1)); put(i.sign, "x", (i.x + i.side * o).toFixed(1))
+        ionBare(i, depX(i.x) && (s > 3 || (s === 3 && u > 0.55)))
+      })
+      cars.forEach((c) => {
+        let x = c.hx, vis = 1
+        if (c.mode === "cross") { if (s === 2) x = c.hx + (c.tx - c.hx) * e; else if (s > 2) { x = c.tx; vis = s === 3 ? Math.max(0, 1 - u / 0.5) : 0 } }
+        if (c.mode === "eaten" && s >= 3) vis = s === 3 ? Math.max(0, 1 - u / 0.5) : 0
+        if (c.mode === "bounce" && s === 4) x = c.hx - c.side * 38 * Math.sin(Math.PI * Math.min(1, u * 1.3))
+        put(c.el, "cx", (x + c.side * o).toFixed(1)); put(c.el, "cy", c.hy); put(c.el, "style.opacity", vis.toFixed(2))
+      })
+      const fa = s === 3 && u < 0.6 ? Math.sin((Math.PI * u) / 0.6) : 0
+      flashes.forEach((f) => { put(f, "style.opacity", fa.toFixed(2)); put(f, "r", (4 + 10 * (s === 3 ? Math.min(1, u / 0.6) : 0)).toFixed(1)) })
+      const dv = s > 3 ? 1 : s === 3 ? Math.max(0, (u - 0.5) * 2) : 0
+      put($("dep"), "style.opacity", dv.toFixed(2)); put($("dlab"), "style.opacity", dv.toFixed(2))
+      const fv = s > 4 ? 1 : s === 4 ? Math.min(1, u * 2) : 0
+      put($("fld"), "style.opacity", fv.toFixed(2)); put($("fldl"), "style.opacity", fv.toFixed(2)); put($("fld"), "x2", (380 - 120 * fv).toFixed(1))
+      put($("prof"), "style.opacity", s === 5 ? Math.min(1, u * 1.5).toFixed(2) : 0)
+    }
+    const dots = Array.from(root.querySelectorAll(".sm-stepdots i"))
+    const go = (s) => {
+      st.s = clamp(s, 0, STEPS.length - 1); st.u = calm ? 1 : 0
+      dots.forEach((d, k) => d.classList.toggle("is-on", k === st.s))
+      say(root, STEPS[st.s][0], STEPS[st.s][1], "Step " + (st.s + 1) + " of " + STEPS.length + (calm ? "" : " &middot; each step plays in slow motion; press Replay step to watch it again"))
+      render()
+    }
+    root.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
+      const a = b.dataset.act
+      go(a === "back" ? st.s - 1 : a === "next" ? st.s + 1 : st.s)
+    }))
+    go(0)
+    animate(root, (dt) => { if (st.u < 1) { st.u = Math.min(1, st.u + dt / 3.8); render() } })
+  }
+
+  // ----- A junction with a battery: reverse bias pulls carriers out, forward pushes them in -----
+  function buildRevBias(root) {
+    const J = 320, VBI = 0.7, VT = 0.02586, IS = 1e-12, PC = 56, NCX = 584
+    const ROWS = [82, 112, 142]
+    const zig = []
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 320" role="img" aria-label="A p-n junction with a battery across it. In reverse bias the battery pulls holes and electrons away from the junction to the contacts, the depletion region widens and only a tiny leakage flows. In forward bias the region narrows and many carriers cross.">' +
+      '<rect class="sm-zn sm-zn-p" x="80" y="62" width="240" height="100"/>' +
+      '<rect class="sm-zn sm-zn-n" x="320" y="62" width="240" height="100"/>' +
+      '<rect class="sm-strip" data-val="dep" y="62" height="100"/>' +
+      '<text class="oa-caption" x="200" y="50" text-anchor="middle">p side</text>' +
+      '<text class="oa-caption" x="440" y="50" text-anchor="middle">n side</text>' +
+      '<text class="oa-small" data-val="dl" x="' + J + '" y="182" text-anchor="middle">depletion</text>' +
+      '<g class="sm-ions"></g><g class="sm-carriers"></g><g class="sm-moving"></g>' +
+      '<polyline class="sm-wire" points="80,112 50,112 50,262 300,262"/>' +
+      '<polyline class="sm-wire" points="560,112 590,112 590,262 340,262"/>' +
+      '<line class="sm-wire sm-wire-bold" data-val="pl" x1="312" x2="312"/>' +
+      '<line class="sm-wire sm-wire-bold" data-val="pr" x1="328" x2="328"/>' +
+      '<line class="sm-wire" data-val="sh" x1="300" y1="262" x2="340" y2="262"/>' +
+      '<text class="oa-sign" data-val="sl" x="296" y="246" text-anchor="middle"></text>' +
+      '<text class="oa-sign" data-val="sr" x="344" y="246" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="pt" x="50" y="100" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="nt" x="590" y="100" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="bl" x="' + J + '" y="306" text-anchor="middle">battery</text>' +
+      '<rect class="sm-ion sm-ion-n is-on" x="400" y="198" width="10" height="10" rx="2"/><text class="oa-small" x="416" y="207">bare ion</text>' +
+      '<circle class="sm-dot sm-hole" cx="100" cy="203" r="5"/><text class="oa-small" x="110" y="207">hole</text>' +
+      '<circle class="sm-dot sm-elec" cx="160" cy="203" r="5"/><text class="oa-small" x="170" y="207">electron</text>' +
+      '<circle class="sm-dot sm-leak" cx="240" cy="203" r="5"/><text class="oa-small" x="250" y="207">leak pair (I<tspan class="oa-sub" dy="4">S</tspan><tspan dy="-4">)</tspan></text>' +
+      "</svg>" +
+      chipRow([["rev", "Reverse 5 V"], ["zero", "No battery"], ["fwd", "Forward 0.6 V"]], "Bias", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' + slider("v", "bias V<sub>D</sub>", -8, 0.6, 0.05, -5) + "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const vIn = root.querySelector('input[data-k="v"]'), out = root.querySelector("output")
+    const ionsG = root.querySelector(".sm-ions"), carG = root.querySelector(".sm-carriers"), movG = root.querySelector(".sm-moving")
+    const ions = []
+    for (let x = 90; x < 560; x += 20) {
+      if (Math.abs(x - J) < 6) continue
+      ROWS.forEach((y) => {
+        const i = ionMk(ionsG, x, y, x < J ? -1 : 1)
+        i.c = mk("circle", { class: "sm-dot " + (x < J ? "sm-hole" : "sm-elec"), r: 4.5 }, carG)
+        i.hx = x + 9; i.cx = i.hx; i.cy = y + 9; i.st = "home"
+        ions.push(i)
+      })
+    }
+    const st = { v: -5 }
+    let mov = []
+    const width = () => 60 * Math.sqrt(Math.max(0.05, VBI - st.v) / VBI)
+    const markPre = chipGroup(root, "pre", (k, mark) => {
+      vIn.value = k === "rev" ? -5 : k === "zero" ? 0 : 0.6
+      mark(k); refresh()
+    })
+
+    function refresh() {
+      st.v = +vIn.value
+      const v = st.v, w = width(), rev = v < -0.02, fwd = v > 0.02, on = rev || fwd
+      out.innerHTML = rev ? "reverse " + fx(-v, 2) + " V" : fwd ? "forward " + fx(v, 2) + " V" : "0 V"
+      put($("dep"), "x", (J - w / 2).toFixed(1)); put($("dep"), "width", w.toFixed(1))
+      put($("dl"), "text", rev ? "depletion (wider)" : fwd ? "depletion (narrower)" : "depletion")
+      ;["pl", "pr", "sl", "sr", "bl"].forEach((k) => put($(k), "style.opacity", on ? 1 : 0))
+      put($("sh"), "style.opacity", on ? 0 : 1)
+      // the long plate is +; reverse puts + on the n side (right)
+      put($("pl"), "y1", rev ? 248 : 240); put($("pl"), "y2", rev ? 276 : 284)
+      put($("pr"), "y1", rev ? 240 : 248); put($("pr"), "y2", rev ? 284 : 276)
+      put($("sl"), "html", rev ? "&minus;" : "+"); put($("sr"), "html", rev ? "+" : "&minus;")
+      put($("pt"), "html", on ? (rev ? "&minus; to p" : "+ to p") : "")
+      put($("nt"), "html", on ? (rev ? "+ to n" : "&minus; to n") : "")
+      const i = IS * (Math.exp(v / VT) - 1)
+      const read = "barrier V<sub>bi</sub> &minus; V<sub>D</sub> = 0.70 " + (v < 0 ? "+ " + fx(-v, 2) : "&minus; " + fx(v, 2)) + " = <b>" + fx(VBI - v, 2) + " V</b> &nbsp;&middot;&nbsp; depletion width <b>" + fx(w / 60, 2) + "&times;</b> its zero-bias value<br>" +
+        "I<sub>D</sub> = I<sub>S</sub>(e<sup>V<sub>D</sub>/V<sub>t</sub></sup> &minus; 1) = <b>" + (Math.abs(i) < 1e-9 ? minus((i * 1e12).toFixed(2)) + " pA" : eng(i, "A")) + "</b> (I<sub>S</sub> = 1 pA)"
+      let title, text
+      if (rev) { title = "Reverse bias: carriers pulled away, barrier taller"; text = "The &minus; terminal on the p side and the + terminal on the n side pull holes and electrons <b>out through the contacts</b>, away from the junction. The ions they leave become bare, so the depletion region widens and the step grows to V<sub>bi</sub> + V<sub>R</sub>. That flow is a brief one-off, like charging a capacitor; then it stops. Majority carriers can&rsquo;t climb the taller barrier. Only the occasional pair made by heat in the depletion region gets swept across (orange): the tiny, constant I<sub>S</sub>." }
+      else if (fwd) { title = "Forward bias: carriers pushed in, barrier lower"; text = "Now + is on the p side. The battery pushes carriers toward the junction, re-covering ions, so the depletion region narrows and the step drops to V<sub>bi</sub> &minus; V<sub>D</sub>. Many holes and electrons get over, cross and recombine on the far side: a large current that grows exponentially with V<sub>D</sub>." }
+      else { title = "No battery: equilibrium"; text = "The depletion region and V<sub>bi</sub> are set by the junction alone. Diffusion and drift balance, so no net current flows. Slide the bias negative for reverse bias, or positive for forward." }
+      say(root, title, text, read)
+    }
+
+    const pair = (x, y, kind) => {
+      const cls = kind === "leak" ? "sm-dot sm-leak" : "sm-dot "
+      return { x, y, kind, ex: x, hx: x,
+        e: mk("circle", { class: kind === "leak" ? cls : "sm-dot sm-elec", r: 4.5 }, movG),
+        h: mk("circle", { class: kind === "leak" ? cls : "sm-dot sm-hole", r: 4.5 }, movG) }
+    }
+    animate(root, (dt) => {
+      const w = width(), eP = J - w / 2, eN = J + w / 2, sp = 240 * dt
+      ions.forEach((o) => {
+        const dep = o.side < 0 ? o.x > eP : o.x < eN
+        ionBare(o, dep)
+        const contact = o.side < 0 ? PC : NCX
+        if (dep && (o.st === "home" || o.st === "back")) o.st = "leave"
+        if (!dep && (o.st === "gone" || o.st === "leave")) o.st = "back"
+        if (o.st === "leave") {
+          o.cx += o.side * sp
+          if ((o.side < 0 && o.cx <= contact) || (o.side > 0 && o.cx >= contact)) { o.cx = contact; o.st = "gone" }
+        } else if (o.st === "back") {
+          const d = o.hx - o.cx
+          if (Math.abs(d) < sp) { o.cx = o.hx; o.st = "home" } else o.cx += Math.sign(d) * sp
+        }
+        if (calm && o.st !== "home") { o.cx = o.st === "back" ? o.hx : contact; o.st = o.st === "back" ? "home" : "gone" }
+        put(o.c, "cx", o.cx.toFixed(1)); put(o.c, "cy", o.cy)
+        put(o.c, "style.opacity", o.st === "gone" ? 0 : 1)
+      })
+      if (calm) return
+      if (st.v < -0.02 && Math.random() < 0.7 * dt) mov.push(pair(eP + Math.random() * w, 72 + Math.random() * 80, "leak"))
+      if (st.v > 0.02 && Math.random() < Math.min(30, 30 * Math.exp((st.v - 0.6) / 0.06)) * dt) {
+        const m = pair(0, 72 + Math.random() * 80, "fwd"); m.ex = eN + 40 + Math.random() * 60; m.hx = eP - 40 - Math.random() * 60; mov.push(m)
+      }
+      mov.forEach((m) => {
+        if (m.kind === "leak") {
+          m.ex += 180 * dt; m.hx -= 180 * dt
+          if (m.ex > NCX && m.hx < PC) m.dead = true
+          put(m.e, "style.opacity", m.ex > NCX ? 0 : 1); put(m.h, "style.opacity", m.hx < PC ? 0 : 1)
+        } else {
+          m.ex -= 180 * dt; m.hx += 180 * dt
+          if (m.ex < eP - 30) put(m.e, "style.opacity", Math.max(0, (m.ex - (eP - 70)) / 40).toFixed(2))
+          if (m.hx > eN + 30) put(m.h, "style.opacity", Math.max(0, (eN + 70 - m.hx) / 40).toFixed(2))
+          if (m.ex < eP - 70 && m.hx > eN + 70) m.dead = true
+        }
+        put(m.e, "cx", m.ex.toFixed(1)); put(m.e, "cy", (m.y - 5).toFixed(1))
+        put(m.h, "cx", m.hx.toFixed(1)); put(m.h, "cy", (m.y + 5).toFixed(1))
+        if (m.dead) { m.e.remove(); m.h.remove() }
+      })
+      mov = mov.filter((m) => !m.dead)
+    })
+    vIn.addEventListener("input", () => { markPre(""); refresh() })
+    markPre("rev")
+    refresh()
+  }
+
+  // ----- The battery and the energy hill: uphill climbers vs the downhill leak -----
+  function buildHill(root) {
+    const J = 320, VBI = 0.7, KT = 0.2, PPE = 45, FL = 316, X0 = 80, X1 = 560
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 340" role="img" aria-label="Top, a p-n junction with a battery. Bottom, the energy hill an electron must climb to go from n to p. A battery in reverse makes the hill taller so almost no electrons get over; forward makes it lower so many do. The small downhill leak from the p side stays the same.">' +
+      '<rect class="sm-zn sm-zn-p" x="' + X0 + '" y="16" width="' + (J - X0) + '" height="40"/>' +
+      '<rect class="sm-zn sm-zn-n" x="' + J + '" y="16" width="' + (X1 - J) + '" height="40"/>' +
+      '<text class="oa-caption" x="200" y="41" text-anchor="middle">p side</text>' +
+      '<text class="oa-caption" x="440" y="41" text-anchor="middle">n side</text>' +
+      '<polyline class="sm-wire" points="80,36 56,36 56,96 300,96"/>' +
+      '<polyline class="sm-wire" points="560,36 584,36 584,96 340,96"/>' +
+      '<line class="sm-wire sm-wire-bold" data-val="pl" x1="312" x2="312"/>' +
+      '<line class="sm-wire sm-wire-bold" data-val="pr" x1="328" x2="328"/>' +
+      '<line class="sm-wire" data-val="sh" x1="300" y1="96" x2="340" y2="96"/>' +
+      '<text class="oa-sign" data-val="sl" x="290" y="86" text-anchor="middle"></text>' +
+      '<text class="oa-sign" data-val="sr" x="350" y="86" text-anchor="middle"></text>' +
+      '<text class="oa-small" data-val="bl" x="' + J + '" y="124" text-anchor="middle"></text>' +
+      '<text class="oa-small" x="' + X0 + '" y="140">electron energy</text>' +
+      '<path class="sm-curve" data-val="hill" d=""/>' +
+      '<line class="sm-guide" data-val="top" x1="' + X0 + '" x2="' + X1 + '"/>' +
+      '<line class="sm-force sm-force-g" data-val="hv" x1="600" x2="600" y2="' + FL + '"/>' +
+      '<text class="oa-small" data-val="hl" x="596" text-anchor="end"></text>' +
+      '<g class="sm-carriers"></g>' +
+      '<circle class="sm-dot sm-elec" cx="96" cy="333" r="4.5"/><text class="oa-small" x="106" y="337">n-side electron trying to climb</text>' +
+      '<circle class="sm-dot sm-leak" cx="330" cy="333" r="4.5"/><text class="oa-small" x="340" y="337">p-side electron rolling down (leak)</text>' +
+      "</svg>" +
+      chipRow([["rev", "Reverse 2 V"], ["zero", "No battery"], ["fwd", "Forward 0.5 V"]], "Bias", "pre") +
+      infoPanel +
+      '<div class="oa-controls">' + slider("v", "bias V<sub>D</sub>", -3, 0.6, 0.05, 0) + "</div>" +
+      '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const vIn = root.querySelector('input[data-k="v"]'), out = root.querySelector("output")
+    const carG = root.querySelector(".sm-carriers")
+    const st = { v: 0, H: VBI, a: J - 35, b: J + 35 }
+    const U = (x) => (x <= st.a ? st.H : x >= st.b ? 0 : (st.H * (1 + Math.cos((Math.PI * (x - st.a)) / (st.b - st.a)))) / 2)
+    const yOf = (e) => FL - PPE * e - 6
+    const ups = [], leaks = []
+    let tNow = 0, leakT = 0
+    const els = Array.from({ length: 12 }, () => {
+      const hx = 380 + Math.random() * 160
+      return { hx, x: hx, E: 0, mode: "idle", t: Math.random() * 1.5, el: mk("circle", { class: "sm-dot sm-elec", r: 4.5 }, carG) }
+    })
+    let drops = []
+    const markPre = chipGroup(root, "pre", (k, mark) => { vIn.value = k === "rev" ? -2 : k === "zero" ? 0 : 0.5; mark(k); refresh() })
+
+    function refresh() {
+      st.v = +vIn.value
+      const v = st.v, rev = v < -0.02, fwd = v > 0.02, on = rev || fwd
+      st.H = VBI - v
+      const hw = 35 * Math.sqrt(st.H / VBI)
+      st.a = J - hw; st.b = J + hw
+      out.innerHTML = rev ? "reverse " + fx(-v, 2) + " V" : fwd ? "forward " + fx(v, 2) + " V" : "0 V"
+      const pts = []
+      for (let x = X0; x <= X1; x += 4) pts.push([x, FL - PPE * U(x)])
+      put($("hill"), "d", "M" + pts.map((p) => p[0] + " " + p[1].toFixed(1)).join(" L"))
+      const ty = FL - PPE * st.H
+      put($("top"), "y1", ty.toFixed(1)); put($("top"), "y2", ty.toFixed(1))
+      put($("hv"), "y1", ty.toFixed(1))
+      put($("hl"), "y", (ty + (FL - ty) / 2 + 4).toFixed(1))
+      put($("hl"), "html", fx(st.H, 2) + " eV")
+      ;["pl", "pr", "sl", "sr"].forEach((k) => put($(k), "style.opacity", on ? 1 : 0))
+      put($("sh"), "style.opacity", on ? 0 : 1)
+      put($("pl"), "y1", rev ? 86 : 80); put($("pl"), "y2", rev ? 106 : 112)
+      put($("pr"), "y1", rev ? 80 : 86); put($("pr"), "y2", rev ? 112 : 106)
+      put($("sl"), "html", rev ? "&minus;" : "+"); put($("sr"), "html", rev ? "+" : "&minus;")
+      put($("bl"), "html", rev ? "reverse: &minus; on p, + on n" : fwd ? "forward: + on p, &minus; on n" : "no battery")
+      readout()
+    }
+    function readout() {
+      const nu = ups.filter((t) => t > tNow - 5).length, nl = leaks.filter((t) => t > tNow - 5).length
+      const read = "hill height e(V<sub>bi</sub> &minus; V<sub>D</sub>) = <b>" + fx(st.H, 2) + " eV</b> &nbsp;&middot;&nbsp; in the last 5 s: <b>" + nu + "</b> climbed over (n &rarr; p), <b>" + nl + "</b> rolled down (p &rarr; n)" +
+        (calm ? "" : "<br><i>Thermal energies are exaggerated so you can see climbs happen.</i>")
+      let title, text
+      if (st.v < -0.02) { title = "Reverse: a taller hill"; text = "The battery adds V<sub>R</sub> to the step, so the hill is e(V<sub>bi</sub> + V<sub>R</sub>) tall. The chance that heat gives an n-side electron enough energy falls as e<sup>&minus;height/kT</sup>, so the climbers all but vanish. The downhill leak doesn&rsquo;t care how tall the hill is: a p-side electron that reaches the edge just rolls down. That small, constant leak is &minus;I<sub>S</sub>." }
+      else if (st.v > 0.02) { title = "Forward: a lower hill"; text = "The battery takes V<sub>D</sub> off the step. Each 26 mV lower multiplies the climbers by e (about 2.7&times;), which is where e<sup>V/V<sub>t</sub></sup> in the diode equation comes from. The leak is unchanged, so climbing wins by far: I = I<sub>S</sub>(e<sup>V/V<sub>t</sub></sup> &minus; 1)." }
+      else { title = "No battery: the two flows balance"; text = "A few energetic n-side electrons climb the V<sub>bi</sub> hill, and about as many p-side electrons roll down it. On average the two cancel, so no net current flows. That balance is why the diode equation has the &minus;1." }
+      say(root, title, text, read)
+    }
+    animate(root, (dt) => {
+      tNow += dt
+      if (!calm) {
+        els.forEach((o) => {
+          if (o.mode === "idle") { o.t -= dt; if (o.t <= 0) { o.mode = "go"; o.E = -KT * Math.log(Math.random() + 1e-9); o.x = o.hx } }
+          else if (o.mode === "go") { o.x -= 160 * dt; if (o.x < st.a) { o.mode = "over"; ups.push(tNow) } else if (U(o.x) >= o.E) o.mode = "ret" }
+          else if (o.mode === "ret") { o.x += 160 * dt; if (o.x >= o.hx) { o.x = o.hx; o.mode = "idle"; o.E = 0; o.t = 0.4 + Math.random() } }
+          else if (o.mode === "over") { o.x -= 160 * dt; if (o.x < X0 + 10) { o.mode = "idle"; o.hx = 380 + Math.random() * 160; o.x = o.hx; o.E = 0; o.t = 0.5 + Math.random() } }
+          const e = o.mode === "idle" ? 0 : o.E
+          put(o.el, "cx", o.x.toFixed(1)); put(o.el, "cy", yOf(Math.max(e, o.mode === "over" ? st.H : 0)).toFixed(1))
+          put(o.el, "style.opacity", o.mode === "over" ? Math.max(0.15, (o.x - X0) / (st.a - X0)).toFixed(2) : 1)
+        })
+        leakT += dt
+        if (leakT > 1 / 0.36) { leakT = 0; drops.push({ x: X0 + 20 + Math.random() * 60, counted: false, el: mk("circle", { class: "sm-dot sm-leak", r: 4.5 }, carG) }) }
+        drops.forEach((d) => {
+          d.x += 140 * dt
+          if (!d.counted && d.x > st.b) { d.counted = true; leaks.push(tNow) }
+          put(d.el, "cx", d.x.toFixed(1)); put(d.el, "cy", yOf(U(d.x)).toFixed(1))
+          if (d.x > X1 - 10) { d.el.remove(); d.dead = true }
+        })
+        drops = drops.filter((d) => !d.dead)
+      }
+      while (ups.length && ups[0] < tNow - 6) ups.shift()
+      while (leaks.length && leaks[0] < tNow - 6) leaks.shift()
+      readout()
+    })
+    vIn.addEventListener("input", () => { markPre(""); refresh() })
+    markPre("zero")
+    refresh()
+  }
+
+  // ----- Doped silicon is still neutral: boron and phosphorus, step by step -----
+  function buildDopant(root) {
+    const XS = [100, 220, 340], YS = [80, 190, 300], CX = 220, CY = 190, FREE = [392, 132]
+    let svg = '<svg class="oa-svg sm-svg" viewBox="0 0 640 380" role="img" aria-label="A silicon lattice with one dopant atom in the middle, shown step by step, with a running count of charge that always totals zero">' +
+      '<g class="sm-bonds">'
+    YS.forEach((y) => { svg += '<line class="sm-guide" x1="100" y1="' + y + '" x2="340" y2="' + y + '"/>' })
+    XS.forEach((x) => { svg += '<line class="sm-guide" x1="' + x + '" y1="80" x2="' + x + '" y2="300"/>' })
+    svg += '</g><g class="sm-atoms"></g><g class="sm-carriers"></g>' +
+      '<text class="oa-label" data-val="tag" x="' + CX + '" y="' + (CY - 30) + '" text-anchor="middle"></text>' +
+      '<rect class="sm-strip" x="420" y="40" width="210" height="270" rx="6"/>' +
+      '<text class="oa-caption" x="525" y="64" text-anchor="middle">charge count (units of e)</text>' +
+      '<g class="sm-count"></g>' +
+      "</svg>"
+    root.innerHTML = svg + chipRow([["B", "Boron (p-type)"], ["P", "Phosphorus (n-type)"]], "Dopant", "dop") + stepBar(3) + infoPanel + '<p class="oa-readout"></p>'
+
+    const $ = (k) => root.querySelector('[data-val="' + k + '"]')
+    const atomG = root.querySelector(".sm-atoms"), carG = root.querySelector(".sm-carriers"), cntG = root.querySelector(".sm-count")
+    let centre
+    XS.forEach((x) => YS.forEach((y) => {
+      mk("circle", { class: "sm-plate", cx: x, cy: y, r: 20, style: "opacity:.35" }, atomG)
+      const t = mk("text", { class: "oa-small", x, y: y + 4, "text-anchor": "middle" }, atomG)
+      t.textContent = "Si"
+      if (x === CX && y === CY) centre = t
+    }))
+    // bond electrons: two per bond, offset across the bond
+    const bonds = []
+    YS.forEach((y) => [[100, 220], [220, 340]].forEach(([a, b]) => bonds.push({ x: (a + b) / 2, y, dx: 0, dy: 6 })))
+    XS.forEach((x) => [[80, 190], [190, 300]].forEach(([a, b]) => bonds.push({ x, y: (a + b) / 2, dx: 6, dy: 0 })))
+    const bondEls = []
+    bonds.forEach((b) => [-1, 1].forEach((s) => bondEls.push({ b, s, el: mk("circle", { class: "sm-dot sm-elec", r: 4, cx: b.x + s * b.dx, cy: b.y + s * b.dy }, carG) })))
+    // boron: the slot in the bond to the right of the centre; the donor is the top electron of the right column's upper bond
+    const slotE = bondEls.find((e) => e.b.x === 280 && e.b.y === CY && e.s === 1)
+    const donorE = bondEls.find((e) => e.b.x === 340 && e.b.y === 135 && e.s === -1)
+    const slotRing = mk("circle", { class: "sm-dot", r: 4.5, cx: 280, cy: CY + 6, fill: "none", "stroke-dasharray": "2 2" }, carG)
+    const hole = mk("circle", { class: "sm-dot sm-hole", r: 6, cx: donorE.b.x - 6, cy: 135 }, carG)
+    const holeT = mk("text", { class: "sm-ion-sign is-on", x: donorE.b.x - 6, y: 139.5 }, carG); holeT.textContent = "+"
+    const fifth = mk("circle", { class: "sm-dot sm-elec", r: 5 }, carG)
+
+    const STEPS = {
+      B: [["1. A boron atom in the lattice", "Boron has 3 valence electrons, one fewer than silicon, so one of its four bonds is short an electron (the dashed gap). The atom is still neutral: 5 protons, 5 electrons."],
+        ["2. A neighbouring electron hops in", "A little heat is enough for an electron from a nearby Si&ndash;Si bond to jump into the gap. Boron&rsquo;s four bonds are now complete."],
+        ["3. B&minus; and a hole: still neutral overall", "Boron now holds one extra electron, so it&rsquo;s a fixed B<sup>&minus;</sup> ion. The bond the electron left is missing one: that&rsquo;s the mobile hole, +1. &minus;1 + 1 = 0."]],
+      P: [["1. A phosphorus atom in the lattice", "Phosphorus has 5 valence electrons. Four go into bonds; the fifth has no bond to join and is only loosely held, orbiting wide. The atom is neutral: 15 protons, 15 electrons."],
+        ["2. The fifth electron breaks free", "Only about 0.045 eV frees it, and room-temperature heat supplies that easily. It drifts off into the crystal."],
+        ["3. P+ and a free electron: still neutral overall", "Phosphorus now has one electron fewer than protons, so it&rsquo;s a fixed P<sup>+</sup> ion, with all four bonds still full. The freed electron (&minus;1) roams the crystal. +1 &minus; 1 = 0."]]
+    }
+    const COUNT = {
+      B: [[["B nucleus", "+5"], ["B electrons", "&minus;5"], ["neighbour Si", "0"]], [["B nucleus", "+5"], ["B electrons", "&minus;5"], ["neighbour Si", "0"]],
+        [["B nucleus", "+5"], ["B electrons", "&minus;6"], ["B<sup>&minus;</sup> ion (fixed)", "&minus;1"], ["hole (mobile)", "+1"]]],
+      P: [[["P nucleus", "+15"], ["P electrons", "&minus;15"]], [["P nucleus", "+15"], ["P electrons", "&minus;15"]],
+        [["P nucleus", "+15"], ["P electrons", "&minus;14"], ["P<sup>+</sup> ion (fixed)", "+1"], ["free electron", "&minus;1"]]]
+    }
+    const st = { d: "B", s: 0, u: 1, ang: 0, p0: [CX + 40, CY] }
+    const markDop = chipGroup(root, "dop", (k, mark) => { st.d = k; mark(k); go(0) })
+    const dots = Array.from(root.querySelectorAll(".sm-stepdots i"))
+    const drawCount = () => {
+      const rows = COUNT[st.d][st.s]
+      let h = ""
+      rows.forEach(([a, b], k) => {
+        h += '<text class="oa-small" x="434" y="' + (96 + k * 30) + '">' + a + "</text>" + '<text class="oa-val" x="616" y="' + (96 + k * 30) + '" text-anchor="end">' + b + "</text>"
+      })
+      h += '<line class="sm-axis" x1="434" x2="616" y1="' + (84 + rows.length * 30) + '" y2="' + (84 + rows.length * 30) + '"/>' +
+        '<text class="oa-label" x="434" y="' + (108 + rows.length * 30) + '">total</text><text class="oa-val" x="616" y="' + (108 + rows.length * 30) + '" text-anchor="end">0</text>'
+      cntG.innerHTML = h
+    }
+    const orbitPt = () => [CX + 42 * Math.cos(st.ang), CY + 30 * Math.sin(st.ang)]
+    const render = () => {
+      const B = st.d === "B", s = st.s, e = easeIO(st.u)
+      put(centre, "text", B ? "B" : "P")
+      put($("tag"), "html", s === 2 ? (B ? "B&minus;" : "P+") : "")
+      // boron pieces
+      // the slot's own dot stays hidden for boron; the donor electron travels into it instead
+      put(slotE.el, "style.opacity", B ? 0 : 1)
+      put(slotRing, "style.opacity", B && s < 2 && !(s === 1 && st.u >= 1) ? 1 : 0)
+      const dx0 = donorE.b.x - 6, dy0 = 135, dx1 = 280, dy1 = CY + 6
+      const k = B ? (s === 0 ? 0 : s === 1 ? e : 1) : 0
+      put(donorE.el, "cx", (dx0 + (dx1 - dx0) * k).toFixed(1)); put(donorE.el, "cy", (dy0 + (dy1 - dy0) * k).toFixed(1))
+      const hv = B && s === 2 ? Math.min(1, st.u * 2) : 0
+      put(hole, "style.opacity", hv.toFixed(2)); put(holeT, "style.opacity", hv.toFixed(2))
+      // phosphorus fifth electron
+      put(fifth, "style.opacity", B ? 0 : 1)
+      if (!B) {
+        let p
+        if (s === 0) p = orbitPt()
+        else if (s === 1) {
+          const c = [(st.p0[0] + FREE[0]) / 2 + 20, Math.max(st.p0[1], FREE[1]) + 60]
+          const t = e, a = 1 - t
+          p = [a * a * st.p0[0] + 2 * a * t * c[0] + t * t * FREE[0], a * a * st.p0[1] + 2 * a * t * c[1] + t * t * FREE[1]]
+        } else p = [FREE[0] + 3 * Math.sin(st.ang * 0.7), FREE[1] + 3 * Math.cos(st.ang)]
+        put(fifth, "cx", p[0].toFixed(1)); put(fifth, "cy", p[1].toFixed(1))
+      }
+    }
+    function go(s) {
+      const prev = st.s
+      st.s = clamp(s, 0, 2)
+      if (st.d === "P" && st.s === 1) st.p0 = prev === 0 ? orbitPt() : [CX + 42, CY]
+      st.u = calm ? 1 : 0
+      dots.forEach((d, k) => d.classList.toggle("is-on", k === st.s))
+      const [t, x] = STEPS[st.d][st.s]
+      say(root, t, x, "Step " + (st.s + 1) + " of 3")
+      drawCount(); render()
+    }
+    root.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
+      const a = b.dataset.act
+      go(a === "back" ? st.s - 1 : a === "next" ? st.s + 1 : st.s)
+    }))
+    markDop("B")
+    go(0)
+    animate(root, (dt) => {
+      if (calm) return
+      st.ang += dt * 2.2
+      if (st.u < 1) st.u = Math.min(1, st.u + dt / 2.5)
+      render()
+    })
+  }
+
+  // ----- Junction capacitance in six steps (Ch 8) -----
+  function buildCapSteps(root) {
+    const id = "sm" + ++uid, J = 320
+    const STEPS = [
+      ["1. An ordinary capacitor", "Two plates a gap d apart. Put +Q on one and &minus;Q on the other and a field points across the gap, giving a voltage V. Capacitance is how much charge you store per volt."],
+      ["2. A narrower gap stores more", "Halve the gap and the same voltage pulls twice the charge onto the plates. So C goes up as the plates get closer: C = &epsilon;A/d."],
+      ["3. A junction is a capacitor", "The depletion region holds a slab of bare &minus; ions on the p side and a slab of bare + ions on the n side. Those two slabs are the plates, and the depletion width w is the gap."],
+      ["4. Raising the voltage adds charge at the edges", "Going from 1 V to 2 V of reverse bias uncovers a few more ions at each outer edge (yellow). That new charge &Delta;Q for the step &Delta;V is what the junction capacitance measures."],
+      ["5. Wider depletion, thinner slivers", "At 8 V the depletion region is already much wider. Another 1 V step adds only a thin sliver at each edge: less &Delta;Q for the same &Delta;V, so a smaller C. Like a capacitor with its plates further apart."],
+      ["6. The formula", "Per unit area the junction acts like a parallel-plate capacitor with gap w. Since w grows as the square root of the total barrier, C&prime; falls as one over that square root."]]
+    root.innerHTML =
+      '<svg class="oa-svg sm-svg" viewBox="0 0 640 300" role="img" aria-label="Junction capacitance in six steps: an ordinary capacitor, a narrower gap storing more charge, the depletion region as two charged slabs, new charge at the edges when the voltage rises, thinner slivers at higher reverse bias, and the formula C prime equals epsilon over w">' +
+      arrowDefs(id, ["e", "g"]) + '<g class="sm-scene"></g></svg>' +
+      stepBar(STEPS.length) + infoPanel + '<p class="oa-readout"></p>'
+    const scene = root.querySelector(".sm-scene")
+    const T = (x, y, s, cls, anchor) => '<text class="' + (cls || "oa-label") + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "middle") + '">' + s + "</text>"
+    const R = (cls, x, y, w, h, extra) => '<rect class="' + cls + '" x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + h + '"' + (extra || "") + "/>"
+    const arrow = (x1, y1, x2, y2, k, op) => '<line class="sm-force sm-force-' + k + '" x1="' + x1.toFixed(1) + '" y1="' + y1 + '" x2="' + x2.toFixed(1) + '" y2="' + y2 + '" marker-end="url(#' + id + k + ')" style="opacity:' + op + '"/>'
+    const ion = (x, y, side) =>
+      '<rect class="sm-ion ' + (side < 0 ? "sm-ion-p" : "sm-ion-n") + ' is-on" x="' + (x - 6).toFixed(1) + '" y="' + (y - 6) + '" width="12" height="12" rx="2"/>' +
+      '<text class="sm-ion-sign is-on" x="' + x.toFixed(1) + '" y="' + (y + 4.5) + '">' + (side < 0 ? "&minus;" : "+") + "</text>"
+    const plates = (xl, xr, y0, y1, n, op) => {
+      let h = R("sm-plate", xl - 4, y0, 8, y1 - y0) + R("sm-plate", xr - 4, y0, 8, y1 - y0)
+      for (let k = 0; k < n; k++) {
+        const y = y0 + ((k + 0.5) * (y1 - y0)) / n + 5
+        h += '<text class="oa-sign" x="' + (xl - 14) + '" y="' + y.toFixed(1) + '" text-anchor="middle" style="opacity:' + op + '">+</text>'
+        h += '<text class="oa-sign" x="' + (xr + 14) + '" y="' + y.toFixed(1) + '" text-anchor="middle" style="opacity:' + op + '">&minus;</text>'
+      }
+      return h
+    }
+    const gapLab = (xl, xr, y, s) => '<line class="sm-guide" x1="' + xl + '" y1="' + y + '" x2="' + xr + '" y2="' + y + '"/>' + T((xl + xr) / 2, y + 18, s, "oa-small")
+    const wArrow = (hw, y, lab) => hw < 4 ? "" :
+      arrow(J, y, J - hw, y, "g", 1) + arrow(J, y, J + hw, y, "g", 1) + T(J, y - 6, lab || "w", "oa-label")
+    // a junction bar; hw = depletion half-width, sl = sliver thickness, ions drawn when big enough
+    const bar = (x0, x1, y0, h, hw, sl, ions) => {
+      let s = R("sm-zn sm-zn-p", x0, y0, J - x0, h) + R("sm-zn sm-zn-n", J, y0, x1 - J, h) + R("sm-strip", J - hw, y0, 2 * hw, h)
+      if (ions) {
+        const rows = [y0 + h * 0.25, y0 + h * 0.5, y0 + h * 0.75]
+        for (let dx = 12; dx < hw; dx += 24) rows.forEach((y) => { s += ion(J - dx, y, -1) + ion(J + dx, y, 1) })
+      }
+      if (sl > 0.3) s += R("sm-sliver", J - hw - sl, y0, sl, h) + R("sm-sliver", J + hw, y0, sl, h)
+      return s
+    }
+    const scenes = [
+      (e) => plates(260, 380, 50, 200, 5, e) +
+        [90, 125, 160].map((y) => arrow(278, y, 278 + 84 * e, y, "e", e)).join("") +
+        gapLab(260, 380, 222, "gap d") + T(J, 280, "C = Q / V"),
+      (e) => plates(150, 270, 50, 200, 4, e) + plates(440, 500, 50, 200, Math.max(1, Math.round(8 * e)), e) +
+        gapLab(150, 270, 222, "gap d &rarr; Q") + gapLab(440, 500, 222, "gap d/2 &rarr; 2Q") + T(J, 280, "C = &epsilon;A / d"),
+      (e) => bar(80, 560, 50, 130, 74 * e, 0, true) + wArrow(74 * e, 205) +
+        '<g style="opacity:' + e + '">' + T(170, 240, "&minus; slab = one plate", "oa-small") + T(470, 240, "+ slab = other plate", "oa-small") + "</g>",
+      (e) => bar(80, 560, 50, 130, 74, 16 * e, true) + wArrow(74, 205) +
+        T(J, 248, "1 V &rarr; 2 V: the yellow slivers are the new charge &Delta;Q", "oa-small") + T(J, 280, "C = &Delta;Q / &Delta;V"),
+      (e) => bar(110, 560, 20, 80, 50, 16 * e, false) + T(96, 64, "1 &rarr; 2 V", "oa-small", "end") +
+        bar(110, 560, 140, 80, 112, 8 * e, false) + T(96, 184, "8 &rarr; 9 V", "oa-small", "end") +
+        T(J, 112, "narrow w, thick sliver: large C", "oa-small") + T(J, 240, "w about 2.25&times; wider, sliver half as thick", "oa-small") +
+        T(J, 280, "same &Delta;V, thinner sliver: smaller C"),
+      (e) => bar(80, 560, 40, 120, 74, 0, true) + wArrow(74 * Math.max(0.05, e), 188) +
+        '<g style="opacity:' + e + '">' + T(J, 236, "C&prime; = &epsilon;<tspan class='oa-sub' dy='4'>s</tspan><tspan dy='-4'> / w</tspan>") +
+        T(J, 274, "w &prop; &radic;(V<tspan class='oa-sub' dy='4'>bi</tspan><tspan dy='-4'> + V</tspan><tspan class='oa-sub' dy='4'>R</tspan><tspan dy='-4'>)&nbsp;&nbsp;so&nbsp;&nbsp;C&prime; &prop; 1/&radic;(V</tspan><tspan class='oa-sub' dy='4'>bi</tspan><tspan dy='-4'> + V</tspan><tspan class='oa-sub' dy='4'>R</tspan><tspan dy='-4'>)</tspan>", "oa-small") + "</g>"]
+    const st = { s: 0, u: 1 }
+    const render = () => { scene.innerHTML = scenes[st.s](easeIO(st.u).toFixed(3) * 1) }
+    const dots = Array.from(root.querySelectorAll(".sm-stepdots i"))
+    const go = (s) => {
+      st.s = clamp(s, 0, STEPS.length - 1); st.u = calm ? 1 : 0
+      dots.forEach((d, k) => d.classList.toggle("is-on", k === st.s))
+      say(root, STEPS[st.s][0], STEPS[st.s][1], "Step " + (st.s + 1) + " of " + STEPS.length)
+      render()
+    }
+    root.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", () => {
+      const a = b.dataset.act
+      go(a === "back" ? st.s - 1 : a === "next" ? st.s + 1 : st.s)
+    }))
+    go(0)
+    animate(root, (dt) => { if (st.u < 1) { st.u = Math.min(1, st.u + dt / 1.8); render() } })
+  }
+
+  // =====================================================================================
   // Chapter 9: an NMOS, its channel and its I_D-V_DS curve
   // =====================================================================================
 
@@ -2268,6 +3279,16 @@ MelonSemi.afterDOMLoaded = `
       else if (v === "photo") buildPhoto(root)
       else if (v === "drift") buildDrift(root)
       else if (v === "solar") buildSolar(root)
+      else if (v === "solaranim") buildSolarAnim(root)
+      else if (v === "jcap") buildJCap(root)
+      else if (v === "ek") buildEK(root)
+      else if (v === "pin") buildPIN(root)
+      else if (v === "neutral") buildNeutral(root)
+      else if (v === "pnsteps") buildPNSteps(root)
+      else if (v === "revbias") buildRevBias(root)
+      else if (v === "hill") buildHill(root)
+      else if (v === "dopant") buildDopant(root)
+      else if (v === "capsteps") buildCapSteps(root)
       else if (v === "mosfet") buildMosfet(root)
       else if (v === "cmos") buildCMOS(root)
       else if (v === "mosc") buildMOSC(root)

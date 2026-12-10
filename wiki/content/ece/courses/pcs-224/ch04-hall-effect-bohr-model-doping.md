@@ -52,6 +52,8 @@ $$
 
 The force is always perpendicular to $\vec{v}$, so it bends the path but never speeds the electron up. The direction is opposite to what the right-hand rule gives for a positive charge.
 
+<span class="answer-ends"></span>
+
 **The trick that makes the Hall effect easy.** The current is $I = nqv_dA$ (from [[ch03-intro-to-semiconductors#Drift current and mobility|Chapter 3]]: $n$ is the carrier concentration, $q$ the carrier charge, $v_d$ the drift velocity and $A$ the cross-sectional area the current flows through), so $q\vec{v}$ points along the conventional current $\vec{I}$ no matter whether the carriers are electrons or holes. That means
 
 $$
@@ -121,11 +123,11 @@ $$
 
 #### Example 4.3: Quick checks on the Hall voltage
 
-**(a) Twice the carrier density.** Two samples have the same geometry, current, field and carrier charge, but sample B has twice the carrier density. By Eq. (4.5), $V_H \propto 1/n$, so B has **half** the Hall voltage. Fewer carriers need to move faster to carry the same current, so the magnetic force and the Hall field are bigger, and a denser sample gives a *smaller* signal.
+**(a) Twice the carrier density.** Two samples have the same geometry, current, field and carrier charge, but sample B has twice the carrier density. <span class="answer-starts"></span>By Eq. (4.5), $V_H \propto 1/n$, so B has **half** the Hall voltage. Fewer carriers need to move faster to carry the same current, so the magnetic force and the Hall field are bigger, and a denser sample gives a *smaller* signal.
 
-**(b) Twice the width.** The width $W$ doubles while $I$, $B$, $n$ and $d$ stay the same. $V_H = v_dBW$ looks like it should double, but the drift speed falls because the same current is spread over a larger cross-section ($v_d = I/(nqWd)$). The $W$ cancels, so $V_H$ is **unchanged**.
+**(b) Twice the width.** The width $W$ doubles while $I$, $B$, $n$ and $d$ stay the same. <span class="answer-starts"></span>$V_H = v_dBW$ looks like it should double, but the drift speed falls because the same current is spread over a larger cross-section ($v_d = I/(nqWd)$). The $W$ cancels, so $V_H$ is **unchanged**.
 
-**(c) Hall voltage from the Hall field.** The field driving the current is $10$ V/cm and the Hall field is $3$ V/cm. The sample has $L = 5$ cm, $W = 2$ cm and $d = 1$ cm, with $I$ along $L$ and $B$ along $d$. The Hall voltage is measured across the width, so it uses the **Hall** field:
+**(c) Hall voltage from the Hall field.** The field driving the current is $10$ V/cm and the Hall field is $3$ V/cm. The sample has $L = 5$ cm, $W = 2$ cm and $d = 1$ cm, with $I$ along $L$ and $B$ along $d$. <span class="answer-starts"></span>The Hall voltage is measured across the width, so it uses the **Hall** field:
 
 $$
 V_H = E_HW = (3\ \text{V/cm})(2\ \text{cm}) = 6\ \text{V}
@@ -138,6 +140,7 @@ $$
 **Finding the carrier sign.** Which edge ends up positive tells you who the carriers are.
 
 <div class="melon-semi" data-view="hall">Interactive Hall effect diagram (open this page on the site to use it).</div>
+
 *Figure 4.2: In both samples the force points the same way, so both carrier types pile up on the same edge. In p-type that edge is positive, and in n-type it's negative. Switch between the two and flip B to see it.*
 
 - **p-type:** holes pile up on the deflected edge, so it's at a higher potential and $V_H > 0$ in the standard setup.
@@ -293,6 +296,8 @@ $$
 
 That is the red line of hydrogen. Larger $n$ gives shorter wavelengths that crowd toward $365$ nm (the $n \to \infty$ limit).
 
+<span class="answer-ends"></span>
+
 **Puzzle 2: stability.** If an electron orbits the nucleus, it's constantly accelerating, and an accelerating charge radiates energy. A classical electron would spiral into the nucleus in about $10^{-11}$ s. Atoms obviously don't collapse.
 
 **Bohr's idea (1913).** Only **certain orbits are allowed**, and an electron in one of them does **not** radiate. Each allowed orbit has one specific energy, called an **allowed level**. We say the energies are **discrete** (also called **quantized**): the electron can have the energy of one level or another, but never a value in between.
@@ -318,6 +323,8 @@ r_3 = 3^2a_0 = 9(5.29\times10^{-11}) = 4.76\times10^{-10}\ \text{m}, \qquad E_3 
 $$
 
 Ionizing means lifting the electron to $E = 0$, so it costs $0 - E_3 = 1.51$ eV. Higher levels are bigger orbits that are bound more loosely.
+
+<span class="answer-ends"></span>
 
 ![[pcs-224-bohr-levels.svg]]
 *Figure 4.3: Hydrogen energy levels. A photon is emitted or absorbed when the electron jumps between levels. The ionization limit is $E = 0$.*
@@ -401,6 +408,21 @@ Here $E_c$ is the energy of the bottom of the [[ch05-band-structure-and-fermi-fu
 **n-type (donors).** The donor electron sits at a level $E_d$ just below the bottom of the conduction band $E_c$. At $0$ K it stays put. At room temperature $k_BT = 0.026$ eV is about the same size as $0.045$ eV, so nearly **all** donors give up their electron. That adds free electrons without adding holes.
 
 **p-type (acceptors).** A Group III atom like boron leaves a bond short, which gives an empty level $E_a$ just above the top of the valence band $E_v$ (again about $0.045$ eV for B in Si). At room temperature, valence electrons hop into it easily. That adds holes without adding electrons.
+
+**Doped silicon is still neutral.** Doping adds *neutral* atoms, and ionizing them only moves charge a short distance, so nothing is added from outside:
+
+| Dopant | Neutral atom | After ionizing | Net |
+| --- | --- | --- | --- |
+| Boron (p-type) | 5 protons, 5 electrons, one bond short | borrows an electron from a neighbouring bond: **B⁻** (−1, fixed) plus a **hole** (+1, mobile) | 0 |
+| Phosphorus (n-type) | 15 protons, 15 electrons, one spare outer electron | the spare electron wanders off: **P⁺** (+1, fixed) plus a **free electron** (−1, mobile) | 0 |
+
+So a p-type block holds $N_a$ fixed negative ions and $N_a$ holes, and a total charge of zero. The "p" names the carrier that moves, not the block's net charge.
+
+Being charged and having full bonds are separate questions. B⁻ and P⁺ both end up with all four bonds complete, and that's exactly *why* they're charged: B⁻ has 6 electrons for 5 protons, and P⁺ has 14 for 15. (Like Na⁺ and Cl⁻ in salt: full shells, and charged.)
+
+<div class="melon-semi" data-view="dopant">Step-by-step boron and phosphorus doping with a charge count (open this page on the site to use it).</div>
+
+*Figure 4.5: Why doped silicon stays neutral. Pick boron or phosphorus and step through: the dopant ionizes, a hole or free electron appears, and the charge count on the right always totals zero.*
 
 > [!note] The key words are "just below $E_c$" and "just above $E_v$". A dopant level in the *middle* of the gap would never ionize at room temperature and would be useless. [[ch05-band-structure-and-fermi-function#From atomic levels to energy bands|Chapter 5]] builds up the band language ($E_c$, $E_v$, $E_F$) properly.
 

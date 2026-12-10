@@ -43,6 +43,8 @@ Reading off each transistor's voltages:
 
 (In terms of the PMOS's own $V_{GS}$ and $V_{DS}$: $V_{GSp} = V_I - V_{DD}$ and $V_{DSp} = V_O - V_{DD}$, both negative.)
 
+$V_{TN}$ and $V_{TP}$ are the two transistors' **threshold voltages**, the gate voltage at which the surface just inverts and a channel forms. $V_{TN}$ is **positive** (the NMOS needs a positive gate to pull electrons up) and $V_{TP}$ is **negative** (the PMOS needs a negative gate to pull holes up). That's why the PMOS turn-on condition is written with $\lvert V_{TP}\rvert$.
+
 **The two logic states.**
 
 - **Input low** ($0 < V_I < V_{TN}$): the NMOS is **off**. The PMOS is on and connects the output to $V_{DD}$. No current can flow (the NMOS blocks the path to ground), so the PMOS has no voltage drop and $V_O = V_{DD}$. Logic 0 in, logic 1 out.
@@ -59,6 +61,8 @@ A CMOS inverter has $V_{TN} = 1$ V, $V_{TP} = -1$ V and $V_{DD} = 5$ V. The PMOS
 | $0.5$ V | off ($0.5 < 1$) | on ($V_{SG} = 4.5 > 1$) | $5$ V |
 | $1.5$ V | on | on | in between (Example 10.2) |
 | $4.5$ V | on | off ($V_{SG} = 0.5 < 1$) | $0$ V |
+
+<span class="answer-ends"></span>
 
 **When both are on.** For $V_{TN} < V_I < V_{DD} - |V_{TP}|$ both transistors conduct, and current flows straight from $V_{DD}$ to ground. They're in series, so they carry the **same** current:
 
@@ -93,9 +97,12 @@ Check: NMOS $V_{DS} = 0.05 < 2.5$ ✓ non-saturated; PMOS $V_{SD} = 4.95 > 0.5$ 
 
 **$V_I = 2.5$ V.** Both have $1.5$ V of overdrive and the same $K$, so both are **saturated** with the same current $K(1.5)^2$ for any $V_O$ between $1.5$ V (NMOS edge of saturation) and $3.5$ V (PMOS edge). The ideal curve is vertical there. In a real inverter the drop is extremely steep but not perfectly vertical, and this steep middle section is exactly what makes CMOS a clean digital switch.
 
+<span class="answer-ends"></span>
+
 > [!tip] A quick way to guess the regions: the transistor that is *more* strongly on has the *smaller* voltage across it, so it's the one in non-saturation. The weakly-on one takes most of $V_{DD}$ and saturates.
 
 <div class="melon-semi" data-view="cmos">Interactive CMOS inverter diagram (open this page on the site to use it).</div>
+
 *Figure 10.2: The inverter of Examples 10.1 and 10.2 ($V_{DD} = 5$ V, $V_{TN} = 1$ V, $V_{TP} = -1$ V, $K_n = K_p$). Slide $V_I$. Left, which transistor is on and in which region, and the current from $V_{DD}$ to ground. Top right, the point on the transfer characteristic of Figure 10.1. Bottom right, the NMOS and PMOS currents against $V_O$ at this input: the output sits where they cross, because the two transistors carry the same current.*
 
 ### Metal–semiconductor work function
@@ -132,9 +139,9 @@ where $V_{ox}$ is the voltage across the oxide and $\phi_s$ the surface potentia
 
 #### Example 10.3: Work-function checks
 
-**(a)** An ideal MOS structure has $V_G = 0$, but the gate and semiconductor work functions differ. Is the semiconductor at flat band? **No.** By Eq. (10.3), $V_{ox} + \phi_s = -\phi_{ms} \ne 0$, so $\phi_s$ and $V_{ox}$ can **both** be nonzero, there's a field in the oxide, and the threshold voltage isn't zero either.
+**(a)** An ideal MOS structure has $V_G = 0$, but the gate and semiconductor work functions differ. Is the semiconductor at flat band? <span class="answer-starts"></span>**No.** By Eq. (10.3), $V_{ox} + \phi_s = -\phi_{ms} \ne 0$, so $\phi_s$ and $V_{ox}$ can **both** be nonzero, there's a field in the oxide, and the threshold voltage isn't zero either.
 
-**(b)** $E_{Fs}$ sits $0.30$ eV above $E_{Fm}$. Then $e\phi_{ms} = E_{Fs} - E_{Fm} = +0.30$ eV, so $\phi_{ms} = +0.30$ V.
+**(b)** $E_{Fs}$ sits $0.30$ eV above $E_{Fm}$. <span class="answer-starts"></span>Then $e\phi_{ms} = E_{Fs} - E_{Fm} = +0.30$ eV, so $\phi_{ms} = +0.30$ V.
 
 **The chart.** In practice you read $\phi_{ms}$ off a chart (Neamen Figure 10.16) unless told otherwise. It plots $\phi_{ms}$ against the substrate doping $N_B$ (log scale, $10^{14}$ to $10^{18}$ cm⁻³), with one line for each **gate (substrate)** combination. For example, "p⁺ poly (p-Si)" means a p⁺ polysilicon gate on a p-type substrate.
 
@@ -154,6 +161,8 @@ where $V_{ox}$ is the voltage across the oxide and $\phi_s$ the surface potentia
 > - **Connects to:** The oxide capacitance $C'_{ox}$ from Ch 9.
 
 Manufacturing leaves some **fixed charge** trapped in the oxide close to the oxide-semiconductor interface. It's usually **positive**. We treat it as a sheet of charge per unit area, $Q'_{ss}$, at the interface.
+
+The "ss" stands for **surface states**, the defect-ridden layer at the silicon-oxide interface (dangling bonds, trapped ionic impurities such as Na⁺). The charge is **fixed**: nobody applies it, and it doesn't move when the gate voltage changes. The prime means per unit area, like $Q' = Q/A$.
 
 $Q'_{ss}$ is normally quoted as a number of electronic charges per cm². "$Q'_{ss} = 10^{11}$ cm⁻²" means $Q'_{ss} = 10^{11}\,e$ cm⁻² $= 1.6\times10^{-8}$ C/cm². Remember to put the $e$ back in when you calculate.
 
@@ -183,6 +192,8 @@ $$
 3. no space-charge region in the semiconductor.
 
 There can still be a field **in the oxide**, caused by $Q'_{ss}$. Flat band is about the semiconductor only.
+
+On the energy diagram, flat band looks just like the picture of the metal and the semiconductor **before contact** (Figure 10.3): flat bands, with the two Fermi levels $e\phi_{ms}$ apart. The gate voltage $V_{FB}$ is the battery that holds them that far apart. When you join the two with a wire instead ($V_G = 0$), the Fermi levels line up, and that same $e\phi_{ms}$ has to show up as a step $V_{ox}$ across the oxide plus band bending $\phi_s$ in the silicon.
 
 > [!tip] The diode version: a p-n junction is at flat band when a forward bias $V_D = V_{bi}$ removes the barrier completely. There's no potential step, no net charge and no depletion region. The applied voltage needed is not zero; it's whatever cancels the built-in step. $V_{FB}$ plays the same role for the MOS capacitor.
 
@@ -218,11 +229,11 @@ The work function dominates. With a $40$ nm oxide the charge term would double t
 
 #### Example 10.5: Flat-band concept checks
 
-**(a) Positive $Q'_{ss}$**, everything else fixed: $V_{FB}$ becomes **more negative** (Eq. 10.5 subtracts $Q'_{ss}/C'_{ox}$).
+**(a) Positive $Q'_{ss}$**, everything else fixed: <span class="answer-starts"></span>$V_{FB}$ becomes **more negative** (Eq. 10.5 subtracts $Q'_{ss}/C'_{ox}$).
 
 **(b) What's true at $V_G = V_{FB}$?** The semiconductor bands are flat, $\phi_s = 0$, and there's no space-charge region in the semiconductor, but a field can still exist **in the oxide** if $Q'_{ss} \ne 0$. It's not inversion, the depletion width isn't at its maximum (it's zero), and the work functions don't have to match.
 
-**(c) Thinner oxide**, same $\phi_{ms}$ and $Q'_{ss}$: the thinner device has the **larger** $C'_{ox}$ and therefore the **smaller** flat-band shift from $Q'_{ss}$.
+**(c) Thinner oxide**, same $\phi_{ms}$ and $Q'_{ss}$: <span class="answer-starts"></span>the thinner device has the **larger** $C'_{ox}$ and therefore the **smaller** flat-band shift from $Q'_{ss}$.
 
 **The modes, corrected.** With $V_{FB}$ in hand, the [[ch09-mosfet-operation#Modes of operation|Chapter 9 table]] becomes, for an NMOS:
 

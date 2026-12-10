@@ -55,6 +55,18 @@ $$
 
 For parallel plates the curve is a straight line, so the slope is just $Q/V$ and Eq. (8.3) gives Eq. (8.1) back. For the junction, the curve bends over, and the slope changes with the bias.
 
+**The sliver picture.** You can see Eq. (8.3) happening:
+
+1. Raise the reverse bias a little, say from $1$ V to $2$ V. The battery pulls a few more carriers away from the junction, so a **thin extra layer of ions** is uncovered at each edge of the depletion region.
+2. That sliver of new charge is $\Delta Q$, and the extra voltage that made it is $\Delta V$. Capacitance is just how much charge one extra volt uncovers: $C = \Delta Q/\Delta V$.
+3. Now repeat at high bias, from $8$ V to $9$ V. The region is already wide, and the same extra volt uncovers a **thinner** sliver (about half as thick here). Less charge per volt means **less capacitance**, just as plates further apart store less.
+
+That's why $Q/V$ doesn't work for a junction: each volt adds a thinner sliver than the last, so the charge per volt has to be measured as a slope, one small step at a time.
+
+<div class="melon-semi" data-view="capsteps">Step-by-step capacitance diagram (open this page on the site to use it).</div>
+
+*Figure 8.1: From plates to junction, one step at a time. An ordinary capacitor stores $Q = CV$, and closer plates store more. In the junction the two slabs of bare ions are the plates and the depletion width $w$ is the gap. A small extra reverse voltage uncovers a thin sliver of new charge (yellow) at each edge, and that $\Delta Q/\Delta V$ is the capacitance. At higher bias the same extra volt uncovers a thinner sliver, so $C$ falls.*
+
 **Working it out.** Per unit area, the charge on the n side is $Q' = eN_dx_n$. Using $x_n$ from [[ch07-pn-junction#Width of the space charge region|Eq. (7.11a)]]:
 
 $$
@@ -105,6 +117,8 @@ $$
 
 Removing the reverse bias halves the width and doubles the capacitance. At $V_R = 10$ V it would fall to $0.56$ pF.
 
+<span class="answer-ends"></span>
+
 **One-sided junctions.** If one side is much more heavily doped, the junction is **one-sided** ([[ch07-pn-junction#Example 7.12: A one-sided junction|Example 7.12]]):
 
 - $N_a \gg N_d$ is called a **p⁺n** junction. The depletion region is almost all on the n side, so $x_p \approx 0$ and $w \approx x_n$.
@@ -122,6 +136,10 @@ $$
 
 - the **slope** is $\dfrac{2}{e\varepsilon_sN_d}$, so it gives the doping of the **lightly doped** side;
 - the line hits $1/C'^2 = 0$ at $V_R = -V_{bi}$, so the intercept gives the built-in potential.
+
+<div class="melon-semi" data-view="jcap">Interactive junction capacitance diagram (open this page on the site to use it).</div>
+
+*Figure 8.2: A silicon p⁺n junction with $N_d = 10^{16}$ cm⁻³ and $V_{bi} = 0.81$ V (the junction of Example 8.2). The red strip is the thin sheet of negative charge on the heavy side and the + marks are the uncovered donors on the light side, so the dashed gap is $w$. Raise $V_R$: the gap grows only into the light side, $C' = \varepsilon_s/w$ curves down, and $1/C'^2$ rises along a straight line whose slope gives $N_d$.*
 
 This is the standard lab way to measure the doping of a sample. To measure the p-type doping $N_a$ of a sample, put it against an n-type region with **much higher** doping ($N_d \gg N_a$). Then the depletion region lies in your sample and the slope gives $N_a$. If the partner were lightly doped, the slope would report the partner's doping instead.
 
@@ -179,6 +197,10 @@ $$
 | GaAs | 1.42 | 873 nm | Emits near-infrared |
 | GaN | 3.4 | 365 nm | Transparent to visible light, emits UV |
 
+Because $E = hc/\lambda$, a longer wavelength means a lower frequency and so less energy per photon. That flips the inequality: "enough energy" ($hf \ge E_g$) is the same test as "short enough wavelength" ($\lambda \le \lambda_{\max}$). A wavelength longer than $\lambda_{\max}$ passes through.
+
+Absorption is **all-or-nothing**: one photon gives all of its energy to one electron, or none. Two sub-gap photons can't add up, because after the first one the electron would have to wait inside the gap, where there are no states. So making sub-gap light brighter still doesn't get it absorbed (the same threshold idea as the [[ch02-photoelectric-effect|photoelectric effect]]). A photon with *more* than $E_g$ is absorbed, and the electron lands higher up in the conduction band, then loses the extra energy as heat as it settles to the band edge.
+
 The same number works in reverse for emission: an LED's colour is set by its gap (this is [[ch05-band-structure-and-fermi-function#Example 5.3: Light and the gap|Example 5.3 and Lab 4]]).
 
 #### Example 8.3: Below the gap
@@ -187,12 +209,18 @@ A semiconductor with $E_g = 2.0$ eV is lit with $1.5$ eV photons. What happens?
 
 Mostly nothing. $1.5$ eV is less than the gap, so a photon can't create an electron-hole pair, and it isn't turned into heat or re-emitted at $2.0$ eV either. The material is **largely transparent** to these photons. (By Eq. (8.7) it only starts absorbing below $620$ nm.)
 
+<span class="answer-ends"></span>
+
 **Momentum: direct and indirect gaps.** In any electron-hole interaction, **both energy and momentum** must be conserved. A photon carries a lot of energy but almost no momentum. So a photon can only link two states with the *same* electron momentum.
 
-Plot the band edges against the electron's momentum:
+Plot the band edges against the electron's momentum. On this plot a photon's effect is a **vertical arrow** whose length is $hf$: it lifts the electron in energy but can't move it sideways in momentum.
 
 - **Direct gap** (GaAs): the bottom of the conduction band sits right above the top of the valence band, at the same momentum. An electron can drop straight down and give all its energy to a photon. Recombination **emits light** efficiently.
 - **Indirect gap** (Si, Ge): the conduction-band minimum is at a different momentum from the valence-band maximum. To recombine, the electron must also get rid of momentum, which needs a lattice vibration (a **phonon**). This is much less likely, and most of the energy ends up as **heat**.
+
+<div class="melon-semi" data-view="ek">Interactive direct and indirect band gap diagram (open this page on the site to use it).</div>
+
+*Figure 8.3: Electron energy against momentum for Si (indirect) and GaAs (direct). The photon's arrow has length $hf$ and points straight up, since it carries almost no momentum. Below $E_g$ its tip stops in the gap and the photon passes through. In Si the conduction-band minimum sits at a different momentum, so a phonon has to supply the sideways step; in GaAs the electron goes straight up (and can come straight back down as light).*
 
 So almost all optoelectronic emitters (LEDs, lasers) use direct-gap materials. Silicon is fine for *absorbing* light (solar cells, cameras), because a phonon can help there, but it's a very poor light emitter.
 
@@ -201,6 +229,8 @@ So almost all optoelectronic emitters (LEDs, lasers) use direct-gap materials. S
 Why is GaAs much better than Si for an LED?
 
 Because GaAs has a **direct** gap, so an electron and hole can recombine and emit a photon while conserving momentum. In silicon the recombination needs a phonon too, so it's unlikely and mostly produces heat. It is *not* because GaAs has a smaller gap (it doesn't: $1.42$ eV against $1.12$ eV), and silicon can certainly form a p-n junction.
+
+<span class="answer-ends"></span>
 
 **Where the carriers go.** Now put the absorption inside a p-n junction. The depletion region has a strong built-in field pointing from n to p ([[ch07-pn-junction#Example 7.2: Which way does the field point?|Example 7.2]]). An EHP created there is pulled apart immediately:
 
@@ -235,7 +265,15 @@ The photocurrent has two parts, depending on where the photon is absorbed:
 
 The neutral regions have no field, so carriers there just wander by diffusion. The depletion region is where the field does the work.
 
+Why no field in the neutral regions? Far from the junction, every fixed ion still has its free carrier beside it: each $-$ acceptor ion on the p side is balanced by a $+$ hole, and each $+$ donor ion on the n side by an electron. The net charge is zero, so nothing creates a field. Only in the depletion region are the carriers gone, leaving bare ions. The applied bias doesn't add a field there either: the neutral regions are full of carriers and conduct like wires, so almost all of the reverse voltage drops across the depletion region.
+
+**Why reverse bias, and not forward?** In reverse bias the dark background is just the tiny $I_S$, so the photocurrent stands out. Forward bias would bury the photocurrent under a large, exponentially growing forward current, and it would also shrink $w$, so fewer photons land in the field region and the response gets slower.
+
 **PIN photodiode.** When speed matters, you want only the prompt photocurrent, so you want the depletion region **as wide as possible**. A **PIN** diode puts a wide, undoped **intrinsic** (i) layer between the p and n layers. Under reverse bias, the depletion region spreads across the whole intrinsic layer. Now most photons are absorbed where there's a field, and the carriers are swept out quickly instead of diffusing.
+
+<div class="melon-semi" data-view="pin">Animated photodiode and PIN diode (open this page on the site to use it).</div>
+
+*Figure 8.4: A reverse-biased photodiode. Each photon makes an electron and a hole at a random depth. Pairs made in the dashed depletion region are swept apart at once (prompt). In a neutral region there's no field, so the minority carrier wanders until it reaches the depletion region (delayed) or recombines first (lost). Switch to the PIN diode: the depletion region fills the whole intrinsic layer and almost every pair is prompt.*
 
 > [!tip] Why the intrinsic layer depletes so easily: from [[ch07-pn-junction#Width of the space charge region|Chapter 7]], the depletion region reaches furthest into the most lightly doped material. An undoped layer is as lightly doped as it gets.
 
@@ -284,15 +322,23 @@ $$
 **Power.** The power delivered to the load is $P = IV$, the area of the rectangle under the operating point on the I–V curve. At both limiting cases the power is zero (one of $I$ or $V$ vanishes). Somewhere in between there's a load $R$ that makes the rectangle as big as possible, the **maximum power point**.
 
 ![[pcs-224-solar-cell-iv.svg]]
-*Figure 8.1: Solar cell I–V curves (photocurrent drawn positive, $V$ the voltage across the cell) for a dim and a bright light. Each curve starts at $I_{SC}$ (short circuit, $R = 0$) and ends at $V_{OC}$ (open circuit, $R = \infty$). The power delivered is the area of the rectangle under the operating point, and the shaded one is the largest. Doubling the light doubles $I_{SC}$ but moves $V_{OC}$ only a little, because $V_{OC}$ depends on the logarithm of $I_L$.*
+*Figure 8.5: Solar cell I–V curves (photocurrent drawn positive, $V$ the voltage across the cell) for a dim and a bright light. Each curve starts at $I_{SC}$ (short circuit, $R = 0$) and ends at $V_{OC}$ (open circuit, $R = \infty$). The power delivered is the area of the rectangle under the operating point, and the shaded one is the largest. Doubling the light doubles $I_{SC}$ but moves $V_{OC}$ only a little, because $V_{OC}$ depends on the logarithm of $I_L$.*
 
 **More light.** At fixed temperature, more intense light means more photons, so $I_L$ and therefore $I_{SC}$ **increase**. $V_{OC}$ **increases** too, because a bigger forward voltage is needed to cancel a bigger photocurrent. But by Eq. (8.9) it only grows with $\ln I_L$: doubling the light adds just $V_t\ln2 \approx 18$ mV.
 
+**How an open cell reaches $V_{OC}$.** Picture the light switching on with the terminals open:
+
+1. The field sweeps photo-electrons to the n side and holes to the p side, but with the wire cut they can't leave, so they **pile up**.
+2. The piled-up charge makes a voltage with the p side positive, which is **forward bias**. It lowers the barrier, so some electrons start leaking back across the junction.
+3. The voltage keeps climbing and the leak grows **exponentially** with it, until the leak equals $I_L$. Then charge leaks back as fast as the light delivers it, nothing more piles up, and the voltage stops: that's $V_{OC}$.
+
+So $V_{OC}$ is the forward voltage at which the diode leaks back exactly $I_L$. That's also why it barely moves with more light: to cancel twice the photocurrent the leak must double, and since it grows as $e^{V/V_t}$, that takes only $V_t\ln2$ more volts. $I_{SC}$ is the opposite extreme: a wire keeps $V = 0$, nothing leaks back, and every photo-electron goes round the circuit (measured with an ammeter, which acts like a wire).
+
 #### Example 8.7: Solar cell concept checks
 
-**(a) Open terminals.** A lit solar cell with its terminals left open ($R \to \infty$) has **zero current**, but it produces its **maximum voltage** $V_{OC}$.
+**(a) Open terminals.** A lit solar cell with its terminals left open ($R \to \infty$)<span class="answer-starts"></span> has **zero current**, but it produces its **maximum voltage** $V_{OC}$.
 
-**(b) Brighter light.** $I_{SC}$ increases and $V_{OC}$ also increases (slightly, logarithmically). So the whole I–V curve grows, much taller and a little wider, as in Figure 8.1.
+**(b) Brighter light.** <span class="answer-starts"></span>$I_{SC}$ increases and $V_{OC}$ also increases (slightly, logarithmically). So the whole I–V curve grows, much taller and a little wider, as in Figure 8.5.
 
 **(c) Which bias?** There's no external source, but the cell's own voltage puts the junction in **forward bias**, while the net current still flows in the reverse direction.
 
@@ -331,7 +377,14 @@ $$
 The cell delivers $P = VI = 68\ \mu$W out of the $1000\ \mu$W of light. Most of the loss is that each $3.1$ eV photon only returns $e\times0.3$ V of energy. (The true maximum power point is at about $0.27$ V with a $900\ \Omega$ load, giving $78\ \mu$W.)
 
 <div class="melon-semi" data-view="solar">Interactive solar cell and load diagram (open this page on the site to use it).</div>
-*Figure 8.2: The solar cell of Example 8.8 driving a load. The light power sets $I_L$, the resistor sets the slope of the load line $I = V/R$, and the cell sits where the line crosses its I–V curve. The shaded rectangle is the power $P = VI$, and the hollow dot is the maximum power point. The presets give Example 8.8 ($V = 0.9V_{OC}$ with $1.27$ kΩ), maximum power, short circuit and open circuit.*
+
+*Figure 8.6: The solar cell of Example 8.8 driving a load. The light power sets $I_L$, the resistor sets the slope of the load line $I = V/R$, and the cell sits where the line crosses its I–V curve. The shaded rectangle is the power $P = VI$, and the hollow dot is the maximum power point. The presets give Example 8.8 ($V = 0.9V_{OC}$ with $1.27$ kΩ), maximum power, short circuit and open circuit.*
+
+<div class="melon-semi" data-view="solaranim">Animated solar cell process (open this page on the site to use it).</div>
+
+*Figure 8.7: The same cell, animated. Each photon makes an electron-hole pair in the depletion region, and the field sends the electron to n and the hole to p. An electron then either goes out through the wire and the load and back into the p side, where it fills a hole (the useful current), or turns back and leaks across the junction (grey), because the voltage across $R$ forward-biases the cell. In short circuit nothing leaks and $I = I_{SC}$; in open circuit everything leaks and $V = V_{OC}$.*
+
+<span class="answer-ends"></span>
 
 **Heterojunction solar cells.** Only EHPs made in or near the depletion region produce useful current. Light that's absorbed near the top surface, far from the junction, is mostly wasted. A **heterojunction** uses two different semiconductors on the two sides. If the n side (on top, facing the light) has a **wider** gap than the photon energy, it doesn't absorb the light and acts as a transparent **window**, letting the photons reach the junction. The p side has a narrower gap and absorbs them:
 
@@ -359,6 +412,8 @@ In a **forward-biased** junction, electrons cross into the p side and holes into
 In a heterojunction LED, why is the active region surrounded by wider-gap material?
 
 So that photons from the narrow-gap active region can **pass through with less reabsorption**. The wide-gap layers are transparent at the active region's photon energy. They don't stop recombination (the active region still needs it), and the LED still runs in forward bias.
+
+<span class="answer-ends"></span>
 
 **The blue LED.** Blue light ($460$–$490$ nm) needs photons of about $2.5$–$2.7$ eV, so a gap near $2.7$ eV. (The lecture rounds this to "about 3 eV".) Red and green LEDs existed for decades, but a bright blue one was very hard, mostly because nobody could make good **p-type** material with a wide enough gap. Shuji Nakamura demonstrated the first high-brightness blue LED in 1994, based on InGaN. Blue LEDs plus a phosphor make white light, which is today's LED lighting. Isamu Akasaki, Hiroshi Amano and Nakamura shared the 2014 Nobel Prize in Physics for it.
 

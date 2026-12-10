@@ -50,6 +50,8 @@ $$
 
 The n-type one has the same size and the opposite sign: $\phi_{Fn} = +0.347$ V.
 
+<span class="answer-ends"></span>
+
 **The threshold condition.** Threshold is defined as the gate voltage at which the **electron** concentration at the surface equals the **hole** concentration deep in the substrate ($p_0 \approx N_a$ for strong doping). Below that, there are more exposed acceptors than surface electrons. Above it, the surface electrons win.
 
 In band terms ([[ch09-mosfet-operation#Charge and energy diagrams|Figure 9.1]]): in the bulk, $E_{Fi}$ sits $e|\phi_{Fp}|$ above $E_F$. For the surface to be equally n-type, $E_{Fi}$ there must sit $e|\phi_{Fp}|$ **below** $E_F$. So the bands have to bend down by $2e|\phi_{Fp}|$:
@@ -57,6 +59,8 @@ In band terms ([[ch09-mosfet-operation#Charge and energy diagrams|Figure 9.1]]):
 $$
 \phi_{sT} = 2|\phi_{Fp}| \quad (\text{NMOS}), \qquad \phi_{sT} = -2\phi_{Fn} \quad (\text{PMOS}) \tag{11.3}
 $$
+
+**Reading $\phi_{Fp}$ on the band diagram.** $E_{Fi}$ is the intrinsic level, where the Fermi level would sit if the silicon were undoped (close to mid-gap). "Bulk" means deep in the substrate, where the bands are flat and the gate has no effect. So $e\phi_{Fp}$ is simply the **energy gap between $E_F$ and $E_{Fi}$ deep in the bulk**, divided by $e$ (0.35 eV of gap is $\phi_{Fp} = -0.35$ V). The surface bending $e\phi_s = E_{Fi,bulk} - E_{Fi,surface}$ is measured against the same level. The $2|\phi_{Fp}|$ of bending then happens in two equal stages: the first $|\phi_{Fp}|$ lowers the surface $E_{Fi}$ until it touches $E_F$ (the surface is **intrinsic**, $n_s = p_s = n_i$), and the second carries it $|\phi_{Fp}|$ below $E_F$, the mirror image of the bulk.
 
 **Electron density at the surface.** The electron concentration at the surface follows from how far $E_F$ is above the *surface* intrinsic level ([[ch06-carrier-concentrations#Where is the Fermi level?|Chapter 6]]):
 
@@ -81,6 +85,8 @@ n_s = (10^{16})\,e^{0.2/0.0259} = (10^{16})(2.26\times10^{3}) = 2.26\times10^{19
 $$
 
 Just $0.1$ V above threshold it's already $4.8\times10^{17}$ cm⁻³, $48$ times the substrate doping.
+
+<span class="answer-ends"></span>
 
 **Why the depletion width maxes out.** This exponential is the reason the depletion region stops growing at threshold ([[ch09-mosfet-operation#Modes of operation|Chapter 9]]). For the gate's field to reach deeper and widen the depletion region, $\phi_s$ would have to rise. But a slight rise in $\phi_s$ brings a huge rise in $n_s$, and those electrons at the surface absorb the extra field and **shield** the substrate. So past threshold, $\phi_s$ stays close to $2|\phi_{Fp}|$ and $x_d$ stays at its threshold value.
 
@@ -197,6 +203,8 @@ $$
 
 Negative, so this is an **enhancement** PMOS. Note that $V_{TP} < V_{FB}$, as it must be.
 
+<span class="answer-ends"></span>
+
 **Enhancement and depletion types.** Whether a transistor is on with **zero** gate voltage depends on the sign of $V_T$:
 
 | | Enhancement type (off at $V_{GS} = 0$) | Depletion type (on at $V_{GS} = 0$) |
@@ -213,15 +221,17 @@ Logic circuits (like the CMOS inverter) use enhancement devices, so that a zero 
 
 #### Example 11.6: Identify the device and its mode
 
-**(a)** $V_T = 1$ V and $V_{FB} = 2$ V. $V_T < V_{FB}$, so it's a **PMOS**. (And since $V_{TP} > 0$, a depletion-type one.)
+**(a)** $V_T = 1$ V and $V_{FB} = 2$ V. <span class="answer-starts"></span>$V_T < V_{FB}$, so it's a **PMOS**. (And since $V_{TP} > 0$, a depletion-type one.)
 
-**(b)** $V_T = -1$ V and $V_{FB} = -2$ V. $V_T > V_{FB}$, so it's an **NMOS**, and since $V_{TN} < 0$, it's a **depletion-type NMOS**.
+**(b)** $V_T = -1$ V and $V_{FB} = -2$ V. <span class="answer-starts"></span>$V_T > V_{FB}$, so it's an **NMOS**, and since $V_{TN} < 0$, it's a **depletion-type NMOS**.
 
-**(c)** The device in (a) at $V_{GS} = 3$ V: for a PMOS, voltages above $V_{FB} = 2$ V give **accumulation**.
+**(c)** The device in (a) at $V_{GS} = 3$ V: <span class="answer-starts"></span>for a PMOS, voltages above $V_{FB} = 2$ V give **accumulation**.
 
-**(d)** The device in (b) at $V_{GS} = -3$ V: for an NMOS, voltages below $V_{FB} = -2$ V give **accumulation**.
+**(d)** The device in (b) at $V_{GS} = -3$ V: <span class="answer-starts"></span>for an NMOS, voltages below $V_{FB} = -2$ V give **accumulation**.
 
 #### Example 11.7: Why is $V_{TN}$ above $V_{FB}$?
+
+<span class="answer-starts"></span>
 
 After reaching flat band, extra gate voltage is still needed to **bend the bands to the threshold surface potential** ($2|\phi_{Fp}|$) and to **support the depletion charge** across the oxide ($|Q'_{SD}(\max)|/C'_{ox}$). It has nothing to do with the oxide conducting or a junction becoming forward-biased.
 
@@ -237,9 +247,9 @@ In accumulation and in inversion the extra charge sits in a thin layer right at 
 
 #### Example 11.8: Free charge at the surface
 
-**(a)** $V_T = -1$ V, $V_{FB} = -2$ V, $V_{GS} = 3$ V. From Example 11.6 this is an NMOS, and $V_{GS} > V_T$, so it's in **inversion**. The free charge is the channel electrons: $|Q'_n| = C'_{ox}(3 - (-1)) = 4C'_{ox}$, **negative**.
+**(a)** $V_T = -1$ V, $V_{FB} = -2$ V, $V_{GS} = 3$ V. <span class="answer-starts"></span>From Example 11.6 this is an NMOS, and $V_{GS} > V_T$, so it's in **inversion**. The free charge is the channel electrons: $|Q'_n| = C'_{ox}(3 - (-1)) = 4C'_{ox}$, **negative**.
 
-**(b)** $V_T = 1$ V, $V_{FB} = 2$ V, $V_{GS} = 3$ V. This is a PMOS in **accumulation** (Example 11.6c), so the free charge is accumulated **electrons**: $Q'_A = -C'_{ox}(3 - 2) = -C'_{ox}$, magnitude $C'_{ox}$, **negative**.
+**(b)** $V_T = 1$ V, $V_{FB} = 2$ V, $V_{GS} = 3$ V. <span class="answer-starts"></span>This is a PMOS in **accumulation** (Example 11.6c), so the free charge is accumulated **electrons**: $Q'_A = -C'_{ox}(3 - 2) = -C'_{ox}$, magnitude $C'_{ox}$, **negative**.
 
 ### MOSFET capacitance vs. voltage
 
@@ -325,6 +335,7 @@ $$
 These are the numbers marked on Figure 11.1.
 
 <div class="melon-semi" data-view="mosc">Interactive MOS capacitor and C–V diagram (open this page on the site to use it).</div>
+
 *Figure 11.2: The MOS capacitor of Example 11.4. Slide $V_G$ from accumulation through depletion to inversion. Top left, the bands near the surface bend up (accumulation) or down (depletion and inversion) until $E_i$ crosses $E_F$. Bottom left, the charges: the gate sheet, accumulated holes, the block of exposed acceptor ions of depth $x_d$, and the inversion electrons. Right, the point on the C–V curve at high or low frequency. Depletion follows Eq. (11.11) exactly; the accumulation tail and the low-frequency rise are drawn as simple smooth shapes.*
 
 #### Example 11.10: C–V concept checks

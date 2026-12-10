@@ -525,6 +525,16 @@ article details.melon-answer {
     }
   }
 
+  // One toggle per part of a multi-part example: tighter than the whole-example toggle
+  &.melon-answer-part {
+    margin: 0.35rem 0 1.1rem;
+
+    & > summary {
+      padding: 0.2rem 0.7rem;
+      font-size: 0.82rem;
+    }
+  }
+
   // The answer keeps the same reading width as the rest of the page
   & > p,
   & > ul,
@@ -2892,6 +2902,28 @@ article > * {
   }
   text.sm-ion-sign.is-on {
     fill: #fff;
+  }
+  .sm-sliver {
+    fill: #f2c14e;
+    opacity: 0.8;
+  }
+  .sm-leak {
+    fill: #f4a261;
+  }
+  .sm-stepdots {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: 8px;
+  }
+  .sm-stepdots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lightgray);
+  }
+  .sm-stepdots i.is-on {
+    background: var(--secondary);
   }
   .sm-flash {
     fill: none;

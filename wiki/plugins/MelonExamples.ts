@@ -9,7 +9,9 @@ import { QuartzTransformerPlugin } from "../types"
 // heading or horizontal rule. Its first block is the question, plus anything that
 // belongs with it (see questionLength); the rest goes in a <details> (styled in custom.scss).
 // To mark the split by hand, put `<span class="answer-starts"></span>` on its own line
-// where the answer begins; the toggle starts there instead.
+// where the answer begins; the toggle starts there instead. Likewise put
+// `<span class="answer-ends"></span>` where the answer ends, if prose that follows it
+// shouldn't be folded away.
 
 const EXAMPLE_HEADING = /^(worked\s+)?example\s+\S/i
 const isHeading = (n: RootContent): n is Element =>
@@ -24,6 +26,10 @@ const isMath = (n: Element) =>
   classes(n).some((c) => c === "math-display" || c === "katex-display")
 const isMarker = (n: RootContent) =>
   n.type === "element" && has(n, (el) => classes(el).includes("answer-starts"))
+// `<span class="answer-ends"></span>` on its own line: the answer stops there, and the
+// blocks after it (the next explanation) stay outside the toggle
+const isEndMarker = (n: RootContent) =>
+  n.type === "element" && has(n, (el) => classes(el).includes("answer-ends"))
 
 // Blocks that go with the question when they come right after it: code, figures
 // (an image and its italic caption) and interactive diagrams. Display equations don't:
@@ -110,10 +116,136 @@ const maskedTable = (table: Element): Element | null => {
   return copy
 }
 
-const toggle = (answer: ElementContent[]): Element => ({
+// ---- Examples made of parts, each with its own question and answer ----------------------
+// Concept checks are written as `**(a) Which describes a PMOS?** It has a p-type drain...`
+// (or as a list of `- **What's K?** answer`). Each part keeps its question visible and gets
+// its own toggle. A part starts at a paragraph or list item whose first child is a bold run
+// containing "?", or at one holding an inline `<span class="answer-starts"></span>` (for
+// parts whose question is plain text before the marker, or whose bold label has no "?").
+const isWhite = (c: ElementContent) => c.type === "text" && !c.value.trim()
+const firstContent = (n: Element) => n.children.find((c) => !isWhite(c))
+const isMarkerSpan = (c: ElementContent) =>
+  c.type === "element" && classes(c).includes("answer-starts")
+// A marker that sits among other content (a marker alone in its block is the
+// whole-example kind handled by the original code)
+const hasInlineMarker = (n: Element): boolean => {
+  const alone = n.children.every((c) => isMarkerSpan(c) || isWhite(c))
+  return n.children.some(
+    (c) =>
+      c.type === "element" && ((isMarkerSpan(c) && !alone) || (c.tagName === "p" && hasInlineMarker(c))),
+  )
+}
+// A bold lead-in that asks something: "**(a) Which describes a PMOS?**"
+const askingStrong = (n: Element) => {
+  const first = firstContent(n)
+  return first?.type === "element" && first.tagName === "strong" && toString(first).includes("?")
+}
+// The item's own inline content (a list item's text may sit in a <p> of its own)
+const inlineHost = (n: Element): Element => {
+  const first = firstContent(n)
+  return n.tagName === "li" && first?.type === "element" && first.tagName === "p" ? first : n
+}
+// A bare label like "**(b)**" or "**(b) Fastest response.**" starts a part only once the
+// example is already known to be made of parts (loose); it can't open one by itself
+const labelStrong = (n: Element) => {
+  const first = firstContent(n)
+  return (
+    first?.type === "element" &&
+    first.tagName === "strong" &&
+    /^\(?[a-z]\)/i.test(toString(first).trim())
+  )
+}
+const isPartStart = (n: Element, loose = false) =>
+  (n.tagName === "p" || n.tagName === "li") &&
+  (askingStrong(inlineHost(n)) || hasInlineMarker(n) || (loose && labelStrong(inlineHost(n))))
+const isPartList = (n: Element, loose = false) =>
+  (n.tagName === "ul" || n.tagName === "ol") &&
+  n.children.some((c) => c.type === "element" && c.tagName === "li" && isPartStart(c, loose))
+// A new bold lead-in ("**Finding the carrier sign.**") ends the part before it
+const startsNewSection = (n: Element) => {
+  if (n.tagName !== "p") return false
+  const first = firstContent(n)
+  return (
+    first?.type === "element" &&
+    first.tagName === "strong" &&
+    !/^\(?[a-z]\)/i.test(toString(first).trim())
+  )
+}
+// Does the example open with parts (after at most one plain line of givens)?
+const opensWithParts = (blocks: Element[]) => {
+  if (blocks.some((b) => b.tagName === "p" && hasInlineMarker(b))) return true
+  const part = (b?: Element) => !!b && (isPartList(b) || (b.tagName === "p" && askingStrong(b)))
+  return part(blocks[0]) || (blocks[0].tagName === "p" && part(blocks[1]))
+}
+
+// Split a part's inline content into its question and the start of its answer
+const splitPart = (host: Element): [ElementContent[], ElementContent[]] => {
+  const kids = host.children
+  const m = kids.findIndex(isMarkerSpan)
+  const at = m >= 0 ? m : kids.findIndex((c) => !isWhite(c)) + 1 // past the bold question
+  const answer = kids.slice(at + (m >= 0 ? 1 : 0))
+  while (answer.length && isWhite(answer[0])) answer.shift()
+  if (answer[0]?.type === "text") answer[0] = { ...answer[0], value: answer[0].value.trimStart() }
+  return [kids.slice(0, at), answer]
+}
+const hasContent = (xs: ElementContent[]) => xs.some((c) => !isWhite(c))
+const para = (children: ElementContent[]): Element => ({
+  type: "element",
+  tagName: "p",
+  properties: {},
+  children,
+})
+
+// One part: the question stays visible and the answer goes in its own toggle
+const partOut = (block: Element, rest: ElementContent[]): ElementContent[] => {
+  const host = inlineHost(block)
+  const [question, head] = splitPart(host)
+  if (block.tagName === "li") {
+    // The toggle sits inside the list item, under the question
+    const others = block.children.filter((c) => c !== host)
+    const answer = host === block ? head : [...(hasContent(head) ? [para(head)] : []), ...others]
+    if (!hasContent(answer)) return [block]
+    host.children = question
+    block.children = host === block ? [...question, toggle(answer, true)] : [host, toggle(answer, true)]
+    return [block]
+  }
+  // A <details> can't live inside a <p>: emit the question as its own paragraph
+  const answer = [...(hasContent(head) ? [para(head)] : []), ...rest]
+  if (!hasContent(answer)) return [block]
+  return [{ ...block, children: question }, { type: "text", value: "\n" }, toggle(answer, true)]
+}
+
+// Rebuild an example's body in parts mode: whatever comes before the first part stays visible
+const partsBody = (body: RootContent[]): RootContent[] => {
+  const out: RootContent[] = []
+  let i = 0
+  while (i < body.length) {
+    const n = body[i++]
+    if (n.type !== "element") out.push(n)
+    else if (isPartList(n, true)) {
+      for (const li of n.children)
+        if (li.type === "element" && li.tagName === "li" && isPartStart(li, true)) partOut(li, [])
+      out.push(n)
+    } else if (n.tagName === "p" && isPartStart(n, true)) {
+      // The answer carries on over the blocks that follow, up to the next part or section
+      const rest: ElementContent[] = []
+      while (i < body.length) {
+        const m = body[i]
+        if (m.type === "element" && (isPartStart(m, true) || isPartList(m, true) || startsNewSection(m))) break
+        rest.push(m as ElementContent)
+        i++
+      }
+      while (rest.length && isWhite(rest[rest.length - 1])) rest.pop()
+      out.push(...partOut(n, rest))
+    } else out.push(n)
+  }
+  return out
+}
+
+const toggle = (answer: ElementContent[], part = false): Element => ({
   type: "element",
   tagName: "details",
-  properties: { className: ["melon-answer"] },
+  properties: { className: part ? ["melon-answer", "melon-answer-part"] : ["melon-answer"] },
   children: [
     {
       type: "element",
@@ -160,7 +292,15 @@ export const MelonExamples: QuartzTransformerPlugin = () => ({
           )
             i++
           const body = nodes.slice(start, i)
+          const endAt = body.findIndex(isEndMarker)
+          const tail = endAt >= 0 ? body.splice(endAt).slice(1) : []
+          const emit = (...xs: RootContent[]) => out.push(...xs, ...tail)
           const blocks = body.filter((n): n is Element => n.type === "element")
+          // Parts, each with its own question and answer: a toggle per part
+          if (blocks.length > 0 && opensWithParts(blocks)) {
+            emit(...partsBody(body))
+            continue
+          }
           let split: number
           const marker = body.findIndex(isMarker)
           if (marker >= 0) {
@@ -168,14 +308,14 @@ export const MelonExamples: QuartzTransformerPlugin = () => ({
             body.splice(marker, 1)
           } else {
             if (blocks.length < 2) {
-              out.push(...body)
+              emit(...body)
               continue
             }
             const first = blocks[questionLength(blocks)]
             split = first ? body.indexOf(first) : -1
           }
           if (split < 0 || !body.slice(split).some((n) => n.type === "element")) {
-            out.push(...body)
+            emit(...body)
             continue
           }
           const question = body.slice(0, split)
@@ -183,7 +323,7 @@ export const MelonExamples: QuartzTransformerPlugin = () => ({
           const firstAnswer = answer.find((n): n is Element => n.type === "element")
           const blank = firstAnswer && isTable(firstAnswer) ? maskedTable(firstAnswer) : null
           if (blank) question.push({ type: "text", value: "\n" }, blank)
-          out.push(...question, toggle(answer as ElementContent[]))
+          emit(...question, toggle(answer as ElementContent[]))
         }
         tree.children = out
       },

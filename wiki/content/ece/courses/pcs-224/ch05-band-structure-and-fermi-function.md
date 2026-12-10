@@ -86,6 +86,8 @@ $$
 
 Thermal energy is some $10^{19}$ times larger than the spacing, so an electron can move from level to level at will. That is why we treat a band as a continuous range of energies rather than a list of separate levels.
 
+<span class="answer-ends"></span>
+
 - **Energy band:** a range of energies where electron states exist.
 - **Energy gap** (forbidden band): a range of energies with **no** allowed states. Electrons can't be found there.
 - **Valence band:** the highest band that's completely full at 0 K.
@@ -200,6 +202,7 @@ $$
 where $E$ is the energy of the state you're asking about, $E_F$ is the Fermi energy, $T$ is the temperature in kelvin, and $k_BT$ is the thermal energy from [[ch03-intro-to-semiconductors#Intrinsic semiconductors: electrons and holes|Chapter 3]]. The combination $(E - E_F)/k_BT$ is just "how many thermal-energy units above the Fermi level this state is".
 
 <div class="melon-semi" data-view="fermi">Interactive Fermi function diagram (open this page on the site to use it).</div>
+
 *Figure 5.3: The Fermi function. At $T = 0$ it's a step. Warming smooths the step over a few $k_BT$, but the curve always passes through $\frac{1}{2}$ at $E = E_F$.*
 
 **Things to know about it:**
@@ -255,6 +258,8 @@ $$
 $$
 
 That's an increase of about **99%**, so a $10$ K rise **doubles** the probability. The Fermi function is exponentially sensitive to temperature, and this is the reason $n_i$ roughly doubles per 10 K in [[ch06-carrier-concentrations#Counting carriers|Chapter 6]].
+
+<span class="answer-ends"></span>
 
 **What else changes?** The number of available states near the band edge, $N_c$ (the effective density of states, defined in [[ch06-carrier-concentrations#Counting carriers|Chapter 6]]), is proportional to $T^{3/2}$ and also grows, but only by about 5%, so the exponential is what dominates.
 
@@ -326,6 +331,8 @@ E - E_F = k_BT\ln(0.111) = (0.02586)(-2.197) = -0.0568\ \text{eV}
 $$
 
 So $f_h = 10\%$ at **0.057 eV below $E_F$**. (By symmetry, $f = 10\%$ at $0.057$ eV above $E_F$.)
+
+<span class="answer-ends"></span>
 
 **A semiconductor at room temperature:**
 
