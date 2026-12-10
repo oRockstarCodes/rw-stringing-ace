@@ -33,6 +33,7 @@ The logic goes like this:
 Multiply them: $g(E)\,f(E)$ is the number of electrons at that energy. Figure 6.1 draws all four steps on one shared energy axis, so you can read straight across at any height. Look at the conduction band. More seats higher up (column 2) are cancelled by a probability that drops very fast (column 3), so the electrons pile up in a thin sliver just above $E_c$ (column 4). The holes in the valence band work the same way, using $g(E)\,[1 - f(E)]$, the chance that a seat is *empty*.
 
 <div class="melon-semi" data-view="carriers">Interactive carrier-counting diagram (open this page on the site to use it).</div>
+
 *Figure 6.1: Bands, states, Fermi function and carriers on one energy axis (silicon). Move $E_F$ toward $E_c$ and the electron sliver grows while the hole sliver shrinks. Raise $T$ and both grow. The bars at the bottom show $n_0$ and $p_0$ on a log scale, and their product never changes with $E_F$.*
 
 If you add this up over the whole conduction band, you get a surprisingly simple answer, as long as $E_F$ is at least a few $k_BT$ below $E_c$:
@@ -80,6 +81,8 @@ $$
 n_0 = N_c\,e^{-(E_c-E_F)/k_BT} = (2.8\times10^{19})\,e^{-0.25/0.02586} = (2.8\times10^{19})(6.31\times10^{-5}) = 1.8\times10^{15}\ \text{cm}^{-3}
 $$
 
+<span class="answer-ends"></span>
+
 **Holes in the valence band.** A hole is a state *without* an electron, with probability $1 - f(E)$ ([[ch05-band-structure-and-fermi-function#Probability of holes|Eq. 5.3]]). The same calculation gives
 
 $$
@@ -101,6 +104,8 @@ At $300$ K, $E_F$ is $0.28$ eV above $E_v$ and $N_v = 1.04\times10^{19}$ cm⁻³
 $$
 p_0 = N_v\,e^{-(E_F-E_v)/k_BT} = (1.04\times10^{19})\,e^{-0.28/0.02586} = (1.04\times10^{19})(1.98\times10^{-5}) = 2.1\times10^{14}\ \text{cm}^{-3}
 $$
+
+<span class="answer-ends"></span>
 
 > [!tip] The two formulas have the same shape: concentration = $N$ × $e^{-(\text{distance from } E_F \text{ to that band edge})/k_BT}$. The closer $E_F$ is to a band edge, the more carriers of that type. Learn one and the other follows by symmetry.
 
@@ -131,6 +136,8 @@ $$
 $$
 
 (The textbook value, $1.5\times10^{10}$ cm⁻³, is within a factor of 2. See the note in the Notes section.)
+
+<span class="answer-ends"></span>
 
 **How $n_i$ depends on temperature.** Two factors compete: a slow power law ($\propto T^{3/2}$ from $\sqrt{N_cN_v}$) and the exponential $e^{-E_g/2k_BT}$. The exponential wins by far. A bigger gap means a much smaller $n_i$ at the same temperature.
 
@@ -191,6 +198,8 @@ $$
 
 A shift of 13 meV is about half of $k_BT$, so treating $E_i$ as mid-gap is a fine approximation.
 
+<span class="answer-ends"></span>
+
 **Measured from $E_i$.** Divide Eq. (6.1) by $n_i$ (and do the same for holes) to get a form that's often easier to use:
 
 $$
@@ -246,6 +255,8 @@ $E_F$ is $0.16$ eV above $E_v$, which is well below mid-gap, as expected for p-t
 $$
 n_0 = \frac{n_i^2}{p_0} = \frac{(1.5\times10^{10})^2}{2.0\times10^{16}} = 1.1\times10^{4}\ \text{cm}^{-3}
 $$
+
+<span class="answer-ends"></span>
 
 **What moves $E_F$:**
 

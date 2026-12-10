@@ -138,6 +138,8 @@ A green laser pointer emits $5.0$ W at $\lambda = 532$ nm. How many photons does
 
 > [!note] Even a "small" optical power is an enormous number of photons. That's why light looks continuous in daily life, and the quantum nature only shows up when you look at single electrons.
 
+<span class="answer-ends"></span>
+
 **One photon gives all its energy to one electron.** Part of that energy pays the work function and the rest becomes kinetic energy:
 
 $$
@@ -178,6 +180,8 @@ $$
 K_{\max} = 4.96 - 3.10 = 1.86\ \text{eV} \quad\Rightarrow\quad |V_s| = \frac{K_{\max}}{e} = 1.86\ \text{V}
 $$
 
+<span class="answer-ends"></span>
+
 ![[pcs-224-photoelectric-k-vs-f.svg]]
 *Figure 2.2: $K_{\max}$ against frequency is a straight line with slope $h$. It crosses zero at $f_0 = \phi/h$ and would hit $-\phi$ at $f = 0$.*
 
@@ -211,9 +215,12 @@ $$
 h = \frac{\Delta K}{\Delta f} = \frac{(2.03 - 1.00)(1.602\times10^{-19})}{(1.000 - 0.750)\times10^{15}} = 6.6\times10^{-34}\ \text{J}\cdot\text{s}
 $$
 
+<span class="answer-ends"></span>
+
 > [!warning] Keep these two apart: intensity changes **photons per second**, and frequency changes **energy per photon**. Doubling the brightness never raises $K_{\max}$, and a faint beam above threshold still ejects electrons instantly.
 
 <div class="melon-semi" data-view="photo">Interactive photoelectric experiment (open this page on the site to use it).</div>
+
 *Figure 2.3: The photoelectric experiment to play with: change the wavelength, the brightness, the collector voltage $V$ and the work function. Left, electrons leave the emitter with kinetic energies spread from $0$ up to $K_{max}$, and a negative $V$ turns the slower ones back. Top right, current against $V$: the brightness sets the plateau, and the curve reaches zero at $-|V_s|$. Bottom right, $K_{max}$ against $f$ as in Figure 2.2, with the current light marked (the coloured strip on the axis is visible light). The current is in arbitrary units, $1 mu$A at full brightness.*
 
 #### Example 2.6: Quick concept checks

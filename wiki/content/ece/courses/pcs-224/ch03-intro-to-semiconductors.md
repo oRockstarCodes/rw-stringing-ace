@@ -53,6 +53,8 @@ $$
 
 The gap is $43$ times the thermal energy, so only a tiny fraction of bonds are broken at any moment. That is why intrinsic silicon has just $\sim10^{10}$ free electrons per cm³ out of $5\times10^{22}$ atoms.
 
+<span class="answer-ends"></span>
+
 Every broken bond creates two carriers (Figure 3.1, left):
 
 - A **free electron** that can move through the crystal. Its concentration is $n_0$ (per cm³).
@@ -277,6 +279,8 @@ $$
 
 Electrons move about $2.8$ times faster than holes in the same field, which is just the ratio of their mobilities. Drift speeds are tiny next to the random thermal speed of about $10^{7}$ cm/s.
 
+<span class="answer-ends"></span>
+
 > [!example] Lab 2 measured this directly. On an n-type germanium wafer, the drift speed was $v_d = 112$ m/s in a driving field of $483$ V/m, which is $\mu_n = 2311$ cm²/V·s. That's well below the $3900$ cm²/V·s used in Example 3.9 below. Contact resistance and self-heating from the $50$ mA current both push the measured mobility down. The full analysis is in [[ch04-hall-effect-bohr-model-doping#What Lab 2 looked like|Chapter 4]].
 
 **Current density.** Let $I$ be the current (A), $A$ the cross-section it flows through (cm²), and $J = I/A$ the **current density** (A/cm²). In Eq. (3.8), $v_{dn}$ and $v_{dp}$ are the electron and hole drift velocities, $E$ the electric field, and $\mu_n$, $\mu_p$ the electron and hole mobilities. If charges $q$ with concentration $n$ (here a generic carrier concentration) move at drift speed $v_d$, everything within a distance $v_dt$ of a surface crosses it in time $t$. That gives $I = nqv_dA$, so
@@ -312,7 +316,10 @@ $$
 (Units: C · cm²/(V·s) · cm⁻³ · V/cm = C/(s·cm²) = A/cm² ✓.)
 
 <div class="melon-semi" data-view="drift">Interactive drift diagram (open this page on the site to use it).</div>
+
 *Figure 3.2: Drift in a silicon bar with the field pointing right. Every carrier moves randomly at its thermal speed and keeps changing direction as it collides with the lattice. The field adds a slow drift on top: electrons to the left, holes to the right, and both currents to the right. Pick "Drift only" to see the drift by itself. The numbers use $mu_n = 1350$ and $mu_p = 480$ cm²/V·s at every doping, and the Example 3.7 preset gives its $43.3$ A/cm². The dots aren't to scale: the minority carriers are far too few to draw.*
+
+<span class="answer-ends"></span>
 
 **Ohm's law for a bar.** Take a bar with length $L$ and cross-section $A$, with current flowing along the length. Then $V = EL$ and $I = JA$, so
 

@@ -141,6 +141,8 @@ $$
 
 > [!note] The same distance gives equal and opposite answers. The sign just tells you whether you went with the field (downhill) or against it (uphill).
 
+<span class="answer-ends"></span>
+
 **Getting the field from the potential.** Equation (1.6) is a special case of a more general rule:
 
 $$
@@ -162,6 +164,8 @@ $$
 The sign is positive, so $\vec{E}$ points in $+x$, which is the direction the potential falls. For $4 < x < 6$ cm the graph is flat, so $E = 0$.
 
 The steep part of a potential graph is where the field is strong, and a flat part has no field.
+
+<span class="answer-ends"></span>
 
 **The electron-volt.** A joule is enormous compared to the energy of one electron, so we use a smaller unit:
 
@@ -218,6 +222,7 @@ d = \frac{10\ \text{V}}{3.0\ \text{V/cm}} = 3.3\ \text{cm}
 $$
 
 <div class="melon-semi" data-view="plates">Interactive charge-between-plates diagram (open this page on the site to use it).</div>
+
 *Figure 1.3: A charge released between two plates, with plate A at $0$ V. Left, the particle and the field, which points from the $+$ plate to the $-$ plate. Right, its energy along the way: the solid line is the potential energy $U = qV$, the dashed line is the total $K + U$ (it never changes), and the gap between them is the kinetic energy $K$. Where the two lines meet, $K = 0$ and the particle turns around. The presets load Examples 1.4 and 1.5. Switch between electron and proton to see which way is "downhill" for each.*
 
 #### Example 1.6: Reading a potential energy

@@ -41,11 +41,18 @@ A note on symbols: $N_a$ and $N_d$ are the same acceptor and donor concentration
 That region is the **depletion region** (also called the **space charge region** or **charge depletion region**). It has almost no free carriers, only fixed ions, which is the whole reason it's called "depleted". Its total width is $w = x_n + x_p$.
 
 <div class="melon-semi" data-view="pnform">Animated p-n junction formation, physical picture and band diagram (open this page on the site to use it).</div>
+
 *Figure 7.1: How a p-n junction forms, shown twice on one x-axis. Top, the physical picture: mobile holes and electrons diffuse across, recombine (the flashes), and uncover fixed ions, which makes the depletion region. Bottom, the energy picture: the p side's bands rise by $eV_{bi}$ until the two Fermi levels line up. The bars at the bottom show diffusion falling to meet drift. Press play, scrub the time slider, or change the doping. The drawing is schematic: it is not to scale, and a carrier fading in far from the junction just keeps the neutral regions at their doping density.*
 
 > [!tip] The pure-water analogy from [[ch03-intro-to-semiconductors#Intrinsic semiconductors: electrons and holes|Chapter 3]] doesn't apply here. The region is not a neutral mixture, it's a layer of *uncovered* charge. A good picture is two walls of fixed ions facing each other across a gap that carriers have been swept out of.
 
+<div class="melon-semi" data-view="pnsteps">Step-by-step slow-motion junction formation (open this page on the site to use it).</div>
+
+*Figure 7.2: The same process in six slow-motion steps. Use Next and Back to move between steps, and Replay step to watch one again.*
+
 **The diffusion doesn't go on forever.** The uncovered charge builds an electric field that pushes carriers *back* the way they came, opposing the diffusion. The depletion region grows until the field-driven flow exactly cancels the diffusion flow, and then the junction is in equilibrium with no net current.
+
+**What the barrier is made of.** Nothing new. The depletion region is the same silicon crystal as the rest, still half p-type and half n-type, just with its free carriers swept out. What's left is two *slabs* of fixed charge (bare − acceptors on the p half, bare + donors on the n half), which is why it acts like the gap of a capacitor ([[ch08-junction-capacitance-and-optoelectronics#Junction capacitance|Chapter 8]]). The "barrier" is the **voltage step** $V_{bi}$ that the field of those slabs makes across the region, not a wall: a hole heading from p into n is pushed back by the field, and an electron heading from n into p is pulled back toward the + ions. The process builds its own barrier, with no battery involved: more crossing means more bare ions and a stronger push back, until the two balance. A battery only comes in later, to raise the step (reverse bias, $V_{bi} + V_R$) or lower it (forward bias, $V_{bi} - V_a$).
 
 **Neutrality of the whole sample.** The sample as a whole is still electrically neutral. Every electron that left an n-side donor ended up recombined on the p side, so the positive charge uncovered on the n side equals the negative charge uncovered on the p side. For a cross-sectional area $A$:
 
@@ -84,6 +91,8 @@ A silicon p-n junction at $300$ K has $N_a$ on the p side and $N_d$ on the n sid
 
 The n side of the depletion region has exposed $+$ donor ions and the p side has exposed $-$ acceptor ions. A field points from positive charge to negative charge, so it points **from the n side to the p side**. That is the direction that pushes electrons back toward n and holes back toward p, opposing diffusion.
 
+<span class="answer-ends"></span>
+
 **Model: the depletion approximation.** To get numbers we use a simple model. The depletion region has **sharp edges** at $-x_p$ and $+x_n$, with a uniform charge density inside, and the neutral regions outside have no field. Then:
 
 | Region | Charge density $\rho$ |
@@ -92,6 +101,10 @@ The n side of the depletion region has exposed $+$ donor ions and the p side has
 | $-x_p < x < 0$ | $-eN_a$ |
 | $0 < x < x_n$ | $+eN_d$ |
 | $x > x_n$ (neutral n) | $0$ |
+
+<div class="melon-semi" data-view="neutral">Neutral regions versus the depletion region (open this page on the site to use it).</div>
+
+*Figure 7.3: Why the neutral regions have no field. Outside the depletion region every fixed ion has its own carrier beside it, so the net charge is zero. Inside, only bare ions are left, and the field lives there alone.*
 
 **Poisson's equation** connects charge, field and potential, and it's the only new tool this chapter needs:
 
@@ -123,7 +136,7 @@ $$
 |E_{\max}| = \frac{eN_a x_p}{\varepsilon_s} = \frac{eN_d x_n}{\varepsilon_s} \tag{7.4}
 $$
 
-(They agree because of Eq. 7.1.) The graph of $E(x)$ is a **triangle**, as in Figure 7.2.
+(They agree because of Eq. 7.1.) The graph of $E(x)$ is a **triangle**, as in Figure 7.4.
 
 #### Example 7.3: Peak field in the junction
 
@@ -138,6 +151,8 @@ $$
 $$
 
 Both sides agree, as Eq. (7.4) says they must. The field is $31$ kV/cm, strong enough to sweep carriers out of the depletion region almost instantly, although the junction itself is only a fraction of a micron wide.
+
+<span class="answer-ends"></span>
 
 **Potential.** Because $E = -d\varphi/dx$, the potential is the (negative) area under the field graph. Taking $\varphi = 0$ at the far p edge $x = -x_p$ and integrating up to the n edge:
 
@@ -172,7 +187,8 @@ $$
 Triangle check: $\tfrac{1}{2}(2.5\times10^{-5}\ \text{cm})(3.1\times10^{4}\ \text{V/cm}) = 0.39$ V ✓. Notice the lightly doped n side contributes $80\%$ of the potential step, because it takes $80\%$ of the width.
 
 <div class="melon-semi" data-view="pn">Interactive p-n junction diagram (open this page on the site to use it).</div>
-*Figure 7.2: A p-n junction (shown with $N_a > N_d$). Left, the three profiles: the charge density is two blocks of equal area, the field is a triangle peaked at the junction, and the potential rises from the p side to the n side by $V_{total}$. The more heavily doped p side is thinner. Right, the band diagram (electron energy increases upward): unbiased there is one flat $E_F$, forward bias lowers the barrier and splits the Fermi levels by $eV_D$, and reverse bias raises the barrier and splits them the other way. Drag the bias and the doping to see all of it change.*
+
+*Figure 7.4: A p-n junction (shown with $N_a > N_d$). Left, the three profiles: the charge density is two blocks of equal area, the field is a triangle peaked at the junction, and the potential rises from the p side to the n side by $V_{total}$. The more heavily doped p side is thinner. Right, the band diagram (electron energy increases upward): unbiased there is one flat $E_F$, forward bias lowers the barrier and splits the Fermi levels by $eV_D$, and reverse bias raises the barrier and splits them the other way. Drag the bias and the doping to see all of it change.*
 
 > [!tip] Reading the plots is a 3-step habit. Charge density is the slope of $E$. Field is minus the slope of $\varphi$. So a *flat* $\rho$ gives a *straight-line* $E$ and a *parabolic* $\varphi$. A steep $E$ line means high doping.
 
@@ -197,7 +213,7 @@ Here $E_{Fn}$ and $E_{Fp}$ are the Fermi levels of the n-type and p-type pieces,
 
 **Why does uphill point to the left?** In [[ch01-electrostatics-review#Potential energy and potential|Chapter 1]] the potential rose toward the positive side. Here the band diagram looks like it climbs toward the p side. The band diagram shows the **energy of an electron**, $U = -e\varphi$, and electrons have negative charge. So high potential on the n side is *low* electron energy on the n side. Electrons "roll uphill" in potential, because that lowers their energy.
 
-The band diagram is the right-hand side of Figure 7.2 above.
+The band diagram is the right-hand side of Figure 7.4 above.
 
 **Formula for $V_{bi}$.** We want the Fermi level difference in terms of the doping. From [[ch06-carrier-concentrations#Where is the Fermi level?|Chapter 6]] (strong doping):
 
@@ -291,20 +307,26 @@ $$
 
 **Fermi levels in each case.** In forward bias $E_{Fn}$ is $0.2$ eV *above* $E_{Fp}$, so the p-side Fermi level is the **lower** one. (In reverse bias it's the opposite.) The Fermi levels are aligned only at zero bias.
 
-**Reverse bias** ($V_D < 0$, Figure 7.2, band diagram with the bias set negative):
+<span class="answer-ends"></span>
+
+**Reverse bias** ($V_D < 0$, Figure 7.4, band diagram with the bias set negative):
 
 - $V_{total}$ is **larger** than $V_{bi}$, so the barrier is higher.
 - More ions get uncovered, so the depletion region **widens**.
 - [[ch03-intro-to-semiconductors#Doping: extrinsic semiconductors|Majority carriers]] (holes on p, electrons on n) are blocked by the taller barrier.
 - Minority carriers (electrons on the p side, holes on the n side) are *swept* down the barrier. This current is **small**, because it's limited by the tiny number of minority carriers, and it hardly depends on the voltage.
 
-**Forward bias** ($V_D > 0$, Figure 7.2, band diagram with the bias set positive):
+**Forward bias** ($V_D > 0$, Figure 7.4, band diagram with the bias set positive):
 
 - $V_{total}$ is **smaller** than $V_{bi}$, so the barrier is lower.
 - Fewer ions stay uncovered, so the depletion region **narrows**.
 - Majority carriers can cross the lowered barrier (electrons n→p, holes p→n), which gives a **large** current.
 
 So the junction conducts easily in one direction and hardly at all in the other. That's what a diode is.
+
+<div class="melon-semi" data-view="revbias">A p-n junction with a battery, from reverse to forward bias (open this page on the site to use it).</div>
+
+*Figure 7.5: A junction with a battery across it. Slide the bias negative and the battery pulls carriers out to the contacts, so the depletion region widens and only the small orange leak crosses. Slide it positive and the region narrows and carriers flood across.*
 
 **The diode equation** (details in Neamen 8.5.1) summarises this:
 
@@ -318,6 +340,10 @@ $$
 - $I_D$ is positive when the current flows from p to n.
 - Forward ($V_D \gg V_t$): $I_D \approx I_Se^{V_D/V_t}$, an exponential rise.
 - Reverse ($V_D < 0$, $|V_D| \gg V_t$): $I_D \approx -I_S$, tiny and flat.
+
+<div class="melon-semi" data-view="hill">The battery and the electron energy hill (open this page on the site to use it).</div>
+
+*Figure 7.6: Where the two terms of Eq. (7.10) come from. n-side electrons try to climb a hill $e(V_{bi} - V_D)$ tall, and the battery sets its height. The counters compare the climbers with the downhill leak from the p side, which doesn't change.*
 
 #### Example 7.8: Forward and reverse diode current
 
@@ -511,6 +537,8 @@ x_p = \frac{N_d}{N_a}x_n = 10^{-3}(1.14\ \mu\text{m}) = 0.0011\ \mu\text{m}
 $$
 
 The p side contributes about one thousandth of the width. The exact formula (7.11c) gives the same answer, since $(N_a + N_d)/N_aN_d \approx 1/N_d$. In a one-sided junction, only the lightly doped side matters for width.
+
+<span class="answer-ends"></span>
 
 **A triangle shortcut.** Since $V_{total}$ is the area of the field triangle (base $w$, height $|E_{\max}|$):
 

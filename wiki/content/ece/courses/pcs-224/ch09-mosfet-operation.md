@@ -115,9 +115,9 @@ The gate voltage puts the surface of an NMOS in one of three modes:
 
 #### Example 9.3: Why does the current increase?
 
-**(a)** Raising the gate voltage of an NMOS that's on increases $I_D$. Why? Because **the conductivity of the channel increases**: a higher $V_{GS}$ puts more electrons in the inversion layer, and $\sigma = en\mu_n$ ([[ch03-intro-to-semiconductors#Drift current and mobility|Chapter 3]]). It's not that "higher voltage always means more current", and the electrons don't drift faster because of the gate (its field points into the substrate, not along the channel).
+**(a)** Raising the gate voltage of an NMOS that's on increases $I_D$. Why? <span class="answer-starts"></span>Because **the conductivity of the channel increases**: a higher $V_{GS}$ puts more electrons in the inversion layer, and $\sigma = en\mu_n$ ([[ch03-intro-to-semiconductors#Drift current and mobility|Chapter 3]]). It's not that "higher voltage always means more current", and the electrons don't drift faster because of the gate (its field points into the substrate, not along the channel).
 
-**(b)** Raising the drain voltage (at small $V_{DS}$) also increases $I_D$. Why? Because the **electrons drift faster**: $V_{DS}$ sets the field *along* the channel, and the drift speed is $v_d = \mu_nE$. It doesn't add electrons to the channel (it actually removes a few at the drain end, see below).
+**(b)** Raising the drain voltage (at small $V_{DS}$) also increases $I_D$. Why? <span class="answer-starts"></span>Because the **electrons drift faster**: $V_{DS}$ sets the field *along* the channel, and the drift speed is $v_d = \mu_nE$. It doesn't add electrons to the channel (it actually removes a few at the drain end, see below).
 
 ### Charge and energy diagrams
 
@@ -192,7 +192,7 @@ An NMOS has a positive gate voltage, putting it in depletion.
 > - **Goal:** Use the linear, non-saturation and saturation equations, decide which region a MOSFET is in, and do the same for a PMOS.
 > - **Connects to:** Drift current from Ch 3 and the inversion charge above.
 
-**Notation.** $V_{DS} = V_D - V_S$ (drain minus source), $V_{SD} = V_S - V_D = -V_{DS}$, and the same pattern for $V_{GS}$, $V_{GD}$ and so on.
+**Notation.** $V_{DS} = V_D - V_S$ (drain minus source), $V_{SD} = V_S - V_D = -V_{DS}$, and the same pattern for $V_{GS}$, $V_{GD}$ and so on. $I_D$ is the current flowing **into the drain terminal** (for an NMOS: in at the drain, along the channel, out at the source). The oxide blocks any gate current, so $I_S = I_D$. The electrons themselves move source to drain, opposite to the conventional current.
 
 **Small $V_{DS}$: the channel is a resistor.** For a small drain voltage the channel is just a thin slab of n-type material, so it obeys Ohm's law ([[ch03-intro-to-semiconductors#Drift current and mobility|Chapter 3]]):
 
@@ -235,6 +235,8 @@ From Eq. (9.6), $I_D \propto \dfrac{W}{L}\mu C'_{ox}(V_{GS} - V_T)$:
 
 And if an NMOS already in inversion has its $V_{GS}$ raised further at small $V_{DS}$, $I_D$ **increases**, because the inversion charge and the channel conductance both grow.
 
+<span class="answer-ends"></span>
+
 **Larger $V_{DS}$: the channel tapers.** Eq. (9.5) assumed the channel sits at $0$ V everywhere. That's only true at the source. Once current flows, the channel's potential rises from $0$ at the source to $V_{DS}$ at the drain. At a point $x$ along the channel where the potential is $V(x)$, the voltage across the oxide is $V_{GS} - V(x)$, so:
 
 - near the **source**, the oxide sees the full $V_{GS}$, and there's lots of channel charge;
@@ -254,6 +256,10 @@ Equivalently, pinch-off happens when $V_{GD} = V_T$. For example, with $V_{GS} =
 
 > [!tip] Pinch-off doesn't stop the current. It's like a waterfall: once the water reaches the edge it falls, and making the drop higher doesn't change how much water arrives at the edge.
 
+**Who controls what.** The drain current is roughly (**how many** electrons are in the channel) × (**how fast** they move). The gate voltage sets the first: $|Q'_n| = C'_{ox}(V_{GS} - V_T)$ across the oxide. The drain voltage sets the second: it makes the field *along* the channel, and $v_d = \mu_nE$. The source isn't what's controlled, since the n⁺ source holds plenty of electrons and just supplies the channel. That's also why current saturates: past pinch-off the extra $V_{DS}$ no longer speeds up the electrons in the channel (it drops across the gap), so only $V_{GS}$, which changes how many there are, can change $I_D$.
+
+**What "saturation" means.** It's a statement about the $I_D$ curve, not about the device being full: in saturation $I_D$ has levelled off against $V_{DS}$ and depends only on $V_{GS}$ (Eq. 9.9), even though electrons are still flowing at full rate. That is why a MOSFET in saturation works as a voltage-controlled current source (amplifiers), while in the non-saturation region it behaves like a gate-controlled resistor (a closed switch).
+
 **The equations.** Doing Eq. (9.4) properly with a varying $V(x)$ (Neamen 10.3.3) gives the **non-saturation** current:
 
 $$
@@ -270,6 +276,7 @@ $$
 *Figure 9.2: $I_D$ against $V_{DS}$ for an NMOS with $V_T = 1$ V at three gate voltages. Each curve rises like a parabola (non-saturation, Eq. 9.8) until it meets the dashed curve $I_D = K_nV_{DS}^2$, which is where $V_{DS} = V_{GS} - V_T$. After that it's flat (saturation, Eq. 9.9). The saturation current grows as $(V_{GS} - V_T)^2$: $1$, $4$ and $9$ units.*
 
 <div class="melon-semi" data-view="mosfet">Interactive MOSFET channel and I–V diagram (open this page on the site to use it).</div>
+
 *Figure 9.3: An NMOS with Example 9.8's numbers ($K_n = 0.52$ mA/V², $V_T = 0.6$ V). Left, the cross-section: the gate pulls up a channel of electrons between the n⁺ source and drain, over a depletion region (shaded). Raise $V_{DS}$ and the channel thins toward the drain, then pinches off at $V_{DS} = V_{GS} - V_T$; past that, electrons cross a short depleted gap into the drain. Right, the operating point on $I_D$ against $V_{DS}$, with other gate voltages faint and the dashed edge of saturation. The channel and depletion shapes are schematic, not to scale.*
 
 **NMOS summary:**
@@ -280,11 +287,11 @@ $$
 
 #### Example 9.6: Pinch-off concept checks
 
-**(a) Where is the channel charge smallest** (on, before pinch-off)? **Near the drain**, where the oxide voltage is only $V_{GS} - V_{DS}$.
+**(a) Where is the channel charge smallest** (on, before pinch-off)? <span class="answer-starts"></span>**Near the drain**, where the oxide voltage is only $V_{GS} - V_{DS}$.
 
-**(b) Why does the slope $dI_D/dV_{DS}$ shrink** even before saturation? Because raising $V_{DS}$ reduces the inversion charge near the drain, so the channel **tapers**. (The mobility doesn't drop to zero, and the oxide doesn't change thickness.)
+**(b) Why does the slope $dI_D/dV_{DS}$ shrink** even before saturation? <span class="answer-starts"></span>Because raising $V_{DS}$ reduces the inversion charge near the drain, so the channel **tapers**. (The mobility doesn't drop to zero, and the oxide doesn't change thickness.)
 
-**(c) When does pinch-off begin** if $V_{TN} = 0.8$ V and $V_{GS} = 2.8$ V? At $V_{DS}(sat) = 2.8 - 0.8 = 2.0$ V.
+**(c) When does pinch-off begin** if $V_{TN} = 0.8$ V and $V_{GS} = 2.8$ V? <span class="answer-starts"></span>At $V_{DS}(sat) = 2.8 - 0.8 = 2.0$ V.
 
 **(d) Why isn't the current zero at pinch-off?** Electrons reach the pinch-off point and are **swept through the depletion region** to the drain by its strong field.
 
@@ -331,6 +338,8 @@ I_D = (0.52)(1.4)^2 = 1.0\ \text{mA}
 $$
 
 Raising $V_{GS}$ to $3$ V gives $(0.52)(2.4)^2 = 3.0$ mA: $1.7\times$ the overdrive, $3\times$ the current.
+
+<span class="answer-ends"></span>
 
 **Using $V_{GD}$ to find the region.** Eq. (9.7) says saturation starts when $V_{GD}$ falls to $V_T$. So for an NMOS that's on:
 
@@ -386,9 +395,9 @@ The PMOS current flows from source to drain.
 
 #### Example 9.10: PMOS regions
 
-**(a)** $V_{TP} = -1$ V, $V_{SD} = 1.5$ V, $V_{SG} = 2$ V. On, since $V_{SG} = 2 > 1$. $V_{SD}(sat) = 2 + (-1) = 1$ V, and $V_{SD} = 1.5 > 1$, so it's in **saturation**. $I_D = K_p(1)^2 = K_p$.
+**(a)** $V_{TP} = -1$ V, $V_{SD} = 1.5$ V, $V_{SG} = 2$ V. <span class="answer-starts"></span>On, since $V_{SG} = 2 > 1$. $V_{SD}(sat) = 2 + (-1) = 1$ V, and $V_{SD} = 1.5 > 1$, so it's in **saturation**. $I_D = K_p(1)^2 = K_p$.
 
-**(b)** $V_{TP} = -1$ V, $V_{DS} = -0.5$ V, $V_{GS} = -2$ V. Convert: $V_{SD} = 0.5$ V, $V_{SG} = 2$ V. On, and $V_{SD}(sat) = 1$ V $> 0.5$ V, so **non-saturation**:
+**(b)** $V_{TP} = -1$ V, $V_{DS} = -0.5$ V, $V_{GS} = -2$ V. <span class="answer-starts"></span>Convert: $V_{SD} = 0.5$ V, $V_{SG} = 2$ V. On, and $V_{SD}(sat) = 1$ V $> 0.5$ V, so **non-saturation**:
 
 $$
 I_D = K_p\left[2(2 - 1)(0.5) - (0.5)^2\right] = 0.75\,K_p

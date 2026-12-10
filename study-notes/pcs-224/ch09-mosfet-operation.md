@@ -167,3 +167,71 @@ In Figure 2 at V_GS = 3 V the current is only about 130 mA. Was V_DS probably cl
 If the toe near threshold were much longer and more gradual, would the gap between the onset and extrapolated V_T get bigger or smaller?
 
 **Rocky's answer:** *(pending)*
+
+---
+
+## Speed-run session (2026-12-09): Ch 9 from the start
+
+Rocky finished Ch 8 and said "Start Chapter 9". Concepts 1–5 above (from the lab-report sessions) stay open; this run goes through the chapter in order and folds them in.
+
+## Concept 6: MOSFET structure and why it's off by default — ✅ wiki already covers it (Rocky: "good so far" after the NMOS slider walkthrough; wiki Intro section has anatomy, back-to-back junctions, gate-as-capacitor turn-on, PMOS table — nothing new to merge)
+
+### Explanation given
+- **MOSFET** = metal-oxide-semiconductor field-effect transistor: a switch/amplifier where a **voltage on an insulated gate** controls the current between two other terminals. Gate draws ~no current (oxide insulator).
+- NMOS parts: p-type **substrate (body, B)**; two n⁺ pockets = **source (S)** and **drain (D)**, distance L apart (channel length), width W; thin **SiO₂ oxide** on the surface between them; **gate (G)** metal/poly on top. Name reads down through the gate: Metal / Oxide / Semiconductor.
+- **Off by default:** S → D path is n⁺ – p – n⁺ = two back-to-back p-n junctions. With V_DS > 0 the drain–substrate junction is reverse biased (n side +) → blocks → only tiny I_S. Connects to the reverse-bias / energy-hill pictures from Ch 8 session.
+- **On:** positive gate = capacitor plate. It pushes holes down (uncovering − acceptor ions = gate-induced depletion region) and pulls electrons up to the surface. Past V_T, electrons outnumber holes at the surface → thin n-type layer (inversion layer = channel) connects n⁺ to n⁺ → current flows.
+- **PMOS** mirror: n substrate, p⁺ S/D, negative gate, hole channel.
+- Visual: NMOS cross-section with V_GS slider (V_T = 1 V, V_DS = 2 V): holes pushed away, bare ions, channel electrons appear, current stream + I_D readout.
+- Asked "wait actually can you reexplain capacitance with diagrams first" mid-concept → handled in the Ch 8 notes (Concept 1 revisited). Tied back: gate–oxide–substrate is a capacitor; + gate charge balanced by − ions, then channel electrons.
+
+### Check question
+An NMOS with V_T = 1 V, source and body grounded, V_DS = 2 V.
+(a) V_GS = 0.5 V: is it on or off, and what's under the gate?
+(b) V_GS = 2 V: on or off, what's under the gate?
+(c) For a PMOS, what sign of gate voltage turns it on, and what carries its current?
+
+**Rocky's answer:** "1. off, depletion region 2. on, inversion layer 3. negative, electrons" → (a) ✔ (b) ✔ (c) half: negative ✔, but carriers are **holes**, not electrons. PMOS = n substrate, p⁺ S/D; negative gate pushes electrons away and pulls holes up → p-type inversion layer joins p⁺ to p⁺. Electrons can't be the channel: they'd make an n layer between p⁺ pockets = still blocked. Rule: channel carriers = same type as source/drain doping (opposite of substrate).
+
+Rocky: "Clear, continue" → Concept 6 ✅.
+
+---
+
+## Concept 7: Accumulation / depletion / inversion — 🟢 understood (Rocky: "Clear, continue"); wiki "Modes of operation" already has the 4-mode table, the shielding explanation and the PMOS table. Not yet merged: the widget (gate slider + cross-section + band bending), could be added as a figure later
+
+### Explanation given
+- Sweep V_GS on an NMOS (p substrate) and the surface under the oxide goes through 3 modes. The gate is a capacitor plate, so the silicon must hold equal and opposite charge.
+- **Accumulation (V_GS < 0, really < V_FB):** − gate attracts holes → they pile up at the oxide. More p-type. Off.
+- **Depletion (0 < V_GS < V_T):** + gate repels holes → bare − acceptor ions (depletion region grows as √V). Few electrons. Off.
+- **Threshold (V_GS = V_T):** surface electron density = bulk hole density; depletion width hits its max x_dT.
+- **Inversion (V_GS > V_T):** electrons flood the surface (exponential in band bending) → channel. They shield the bulk, so depletion width stops growing; extra gate charge = extra channel electrons. On.
+- Band picture: positive gate bends bands down at the surface; at V_T the surface is as n-type as bulk is p-type (φ_s = 2|φ_Fp|).
+- Visual: V_GS slider −1.5…3 V (V_T = 1 V): cross-section (holes / ions / electrons) + surface band bending + mode label + charge readout.
+
+---
+
+## Concept 8: I–V behaviour (linear, pinch-off, saturation) — ✅ merged (wiki: I_D definition in Notation; "Who controls what" + "What saturation means" after the waterfall tip)
+
+### Explanation given
+- **Small V_DS: channel = resistor.** Slab of electrons, I_D = V_DS/R, σ = e n_s μ_n. Channel charge per area |Q'_n| = C'_ox (V_GS − V_T) (gate–channel = capacitor; extra volt above V_T all goes into channel charge) → I_D = g_d V_DS, g_d = (W/L) μ_n C'_ox (V_GS − V_T). Straight line, slope grows with V_GS.
+- **Raise V_DS: channel tapers.** Voltage along the channel rises from 0 at source to V_DS at drain, so the gate-to-channel voltage falls from V_GS (source end) to V_GD = V_GS − V_DS (drain end). Less voltage across the oxide = less induced channel charge at the drain end → thinner channel there.
+- **Pinch-off:** when V_GD = V_T (V_DS = V_GS − V_T = V_DS(sat)) the drain-end charge hits 0.
+- **Saturation (V_DS ≥ V_DS(sat)):** electrons still flow (they're swept across the short pinched-off gap by the field); extra V_DS drops across that gap, the channel part still sees V_DS(sat), so I_D stays flat at K_n (V_GS − V_T)².
+- **Non-saturation:** I_D = K_n[2(V_GS − V_T)V_DS − V_DS²], K_n = Wμ_nC'_ox/(2L).
+- Visual: V_GS and V_DS sliders (V_T = 1 V, K_n = 0.5 mA/V²), channel cross-section tapering to pinch-off, I_D–V_DS family with the operating point and the V_DS = V_GS − V_T parabola boundary, region label.
+
+- "so the V_GS controls how much the source accepts while VDS controls how much the source gives?" → Close but wrong picture: the source isn't the thing being controlled (n⁺ source has plenty of electrons, it just supplies the channel). V_GS sets **how many electrons are in the channel** (|Q'_n| = C'_ox(V_GS − V_T) → conductivity σ = e n μ). V_DS sets **how hard they're pushed along it** (field along channel → drift v = μE). I_D ≈ (how many carriers) × (how fast they move). Same split as wiki Example 9.3 (a) gate → more electrons, (b) drain → faster electrons. In saturation, V_DS no longer adds speed to the carriers in the channel because the extra voltage is dropped across the pinched-off gap, so I_D flattens.
+
+- "what is saturation" → Saturation = the region where I_D stops increasing with V_DS (flat part of the I–V curve), V_DS ≥ V_GS − V_T. Not "full" or "stuck": electrons still flow, current just no longer depends on V_DS (depends on V_GS: K_n(V_GS − V_T)²). Cause = pinch-off at the drain end. Contrast: non-saturation (linear/triode) = curve still rising. Why it matters: in saturation the MOSFET acts like a voltage-controlled current source (amplifiers, g_m); in the non-saturation/off states it acts as a switch.
+
+- "is the drain current the current connected to the drain" → Yes: I_D = conventional current flowing into the drain terminal (NMOS), through the channel, out of the source. Gate current ≈ 0 (oxide) so I_S = I_D. Electrons physically move source → drain, so conventional current is drain → source. Off state: only the tiny reverse leakage of the drain junction (Example 9.1). PMOS: current flows source → drain (I_D sign flips, V_SD used).
+
+Rocky: "Clear, continue" → Concept 8 ✅.  (Check answers 1–3 done: overdrive² rule clarified, Rocky "Clear, continue".)
+
+### Check question
+NMOS, V_T = 1 V, K_n = 0.5 mA/V².
+(a) V_GS = 3 V, V_DS = 0.5 V: which region, and I_D?
+(b) V_GS = 3 V, V_DS = 4 V: which region, and I_D?
+(c) In (b), what happens to I_D if V_DS goes up to 5 V? What if V_GS goes up to 4 V?
+
+**Rocky's answer:** "1. 0.875 mA non-saturation, 2. saturation 2 mA, 3. flat, quadruples" → 1 ✔ 2 ✔ (K_n(V_GS−V_TN)² = 0.5·4 = 2 mA). 3: V_DS 4→5 V: flat ✔ (still 2 mA). V_GS 3→4 V: NOT quadruple. (V_GS−V_TN) goes 2→3, so I_D = 0.5·9 = 4.5 mA = 2.25×. It would quadruple only if V_GS−V_TN doubled (2→4, i.e. V_GS = 5 V). Rule: I_D ∝ (overdrive)², so it's the *overdrive* that matters, not V_GS itself.
