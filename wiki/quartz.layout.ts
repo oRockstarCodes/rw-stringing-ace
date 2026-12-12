@@ -7,6 +7,7 @@ import MelonSmoothScroll from "./quartz/components/custom/MelonSmoothScroll"
 import MelonOpAmp from "./quartz/components/custom/MelonOpAmp"
 import MelonFigures from "./quartz/components/custom/MelonFigures"
 import MelonLogic from "./quartz/components/custom/MelonLogic"
+import MelonDecks from "./quartz/components/custom/MelonDecks"
 import MelonCapInd from "./quartz/components/custom/MelonCapInd"
 import MelonCourse3D from "./quartz/components/custom/MelonCourse3D"
 import MelonOptics from "./quartz/components/custom/MelonOptics"
@@ -120,7 +121,7 @@ export const sharedPageComponents: SharedLayout = {
   // MelonOptics the <div class="melon-optics"> ray diagrams, and MelonSemi the
   // <div class="melon-semi"> semiconductor diagrams of PCS 224.
   // MelonCourse3D draws the 3D scene behind each course page's title.
-  afterBody: [MelonMotion(), MelonSmoothScroll(),MelonOpAmp(), MelonLogic(), MelonCapInd(), MelonOptics(), MelonSemi(), MelonCourse3D()],
+  afterBody: [MelonMotion(), MelonSmoothScroll(),MelonOpAmp(), MelonLogic(), MelonDecks(), MelonCapInd(), MelonOptics(), MelonSemi(), MelonCourse3D()],
   // No footer. Quartz requires the slot, so it gets a component that renders nothing.
   footer: (() => null) as QuartzComponent,
 }

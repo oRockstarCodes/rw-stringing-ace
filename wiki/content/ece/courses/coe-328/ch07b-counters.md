@@ -49,7 +49,7 @@ The version in Brown & Vranesic (Figure 7.20) uses **positive** edge-triggered T
 - The first flip-flop is clocked by the primary $Clock$ input.
 - The other two are clocked by the $\overline{Q}$ output of the stage in front of them. When that stage goes **$Q = 1 \to Q = 0$**, $\overline{Q}$ rises, which is a positive edge. So a stage toggles each time the previous stage falls.
 
-Reading $Q_2Q_1Q_0$ as the count, it goes $0, 1, 2, 3, 4, 5, 6, 7, 0, 1, \dots$. That's a **modulo-8 up-counter**.
+Reading $Q_2Q_1Q_0$ as the count, it goes $0, 1, 2, 3, 4, 5, 6, 7, 0, 1, \dots$. That's a **modulo-8 up-counter**. To find the count after any number of pulses (starting from 0), take the remainder after dividing by 8: after 10 pulses the count is 2.
 
 The circuit is called **asynchronous** or a **ripple counter**, because only the first stage is synchronized to the clock. Each later stage changes after the one before it has changed, so the change **ripples** along, like a carry in a ripple-carry adder ([[ch05-number-representation-and-arithmetic|Ch 5]]). Every flip-flop adds its own propagation delay.
 
@@ -74,6 +74,8 @@ For a short time the counter shows $010$ and $000$, values that **aren't part of
 
 <div class="melon-logic" data-view="counter" data-kind="ripple,sync">Interactive ripple and synchronous counters (open this page on the site to use it).</div>
 
+<div class="melon-logic melon-deck" data-deck="ripple-glitch">Step-by-step slides (open this page on the site to use it).</div>
+
 #### Example 7.15: Waveforms of a 3-bit counter
 
 Three negative edge-triggered J-K flip-flops ($J = K = 1$) are cascaded as in the first figure ($Q_A$ clocks B, $Q_B$ clocks C). Find the binary sequence.
@@ -96,6 +98,8 @@ A tiny change to the up-counter gives a down-counter. In Brown & Vranesic Figure
 $$0, 7, 6, 5, 4, 3, 2, 1, 0, 7, \dots$$
 
 A counter that can do both is an **up/down counter**.
+
+The general rule: counting **up**, a stage toggles when the previous one goes $1 \to 0$. Counting **down**, it toggles when the previous one goes $0 \to 1$. Which output to use as the clock depends on the flip-flop's edge: with falling-edge flip-flops it is $Q$ for up and $\overline{Q}$ for down, and with rising-edge ones it is the other way around.
 
 #### Example 7.16: Up or down?
 
@@ -170,6 +174,8 @@ $$T_{clk} \ge t_{cq} + (n-1)\,t_{AND} + t_{XOR} + t_{su}$$
 
 where $t_{cq}$ is the clock-to-$Q$ delay, $t_{AND}$ and $t_{XOR}$ are the gate delays and $t_{su}$ is the flip-flop setup time. So a synchronous counter is much faster than a ripple counter, which needs $n$ **flip-flop** delays after the clock edge, but its speed still drops slowly as $n$ gets bigger.
 
+<div class="melon-logic melon-deck" data-deck="critical-path">Step-by-step slides (open this page on the site to use it).</div>
+
 ### Output carry and cascading
 
 The 4-bit counter has one more AND gate that produces an **output carry**:
@@ -188,7 +194,11 @@ Two 4-bit counters make an 8-bit counter. The carry out of the lower one drives 
 |1111|1|0000|15|
 |0000|0|0001|16|
 
-When the lower counter hits 1111, its carry goes HIGH and enables the upper counter. At the next clock edge the lower counter rolls over to 0000 and the upper one counts up by 1. The upper counter ticks once every 16 pulses.
+When the lower counter hits 1111, its carry goes HIGH and enables the upper counter. At the next clock edge the lower counter rolls over to 0000 and the upper one counts up by 1. The upper counter ticks once every 16 pulses. It works like the tens digit on an odometer.
+
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="cascade">An interactive diagram (open this page on the site to use it).</div>
 
 ### Counters with parallel load
 
@@ -202,6 +212,8 @@ Normally a counter starts at 0. To start at any other value, the counter needs i
 |---|---|---|
 |0|Count|$Q$ counts up (if $Enable = 1$)|
 |1|Parallel load|$Q_3Q_2Q_1Q_0 \leftarrow D_3D_2D_1D_0$|
+
+That is one MUX **per bit**, so a 4-bit counter has four 2-to-1 MUXes sharing the same $Load$ wire. After a loaded count wraps around it goes to 0000, not back to the loaded value, unless $Load$ is 1 again.
 
 With $Load = 1$ the counting logic is bypassed completely. With $Load = 0$ the circuit is the normal counter of Figure 7.24 (the equations above still apply).
 
@@ -221,6 +233,10 @@ A 4-bit counter with parallel load has $Enable = 1$ and data inputs $D_3D_2D_1D_
 
 Loading is also how you get a counter that doesn't use the full $2^n$ states, because the counter can be sent back to a chosen start value before it runs out.
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="parallel-load">An interactive diagram (open this page on the site to use it).</div>
+
 ### BCD counter
 
 A **BCD** (binary-coded decimal) counter counts $0$ to $9$ and then goes back to $0$. A plain 4-bit counter would keep going to 15, so the trick is to use **parallel load** to cut the count short:
@@ -229,6 +245,8 @@ A **BCD** (binary-coded decimal) counter counts $0$ to $9$ and then goes back to
 2. An AND gate watches $Q_3$ and $Q_0$. The count 9 is $1001$, which is the first count with $Q_3 = Q_0 = 1$, so the gate goes HIGH exactly when the digit reaches 9.
 3. That signal goes to $Load$ (through an OR gate, so that an external $Clear$ can also force a load).
 4. At the next clock edge the counter loads $0000$ instead of counting to 10.
+
+Checking only two bits is enough because 11, 13 and 15 also have $Q_3 = Q_0 = 1$ but are never reached. And since the load waits for a clock edge, 9 still lasts a full clock cycle.
 
 Brown & Vranesic Figure 7.28 puts two of them together for a **two-digit BCD counter** (00 to 99):
 
@@ -250,13 +268,17 @@ Show the count going from 28 to 31, and from 98 to the next valid count.
 
 From **98**: the ones digit goes to 9 (**99**). Both digits are 9, so both are loaded with 0000 on the next edge, giving **00**. The count never shows 100 and never shows an invalid BCD digit like 1010.
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="bcd-counter">An interactive diagram (open this page on the site to use it).</div>
+
 ### Johnson counter
 
 A **Johnson counter** (also called a **twisted-ring** or **switch-tail ring** counter) is a **shift register** where the **inverted** output of the last flip-flop is fed back to the data input of the first one:
 
 $$D_0 = \overline{Q}_{n-1}, \qquad D_{i} = Q_{i-1} \; (i \ge 1)$$
 
-An ordinary ring counter would feed $Q_{n-1}$ back instead. The inversion makes the register fill up with 1s one position at a time, and then empty with 0s one position at a time. All flip-flops are reset to 0 at the start.
+An ordinary ring counter would feed $Q_{n-1}$ back instead. The inversion makes the register fill up with 1s one position at a time, and then empty with 0s one position at a time. All flip-flops are reset to 0 at the start. In short: while the last bit is 0 the register takes in 1s, and once it is 1 it takes in 0s.
 
 #### Example 7.22: A 4-bit Johnson counter
 
