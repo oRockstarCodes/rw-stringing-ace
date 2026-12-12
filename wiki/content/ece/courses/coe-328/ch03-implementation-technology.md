@@ -200,6 +200,8 @@ For a 2-input CMOS NOR with $A = 0$, $B = 1$: which transistors are ON, and what
 
 > [!note] To remember: **NMOS** = ON with a 1, on the bottom, pulls **down**. **PMOS** = ON with a 0, on top, pulls **up**. **PDN** = the NMOS network, **PUN** = the PMOS network. **CMOS** = both together, always exactly one ON.
 
+<span class="answer-ends"></span>
+
 **Try it:** pick a gate and flip the inputs. ON transistors are drawn solid, OFF ones faded, and the network that's connected to the output is highlighted.
 
 <div class="melon-logic" data-view="cmos">Interactive CMOS gates (open this page on the site to use it).</div>
@@ -332,6 +334,8 @@ Implement $f = \overline{x_1}\,x_3 + x_2 x_3$ with 7400-series chips. Which chip
 
 > [!tip] Simplify first. $f = x_3(\overline{x_1} + x_2)$ only needs one NOT, one OR and one AND. That's still three chips, but fewer wires.
 
+<span class="answer-ends"></span>
+
 **Buffers.** A buffer outputs the same logic value it's given ($Y = A$). It doesn't change the logic, it just **drives** the signal harder (more current), which helps with speed when there's a big load. A **tri-state buffer** adds an **enable** input. When enabled, $Y = A$, and when disabled the output is disconnected (**high impedance**, written Z).
 
 |Enable|$A$|$Y$|
@@ -351,6 +355,8 @@ Three tri-state buffers drive one wire. Their data inputs are $A_1 = 1, A_2 = 0,
 - **Buffers 1 and 2 enabled:** one tries to drive the wire to 1 and the other to 0. That is a **bus conflict**, because it shorts $V_{DD}$ to GND through the two output stages. The wire's voltage is undefined and the chips may overheat.
 
 A bus design must guarantee that at most one enable is active at a time.
+
+<span class="answer-ends"></span>
 
 **Integration scale**
 
@@ -387,6 +393,8 @@ A PLA must implement $f_1 = x_1x_2 + \overline{x_1}\,x_3$ and $f_2 = x_1x_2 + x_
 2. **OR plane:** $f_1 = P_1 + P_2$, $f_2 = P_1 + P_3$.
 
 **3 product terms**, since $P_1$ is shared by both outputs.
+
+<span class="answer-ends"></span>
 
 **CPLD (complex PLD):** several PAL/PLA-like blocks on one chip, with a programmable interconnect between them.
 

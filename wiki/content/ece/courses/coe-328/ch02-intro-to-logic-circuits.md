@@ -337,6 +337,8 @@ Convert $X = A\overline{B} + B\overline{C}$ (domain $A, B, C$) to standard SOP, 
 |---|---|---|---|---|---|---|---|---|
 |$X$|0|0|1|0|1|1|1|0|
 
+<span class="answer-ends"></span>
+
 **Converting to standard POS:** add $X\overline{X}$ for each missing variable (that's adding 0), then use Rule 12 to split.
 
 $$A + \overline{B} = A + \overline{B} + C\overline{C} = (A + \overline{B} + C)(A + \overline{B} + \overline{C})$$
@@ -509,6 +511,8 @@ Design a circuit for three judges ($A$, $B$, $C$) that outputs $f = 1$ when **at
    \end{aligned}
    $$
 4. **Circuit:** three 2-input ANDs feeding a 3-input OR (or five NAND gates, by Example 2.14's method).
+
+<span class="answer-ends"></span>
 
 **Design example: 2-to-1 multiplexer.** A **multiplexer (MUX)** is a data selector, where a select input $s$ picks which data input reaches the output. If $s = 0$ then $f = x_1$, and if $s = 1$ then $f = x_2$.
 

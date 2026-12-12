@@ -168,6 +168,8 @@ Write $-37$ in 8-bit sign-magnitude, 1's complement, and 2's complement.
 3. **1's complement:** flip every bit → $1101\,1010$
 4. **2's complement:** add 1 → $1101\,1011$
 
+<span class="answer-ends"></span>
+
 **What's wrong with the first two.** **Sign-magnitude** is how people write numbers (a sign, then a size), so it's the most natural. But adding two sign-magnitude numbers means comparing signs, then either adding or subtracting the sizes, then working out the sign of the answer. That's a lot of decision-making hardware. Both sign-magnitude and **1's complement** also have **two zeros** ($+0$ and $-0$), which wastes a pattern and means "is this zero?" needs two checks.
 
 **Why 2's complement wins.** It has one zero, and the extra pattern ($1000\,0000$, which would have been $-0$) becomes one extra negative number, $-128$. That's why the range is lopsided. More importantly, it **makes arithmetic automatic**, as the next section shows. The reason is the "odometer" idea from Ch 1: $-P$ is stored as $2^n - P$, which is exactly what you'd reach by counting backwards $P$ steps from zero on an $n$-bit counter that wraps around.
@@ -187,6 +189,8 @@ $$
 $$
 
 Check by negating: invert → $0011\,1010$, add 1 → $0011\,1011 = 59$, so the number is $-59$ ✓. Notice that $197 - 256 = -59$: a negative 2's complement number is always its unsigned value minus $2^n$.
+
+<span class="answer-ends"></span>
 
 **Try it:** click bits to see the same pattern read four ways, and use the buttons to take complements.
 
@@ -224,6 +228,8 @@ Add $(-4) + (-2)$ in 4-bit 1's complement.
 2. **Add:** $1011 + 1101 = 1\,1000$
 3. **End-around carry:** there's a carry out, so add it to the LSB: $1000 + 1 = 1001$
 4. **Check:** $+6 = 0110$, so $-6 = 1001$ ✓
+
+<span class="answer-ends"></span>
 
 **2's complement subtraction:** subtracting $B$ is adding $-B$, and $-B$ is "flip the bits and add 1":
 
@@ -272,6 +278,8 @@ A 4-bit adder/subtractor has $X = 0110$, $Y = 0011$, and the control set to Sub 
 3. **Add:**
    $$0110 + 1100 + 1 = \cancel{1}\,0011$$
 4. **Result** $0011 = 3$, and $6 - 3 = 3$ ✓. $c_4 = 1$, $c_3 = 1$, so no overflow.
+
+<span class="answer-ends"></span>
 
 **Try it:** set $X$ and $Y$, switch between add and subtract, and follow the carries through the four full adders.
 

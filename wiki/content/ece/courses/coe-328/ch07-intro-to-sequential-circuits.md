@@ -54,6 +54,8 @@ An active-HIGH S-R latch starts RESET ($Q = 0$). Find $Q$ for this input sequenc
 
 - Interval 1: set. Interval 2: hold (stays 1). Interval 3: reset. Interval 4: hold (stays 0). Interval 5: set. Interval 6: hold.
 
+<span class="answer-ends"></span>
+
 **Active-LOW $\overline{S}$-$\overline{R}$ latch: two cross-coupled NAND gates.** Same idea, but the inputs are active-LOW. A **0** sets or resets it, $\overline{S} = \overline{R} = 1$ holds, and $\overline{S} = \overline{R} = 0$ is invalid (both outputs go to 1).
 
 |$\overline{S}$|$\overline{R}$|$Q$|Mode|
@@ -73,6 +75,8 @@ A NAND $\overline{S}$-$\overline{R}$ latch starts SET ($Q = 1$). Find $Q$ for $\
 |$Q$|**1**|**0**|**0**|**1**|**1**|
 
 - $11$: hold. $10$: $\overline{R}$ is LOW, so reset. $11$: hold. $01$: $\overline{S}$ is LOW, so set. $11$: hold.
+
+<span class="answer-ends"></span>
 
 **Try it:** click time slots of $S$ and $R$ to change them. The latch starts RESET, and red marks the invalid state.
 
@@ -103,6 +107,8 @@ A gated S-R latch starts RESET. Find $Q$.
 - Interval 4: $EN = 1$, $R = 1$ → reset.
 - Interval 6: $S = 1$ again, but $EN = 0$, so it stays 0. Interval 7: $EN = 1$ but $S = R = 0$ → hold.
 
+<span class="answer-ends"></span>
+
 **Gated D latch.** This gets rid of the invalid state by having just **one** data input $D$, with $S = D$ and $R = \overline{D}$ inside:
 
 |$EN$|$D$|$Q$|Mode|
@@ -124,6 +130,8 @@ A gated D latch starts RESET. Find $Q$.
 |$Q$|**1**|**0**|**0**|**0**|**1**|**1**|**1**|**1**|
 
 While $EN = 1$, $Q$ copies $D$ (intervals 1–2 and 5–6). While $EN = 0$, $Q$ keeps whatever $D$ was when $EN$ fell, no matter what $D$ does after that.
+
+<span class="answer-ends"></span>
 
 **Try it:** switch between the gated S-R and D latch, and edit the inputs. The shaded columns are where $EN$ is HIGH, and those are the only places $Q$ can change.
 
@@ -227,6 +235,8 @@ A positive edge-triggered J-K flip-flop starts RESET. Find $Q$ after each edge.
 |Mode|set|hold|toggle|toggle|reset|toggle|
 |$Q$ after|**1**|**1**|**0**|**1**|**0**|**1**|
 
+<span class="answer-ends"></span>
+
 **Try it:** switch between the D and J-K flip-flops. The clock is fixed, and the dashed lines mark its rising edges, which are the only instants $Q$ can change.
 
 <div class="melon-logic" data-view="timing" data-device="dff,jkff">Interactive flip-flops (open this page on the site to use it).</div>
@@ -264,6 +274,8 @@ A positive edge-triggered D flip-flop with active-LOW $\overline{PRE}$ and $\ove
 - Interval 4: both inputs are HIGH, so the edge clocks in $D = 1$.
 - Interval 5: $\overline{PRE}$ LOW forces $Q = 1$ (it already is).
 - Interval 6: $\overline{CLR}$ LOW forces $Q = 0$ right away, overriding the clock edge.
+
+<span class="answer-ends"></span>
 
 **Try it:** pull $\overline{PRE}$ or $\overline{CLR}$ LOW and watch $Q$ change right away instead of at the next edge.
 
@@ -342,6 +354,12 @@ A 4-bit right-shift register starts at $Q_1Q_2Q_3Q_4 = 0000$. The bits on $In$ b
 |6|0|0|0|1|0|
 
 Each row is the row above shifted one place right, with the new $In$ bit entering at $Q_1$. The first bit in (1, at edge 1) reaches $Out$ at edge 4.
+
+<span class="answer-ends"></span>
+
+**Try it:** set $In$ and press the clock edge to shift the bits along. Enter $1, 1, 0, 1, 0, 0$ to reproduce Example 7.12 (the highlighted flip-flops are the ones that changed).
+
+<div class="melon-logic" data-view="shift" data-kind="serial">Interactive shift register (open this page on the site to use it).</div>
 
 > [!warning] A shift register needs **edge-triggered** (or master-slave) flip-flops. With gated latches, while the clock is HIGH every latch is transparent, so a change on $In$ would race through several stages in one cycle instead of moving one place.
 

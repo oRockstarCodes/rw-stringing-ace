@@ -28,6 +28,10 @@ A comparator tells you how two binary numbers relate.
 
 The first bit position where the numbers differ decides the answer. If no position differs, $A = B$. Starting at the MSB works because a 1 in a higher position is worth more than all the lower bits combined (for example $1000 = 8 > 0111 = 7$), so nothing below the first difference can change the result. It's the same way you'd compare 4,821 and 4,793 by eye: scan from the left and stop at the first digit that differs.
 
+**Try it:** flip the bits of $A$ and $B$. The scan runs from the MSB, and the first column where the bits differ is highlighted as the one that decides. It starts on $A = 1011$ and $B = 1001$ (Example 6.1b).
+
+<div class="melon-logic" data-view="compare">Interactive magnitude comparator (open this page on the site to use it).</div>
+
 #### Example 6.1: Comparing two numbers
 
 (a) Is $A = 10$ equal to $B = 10$ using a 2-bit equality comparator? (b) Compare $A = 1011$ and $B = 1001$ with a magnitude comparator.
@@ -67,6 +71,8 @@ Write the decoding expression for the code $1011$ ($A_3$ is the MSB), with an ac
 
 The output is 1 (or 0 for active-LOW) only for $1011$.
 
+<span class="answer-ends"></span>
+
 > [!tip] Labeling: an $n$-bit code uses bits $A_{n-1}$ down to $A_0$ (a 4-bit code has no $A_4$), and a decoder's outputs are named $Y_0$ to $Y_{2^n-1}$. So input $110 = 6$ activates $Y_6$, which is the 7th output if you count from 1.
 
 **Decoding every code.** A decoder with one output per input combination is called an **$n$-line-to-$2^n$-line** decoder, or a **1-of-$2^n$** decoder since exactly one output is active at a time.
@@ -74,6 +80,10 @@ The output is 1 (or 0 for active-LOW) only for $1011$.
 - **4-line-to-16-line (1-of-16):** 4 inputs, 16 outputs, and one AND (or NAND) gate per output.
 - **BCD-to-decimal (4-line-to-10-line, 1-of-10):** only the 10 valid BCD codes get an output.
 - **2-line-to-4-line:** with inputs $S_1 S_0$, the outputs are $Y_0 = \overline{S_1}\,\overline{S_0}$, $Y_1 = \overline{S_1}S_0$, $Y_2 = S_1\overline{S_0}$, $Y_3 = S_1 S_0$. Each output is one **minterm**.
+
+**Try it:** change the three inputs and see which single output goes HIGH. Turn $E$ off to disable the decoder. It starts on $101$, so $Y_5$ fires (Example 6.3).
+
+<div class="melon-logic" data-view="decoder" data-mode="decoder">Interactive 3-to-8 decoder (open this page on the site to use it).</div>
 
 #### Example 6.3: Which output of a 3-to-8 decoder fires?
 
@@ -86,6 +96,8 @@ Y_5 = A_2\,\overline{A_1}\,A_0
 $$
 
 which is a 3-input AND with $A_1$ inverted. The whole decoder needs 8 such ANDs (one per minterm), sharing three inverters. Exactly one output is active for every input combination.
+
+<span class="answer-ends"></span>
 
 **BCD-to-7-segment decoder.** This takes a BCD digit and lights the right segments (a–g) of a 7-segment display to show it. Each segment is its own output function of the 4 BCD inputs, simplified with a K-map using the six invalid codes as **don't cares** ([[ch04-optimization-of-combinational-logic|Ch 4]]). For segment $a$, which is lit for digits 0, 2, 3, 5, 6, 7, 8, 9:
 
@@ -120,6 +132,10 @@ An **encoder** is the reverse of a decoder. It takes an active level on **one** 
 **Reading the table by columns.** If you forget the expressions, rebuild them. Write each digit 0–9 next to its BCD code. Each output bit is one **column** of that table, and its OR gate collects every digit that has a 1 in that column. For example, the 1s in the weight-1 column are at 1, 3, 5, 7, 9, giving $A_0 = 1 + 3 + 5 + 7 + 9$. That's also why $A_0$ has five terms and $A_3$ only two: among digits 0–9, every odd digit has a 1 in the last place, but only 8 and 9 have one in the weight-8 place.
 
 Only **one** input line is HIGH at a time, and the four outputs together form **one** 4-bit code naming that line (10 lines compressed into 4 bits, since $2^4 = 16 \ge 10$).
+
+**Try it:** the table is the BCD code of each digit, and each output column is the OR of the highlighted rows. Line 6 is on to start (Example 6.5). Turn on a second line to see what goes wrong when two inputs are HIGH.
+
+<div class="melon-logic" data-view="encoder">Interactive decimal-to-BCD encoder (open this page on the site to use it).</div>
 
 #### Example 6.5: Decimal-to-BCD encoder
 
@@ -157,6 +173,8 @@ A 4-to-1 MUX has $D_0 = 1$, $D_1 = 0$, $D_2 = 1$, $D_3 = 0$ held constant. The s
 |---|---|---|---|---|---|---|
 |Selected|$D_0$|$D_1$|$D_2$|$D_3$|$D_2$|$D_0$|
 |$Y$|1|0|1|0|1|1|
+
+<span class="answer-ends"></span>
 
 **A MUX as a logic function generator.** A $2^n$-to-1 MUX can implement **any** function of $n$ variables. Connect the variables to the select lines, and tie each data input to the function's output for that row (HIGH for 1, LOW for 0). The MUX then just looks up the truth table, like an FPGA LUT ([[ch03-implementation-technology|Ch 3]]). This usually replaces several gate chips with one MUX chip.
 
@@ -204,6 +222,12 @@ Serial data $1, 0, 1, 1$ arrives on the data input of a 1-to-4 DEMUX, one bit pe
 
 Each bit only shows up on the selected output during its interval, and the other outputs stay 0.
 
+<span class="answer-ends"></span>
+
+**Try it:** this is the same 3-to-8 circuit as in the decoder section. The select lines pick an output, and the output copies the data line (the old enable input). Set Data to 0 and the selected output goes to 0 too.
+
+<div class="melon-logic" data-view="decoder" data-mode="demux">Interactive demultiplexer (open this page on the site to use it).</div>
+
 **A decoder is a DEMUX.** A decoder with an enable input already has this structure. Use the decoder inputs as the **select** lines and the **enable** as the data input. For example, a 4-line-to-16-line decoder with two active-LOW chip-select inputs works as a 1-to-16 DEMUX, where one chip select carries the data and the other is held LOW to enable the chip.
 
 ### Parity generators and checkers
@@ -221,6 +245,10 @@ $$X = b_{n-1} \oplus \cdots \oplus b_1 \oplus b_0$$
 - **Checker:** XOR all the received bits **including the parity bit**. For even parity, $X = 0$ means OK and $X = 1$ means an error (for odd parity it's the other way around).
 
 A single flipped bit always changes the count of 1s by one, so it always gets caught. Two flipped bits cancel out and don't.
+
+**Try it:** the data starts at $1011001$ with even parity (Example 6.9a). Flip one received bit and the checker catches it. Flip a second one and the error is missed.
+
+<div class="melon-logic" data-view="parity">Interactive parity generator and checker (open this page on the site to use it).</div>
 
 #### Example 6.9: Parity
 
