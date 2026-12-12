@@ -7,7 +7,7 @@ Status key: 🟡 in progress · 🟢 understood (not yet merged into wiki) · �
 
 ## Roadmap
 
-1 Comparators (equality, magnitude) · 2 Decoders (incl. BCD to 7-segment) · 3 Encoders · 4 Multiplexers · 5 Demultiplexers · 6 Parity generators and checkers
+1 Comparators (equality, magnitude) · 2 Decoders (incl. BCD to 7-segment) · 3 Encoders · 4 Multiplexers (4a basics, 4b MUX as function generator, 4c Shannon expansion) · 5 Demultiplexers · 6 Parity generators and checkers
 
 ---
 
@@ -40,34 +40,29 @@ Merged: the "why MSB first" reasoning (a higher 1 outweighs all lower bits, 1000
 
 Merged: combination-lock picture and "a 0 turns into a 1 at the gate" reasoning in the "Decoding one code" paragraph, plus a labeling tip (bits $A_{n-1}$..$A_0$, outputs $Y_0$..$Y_{2^n-1}$) after Example 6.2, in `ch06-combinational-building-blocks.md`. The AND/NAND detection, 1-of-$2^n$ decoders and minterm outputs were already on the page. Rocky said "i understand" (he did not answer the 011 follow-up, so the labeling tip is the thing to watch in later questions).
 
----
-
-## Concept 3: Encoders — ✅ merged into wiki
-
-Merged: "Reading the table by columns" paragraph (each output bit = one column of the digit-to-BCD table; why A0 has five terms and A3 two) and the note that exactly one input is HIGH while the four outputs form one 4-bit code, added after the encoder table in `ch06-combinational-building-blocks.md`. The OR expressions and Example 6.5 were already there. Rocky said the first explanation didn't click, the column/table view did, and confirmed "yes im clear".
-
----
-
-## Concept 4: Multiplexers (the data selector) — 🟡 in progress
-
 ### Explanation given
-- A **multiplexer (MUX)** is a **selector switch** for data. Several data inputs come in, and the **select inputs** pick exactly one of them to appear on the single output Y. Picture a TV remote: many channels in, you choose one, and only that one reaches the screen.
-- With n select lines you can pick among 2^n data inputs (2 selects → 4 inputs, 3 selects → 8).
-- **4-to-1 MUX** (data D0–D3, selects S1 S0): the select bits are just the *number* of the input you want.
-  - S1S0 = 00 → Y = D0
-  - S1S0 = 01 → Y = D1
-  - S1S0 = 10 → Y = D2
-  - S1S0 = 11 → Y = D3
-- Inside: a decoder on the select lines turns on exactly one AND gate, that AND lets its data input through, and an OR gathers the four ANDs into Y. So Y = D0·S1'S0' + D1·S1'S0 + D2·S1S0' + D3·S1S0.
-- The data inputs themselves can be anything (0, 1, or changing signals); the select lines decide which one you see.
+- A **decoder** watches n input bits and signals when it sees one specific code. Think of it as a combination lock that only "opens" for one pattern.
+- **Detecting one code:** an AND gate is 1 only when *all* its inputs are 1. So feed the AND the bits that should be 1 directly, and **invert the bits that should be 0** (so a 0 becomes a 1 at the gate). Example, detect 1001: X = A3 · A2' · A1' · A0.
+- **Active-LOW output:** use a NAND instead of an AND. The output goes to 0 when the code is seen and sits at 1 otherwise.
+- **Full decoder (n-to-2^n):** one such gate per possible code, all sharing the same inputs. Exactly one output is active at a time (1-of-2^n). Each output is one **minterm**. Example 2-to-4: Y0 = S1'S0', Y1 = S1'S0, Y2 = S1S0', Y3 = S1S0.
 
 ### Rocky's questions
 *(none yet)*
 
 ### Check question
-A 4-to-1 MUX has D0 = 0, D1 = 1, D2 = 1, D3 = 0 held constant. Find Y for S1S0 = 00, 01, 10, 11, 01.
+(a) Write the AND-gate expression that detects the code A3A2A1A0 = 0110 (active-HIGH). (b) A 3-to-8 decoder gets A2A1A0 = 110. Which output is active, and what is its expression?
 
-**Rocky's answer:** *(pending)*
+**Rocky's answer:** (a) "A1'A2A3A4'" (b) "6th output is active"
+**Feedback:**
+- (a) Logic is right, naming is shifted. Rocky numbered the bits A1..A4 with A1 = LSB, so A1' A2 A3 A4' reads MSB-to-LSB as 0110 ✓. But the question labels the bits A3A2A1A0, so the answer in those labels is **A3' A2 A1 A0'**. Reminder: n bits are numbered 0 to n-1, so there is no A4 in a 4-bit code.
+- (b) Y6 is the right output (110 = 6). Saying "6th" is ambiguous because outputs start at Y0: counting from 1, Y6 is the 7th output. Better to say "Y6". Still missing: its expression, **Y6 = A2 A1 A0'**.
+**Status:** concept understood; only the labeling (bits numbered from 0, outputs named Y0..Y7) and the expression for (b) were off. One short follow-up before marking 🟢.
+
+---
+
+## Concept 3: Encoders — ✅ merged into wiki
+
+Merged: "Reading the table by columns" paragraph (each output bit = one column of the digit-to-BCD table; why A0 has five terms and A3 two) and the note that exactly one input is HIGH while the four outputs form one 4-bit code, added after the encoder table in `ch06-combinational-building-blocks.md`. The OR expressions and Example 6.5 were already there. Rocky said the first explanation didn't click, the column/table view did, and confirmed "yes im clear".
 
 ### Explanation given
 - An **encoder** is a decoder run backwards. A decoder turns a code into "one line active"; an encoder turns "one line active" into a code. Think of a keypad: press key 6 (one line goes HIGH) and the encoder outputs the binary code for 6.
@@ -98,20 +93,166 @@ A 4-to-1 MUX has D0 = 0, D1 = 1, D2 = 1, D3 = 0 held constant. Find Y for S1S0 =
 ### Rocky's follow-up: "so an encoder takes the 9 inputs and output them into 4 outputs"
 **Answer given:** Yes, with two fixes: it's **10** input lines (keys 0–9; key 0 just needs no gate because 0000 is what you get when nothing else is pressed), and only **one** input is HIGH at a time. The 4 outputs are not a copy of the inputs but a single 4-bit *code* naming which input is active (10 lines compressed into 4 bits, since 2^4 = 16 ≥ 10).
 
+---
+
+## Concept 4: Multiplexers (the data selector) — ✅ merged into wiki
+
+Merged: selector-switch picture, "select bits as a number = input index", and "data inputs can be constants or changing signals". The table, equation and gate structure were already on the page. Rocky confirmed with "Yes, move on".
+
 ### Explanation given
-- A **decoder** watches n input bits and signals when it sees one specific code. Think of it as a combination lock that only "opens" for one pattern.
-- **Detecting one code:** an AND gate is 1 only when *all* its inputs are 1. So feed the AND the bits that should be 1 directly, and **invert the bits that should be 0** (so a 0 becomes a 1 at the gate). Example, detect 1001: X = A3 · A2' · A1' · A0.
-- **Active-LOW output:** use a NAND instead of an AND. The output goes to 0 when the code is seen and sits at 1 otherwise.
-- **Full decoder (n-to-2^n):** one such gate per possible code, all sharing the same inputs. Exactly one output is active at a time (1-of-2^n). Each output is one **minterm**. Example 2-to-4: Y0 = S1'S0', Y1 = S1'S0, Y2 = S1S0', Y3 = S1S0.
+- A **multiplexer (MUX)** is a **selector switch** for data. Several data inputs come in, and the **select inputs** pick exactly one of them to appear on the single output Y. Picture a TV remote: many channels in, you choose one, and only that one reaches the screen.
+- With n select lines you can pick among 2^n data inputs (2 selects → 4 inputs, 3 selects → 8).
+- **4-to-1 MUX** (data D0–D3, selects S1 S0): the select bits are just the *number* of the input you want.
+  - S1S0 = 00 → Y = D0
+  - S1S0 = 01 → Y = D1
+  - S1S0 = 10 → Y = D2
+  - S1S0 = 11 → Y = D3
+- Inside: a decoder on the select lines turns on exactly one AND gate, that AND lets its data input through, and an OR gathers the four ANDs into Y. So Y = D0·S1'S0' + D1·S1'S0 + D2·S1S0' + D3·S1S0.
+- The data inputs themselves can be anything (0, 1, or changing signals); the select lines decide which one you see.
 
 ### Rocky's questions
 *(none yet)*
 
 ### Check question
-(a) Write the AND-gate expression that detects the code A3A2A1A0 = 0110 (active-HIGH). (b) A 3-to-8 decoder gets A2A1A0 = 110. Which output is active, and what is its expression?
+A 4-to-1 MUX has D0 = 0, D1 = 1, D2 = 1, D3 = 0 held constant. Find Y for S1S0 = 00, 01, 10, 11, 01.
 
-**Rocky's answer:** (a) "A1'A2A3A4'" (b) "6th output is active"
-**Feedback:**
-- (a) Logic is right, naming is shifted. Rocky numbered the bits A1..A4 with A1 = LSB, so A1' A2 A3 A4' reads MSB-to-LSB as 0110 ✓. But the question labels the bits A3A2A1A0, so the answer in those labels is **A3' A2 A1 A0'**. Reminder: n bits are numbered 0 to n-1, so there is no A4 in a 4-bit code.
-- (b) Y6 is the right output (110 = 6). Saying "6th" is ambiguous because outputs start at Y0: counting from 1, Y6 is the 7th output. Better to say "Y6". Still missing: its expression, **Y6 = A2 A1 A0'**.
-**Status:** concept understood; only the labeling (bits numbered from 0, outputs named Y0..Y7) and the expression for (b) were off. One short follow-up before marking 🟢.
+**Rocky's answer:** *(pending)*
+
+### Session 2026-12-12
+Rocky: "I want to learn all of coe328 chapter 6 and beyond". Resumed at the MUX with a refresher (definition, goal, interactive 4-to-1 MUX diagram, equation). The same check question as above is re-asked.
+
+**Rocky's answer (2026-12-12):** 0 1 1 0 1
+**Feedback:** all five correct.
+**Status:** correct; waiting for Rocky to confirm he is comfortable before marking understood.
+
+---
+
+## Concept 4b: MUX as a function generator — ✅ merged into wiki
+
+Merged: why the leftover variable enters through the data inputs, and the four-case table (0, C, C', 1) in the MUX function generator part. Rocky confirmed "Yes, I get it"; the check question has not been answered.
+
+### Explanation given
+- A 2^n-to-1 MUX makes any n-variable function: variables on the selects, each data input tied to that row's output.
+- Smaller trick with a 2^(n-1)-to-1 MUX: n-1 variables on the selects, pair up the truth-table rows, and each pair's output is 0, 1, C or C'.
+- Worked with Y = Σm(0,3,5,6) as a step-by-step slide widget: D0 = C', D1 = C, D2 = C, D3 = C'.
+
+### Check question
+Implement F = Σm(1,2,6,7) (A is the MSB) on a 4-to-1 MUX with A, B on S1, S0. What goes on D0, D1, D2, D3?
+
+**Rocky's answer:** *(pending)*
+
+### Rocky's question: "i dont fully get it. so D is the data input, whats Y and C"
+**Answer given:** A, B, C are the three inputs of the function being built; Y is its output (the answer column of the truth table, also the MUX output). C is the variable left over after A and B take the two select lines, so it has to enter through the data inputs. D0-D3 are the MUX's data pins, and what we decide is what to plug into each: 0, 1, C or C'. Walked through AB = 00 (C=0 gives Y=1, C=1 gives Y=0, so D0 = C') and AB = 01 (Y copies C, so D1 = C). F in the check question plays the same role as Y.
+
+### Rocky's question: "how did you get the table from the equation"
+**Answer given:** Σm(1,2,6,7) means "F is the OR of minterms 1, 2, 6, 7", i.e. F = 1 on those row numbers and 0 elsewhere. Rows are A B C counting in binary (row number = 4A + 2B + C). Example: row 6 = 110.
+
+**Rocky's check answer for F = sum m(1,2,6,7):** D0 = C, D1 = C', D2 = 0, D3 = 1
+**Feedback:** all four correct.
+
+Rocky confirmed ("Yes, move on").
+
+---
+
+## Concept 4c: Shannon's expansion — ✅ merged into wiki
+
+Merged: how to find a cofactor by substitution, absorption to simplify, and that A' and A are not part of D0 and D1. Rocky confirmed with "Yes, move on".
+
+### Explanation given
+- Shannon's expansion splits a function around one variable: f = A'·f(A=0) + A·f(A=1). This is a 2-to-1 MUX with A on the select, D0 = f with A set to 0, D1 = f with A set to 1.
+- Worked with f = AB + AC + BC as a step-by-step slide widget: D0 = BC, D1 = B + C.
+
+### Check question
+f = AB + A'C + BC. Split around A: what are D0 and D1?
+
+**Rocky's answer:** *(pending)*
+
+**Rocky's answer:** D0 = A'(C+BC) + A(B+BC)
+**Feedback:** split is correct, but that whole expression is f. D0 is the part multiplying A' and D1 the part multiplying A. Asked to separate and simplify (hint: X + XY = X).
+
+**Rocky's follow-up answer:** D0 = C, D1 = B
+**Feedback:** correct. Waiting for Rocky to confirm before marking understood.
+
+---
+
+## Concept 5: Demultiplexers — ✅ merged into wiki
+
+Merged: the note that D0-D3 are outputs on a DEMUX but inputs on a MUX. Everything else was already on the page. Rocky confirmed with "Yes, move on".
+
+### Explanation given
+- A DEMUX is a MUX backwards: one data input, sent to the one output chosen by the select lines. Unselected outputs are 0.
+- 1-to-4: each output is Data AND one select minterm. Shown with an interactive diagram.
+- A decoder with an enable is a DEMUX (enable = data, decoder inputs = selects).
+
+### Check question
+1-to-4 DEMUX. (a) Data = 1, S1S0 = 10: give D0..D3. (b) Data = 0, S1S0 = 11: give D0..D3. (c) Which output gets the data when S1S0 = 01, and what is its expression?
+
+**Rocky's answer:** *(pending)*
+
+**Rocky's answer:** (a) 0 0 1 0 (b) 0 0 0 0 (c) D1 = Data*S1'S0
+**Feedback:** all correct. Waiting for Rocky to confirm before marking understood.
+
+---
+
+## Concept 6: Parity generators and checkers — ✅ merged into wiki
+
+Merged: why parity is needed, and that P is a filler bit and not an "it is even" flag. The even-number-of-flips limit was already on the page. Rocky confirmed "Yes, that's clear"; the check question has not been answered.
+
+### Explanation given
+- A parity bit is an extra bit added so the total number of 1s is even (even parity) or odd (odd parity).
+- XOR of all bits is 1 when there is an odd number of 1s. Generator: XOR the data (invert for odd parity). Checker: XOR data plus parity bit.
+- Catches one flipped bit, misses two. Shown with an interactive flip-the-bits diagram.
+
+### Check question
+(a) Data 1101: even parity bit? (b) Received 10110 (4 data + even parity bit): error or not? (c) Why would two flipped bits go unnoticed?
+
+**Rocky's answer:** *(pending)*
+
+### Rocky's question: "so parity checks the number of 1s in the sender and is 1 when the number is even?"
+**Answer given:** Other way around (even parity): P = 1 when the data has an ODD number of 1s, because one more 1 is needed to make the total even. P = XOR of the data. The receiver recounts all bits including P: X = 0 (even total) is OK, X = 1 is an error. Examples: 1001 gives P = 0, 1000 gives P = 1. Odd parity is the reverse.
+
+### Rocky's question: "whats the point of this"
+**Answer given:** Bits can flip in transit or in storage (noise). The receiver has no way to tell by looking, since any pattern is valid data. Parity costs one extra bit and a few XOR gates and lets it spot a single flip, then ask for a resend or raise an error. Limits: cannot correct, misses two flips. Used in serial links (UART) and memory.
+
+### Rocky's question: "so if theres an even number of flipped bits, it register it as its fine?"
+**Answer given:** Yes. Each flip changes the count of 1s by +1 or -1, so an even number of flips keeps the total even and the checker accepts wrong data. Example: sent 11011 (data 1101, P=1), received 10001, two 1s, X=0. This is the known limit of single-bit parity.
+
+**Rocky's check answer:** (a) 1 (b) no (c) because there will still be an even number of 1s
+**Feedback:** (a) and (c) correct. (b) wrong: 10110 has three 1s (odd), so X = 1, an error. Watch: the receiver counts all bits including P. Follow-up: received 11010 and 01111, error or not?
+
+**Rocky's follow-up answer:** 1 (only 11010 has an error)
+**Feedback:** correct.
+
+---
+
+## Concept 7: BCD-to-7-segment decoder — ✅ merged into wiki
+
+Nothing new to add; the wiki already covers it. Rocky confirmed with "Yes, move on".
+
+### Explanation given
+- Takes a BCD digit ABCD (A worth 8) and drives seven segments a-g; each segment is its own function, simplified with codes 10-15 as don't cares. Segment a = A + C + BD + B'D'. Shown with an interactive display and the gate circuit for segment a.
+
+### Check question
+(a) Which segments light for digit 4? (b) Evaluate a for ABCD = 0000 and 0001.
+
+**Rocky's answer:** *(pending)*
+
+**Rocky's answer:** a) b c f g b) 1, 0
+**Feedback:** all correct. Waiting for Rocky to confirm before marking understood.
+
+---
+
+## Concept 8: Priority encoders — ✅ merged into wiki
+
+Merged: the 4-to-2 truth table, equations, and what z is for. Rocky confirmed "Yes, that's clear".
+
+### Explanation given
+- When several inputs are 1, encode only the highest ranked one. 4-to-2 with w3 highest: y1 = w3 + w2, y0 = w3 + w2' w1, z = w3 + w2 + w1 + w0 (says whether any input is on). Shown with an interactive gate circuit.
+
+### Check question
+w3w2w1w0 = (a) 0101, (b) 0011, (c) 0000: give y1 y0 and z.
+
+**Rocky's answer:** *(pending)*
+
+**Rocky's answer:** a) 10 1 b) 01 1 c) 00 0
+**Feedback:** all correct. Waiting for Rocky to confirm before marking understood.

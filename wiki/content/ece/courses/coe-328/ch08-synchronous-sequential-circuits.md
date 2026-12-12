@@ -90,6 +90,8 @@ Transitions:
 - **B:** $w = 0$, back to A. $w = 1$, go to C.
 - **C:** $w = 1$, stay in C. $w = 0$, back to A.
 
+The pattern: a 1 moves the machine forward (and keeps it in C), and a 0 breaks the streak and sends it back to A from anywhere.
+
 The output is shown **inside the state circles** because it depends only on the present state. A machine like that is a **Moore** machine.
 
 ### State table
@@ -169,6 +171,10 @@ The **state-assigned table** shows next-state variables $Y_2Y_1$ and the output 
 
 Here $d$ means don't-care. This table is a **truth table** for three functions: $Y_1$, $Y_2$ and $z$.
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="state-table">Step-by-step slides (open this page on the site to use it).</div>
+
 ### Choosing flip-flops and deriving the logic
 
 With **D flip-flops** the design is straightforward, because the next-state functions connect straight to the $D$ inputs:
@@ -184,6 +190,8 @@ Read the functions from the state-assigned table and simplify with K-maps (using
 $$
 Y_1 = w\,\overline{y}_1\overline{y}_2, \qquad Y_2 = w\,y_1 + w\,y_2, \qquad z = y_2 \tag{8.1}
 $$
+
+<div class="melon-logic melon-deck" data-deck="detector-kmaps">Step-by-step slides (open this page on the site to use it).</div>
 
 #### Example 8.3: Timing of the circuit
 
@@ -223,6 +231,8 @@ In a **Moore** machine the output depends only on the present state, $z = f(y)$,
 |output changes only after the clock edge|output can change as soon as the input changes|
 
 Mealy machines can often use **fewer states**, and respond to an input without waiting for another state transition.
+
+Put another way: a Moore output can only use what has already been clocked into the state, while a Mealy output uses that **plus the input right now** (never anything from the future). For "two 1s in a row", both need two values of $w$. Moore must store both, so it needs a third state and answers a cycle later. Mealy stores the first and reads the second live.
 
 #### The same detector as a Mealy machine
 
@@ -275,6 +285,8 @@ So the **Mealy output is one clock cycle earlier**. The price is that a Mealy ou
 
 <div class="melon-logic" data-view="fsm" data-model="mealy,moore">Interactive Moore and Mealy state diagrams (open this page on the site to use it).</div>
 
+<div class="melon-logic melon-deck" data-deck="moore-mealy-why">Step-by-step slides (open this page on the site to use it).</div>
+
 ### A Mealy example: the serial adder
 
 > [!info] What you're learning
@@ -318,6 +330,8 @@ The sum bits come out LSB first as $s = 0, 0, 1, 1$, which read MSB first is $11
 <span class="answer-ends"></span>
 
 The trade-off against a ripple-carry adder is **hardware for time**: the serial adder is tiny, but it needs $n$ clock cycles to add $n$-bit numbers, while the ripple-carry adder needs $n$ full adders and finishes in one (long) cycle.
+
+<div class="melon-logic melon-deck" data-deck="serial-adder">Step-by-step slides (open this page on the site to use it).</div>
 
 ### Design of a counter: the sequential-circuit approach
 
@@ -370,7 +384,7 @@ D_2 = Y_2 &= \overline{w}\,y_2 + \overline{y}_0\,y_2 + \overline{y}_1\,y_2 + w\,
 \end{aligned} \tag{8.3}
 $$
 
-The first one is just $D_0 = w \oplus y_0$. Each equation is of the form "hold ($\overline{w}\,y_i$, or $y_i$ with some lower bit 0) or toggle (all lower bits and $w$ are 1)", which is the same toggle idea as the synchronous counters.
+Each equation is of the form "hold ($\overline{w}\,y_i$, or $y_i$ with some lower bit 0) or toggle (all lower bits and $w$ are 1)", which is the same toggle idea as the synchronous counters. Written with XOR they are easier to remember: $D_0 = y_0 \oplus w$, $D_1 = y_1 \oplus (w\,y_0)$, $D_2 = y_2 \oplus (w\,y_0 y_1)$, meaning each bit flips when $w$ and all the lower bits are 1.
 
 #### Example 8.5: Checking the D-flip-flop equations
 
@@ -379,9 +393,13 @@ Find the next state from $y_2y_1y_0 = 011$ with $w = 1$, and from $001$ with $w 
 - From $011$, $w = 1$: $D_0 = 1\oplus 1 = 0$. $D_1 = 0 + y_1\overline{y}_0 + wy_0\overline{y}_1 = (1\cdot 0) + (1\cdot1\cdot0) = 0$. $D_2 = 0 + \overline{y}_0y_2 + \overline{y}_1y_2 + wy_0y_1\overline{y}_2 = 0 + 0 + 0 + (1\cdot1\cdot1\cdot1) = 1$. Next state **100**. ✓
 - From $001$, $w = 1$: $D_0 = 1\oplus 1 = 0$. $D_1 = 0 + (0\cdot 0) + (1\cdot1\cdot1) = 1$. $D_2 = 0$. Next state **010**. ✓
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="counter-d">An interactive diagram (open this page on the site to use it).</div>
+
 #### Implementation using J-K flip-flops
 
-J-K flip-flops are an attractive alternative, but now each flip-flop needs a $J$ and a $K$ function. What the inputs must be depends on the required transition, and one of the two inputs is often a **don't-care** $d$ (it can be 0 or 1 and the transition is the same):
+J-K flip-flops are an attractive alternative, but now each flip-flop needs a $J$ and a $K$ function. Think of it as reading the J-K table backwards: instead of being given $J$ and $K$ and finding $Q$, you know the change you want and find $J$ and $K$. What the inputs must be depends on the required transition, and one of the two inputs is often a **don't-care** $d$ (it can be 0 or 1 and the transition is the same):
 
 |Flip-flop must go|$J$|$K$|Why|
 |---|---|---|---|
@@ -419,6 +437,10 @@ Find the next state from $y_2y_1y_0 = 011$ with $w = 1$, and from $110$ with $w 
 
 - From $011$, $w = 1$: $J_0 = K_0 = 1$, $J_1 = K_1 = wy_0 = 1$, $J_2 = K_2 = wy_0y_1 = 1$. All three toggle, so $011 \to$ **100**. ✓
 - From $110$, $w = 0$: every $J = K = 0$, so all three hold, and the state stays **110**. ✓
+
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="counter-jk">Step-by-step slides (open this page on the site to use it).</div>
 
 ## Key formulas
 

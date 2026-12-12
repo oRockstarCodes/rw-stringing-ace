@@ -4359,3 +4359,50 @@ article p.melon-figure-flash {
   box-shadow: 0 0 0 6px var(--melon-soft);
   transition: box-shadow 0.4s ease;
 }
+
+// ---------- COE 328 slides and circuit diagrams (components/MelonDecks.tsx) ----------
+// The decks use their own variable names; point them at the site palette so dark mode follows.
+.melon-logic.melon-deck {
+  --text-primary: var(--dark);
+  --text-secondary: var(--darkgray);
+  --text-accent: var(--secondary);
+  --text-danger: var(--tertiary);
+  --border: var(--lightgray);
+  --border-stronger: var(--gray);
+  --surface-2: var(--light);
+  --bg-accent: color-mix(in srgb, var(--secondary) 16%, var(--light));
+  --bg-danger: color-mix(in srgb, var(--tertiary) 16%, var(--light));
+  --font-mono: var(--codeFont);
+  color: var(--dark);
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+    font-family: var(--bodyFont);
+    overflow: visible;
+    user-select: none;
+  }
+  button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.8rem;
+    color: var(--dark);
+    background: var(--light);
+    border: 1px solid var(--gray);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--secondary);
+    }
+  }
+  table {
+    margin: 0 auto;
+  }
+  p {
+    margin: 0.5rem 0;
+  }
+}

@@ -114,6 +114,10 @@ Check that $a = A + C + BD + \overline{B}\,\overline{D}$ lights segment $a$ for 
 1. **Digit 5** $= 0101$: $A = 0$, $C = 0$, $BD = 1 \cdot 1 = 1$ → $a = 1$, lit ✓
 2. **Digit 4** $= 0100$: $A = 0$, $C = 0$, $BD = 1 \cdot 0 = 0$, $\overline{B}\,\overline{D} = 0 \cdot 1 = 0$ → $a = 0$, off ✓ (a "4" has no top bar)
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="segment-a">An interactive diagram (open this page on the site to use it).</div>
+
 ### Encoders
 
 An **encoder** is the reverse of a decoder. It takes an active level on **one** of its inputs (a digit or symbol) and outputs the matching code.
@@ -148,9 +152,27 @@ Input line 6 of a decimal-to-BCD encoder is HIGH (all others LOW). What are the 
 
 **Priority encoders.** The plain encoder above assumes the inputs are **one-hot** (exactly one line HIGH), and the interactive diagram shows what goes wrong when two are. A **priority encoder** fixes that by giving each input a rank. If several inputs are HIGH at once, it encodes only the **highest-priority** one. A common chip is the 74LS148, an 8-to-3 priority encoder. One use is a compass: eight reed switches (N, NE, E, SE, S, SW, W, NW) feed the eight inputs, and the 3-bit output tells a computer which direction the needle is closest to. The same idea turns a rotary or angular position in a robot arm or a ship's navigation into a digital code.
 
+**A 4-to-2 priority encoder** with $w_3$ ranked highest (X means either value):
+
+|$w_3$|$w_2$|$w_1$|$w_0$|$y_1 y_0$|$z$|
+|---|---|---|---|---|---|
+|0|0|0|0|dd|0|
+|0|0|0|1|00|1|
+|0|0|1|X|01|1|
+|0|1|X|X|10|1|
+|1|X|X|X|11|1|
+
+$$y_1 = w_3 + w_2 \qquad y_0 = w_3 + \overline{w_2}\,w_1 \qquad z = w_3 + w_2 + w_1 + w_0$$
+
+The $\overline{w_2}\,w_1$ term is where the priority comes from: $w_1$ only counts when $w_2$ is off. The extra output $z$ separates "only $w_0$ is on" from "nothing is on", since both can read 00.
+
+<div class="melon-logic melon-deck" data-deck="priority-encoder">An interactive diagram (open this page on the site to use it).</div>
+
 ### Multiplexers (data selectors)
 
 A **multiplexer (MUX)** routes one of several data inputs onto a single output line, and the **data-select** inputs choose which one. With $n$ select lines it can choose among $2^n$ data inputs.
+
+Think of it as a selector switch: read the select bits as a binary number, and that number is the index of the data input that reaches the output. The data inputs can be fixed 0s and 1s or changing signals.
 
 **4-to-1 MUX:** data inputs $D_0$–$D_3$, select inputs $S_1 S_0$:
 
@@ -184,6 +206,15 @@ A 4-to-1 MUX has $D_0 = 1$, $D_1 = 0$, $D_2 = 1$, $D_3 = 0$ held constant. The s
 
 There's also a smaller trick, where a $2^{n-1}$-to-1 MUX can do an $n$-variable function. Put $n - 1$ variables on the select lines and feed each data input with $0$, $1$, the last variable, or its complement (see Example 6.7).
 
+The last variable (say $C$) has no select line of its own, so it has to enter through the data inputs. The select variables pick one data input, and the two truth-table rows with that select value differ only in $C$. Compare the two outputs with $C$:
+
+|$Y$ when $C = 0$|$Y$ when $C = 1$|Connect to the data input|
+|---|---|---|
+|0|0|$0$|
+|0|1|$C$|
+|1|0|$\overline{C}$|
+|1|1|$1$|
+
 #### Example 6.7: A MUX as a function generator
 
 Implement $Y = \sum m(0, 3, 5, 6)$ (variables $A$, $B$, $C$; $A$ is the MSB) using (a) an 8-to-1 MUX and (b) a 4-to-1 MUX.
@@ -201,6 +232,10 @@ Implement $Y = \sum m(0, 3, 5, 6)$ (variables $A$, $B$, $C$; $A$ is the MSB) usi
 
 That's one 4-to-1 MUX and one inverter. (This function is $\overline{A \oplus B \oplus C}$, which would otherwise need two XOR-type gates.)
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="mux-function">Step-by-step slides (open this page on the site to use it).</div>
+
 ### Synthesizing functions with Shannon's expansion
 
 > [!info] What you're learning
@@ -214,7 +249,7 @@ $$
 f(A, B, C) = \overline{A}\,f(0, B, C) + A\,f(1, B, C)
 $$
 
-$f(0,B,C)$ is the **cofactor** of $f$ with respect to $\overline{A}$: the function with $A$ forced to 0. $f(1,B,C)$ is the cofactor with $A$ forced to 1. This is exactly what a 2-to-1 MUX does, with $A$ on the select line, $D_0 = f(0,B,C)$ and $D_1 = f(1,B,C)$. The cofactors are simpler functions of fewer variables, so you can split them again around another variable, until every data input is a constant or a single literal. The result depends on which variable you pick first, and some choices are much smaller than others. The theorem can also be used on two variables at once, which gives four cofactors for a 4-to-1 MUX.
+$f(0,B,C)$ is the **cofactor** of $f$ with respect to $\overline{A}$: the function with $A$ forced to 0. $f(1,B,C)$ is the cofactor with $A$ forced to 1. To get a cofactor by hand, type the value in wherever $A$ appears: any term that becomes 0 drops out, and a factor that becomes 1 disappears from its term. Then simplify what is left (absorption, $X + XY = X$, is often enough). The data inputs are only the two cofactors; the $\overline{A}$ and $A$ in front of them are handled by the select line. This is exactly what a 2-to-1 MUX does, with $A$ on the select line, $D_0 = f(0,B,C)$ and $D_1 = f(1,B,C)$. The cofactors are simpler functions of fewer variables, so you can split them again around another variable, until every data input is a constant or a single literal. The result depends on which variable you pick first, and some choices are much smaller than others. The theorem can also be used on two variables at once, which gives four cofactors for a 4-to-1 MUX.
 
 #### Example 6.7b: Majority function from 2-to-1 MUXes
 
@@ -227,6 +262,10 @@ Implement $f = AB + AC + BC$ using only 2-to-1 MUXes.
 
 (Check $A=0$, $B=1$, $C=1$: the output MUX picks $D_0$, whose MUX has $B = 1$, so it passes $C = 1$. And $f = 0 + 0 + 1 = 1$ ✓.)
 
+<span class="answer-ends"></span>
+
+<div class="melon-logic melon-deck" data-deck="shannon">Step-by-step slides (open this page on the site to use it).</div>
+
 ### Demultiplexers
 
 A **demultiplexer (DEMUX)** is the reverse of a MUX. It takes data from **one** line and sends it to **one of several** output lines, chosen by the select inputs. It's also called a **data distributor**.
@@ -235,7 +274,7 @@ A **demultiplexer (DEMUX)** is the reverse of a MUX. It takes data from **one** 
 
 $$D_0 = \text{Data}\cdot\overline{S_1}\,\overline{S_0}, \quad D_1 = \text{Data}\cdot\overline{S_1}S_0, \quad D_2 = \text{Data}\cdot S_1\overline{S_0}, \quad D_3 = \text{Data}\cdot S_1S_0$$
 
-The unselected outputs stay at 0.
+The unselected outputs stay at 0. Watch the names: here $D_0$–$D_3$ are **outputs**, while on a MUX the same names are data **inputs**.
 
 #### Example 6.8: Demultiplexer
 
@@ -262,10 +301,12 @@ Each bit only shows up on the selected output during its interval, and the other
 
 ### Parity generators and checkers
 
-**Parity** is a simple way to detect a single-bit error. An extra **parity bit** is sent along with the data so the total number of 1s is:
+Bits can flip in transit or in storage, and the receiver cannot tell by looking, since any bit pattern is valid data. **Parity** is a simple way to detect a single-bit error. An extra **parity bit** is sent along with the data so the total number of 1s is:
 
 - **Even parity:** even
 - **Odd parity:** odd
+
+The parity bit is not a flag saying "the count is even". It is a filler bit that **makes** the total even (or odd). With even parity, $P = 1$ when the data has an odd number of 1s: $1001$ gets $P = 0$ and $1000$ gets $P = 1$.
 
 The key fact is that the XOR (sum without carries) of an **even** number of 1s is **0**, and of an **odd** number of 1s it's **1**. So XORing all the bits together counts the 1s mod 2:
 
