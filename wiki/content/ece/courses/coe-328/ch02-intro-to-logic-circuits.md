@@ -5,7 +5,7 @@ tags:
 ---
 ## Overview
 
-> [!info] Readings Brown & Vranesic **§2.1–2.10** · weeks 2–4
+> [!info] Readings Brown & Vranesic **§2.1–2.10** · week 2
 
 **Logic gates** are what every digital circuit is built from, and **Boolean algebra** is the math that describes them. This chapter goes through each gate, how to read a circuit as a Boolean expression (and the other way around), the rules for simplifying expressions, the two standard forms (**SOP** and **POS**), how to build anything out of only NAND or only NOR gates, and the basic design process: specification → truth table → expression → circuit.
 
@@ -175,6 +175,26 @@ $$
 $$
 
 > [!tip] Rule 12 is the distributive law "the other way around". OR distributes over AND too, which ordinary algebra doesn't let you do.
+
+**Three more identities from the lecture notes** (Brown's list). They follow from the 12 rules and save steps when you spot the pattern:
+
+|Name|Identity|Why|
+|---|---|---|
+|Combining|$AB + A\overline{B} = A$|$A(B + \overline{B}) = A \cdot 1 = A$|
+|Absorption (the dual of Rule 10)|$A(A + B) = A$|$AA + AB = A + AB = A$|
+|Consensus|$AB + \overline{A}C + BC = AB + \overline{A}C$|the third term is redundant|
+
+The consensus proof inserts $A + \overline{A} = 1$ into the redundant term and then absorbs with Rule 10:
+
+$$
+\begin{aligned}
+AB + \overline{A}C + BC &= AB + \overline{A}C + BC(A + \overline{A}) &&\text{Rules 6, 4} \\
+&= (AB + ABC) + (\overline{A}C + \overline{A}BC) &&\text{distribute} \\
+&= AB + \overline{A}C &&\text{Rule 10 twice}
+\end{aligned}
+$$
+
+The pattern to look for: one term holds $A$, another holds $\overline{A}$, and a third term is made of the leftover literals ($B$ from the first, $C$ from the second). That third term can be dropped.
 
 #### Example 2.5: Which rule applies?
 

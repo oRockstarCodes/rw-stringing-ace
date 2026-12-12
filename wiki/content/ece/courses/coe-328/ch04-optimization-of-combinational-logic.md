@@ -5,7 +5,7 @@ tags:
 ---
 ## Overview
 
-> [!info] Readings Brown & Vranesic **§4.2** · week 4
+> [!info] Readings Brown & Vranesic **§4.2–4.12** · week 4
 
 A **Karnaugh map (K-map)** is a truth table rearranged so the terms that can be combined sit next to each other. Grouping the 1s gives you the **minimum SOP** expression and grouping the 0s gives you the **minimum POS**. This chapter covers 3- and 4-variable maps, the grouping rules, "don't care" conditions, and switching between SOP and POS on the map.
 
@@ -282,6 +282,31 @@ For the function in Example 4.9, find the standard SOP and the minimum SOP. Whic
 <div class="melon-logic" data-view="kmap" data-vars="4" data-ones="1,4,5,6,7,9,12,13,14,15">Karnaugh map for Example 4.10 (open this page on the site to use it).</div>
 
 The SOP is cheaper. It needs one AND and one OR (plus an inverter for $\overline{C}$), while the POS from Example 4.9 needs two ORs and an AND (plus the same inverter). Both are the same function, since the distributive law gives $(B + D)(B + \overline{C}) = B + \overline{C}D$.
+
+### Five-variable maps
+
+> [!info] What you're learning
+> - **About:** Extending the K-map to five variables, which the labs use.
+> - **Goal:** Group 1s across two 4-variable maps and read the product term.
+> - **Connects to:** Cell adjacency and grouping above.
+
+A 5-variable function has $2^5 = 32$ cells, so it is drawn as **two 4-variable maps** side by side: one for $A = 0$ (minterms 0 to 15) and one for $A = 1$ (minterms 16 to 31). Each half is an ordinary 4-variable map of $B, C, D, E$, with the usual Gray-code order and wrap-around. The new rule is about the two halves:
+
+- **Cells in the same position in the two maps are adjacent.** They differ only in $A$, so they can be combined and $A$ drops out of the product term.
+- A group can be 1, 2, 4, 8 or 16 cells. A group that sits in only one half keeps $A$ or $\overline{A}$ in its term. A group that covers the **same cells in both halves** loses $A$.
+
+The reading rule is unchanged: a variable stays in the term only if it has the same value in every cell of the group.
+
+#### Example 4.11: A group of eight across both maps
+
+Minimize $f(A,B,C,D,E) = \sum m(5, 7, 13, 15, 21, 23, 29, 31)$.
+
+1. **Locate the cells.** Write each minterm as $ABCDE$: $5 = 00101$, $7 = 00111$, $13 = 01101$, $15 = 01111$ in the $A = 0$ map, and $21 = 10101$, $23 = 10111$, $29 = 11101$, $31 = 11111$ in the $A = 1$ map.
+2. **Group.** The four cells in the $A = 0$ map (5, 7, 13, 15) occupy the same positions as the four in the $A = 1$ map (21, 23, 29, 31), because each pair differs by 16. So all eight form **one group**.
+3. **Read the term.** Across all eight cells $A$, $B$ and $D$ take both values, so they drop out. $C = 1$ and $E = 1$ in every cell:
+   $$f = CE$$
+
+(Check one cell: minterm 13 is $ABCDE = 01101$, where $C = 1$ and $E = 1$, so $f = 1$ ✓. Minterm 12 is $01100$, where $E = 0$, so it isn't in the group.)
 
 ## Key formulas
 

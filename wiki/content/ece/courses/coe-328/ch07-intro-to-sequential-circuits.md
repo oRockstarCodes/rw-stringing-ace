@@ -5,7 +5,7 @@ tags:
 ---
 ## Overview
 
-> [!info] Readings Brown & Vranesic **§7.1–7.3, 7.4.2, 7.5, 7.8** · weeks 7–8
+> [!info] Readings Brown & Vranesic **§7.1–7.13** · weeks 7–8
 
 Everything up to now has been **combinational**, meaning the output only depends on the inputs right now. A **sequential** circuit also depends on what happened before, because it **stores** a bit. This chapter covers the two basic storage elements, **latches** (level-sensitive) and **flip-flops** (edge-triggered), in the S-R, D, J-K and T varieties, plus the asynchronous preset and clear inputs. It ends with **registers**, which are just several flip-flops sharing one clock, and the **shift register**.
 

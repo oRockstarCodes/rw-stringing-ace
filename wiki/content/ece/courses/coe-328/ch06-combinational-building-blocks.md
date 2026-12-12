@@ -5,7 +5,7 @@ tags:
 ---
 ## Overview
 
-> [!info] Readings Brown & Vranesic **§6.1–6.5** · week 6
+> [!info] Readings Brown & Vranesic **§6.1–6.6** · week 6
 
 Some combinational circuits show up so often that they're sold as ready-made chips (or used as blocks in CAD tools) so you don't have to build them from gates every time. This chapter covers **comparators**, **decoders** (including the BCD-to-7-segment decoder), **encoders**, **multiplexers**, **demultiplexers**, and **parity** generators/checkers.
 
@@ -144,6 +144,10 @@ Input line 6 of a decimal-to-BCD encoder is HIGH (all others LOW). What are the 
 1. **Check which output expressions include input 6.** $A_2 = 4 + 5 + 6 + 7$ and $A_1 = 2 + 3 + 6 + 7$ do, and $A_3$ and $A_0$ don't.
 2. **Outputs:** $A_3A_2A_1A_0 = 0110$, which is 6 in BCD ✓
 
+<span class="answer-ends"></span>
+
+**Priority encoders.** The plain encoder above assumes the inputs are **one-hot** (exactly one line HIGH), and the interactive diagram shows what goes wrong when two are. A **priority encoder** fixes that by giving each input a rank. If several inputs are HIGH at once, it encodes only the **highest-priority** one. A common chip is the 74LS148, an 8-to-3 priority encoder. One use is a compass: eight reed switches (N, NE, E, SE, S, SW, W, NW) feed the eight inputs, and the 3-bit output tells a computer which direction the needle is closest to. The same idea turns a rotary or angular position in a robot arm or a ship's navigation into a digital code.
+
 ### Multiplexers (data selectors)
 
 A **multiplexer (MUX)** routes one of several data inputs onto a single output line, and the **data-select** inputs choose which one. With $n$ select lines it can choose among $2^n$ data inputs.
@@ -196,6 +200,32 @@ Implement $Y = \sum m(0, 3, 5, 6)$ (variables $A$, $B$, $C$; $A$ is the MSB) usi
 |11|1|0|$D_3 = \overline{C}$|
 
 That's one 4-to-1 MUX and one inverter. (This function is $\overline{A \oplus B \oplus C}$, which would otherwise need two XOR-type gates.)
+
+### Synthesizing functions with Shannon's expansion
+
+> [!info] What you're learning
+> - **About:** A systematic way to build any function out of small multiplexers.
+> - **Goal:** Split a function around one variable and feed the two halves to a 2-to-1 MUX.
+> - **Connects to:** The MUX as a function generator above, and the lookup tables in Ch 3.
+
+Example 6.7 tied each data input to a constant or a single literal. When the data inputs would need to be bigger expressions, use **Shannon's expansion theorem**. Any function can be split around any one of its variables, say $A$:
+
+$$
+f(A, B, C) = \overline{A}\,f(0, B, C) + A\,f(1, B, C)
+$$
+
+$f(0,B,C)$ is the **cofactor** of $f$ with respect to $\overline{A}$: the function with $A$ forced to 0. $f(1,B,C)$ is the cofactor with $A$ forced to 1. This is exactly what a 2-to-1 MUX does, with $A$ on the select line, $D_0 = f(0,B,C)$ and $D_1 = f(1,B,C)$. The cofactors are simpler functions of fewer variables, so you can split them again around another variable, until every data input is a constant or a single literal. The result depends on which variable you pick first, and some choices are much smaller than others. The theorem can also be used on two variables at once, which gives four cofactors for a 4-to-1 MUX.
+
+#### Example 6.7b: Majority function from 2-to-1 MUXes
+
+Implement $f = AB + AC + BC$ using only 2-to-1 MUXes.
+
+1. **Split around $A$.** With $A = 0$: $f(0,B,C) = BC$. With $A = 1$: $f(1,B,C) = B + C$. So $f = \overline{A}\,(BC) + A\,(B + C)$, and a MUX with select $A$ has $D_0 = BC$ and $D_1 = B + C$.
+2. **Split $D_0 = BC$ around $B$.** With $B = 0$ it is 0, and with $B = 1$ it is $C$. So $D_0$ is a MUX with select $B$, $D_0' = 0$ and $D_1' = C$.
+3. **Split $D_1 = B + C$ around $B$.** With $B = 0$ it is $C$, and with $B = 1$ it is 1. So $D_1$ is a MUX with select $B$, $D_0'' = C$ and $D_1'' = 1$.
+4. **Result.** Three 2-to-1 MUXes: the output MUX is selected by $A$, and the two MUXes feeding it are both selected by $B$ and fed from $C$, 0 and 1.
+
+(Check $A=0$, $B=1$, $C=1$: the output MUX picks $D_0$, whose MUX has $B = 1$, so it passes $C = 1$. And $f = 0 + 0 + 1 = 1$ ✓.)
 
 ### Demultiplexers
 

@@ -247,6 +247,8 @@ $$
 
 A $100$ K rise increases the probability by about $48\times$. The Fermi function depends **exponentially** on $T$, so the occupancy at the band edge, and with it the carrier density, is very sensitive to temperature.
 
+> [!note] Warming lowers the occupancy of states **below** $E_F$. By the symmetry of Eq. (5.3), a state $0.40$ eV *below* $E_F$ is empty with probability $1.9\times10^{-7}$ at $300$ K and $9.1\times10^{-6}$ at $400$ K, so its filled probability $f = 1 - (\text{that})$ drops, though only slightly. Heat pushes $f$ toward $\frac{1}{2}$ on both sides of $E_F$: it rises above $E_F$ (more electrons in the conduction band) and falls below it (more holes in the valence band). So if the number of electrons at a given energy *decreases* as $T$ rises, that energy is in the **valence band**.
+
 #### Example 5.6: Warming from 27 °C to 37 °C
 
 A silicon crystal has $E_g = 1.107$ eV with $E_F$ at mid-gap. How much does the probability of finding an electron at the bottom of the conduction band increase when the temperature goes from $300$ K to $310$ K?

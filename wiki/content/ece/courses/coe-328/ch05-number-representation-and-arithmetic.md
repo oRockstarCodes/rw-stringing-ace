@@ -5,7 +5,7 @@ tags:
 ---
 ## Overview
 
-> [!info] Readings Brown & Vranesic **§5.1–5.3** · week 5–6
+> [!info] Readings Brown & Vranesic **§5.1–5.8** · week 5
 
 A pattern of bits has no meaning by itself. $1111\,1011$ could be 251, or −5, or −4, or −123: it depends entirely on the **representation**, the agreed rule for reading it. This chapter is about choosing representations for numbers and building the circuits that do arithmetic on them.
 
