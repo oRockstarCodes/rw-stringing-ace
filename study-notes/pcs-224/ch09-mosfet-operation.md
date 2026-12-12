@@ -7,7 +7,7 @@ Status key: 🟡 in progress · 🟢 understood (not yet merged into wiki) · �
 
 ---
 
-## Concept 1: The substrate (body) — 🟡 in progress
+## Concept 1: The substrate (body) — ✅ wiki already covers it (Intro section + Example 9.1; check answered correctly 2026-12-09)
 
 Came up while writing the Theory section of the PCS224 MOSFET lab report (2026-11-19).
 
@@ -41,11 +41,11 @@ Picture:
 ### Check question
 2N7000 with V_GS = 0 V and V_DS = 5 V. Electrons could try to go source → substrate → drain. Why doesn't any current flow?
 
-**Rocky's answer:** *(pending)*
+**Rocky's answer (2026-12-09):** "Reverse-biased junction" ✔ (drain–substrate junction: n side/drain at +5 V, p substrate at 0 V → reverse bias, only tiny I_S leakage; source–substrate junction has zero bias). Wiki Example 9.1 already covers this.
 
 ---
 
-## Concept 2: Gate voltage and the MOS capacitor (accumulation / depletion / inversion) — 🟡 in progress
+## Concept 2: Gate voltage and the MOS capacitor (accumulation / depletion / inversion) — ✅ closed as a duplicate of Concept 7 + the energy-diagram concept (2026-12-09)
 
 ### Rocky's questions
 - "so when a negative voltage is applies to the gate, the holes in the substrate are attracted to the silicon dioxide or the gate?"
@@ -235,3 +235,30 @@ NMOS, V_T = 1 V, K_n = 0.5 mA/V².
 (c) In (b), what happens to I_D if V_DS goes up to 5 V? What if V_GS goes up to 4 V?
 
 **Rocky's answer:** "1. 0.875 mA non-saturation, 2. saturation 2 mA, 3. flat, quadruples" → 1 ✔ 2 ✔ (K_n(V_GS−V_TN)² = 0.5·4 = 2 mA). 3: V_DS 4→5 V: flat ✔ (still 2 mA). V_GS 3→4 V: NOT quadruple. (V_GS−V_TN) goes 2→3, so I_D = 0.5·9 = 4.5 mA = 2.25×. It would quadruple only if V_GS−V_TN doubled (2→4, i.e. V_GS = 5 V). Rule: I_D ∝ (overdrive)², so it's the *overdrive* that matters, not V_GS itself.
+
+---
+
+## Concept 9 (exam remainder, 2026-12-09): Charge and energy diagrams — ✅ wiki already covers it (Rocky "All clear, continue"; wiki section has the Fermi-level rule, 3-step recipe, charge table, φ_s)
+
+Rocky: "do the exam-relevant remainder of Ch 9" → this section + the substrate check question (Concept 1 above).
+
+### Explanation given
+- **Fermi-level rule:** E_Fm − E_Fp = (−e)V_GS (sheet: voltage separates Fermi levels by the applied energy). + gate = metal's E_F BELOW the substrate's. E_F flat in each material (no current through oxide).
+- **3-step band recipe:** (1) draw E_Fm and E_Fp separated by −eV_GS; (2) far from oxide draw normal p-type bands (E_F below E_i); (3) near the oxide bend the bands: + gate lowers electron energy → bands bend DOWN; − gate bends UP.
+- **Reading the surface:** E_F near E_v (accum) = more p-type; E_F near E_i (depletion) = few carriers; E_F above E_i (inversion) = n-type surface in a p substrate.
+- **Charge diagram (per area, Q' = Q/A):** accum: gate − electrons, substrate + hole sheet at the surface; depletion: gate +, substrate Q'_SD = −eN_a x_d (block of bare acceptors); inversion: gate more +, substrate = fixed Q'_SD,max + inversion electron sheet (−C'_ox(V_GS − V_T)). Always neutral overall: Q'_m + Q'_substrate (+ oxide charge) = 0.
+- **Surface potential** φ_s = φ(surface) − φ(bulk) = band bending; <0 accum, >0 depletion/inversion; threshold φ_sT = 2|φ_Fp| (sheet).
+- Visual: V_GS slider on an ideal NMOS (V_FB = 0): band diagram (metal | oxide | p-Si) with E_Fm shifting + signed charge bars that sum to zero.
+
+### Concept 9 revisited (2026-12-09): "can you explain mosfet charge diagrams"
+- Re-explained from scratch with a 4-step Back/Next widget (V_GS = 0, accumulation, depletion, inversion): MOS stack on top, signed charge bars (Q′) below, aligned on one position axis.
+- Key message: a charge diagram is just "what charge sits on each side of the oxide". The gate is a thin sheet; the substrate side is either a thin sheet (holes in accumulation, electrons in inversion) or a wide block (acceptor ions in depletion). Bars always sum to zero.
+- 🟡 Status: back in progress until Rocky confirms.
+
+**Check question:** In inversion, the gate voltage rises again (V_GS goes up a bit more). Which bar in the charge diagram grows, and which stays the same?
+
+**Rocky's answer:** *(pending)*
+
+- Rocky sent a textbook PMOS inversion charge diagram (negative gate bar, positive hole spike at the interface, wide block A). Explained: A = exposed + donor ions at max depth x_dT (n substrate), spike = hole channel Q′_p, gate bar = spike + block. NMOS is the mirror image.
+- Check (less negative gate, depletion only): Rocky answered "Spike gone, A smaller" ✔. Added: the gate bar shrinks too, since it must equal A alone.
+- Follow-up check (pending): from depletion, make the gate more negative. Which bars grow before threshold, and which takes over after?

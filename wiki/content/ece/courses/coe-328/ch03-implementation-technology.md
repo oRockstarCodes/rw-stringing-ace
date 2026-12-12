@@ -5,7 +5,7 @@ tags:
 ---
 ## Overview
 
-> [!info] Readings Brown & Vranesic **§3.1–3.3, 3.5–3.6, 3.8.8, 3.9** · week 5
+> [!info] Readings Brown & Vranesic **§3.1–3.10** · week 3
 
 This chapter is about how logic gates are actually built. Transistors work as **voltage-controlled switches**, where NMOS pulls an output **down** to ground and PMOS pulls it **up** to $V_{DD}$. Wiring them in series and parallel gives you NAND, NOR and more complex gates, and **CMOS** uses both types together so no current flows when the gate is idle. The second half is about how gates get packaged and sold: **7400-series chips**, then programmable devices (**PLAs, CPLDs, FPGAs**), along with fan-out and transmission gates.
 
@@ -22,7 +22,7 @@ Logic 0 and 1 are **voltage ranges**, and there's an undefined region in between
 |$V_{SS} = 0\ \text{V}$ to $0.8\ \text{V}$|Logic **0** (LOW)|
 
 - $V_{SS}$ is ground (0 V). $V_{DD}$ is the positive supply.
-- The exact thresholds depend on the technology.
+- The exact thresholds depend on the technology. The lecture notes name them $V_{0,\max}$ (the highest voltage a gate must still read as 0) and $V_{1,\min}$ (the lowest it must read as 1), and a typical choice is $V_{0,\max} = 40\%$ and $V_{1,\min} = 60\%$ of $V_{DD}$. With $V_{DD} = 5$ V that would be 2 V and 3 V, so the table above is one particular technology and not a rule.
 
 ### Transistors as switches
 
@@ -50,6 +50,8 @@ For logic analysis, a [[mosfet|MOSFET]] is treated as an **ideal switch** that's
 **Why each type goes where it does.** Each type is only good at passing one value. An NMOS connected to ground can pull the output all the way down to a clean 0 V, but it would only give a weak 1 if you used it to reach $V_{DD}$. A PMOS is the mirror image, with clean 1s and weak 0s. That's why NMOS goes to ground and PMOS goes to $V_{DD}$.
 
 For how a single transistor works (gate, source, drain, and how the gate voltage forms the channel), with an interactive NMOS/PMOS cross-section, see [[mosfet|MOSFET]].
+
+> [!note] **Two details from the lecture.** (1) A real transistor has four terminals (source, drain, gate and substrate or body). In logic circuits the NMOS body is tied to GND and the PMOS body to $V_{DD}$, so the simplified symbols leave it out. Source and drain are physically identical: by convention the **source** is the terminal at the **lower** voltage for an NMOS and at the **higher** voltage for a PMOS. (2) Today's chips use **FinFET** transistors instead of planar MOSFETs. They behave as the same kind of switch, and the course teaches the MOSFET because there's far more teaching material for it.
 
 ### NMOS, PMOS and CMOS: what is each one built from?
 

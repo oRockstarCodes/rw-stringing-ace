@@ -275,6 +275,50 @@ So the **Mealy output is one clock cycle earlier**. The price is that a Mealy ou
 
 <div class="melon-logic" data-view="fsm" data-model="mealy,moore">Interactive Moore and Mealy state diagrams (open this page on the site to use it).</div>
 
+### A Mealy example: the serial adder
+
+> [!info] What you're learning
+> - **About:** Using a Mealy FSM to add two numbers one bit at a time.
+> - **Goal:** Build the state diagram, state table and circuit for a serial adder.
+> - **Connects to:** The full adder and ripple-carry adder from Ch 5, and the Mealy model above.
+
+A ripple-carry adder uses one full adder **per bit**. A **serial adder** uses just **one** full adder and a flip-flop. The two numbers $A = a_{n-1}\ldots a_1a_0$ and $B = b_{n-1}\ldots b_1b_0$ arrive one bit pair per clock cycle, **least-significant bit first**, and one sum bit $s$ comes out per cycle. The only thing the circuit has to remember between cycles is the **carry**, so it needs only two states:
+
+- **G:** the carry into the current bit is 0.
+- **H:** the carry into the current bit is 1.
+
+It's a Mealy machine because the sum bit $s = a \oplus b \oplus c$ depends on the inputs $a$ and $b$ in the **same** cycle, not just on the state. The next state is the carry-out:
+
+|Present state|$ab = 00$|$ab = 01$|$ab = 10$|$ab = 11$|
+|---|---|---|---|---|
+|G (carry 0)|G, $s = 0$|G, $s = 1$|G, $s = 1$|H, $s = 0$|
+|H (carry 1)|G, $s = 1$|H, $s = 0$|H, $s = 0$|H, $s = 1$|
+
+(Each entry is next state, output.) Take the state bit $y$ with G $= 0$ and H $= 1$. Then $y$ is the carry-in, and the equations are just the full-adder equations from [[ch05-number-representation-and-arithmetic|Chapter 5]]:
+
+$$
+Y = ab + ay + by, \qquad s = a \oplus b \oplus y
+$$
+
+The circuit is one full adder whose carry-out goes to the $D$ input of a flip-flop, and whose $Q$ feeds back as the carry-in. RESET puts the flip-flop at 0 (state G) before the first bit pair.
+
+#### Example 8.4b: Serial addition of 7 + 5
+
+Add $A = 0111$ and $B = 0101$ with the serial adder, starting in state G.
+
+|Cycle|$a$|$b$|State during cycle|$s$|Next state|
+|---|---|---|---|---|---|
+|1 (LSB)|1|1|G|0|H|
+|2|1|0|H|0|H|
+|3|1|1|H|1|H|
+|4 (MSB)|0|0|H|1|G|
+
+The sum bits come out LSB first as $s = 0, 0, 1, 1$, which read MSB first is $1100 = 12$ ✓ ($7 + 5 = 12$). The machine ends back in G, since the final carry-out is 0.
+
+<span class="answer-ends"></span>
+
+The trade-off against a ripple-carry adder is **hardware for time**: the serial adder is tiny, but it needs $n$ clock cycles to add $n$-bit numbers, while the ripple-carry adder needs $n$ full adders and finishes in one (long) cycle.
+
 ### Design of a counter: the sequential-circuit approach
 
 In [[ch07b-counters|the counters chapter]] counters were built from cascaded stages with some gating logic. A counter is also just a synchronous FSM, so we can design one with the same steps. The specification:
