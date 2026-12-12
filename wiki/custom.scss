@@ -3332,6 +3332,63 @@ article > * {
   .lg-counter {
     max-width: 560px;
   }
+  .lg-cmp {
+    max-width: 420px;
+  }
+  .lg-dec3 {
+    max-width: 420px;
+  }
+  .lg-shift {
+    max-width: 560px;
+  }
+  .lg-enc {
+    margin: 0 auto;
+    min-width: 18rem;
+
+    tr.is-on td {
+      background: var(--melon-soft);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    tr.lg-enc-out td {
+      border-top: 2px solid var(--gray);
+      font-weight: 700;
+    }
+  }
+  .lg-par-title {
+    margin: 0.7rem 0 0.3rem;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+  .lg-par-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .lg-par-fixed {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.6rem;
+    padding: 0.25rem 0.2rem;
+    border: 1px dashed var(--secondary);
+    border-radius: 10px;
+    color: var(--secondary);
+    font-family: var(--codeFont);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+  .lg-par-p {
+    margin-left: 0.6rem;
+    border-style: dashed;
+  }
+  .lg-bitbtn.is-flip {
+    border-color: var(--tertiary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--tertiary) 35%, transparent);
+  }
 
   // ----- State machines and counters -----
 

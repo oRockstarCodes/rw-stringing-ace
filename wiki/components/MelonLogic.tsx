@@ -19,6 +19,13 @@ import { QuartzComponent, QuartzComponentConstructor } from "../types"
 //   <div class="melon-logic" data-view="adder"></div>     4-bit ripple-carry adder/subtractor
 //   <div class="melon-logic" data-view="mux"></div>       4-to-1 multiplexer
 //   <div class="melon-logic" data-view="sevenseg"></div>  BCD-to-7-segment decoder
+//   <div class="melon-logic" data-view="compare"></div>   4-bit magnitude comparator that scans from the MSB
+//   <div class="melon-logic" data-view="decoder" data-mode="decoder,demux"></div>
+//     3-to-8 decoder with enable; the demux mode shows the same circuit with the enable as the data line.
+//   <div class="melon-logic" data-view="encoder"></div>   Decimal-to-BCD encoder (tick one or several input lines)
+//   <div class="melon-logic" data-view="parity"></div>    Parity generator, a channel where bits can flip, and the checker
+//   <div class="melon-logic" data-view="shift" data-kind="serial,johnson"></div>
+//     4-bit shift register, or the same register with inverted feedback (Johnson counter).
 //   <div class="melon-logic" data-view="fsm" data-model="moore,mealy"></div>
 //     Sequence-detector state diagram: toggle w, clock it, watch the state and z. Models: moore, mealy.
 //   <div class="melon-logic" data-view="counter" data-kind="ripple,sync"></div>
@@ -1654,6 +1661,340 @@ MelonLogic.afterDOMLoaded = `
     render()
   }
 
+  // ---------- Magnitude comparator ----------
+
+  function buildCompare(root) {
+    const a = [1, 0, 1, 1] // index 0 is the MSB (bit 3)
+    const b = [1, 0, 0, 1]
+    root.innerHTML =
+      '<svg class="lg-svg lg-cmp" viewBox="0 0 400 200" role="img" aria-label="Magnitude comparator scanning two 4-bit numbers from the most significant bit"></svg>' +
+      '<div class="lg-actions"><span class="lg-hint">Click a bit of A or B to flip it.</span></div>' +
+      '<p class="lg-readout lg-prose"></p>'
+    const svg = root.querySelector(".lg-cmp")
+    const X = (i) => 70 + i * 82
+    const render = () => {
+      let d = -1
+      for (let i = 0; i < 4; i++)
+        if (a[i] !== b[i]) {
+          d = i
+          break
+        }
+      let h = '<text class="lg-label" x="10" y="64">A</text><text class="lg-label" x="10" y="114">B</text>'
+      for (let i = 0; i < 4; i++) {
+        const bit = 3 - i
+        const state = d < 0 || i < d ? "same" : i === d ? "decide" : "skip"
+        const dim = state === "skip" ? ' style="opacity:0.35"' : ""
+        h += '<g' + dim + ">"
+        h += '<text class="lg-label" x="' + X(i) + '" y="22" text-anchor="middle">bit ' + bit + "</text>"
+        h += '<rect class="lg-block' + (state === "decide" ? " is-hot" : "") + '" x="' + (X(i) - 30) + '" y="32" width="60" height="100" rx="10"/>'
+        ;[["a", a, 66], ["b", b, 116]].forEach(([k, arr, y]) => {
+          h +=
+            '<g class="lg-in" data-k="' + k + i + '" role="button" tabindex="0" aria-label="Flip ' + k.toUpperCase() + bit + '">' +
+            '<circle class="lg-term' + (arr[i] ? " is-hi" : "") + '" cx="' + X(i) + '" cy="' + (y - 5) + '" r="16"/>' +
+            '<text class="lg-val lg-strong' + (arr[i] ? " lg-on" : "") + '" x="' + X(i) + '" y="' + y + '" text-anchor="middle">' + arr[i] + "</text></g>"
+        })
+        h += "</g>"
+        const msg = state === "same" ? "equal: keep going" : state === "decide" ? (a[i] > b[i] ? "A has the 1: A &gt; B" : "B has the 1: A &lt; B") : "not needed"
+        const plain = state === "same" ? "equal" : state === "decide" ? "decides" : "skipped"
+        h += '<text class="lg-small-label' + (state === "decide" ? " lg-strong" : "") + '" x="' + X(i) + '" y="156" text-anchor="middle">' + plain + "</text>"
+        h += '<title>' + msg.replace("&gt;", ">").replace("&lt;", "<") + "</title>"
+      }
+      svg.innerHTML = h
+      const an = a.reduce((s, v) => s * 2 + v, 0)
+      const bn = b.reduce((s, v) => s * 2 + v, 0)
+      const bs = (arr) => arr.join("")
+      let why
+      if (d < 0) why = "No bit position differs, so <strong>A = B</strong>."
+      else {
+        const same = d === 0 ? "" : "Bits " + range(d).map((i) => 3 - i).join(", ") + " match, so keep scanning. "
+        why = same + "Bit " + (3 - d) + " is the first difference: A has " + a[d] + " and B has " + b[d] + ", so <strong>" + (a[d] > b[d] ? "A &gt; B" : "A &lt; B") + "</strong>. The lower bits can't change that."
+      }
+      root.querySelector(".lg-readout").innerHTML = "A = " + bs(a) + " (" + an + "), B = " + bs(b) + " (" + bn + ")<br>" + why
+    }
+    svg.addEventListener("click", (e) => {
+      const t = e.target.closest(".lg-in")
+      if (!t) return
+      const arr = t.dataset.k[0] === "a" ? a : b
+      arr[+t.dataset.k[1]] ^= 1
+      render()
+    })
+    keyClick(svg)
+    render()
+  }
+
+  // ---------- 3-to-8 decoder (also used as a demultiplexer) ----------
+
+  function buildDecoder(root) {
+    const list = (root.dataset.mode || "decoder,demux").split(",").map((s) => s.trim()).filter((k) => k === "decoder" || k === "demux")
+    if (!list.length) return
+    let mode = list[0]
+    const s = [1, 0, 1] // A2 A1 A0
+    let en = 1
+    root.innerHTML =
+      (list.length > 1 ? chips("mode", [["decoder", "Decoder"], ["demux", "Used as a demultiplexer"]].filter(([k]) => list.indexOf(k) >= 0)) : "") +
+      '<svg class="lg-svg lg-dec3" viewBox="0 0 400 290" role="img" aria-label="3-line-to-8-line decoder"></svg>' +
+      '<div class="lg-toggles"></div>' +
+      '<p class="lg-readout lg-prose"></p>'
+    const svg = root.querySelector(".lg-dec3")
+    const tg = root.querySelector(".lg-toggles")
+    const SY = [70, 120, 170]
+    const OY = (i) => 36 + i * 31
+    const render = () => {
+      const demux = mode === "demux"
+      const idx = s[0] * 4 + s[1] * 2 + s[2]
+      let h = '<rect class="lg-block" x="140" y="16" width="110" height="256" rx="8"/>'
+      h += '<text class="lg-block-label" x="195" y="150" text-anchor="middle">' + (demux ? "DEMUX" : "DECODER") + "</text>"
+      const names = demux ? ["S2", "S1", "S0"] : ["A2", "A1", "A0"]
+      s.forEach((v, i) => {
+        h +=
+          '<g class="lg-in" data-k="s' + i + '" role="button" tabindex="0" aria-label="Flip ' + names[i] + '">' +
+          '<line class="lg-hit" x1="20" y1="' + SY[i] + '" x2="140" y2="' + SY[i] + '"/>' +
+          '<line class="lg-wire' + (v ? " is-hi" : "") + '" x1="60" y1="' + SY[i] + '" x2="140" y2="' + SY[i] + '"/>' +
+          '<circle class="lg-term' + (v ? " is-hi" : "") + '" cx="60" cy="' + SY[i] + '" r="6"/>' +
+          '<text class="lg-label" x="46" y="' + (SY[i] + 5) + '" text-anchor="end">' + names[i].charAt(0) + '<tspan class="lg-sub" dy="4">' + names[i].charAt(1) + '</tspan><tspan dy="-4">&#8203;</tspan></text>' +
+          '<text class="lg-val" x="100" y="' + (SY[i] - 8) + '" text-anchor="middle">' + v + "</text></g>"
+      })
+      h +=
+        '<g class="lg-in" data-k="en" role="button" tabindex="0" aria-label="Flip ' + (demux ? "Data" : "Enable") + '">' +
+        '<line class="lg-hit" x1="20" y1="240" x2="140" y2="240"/>' +
+        '<line class="lg-wire' + (en ? " is-hi" : "") + '" x1="60" y1="240" x2="140" y2="240"/>' +
+        '<circle class="lg-term' + (en ? " is-hi" : "") + '" cx="60" cy="240" r="6"/>' +
+        '<text class="lg-label" x="46" y="245" text-anchor="end">' + (demux ? "Data" : "E") + "</text>" +
+        '<text class="lg-val" x="100" y="232" text-anchor="middle">' + en + "</text></g>"
+      for (let i = 0; i < 8; i++) {
+        const on = en && i === idx
+        h +=
+          '<line class="lg-wire' + (on ? " is-hi" : "") + '" x1="250" y1="' + OY(i) + '" x2="320" y2="' + OY(i) + '"/>' +
+          '<circle class="lg-term' + (on ? " is-hi" : "") + '" cx="326" cy="' + OY(i) + '" r="7"/>' +
+          '<text class="lg-pin" x="262" y="' + (OY(i) - 5) + '">' + i + "</text>" +
+          '<text class="lg-label' + (on ? " lg-strong" : "") + '" x="342" y="' + (OY(i) + 5) + '">' + (demux ? "D" : "Y") + '<tspan class="lg-sub" dy="4">' + i + '</tspan><tspan dy="-4">&#8203;</tspan> = ' + (on ? 1 : 0) + "</text>"
+      }
+      svg.innerHTML = h
+      tg.innerHTML =
+        toggle("s0", names[0].charAt(0) + "<sub>" + names[0].charAt(1) + "</sub>") +
+        toggle("s1", names[1].charAt(0) + "<sub>" + names[1].charAt(1) + "</sub>") +
+        toggle("s2", names[2].charAt(0) + "<sub>" + names[2].charAt(1) + "</sub>") +
+        '<span class="lg-sep"></span>' + toggle("en", demux ? "Data" : "E")
+      tg.querySelectorAll(".lg-toggle").forEach((b) => {
+        const k = b.dataset.k
+        setToggle(b, k === "en" ? en : s[+k[1]])
+      })
+      const code = "" + s[0] + s[1] + s[2]
+      const nm = demux ? names : names
+      let msg
+      if (demux)
+        msg =
+          nm[0] + nm[1] + nm[2] + " = " + code + " = " + idx + ", so output D<sub>" + idx + "</sub> is connected to the data line. " +
+          (en ? "Data = 1, so D<sub>" + idx + "</sub> = <strong>1</strong>." : "Data = 0, so D<sub>" + idx + "</sub> = <strong>0</strong>.") +
+          " Every other output stays 0."
+      else {
+        const term = s.map((v, i) => (v ? "A<sub>" + (2 - i) + "</sub>" : bar("A<sub>" + (2 - i) + "</sub>"))).join("")
+        msg = en
+          ? "A<sub>2</sub>A<sub>1</sub>A<sub>0</sub> = " + code + " = " + idx + ", so only <strong>Y<sub>" + idx + "</sub></strong> is 1: Y<sub>" + idx + "</sub> = " + term + ". The other seven AND gates see at least one 0."
+          : "E = 0, so the decoder is disabled and every output is 0, whatever the inputs are."
+      }
+      root.querySelector(".lg-readout").innerHTML = msg
+    }
+    const flip = (k) => {
+      if (k === "en") en ^= 1
+      else s[+k[1]] ^= 1
+      render()
+    }
+    svg.addEventListener("click", (e) => {
+      const t = e.target.closest(".lg-in")
+      if (t) flip(t.dataset.k)
+    })
+    tg.addEventListener("click", (e) => {
+      const t = e.target.closest(".lg-toggle")
+      if (t) flip(t.dataset.k)
+    })
+    if (list.length > 1) onChips(root, "mode", mode, (k) => ((mode = k), render()))
+    keyClick(svg)
+    render()
+  }
+
+  // ---------- Decimal-to-BCD encoder ----------
+
+  function buildEncoder(root) {
+    const on = range(10).map((i) => (i === 6 ? 1 : 0))
+    root.innerHTML =
+      '<div class="lg-toggles">' + range(10).map((i) => toggle("n" + i, String(i))).join("") + "</div>" +
+      '<div class="lg-histwrap"><table class="lg-tt lg-enc"></table></div>' +
+      '<p class="lg-readout lg-prose"></p>'
+    const tbl = root.querySelector(".lg-enc")
+    const render = () => {
+      const out = [0, 0, 0, 0]
+      let html = "<thead><tr><th>Input line</th><th>A<sub>3</sub> (8)</th><th>A<sub>2</sub> (4)</th><th>A<sub>1</sub> (2)</th><th>A<sub>0</sub> (1)</th></tr></thead><tbody>"
+      for (let n = 0; n < 10; n++) {
+        const bitsN = [(n >> 3) & 1, (n >> 2) & 1, (n >> 1) & 1, n & 1]
+        if (on[n]) bitsN.forEach((v, i) => (out[i] |= v))
+        html += '<tr class="' + (on[n] ? "is-on" : "") + '"><td>' + n + "</td>" + bitsN.map((v) => "<td>" + v + "</td>").join("") + "</tr>"
+      }
+      html += '<tr class="lg-enc-out"><td>Outputs</td>' + out.map((v) => "<td>" + v + "</td>").join("") + "</tr></tbody>"
+      tbl.innerHTML = html
+      root.querySelectorAll(".lg-toggle").forEach((b) => setToggle(b, on[+b.dataset.k.slice(1)]))
+      const active = range(10).filter((n) => on[n])
+      const code = out.join("")
+      let msg
+      if (active.length === 0) msg = "No line is HIGH, so every OR gate outputs 0: A<sub>3</sub>A<sub>2</sub>A<sub>1</sub>A<sub>0</sub> = 0000. That is the same as line 0, which has no gate of its own."
+      else if (active.length === 1)
+        msg = "Line " + active[0] + " is HIGH. Each output is the OR of the lines that have a 1 in its column, so the outputs are the BCD code of " + active[0] + ": <strong>" + code + "</strong>."
+      else
+        msg = "Lines " + active.join(", ") + " are HIGH at once. The OR gates mix their codes into <strong>" + code + "</strong> (" + parseInt(code, 2) + "), which names none of the lines. <span class='lg-warn'>This encoder only works when exactly one input is HIGH.</span>"
+      root.querySelector(".lg-readout").innerHTML = msg
+    }
+    root.querySelector(".lg-toggles").addEventListener("click", (e) => {
+      const t = e.target.closest(".lg-toggle")
+      if (!t) return
+      on[+t.dataset.k.slice(1)] ^= 1
+      render()
+    })
+    render()
+  }
+
+  // ---------- Parity generator, channel and checker ----------
+
+  function buildParity(root) {
+    const data = [1, 0, 1, 1, 0, 0, 1] // 1011001, MSB first
+    const flip = [0, 0, 0, 0, 0, 0, 0, 0]
+    let kind = "even"
+    root.innerHTML =
+      chips("kind", [["even", "Even parity"], ["odd", "Odd parity"]]) +
+      '<p class="lg-par-title">Data (click a bit to change it)</p><div class="lg-par-row" data-row="data"></div>' +
+      '<p class="lg-par-title">Parity bit, from the generator (XOR of the data bits)</p><div class="lg-par-row" data-row="par"></div>' +
+      '<p class="lg-par-title">Received (click a bit to flip it in transit)</p><div class="lg-par-row" data-row="rx"></div>' +
+      '<p class="lg-readout lg-prose"></p>'
+    const bitBtn = (v, k, extra) =>
+      '<button type="button" class="lg-bitbtn' + (extra || "") + '" data-k="' + k + '" aria-pressed="' + (v ? "true" : "false") + '"><b>' + v + "</b></button>"
+    const render = () => {
+      const x = data.reduce((s, v) => s ^ v, 0)
+      const p = kind === "even" ? x : x ^ 1
+      const sent = data.concat([p])
+      const rx = sent.map((v, i) => v ^ flip[i])
+      const rxOnes = rx.reduce((s, v) => s + v, 0)
+      const xr = rx.reduce((s, v) => s ^ v, 0)
+      const ok = kind === "even" ? xr === 0 : xr === 1
+      const nflip = flip.reduce((s, v) => s + v, 0)
+      root.querySelector('[data-row="data"]').innerHTML = data.map((v, i) => bitBtn(v, "d" + i)).join("")
+      root.querySelector('[data-row="par"]').innerHTML = '<span class="lg-par-fixed">' + p + "</span>"
+      root.querySelector('[data-row="rx"]').innerHTML = rx.map((v, i) => bitBtn(v, "r" + i, (i === 7 ? " lg-par-p" : "") + (flip[i] ? " is-flip" : ""))).join("")
+      const ones = data.reduce((s, v) => s + v, 0)
+      let msg =
+        "Data has " + ones + " one" + (ones === 1 ? "" : "s") + ", so X = " + x + ". The " + kind + " parity bit is " + p + ", which makes the total " + (ones + p) + " ones (" + (kind === "even" ? "even" : "odd") + ").<br>" +
+        "Received: " + rxOnes + " ones, so the checker XORs all 8 bits to X = " + xr + ". "
+      if (ok) msg += nflip === 0 ? "<strong>OK</strong>: no error." : "<strong>OK</strong>, but " + nflip + " bits were flipped. <span class='lg-warn'>Parity can't see an even number of errors.</span>"
+      else msg += "<strong class='lg-warn'>Error detected</strong>: the count of 1s has the wrong parity, so an odd number of bits flipped."
+      root.querySelector(".lg-readout").innerHTML = msg
+    }
+    root.addEventListener("click", (e) => {
+      const t = e.target.closest(".lg-bitbtn")
+      if (!t || !root.contains(t)) return
+      const k = t.dataset.k
+      if (k[0] === "d") data[+k.slice(1)] ^= 1
+      else flip[+k.slice(1)] ^= 1
+      render()
+    })
+    onChips(root, "kind", kind, (k) => ((kind = k), render()))
+    render()
+  }
+
+  // ---------- Shift register (serial) and Johnson counter ----------
+
+  function buildShift(root) {
+    const list = (root.dataset.kind || "serial,johnson").split(",").map((s) => s.trim()).filter((k) => k === "serial" || k === "johnson")
+    if (!list.length) return
+    const NAMES = { serial: "Shift register", johnson: "Johnson counter (inverted feedback)" }
+    let kind = list[0]
+    let q = [0, 0, 0, 0]
+    let inBit = 1
+    let hot = []
+    let hist = []
+    root.innerHTML =
+      (list.length > 1 ? chips("kind", list.map((k) => [k, NAMES[k]])) : "") +
+      '<svg class="lg-svg lg-shift" viewBox="0 0 500 200" role="img" aria-label="Four D flip-flops in a row sharing one clock"></svg>' +
+      '<div class="lg-toggles"><span class="lg-in-wrap">' + toggle("in", "In") + "</span>" +
+      '<button type="button" class="lg-btn" data-act="clock">Clock edge &#8593;</button>' +
+      '<button type="button" class="lg-btn" data-act="reset">Reset</button></div>' +
+      '<p class="lg-readout lg-prose"></p><div class="lg-histwrap"></div>'
+    const svg = root.querySelector(".lg-shift")
+    const BX = (i) => 60 + i * 95
+    const names = () => (kind === "serial" ? ["Q1", "Q2", "Q3", "Q4"] : ["Q0", "Q1", "Q2", "Q3"])
+    const dIn = () => (kind === "serial" ? inBit : q[3] ^ 1)
+    const stateStr = () => (kind === "serial" ? q.join("") : q.slice().reverse().join(""))
+    const sName = () => (kind === "serial" ? "Q<sub>1</sub>Q<sub>2</sub>Q<sub>3</sub>Q<sub>4</sub>" : "Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub>")
+    const render = () => {
+      const nm = names()
+      let h = ""
+      h += '<line class="lg-wire" x1="20" y1="160" x2="' + (BX(3) + 32) + '" y2="160"/><text class="lg-axis" x="20" y="180">CLK</text>'
+      for (let i = 0; i < 4; i++) {
+        const x = BX(i)
+        const din = i === 0 ? dIn() : q[i - 1]
+        h += '<line class="lg-wire' + (din ? " is-hi" : "") + '" x1="' + (i === 0 ? (kind === "serial" ? 36 : 30) : BX(i - 1) + 64) + '" y1="90" x2="' + x + '" y2="90"/>'
+        h += '<line class="lg-wire" x1="' + (x + 32) + '" y1="160" x2="' + (x + 32) + '" y2="120"/>'
+        h += '<rect class="lg-block' + (hot.indexOf(i) >= 0 ? " is-hot" : "") + '" x="' + x + '" y="60" width="64" height="60" rx="8"/>'
+        h += '<path class="lg-body lg-open" d="M' + (x + 26) + ",120 L" + (x + 32) + ",112 L" + (x + 38) + ',120"/>'
+        h += '<text class="lg-small-label" x="' + (x + 8) + '" y="96">D</text><text class="lg-small-label" x="' + (x + 56) + '" y="96" text-anchor="end">Q</text>'
+        h += '<text class="lg-val lg-strong" x="' + (x + 32) + '" y="100" text-anchor="middle" style="font-size:22px">' + q[i] + "</text>"
+        h += '<text class="lg-label" x="' + (x + 32) + '" y="50" text-anchor="middle">' + nm[i] + "</text>"
+      }
+      const last = BX(3) + 64
+      if (kind === "serial") {
+        h +=
+          '<g class="lg-in" data-k="in" role="button" tabindex="0" aria-label="Flip In">' +
+          '<line class="lg-hit" x1="14" y1="90" x2="' + BX(0) + '" y2="90"/>' +
+          '<circle class="lg-term' + (inBit ? " is-hi" : "") + '" cx="30" cy="90" r="6"/>' +
+          '<text class="lg-label" x="30" y="76" text-anchor="middle">In</text></g>'
+        h += '<line class="lg-wire' + (q[3] ? " is-hi" : "") + '" x1="' + last + '" y1="90" x2="' + (last + 30) + '" y2="90"/>'
+        h += '<circle class="lg-term' + (q[3] ? " is-hi" : "") + '" cx="' + (last + 36) + '" cy="90" r="6"/><text class="lg-label" x="' + (last + 36) + '" y="76" text-anchor="middle">Out</text>'
+      } else {
+        const fb = q[3] ^ 1
+        h += '<path class="lg-wire' + (fb ? " is-hi" : "") + '" d="M' + last + ",90 H" + (last + 24) + " V24 H30 V90 H" + (BX(0) - 12) + '"/>'
+        h += '<circle class="lg-bubble" cx="' + (BX(0) - 6) + '" cy="90" r="5"/>'
+        h += '<text class="lg-small-label" x="' + (last + 24) + '" y="18" text-anchor="end">Q3 inverted goes back to D0</text>'
+      }
+      svg.innerHTML = h
+      root.querySelector(".lg-in-wrap").hidden = kind !== "serial"
+      setToggle(root.querySelector('.lg-toggle[data-k="in"]'), inBit)
+      const nxt = [dIn()].concat(q.slice(0, 3))
+      const nstr = kind === "serial" ? nxt.join("") : nxt.slice().reverse().join("")
+      root.querySelector(".lg-readout").innerHTML =
+        sName() + " = <strong>" + stateStr() + "</strong><br>" +
+        (kind === "serial"
+          ? "At the next edge every flip-flop copies the old value of the one on its left, and Q<sub>1</sub> takes In (" + inBit + "), giving " + nstr + ". A bit entered now reaches Out after 4 edges."
+          : "At the next edge everything moves one place and D<sub>0</sub> = " + bar("Q<sub>3</sub>") + " = " + dIn() + " enters, giving " + nstr + ". Four flip-flops visit 8 states, then repeat.")
+      root.querySelector(".lg-histwrap").innerHTML = hist.length
+        ? '<table class="lg-tt lg-hist"><thead><tr><th>Edge</th><th>' + (kind === "serial" ? "In" : "D<sub>0</sub>") + "</th><th>" + sName() + "</th></tr></thead><tbody>" +
+          hist.slice(-8).map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>").join("") + "</tbody></table>"
+        : ""
+    }
+    const reset = () => {
+      q = [0, 0, 0, 0]
+      hot = []
+      hist = []
+      render()
+    }
+    const clock = () => {
+      const d = dIn()
+      const old = q.slice()
+      q = [d].concat(q.slice(0, 3))
+      hot = range(4).filter((i) => q[i] !== old[i])
+      hist.push([hist.length + 1, d, stateStr()])
+      render()
+    }
+    if (list.length > 1) onChips(root, "kind", kind, (k) => ((kind = k), reset()))
+    svg.addEventListener("click", (e) => {
+      if (e.target.closest('.lg-in[data-k="in"]')) {
+        inBit ^= 1
+        render()
+      }
+    })
+    root.querySelector('.lg-toggle[data-k="in"]').addEventListener("click", () => ((inBit ^= 1), render()))
+    root.querySelector('[data-act="clock"]').addEventListener("click", clock)
+    root.querySelector('[data-act="reset"]').addEventListener("click", reset)
+    keyClick(svg)
+    render()
+  }
+
   // ---------- Wire up every diagram on the page ----------
 
   const VIEWS = {
@@ -1670,6 +2011,11 @@ MelonLogic.afterDOMLoaded = `
     adder: buildAdder,
     mux: buildMux,
     sevenseg: buildSevenSeg,
+    compare: buildCompare,
+    decoder: buildDecoder,
+    encoder: buildEncoder,
+    parity: buildParity,
+    shift: buildShift,
   }
   document.addEventListener("nav", () => {
     document.querySelectorAll(".melon-logic:not([data-ready])").forEach((root) => {

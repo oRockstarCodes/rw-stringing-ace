@@ -131,6 +131,8 @@ Sketch a pulse waveform with $f = 25\ \text{MHz}$, $V_{pp} = 2\ \text{V}$, and a
 
 Check it with the oscilloscope above: set 25 MHz, 60%, 2 V, 500 mV/div, 10 ns/div.
 
+<span class="answer-ends"></span>
+
 **Try it:** set a frequency, duty cycle and amplitude, then change the scope settings and see how many divisions each part takes up.
 
 <div class="melon-logic" data-view="waveform">Interactive oscilloscope (open this page on the site to use it).</div>
@@ -188,6 +190,8 @@ Convert $1011011_2$ and $110.101_2$ to decimal.
    $$64 + 16 + 8 + 2 + 1 = 91$$
 2. $110.101_2$: the whole part is $4 + 2 = 6$. The fraction has 1s at $2^{-1}$ and $2^{-3}$:
    $$6 + 0.5 + 0.125 = 6.625$$
+
+<span class="answer-ends"></span>
 
 **Decimal → binary**, two ways:
 
@@ -310,6 +314,8 @@ $$
 
 Check: $5 + (-5)$ should be zero. $0101 + 1011 = 1\,0000$, and the fifth bit doesn't fit in 4 bits, so the result is $0000$ ✓. (As an unsigned number $1011$ is $11 = 16 - 5$, matching $2^n - x$.)
 
+<span class="answer-ends"></span>
+
 **Why "flip and add 1" gives $2^n - x$.** Flipping every bit of $x$ gives $(2^n - 1) - x$, because $x$ plus its flipped version is all 1s, which is $2^n - 1$. Adding 1 makes it $2^n - x$.
 
 **Shortcut for 2's complement:** starting at the LSB, copy the bits up to and including the **first 1**, then flip all the bits after it.
@@ -389,6 +395,8 @@ Convert $2C7_{16}$ to decimal and $500_{10}$ to hex.
 1. **(a)** One 4-bit group per digit: $4073 = 0100\ 0000\ 0111\ 0011$
 2. **(b)** Group from the right: $0110\ 1001\ 0010 = 692$
 3. **(c)** No. $1011$ is 11, which isn't a decimal digit, so it's one of the six invalid codes.
+
+<span class="answer-ends"></span>
 
 **Try it:** click the bits to build a number and see it in every form from this chapter. (The signed rows make more sense after [[ch05-number-representation-and-arithmetic|Ch 5]].)
 

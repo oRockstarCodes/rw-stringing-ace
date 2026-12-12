@@ -68,6 +68,8 @@ The count should go $3 \to 4$ ($011 \to 100$), and that needs **all three** flip
 
 For a short time the counter shows $010$ and $000$, values that **aren't part of the counting sequence**. If something decodes the count right then, it'll see a glitch. In an $n$-bit ripple counter the settling time grows with $n$, which is the main reason ripple counters are only used where speed doesn't matter.
 
+<span class="answer-ends"></span>
+
 **Try it:** press the clock pulse on the ripple counter and step it through $011 \to 100$ to see the transient values. Then switch to the synchronous counter, where every stage changes on the same edge, and use $w$ to pause the count.
 
 <div class="melon-logic" data-view="counter" data-kind="ripple,sync">Interactive ripple and synchronous counters (open this page on the site to use it).</div>
@@ -275,6 +277,12 @@ Starting from $Q_3Q_2Q_1Q_0 = 0000$, list the states.
 - $n = 4$ flip-flops give **$2n = 8$** different states (compared to $2^n = 16$ for a binary counter), then the sequence repeats.
 - **Only one bit changes** on each clock edge.
 - Because of that, each state can be decoded with just a **2-input AND gate** (look at two neighbouring bits), and there are no glitches from several bits changing at once.
+
+<span class="answer-ends"></span>
+
+**Try it:** press the clock edge eight times from 0000 to reproduce Example 7.22, and watch the 1s fill in from the right and then drain out again.
+
+<div class="melon-logic" data-view="shift" data-kind="johnson">Interactive Johnson counter (open this page on the site to use it).</div>
 
 Johnson counters are used as hardware **frequency dividers** (prescalers), and as sequence generators, for example to drive a stepper motor.
 
