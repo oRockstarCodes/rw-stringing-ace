@@ -256,3 +256,52 @@ w3w2w1w0 = (a) 0101, (b) 0011, (c) 0000: give y1 y0 and z.
 
 **Rocky's answer:** a) 10 1 b) 01 1 c) 00 0
 **Feedback:** all correct. Waiting for Rocky to confirm before marking understood.
+
+**Question (2026-12-13):** "What is z in priority encoders?"
+
+**Answer:** z is the valid flag: z = w3 + w2 + w1 + w0. z = 1 means at least one input is on, so y1 y0 is meaningful; z = 0 means none are, so ignore y1 y0. It separates 0000 from 0001, which can both read y1 y0 = 00.
+
+## Practice question 3: minterms to a 2-to-4 decoder and a 2-input LUT — 🟡 in progress
+
+**Question (2026-12-13):** "Can you explain to me how to do 3" — f(w1,w2,w3,w4) = Σm(0,2,5,7,8,10,13,15).
+
+**Explanation given:**
+
+- Write the minterms as 4 bits. In every 1-row w2 = w4, and all 8 such rows are listed, so w1 and w3 don't matter.
+- f = XNOR(w2, w4).
+- Decoder circuit: w2 → w1 pin, w4 → w0 pin, En = 1, f = y0 + y3.
+- 2-input LUT: stored bits 1, 0, 0, 1 for w2w4 = 00, 01, 10, 11.
+
+**Follow-up (2026-12-13):** "I tried making a K-map and got stuck."
+
+- Rows w1w2 and columns w3w4 go 00, 01, 11, 10.
+- The four corners (0, 2, 8, 10) are one group because opposite edges wrap: w2'w4'.
+- The centre square (5, 7, 13, 15) is the other group: w2w4.
+- f = w2w4 + w2'w4' = XNOR(w2, w4).
+
+**Follow-up (2026-12-13):** "How do I know what works with En as 1 and what works with En as 0?"
+
+- Check the part's symbol or truth table. Plain `En` with no bubble or bar is active-high: it works at En = 1. A bubble on the pin, or a bar over the name, means active-low: it works at En = 0.
+- Textbook decoders and muxes are usually active-high; many real chips are active-low.
+- Disabled means the outputs sit at their inactive value, whatever the data inputs are.
+
+## Practice final Q3b: Shannon expansion with 2-to-1 MUXes — 🟡 in progress
+
+**Questions (2026-12-13):** "In Q3 part b, what is w3 supposed to be?" then "I don't get it."
+
+**Explanation given:**
+
+- f(w1,w2,w3) = Σm(1,2,5,6,7). w3 is the third input variable (LSB of the minterm number). It has no fixed job: it can be a data input or a select.
+- A 2-to-1 MUX passes input 0 when s = 0 and input 1 when s = 1.
+- Expand on w2: w2 is the select of the output MUX. The w2 = 0 rows (minterms 0,1,4,5) give f = 0,1,0,1, which equals w3, so input 0 = w3.
+- Shown as Back/Next slides.
+- Check question (waiting): from the w2 = 1 rows (2,3,6,7), what goes into input 1?
+- **Answered correctly:** in the w2 = 1 rows, f = 0 only for w1 = 0, w3 = 1. So input 1 of the output MUX is w1 + w3'.
+- Next check (waiting): with w1 as the select of a second MUX, what goes into its inputs 0 and 1?
+- **Question:** "Isn't the question asking for one 4-to-1 MUX with w1 and w2 as selects?" Answer: that is part (a). Part (b) asks for Shannon expansion on w2 first, using 2-to-1 MUXes only.
+- **Question:** "I don't get part a." Explained with slides: a 4-to-1 MUX with selects w1 w2 passes one of four inputs. Each pair of truth-table rows with the same w1 w2 gives one input. Pair 00: f = 0,1 as w3 = 0,1, so input 00 = w3.
+- Check question (waiting): what goes into input 01?
+- **Answered correctly:** input 01 = w3' (f = 1, 0 as w3 = 0, 1).
+- Check question (waiting): what goes into inputs 10 and 11?
+- **Question:** "How do I implement part (b) with MUXes?" Answer: M2 (select w2): input 0 = w3, input 1 = m. M1 (select w3): input 0 = 1, input 1 = w1, output m = w1 + w3'. Selecting M1 with w3 (not w1 as first suggested) avoids a third MUX to make w3'.
+- Still waiting from part (a): inputs 10 and 11.

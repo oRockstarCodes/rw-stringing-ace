@@ -4375,6 +4375,20 @@ article p.melon-figure-flash {
   --font-mono: var(--codeFont);
   color: var(--dark);
 
+  // Text classes used by the ROM slides (Chapter 3)
+  svg .t,
+  svg .th {
+    fill: var(--dark);
+    font-size: 14px;
+  }
+  svg .th {
+    font-weight: 600;
+  }
+  svg .ts {
+    fill: var(--darkgray);
+    font-size: 12px;
+  }
+
   svg {
     display: block;
     width: 100%;
