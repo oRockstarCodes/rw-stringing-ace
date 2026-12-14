@@ -127,3 +127,63 @@ Re-asked: both reset to A, w = 1 1 0 1 1, give Mealy z and Moore z per cycle.
 
 **Rocky's answer:** mealy 0 1 0 0 1, moore 0 0 1 0 0
 **Feedback:** all correct.
+
+## Practice question 4: three-state Moore FSM with D flip-flops — 🟡 in progress
+
+**Question (2026-12-13):** "Can you show me how to do 4."
+
+**Explanation given:**
+
+- A: x=0 stays A, x=1 goes to B. B: x=0 goes to C, x=1 stays B. C: x=0 goes to A, x=1 goes to B. z = 1 only in B.
+- Codes y2y1: A = 00, B = 01, C = 10, 11 = don't care.
+- D2 = y1 x', D1 = x, z = y1. Resetn clears both flip-flops (state A).
+- Check question (reset, then x=1, x=0): Rocky answered "c, 0". Correct.
+
+## Practice question 5: the same FSM with JK flip-flops — 🟡 in progress
+
+**Questions (2026-12-13):**
+
+- "Does a D flip-flop change state when D = 1?" No: it copies D at the clock edge (next Q = D). The T flip-flop is the one that toggles when its input is 1.
+- "Show me how to do 5."
+
+**Explanation given:**
+
+- JK excitation: 0→0 is 0d, 0→1 is 1d, 1→0 is d1, 1→1 is d0.
+- Same codes as question 4. J2 = y1 x', K2 = 1, J1 = x, K1 = x', z = y1.
+
+## Practice question 6: analysing a JK circuit — 🟡 in progress
+
+**Questions (2026-12-13):** "Show me how to do 6a" and "6b".
+
+**Explanation given:**
+
+- 6a: Moore, because z = y depends only on the present state.
+- The printed diagram looks wrong (bottom XOR takes x2 twice, so K = 0). Assumed K = x1 XOR x2. To confirm with the professor.
+- J = (y XOR x1) x2, z = y.
+- A (y=0): 11 goes to B; 00, 01, 10 stay. B (y=1): 01, 10 go to A; 00, 11 stay.
+- If K really is 0: A goes to B on 11, and B never leaves.
+
+## Question from the Adam Szava final exam tutorial video (otaLmBEgiVs), first question
+
+**Question (2026-12-13):** "Why are y1y2 outputs and Y1Y2 inputs?"
+
+**Explanation given:**
+
+- Named from the flip-flop's side: y is what it stores now and shows on Q (present state). Y is what waits at D (next state).
+- At the clock edge each y takes the value of its Y.
+- The gates take y (and x) and compute Y, so the circuit is a loop.
+
+## Practice final Q7a: Moore 101 detector — 🟡 in progress
+
+**Question (2026-12-13):** "Can you explain how to do 7a?"
+
+**Explanation given (Back/Next slides):**
+
+- A state remembers how much of 101 has been matched: A = nothing, B = got 1, C = got 10, D = got 101. Moore, so z is written in the state: 1 only in D.
+- Success path: A →1→ B →0→ C →1→ D.
+- Other inputs: keep the longest tail of the input that still starts 101. A on 0 stays in A, B on 1 stays in B, C on 0 goes to A.
+- Check question (waiting): where do D's arrows go on 0 and on 1?
+- **Question:** "Why is only D different (A, B, C are 0), or is this just the easiest way?" Answer: z means "the last three bits were 101", and only D stands for that, so it is forced by the problem, not a shortcut. A Mealy machine is the other option: 3 states, with z written on the arrows.
+- **Question:** "Why does 0 on A go to A, 1 on B go to B, and 0 on C go to A?" Answer: after each new bit, ask what ending of the bits so far could still be the start of 101 (nothing, 1, or 10). 0 → nothing → A. 11 ends in 1 → B. 100 ends in nothing usable (0, 00, 100 are not starts of 101) → A.
+- **Answered correctly:** D on 0 → C (1010 ends in 10), D on 1 → B (1011 ends in 1). Q7a state diagram complete.
+- **Question:** "How did you do (e)?" (Mealy version). Answer: B and D have the same next states (0 → C, 1 → B) and differ only in z. Mealy puts z on the arrow, so C on 1 goes to B with z = 1 and D is removed. Table: A: A/0, B/0; B: C/0, B/0; C: A/0, B/1. 3 states still need 2 flip-flops, so none are saved.

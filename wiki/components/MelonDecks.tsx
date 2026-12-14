@@ -1,7 +1,7 @@
 import { QuartzComponent, QuartzComponentConstructor } from "../types"
 
 // Copied into quartz/components/custom/ at build time by scripts/build-wiki.sh.
-// Step-by-step slides and circuit diagrams for COE 328, Chapters 6 to 8. A note asks for one with
+// Step-by-step slides and circuit diagrams for COE 328, Chapters 3 and 6 to 8. A note asks for one with
 //
 //   <div class="melon-logic melon-deck" data-deck="master-slave">fallback text</div>
 //
@@ -1010,6 +1010,214 @@ $('c').textContent=win<0?'No input is on, so z = 0 and y1 y0 should be ignored.'
 }
 draw();
 })();
+    },
+  }
+
+  // ---------- ROM and memory (Chapter 3) ----------
+
+  function romBtn(id) { return "<button type=\"button\" data-id=\"" + id + "\"></button>" }
+  var ROM_NAV = "<span style=\"flex:1\"></span><button type=\"button\" data-id=\"bk\">Back</button><button type=\"button\" data-id=\"nx\">Next</button><span data-id=\"dots\" style=\"color:var(--text-secondary)\"></span>"
+  function romBar(inner) { return "<div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px\">" + inner + "</div>" }
+  var ROM_CAP = "<p data-id=\"cap\" style=\"font-size:14px;min-height:66px;margin:8px 0\" aria-live=\"polite\"></p>"
+  function romPen() {
+    var p = { h: "" }
+    p.L = function (x1, y1, x2, y2, c, w) { p.h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" style="stroke:' + c + ';stroke-width:' + (w || 1.5) + '"/>' }
+    p.T = function (x, y, t, c, a) { p.h += '<text class="' + (c || "ts") + '" x="' + x + '" y="' + y + '" text-anchor="' + (a || "middle") + '">' + t + "</text>" }
+    p.dot = function (x, y, r, fill) { p.h += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" style="fill:' + fill + '"/>' }
+    p.path = function (d, fill, stroke, w) { p.h += '<path d="' + d + '" style="fill:' + fill + ";stroke:" + stroke + ";stroke-width:" + (w || 1.5) + '"/>' }
+    p.box = function (x, y, w, h, fill, stroke) { p.h += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" style="fill:' + fill + (stroke ? ";stroke:" + stroke : "") + '"/>' }
+    return p
+  }
+  function romDots(n, at) { var s = []; for (var i = 0; i < n; i++) s.push(i === at ? "●" : "○"); return s.join(" ") }
+  var ON = "var(--text-accent)", OFF = "var(--border-stronger)", INK = "var(--text-primary)", HOT = "var(--text-danger)"
+
+  DECKS["rom-gates"] = {
+    label: "Gate-level 4 by 3 ROM: a 2-to-4 decoder drives four word lines, and OR gates on three bit lines read the stored bits.",
+    html: romBar(romBtn("b1") + romBtn("b0") + ROM_NAV) + ROM_CAP + "<svg data-id=\"s\" viewBox=\"0 0 680 370\"></svg>",
+    run: function (root, $) {
+      var M = [[1,0,1],[0,1,1],[1,1,0],[0,1,0]], Y = [90,150,210,270], X = [410,500,590], V = [40,85,130,175]
+      var a1 = 0, a0 = 0, st = 0
+      var C = ["1. The address goes in. Each bit is available as itself and inverted (NOT gates).", "2. Decoder: four AND gates, one per address. Only one of them outputs 1.", "3. That word line (y) goes high and runs across the bit lines. A dot is a connection.", "4. Each bit line is an OR of its dotted word lines. A dot on the active line reads 1, no dot reads 0."]
+      function draw() {
+        var sel = a1 * 2 + a0, p = romPen(), vals = [a1, 1 - a1, a0, 1 - a0]
+        ;["a1", "a1'", "a0", "a0'"].forEach(function (n, i) { p.T(V[i], 28, n); p.L(V[i], 36, V[i], 300, vals[i] ? ON : OFF) })
+        ;[[40,85,a1],[130,175,a0]].forEach(function (q) {
+          p.L(q[0], 44, q[0] + 10, 44, q[2] ? ON : OFF)
+          p.path("M" + (q[0] + 10) + " 37L" + (q[0] + 28) + " 44L" + (q[0] + 10) + " 51Z", "none", INK)
+          p.path("M" + (q[0] + 28) + " 44a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", "none", INK)
+          p.L(q[0] + 34, 44, q[1], 44, q[2] ? OFF : ON)
+        })
+        Y.forEach(function (y, i) {
+          var act = st >= 1 && i === sel
+          ;[[i < 2 ? 1 : 0, y - 7], [i % 2 ? 2 : 3, y + 7]].forEach(function (q) {
+            var k = q[0], yy = q[1]
+            p.L(V[k], yy, 230, yy, vals[k] ? ON : OFF)
+            p.dot(V[k], yy, 3, vals[k] ? ON : "var(--text-secondary)")
+          })
+          p.path("M230 " + (y - 14) + "H248A14 14 0 0 1 248 " + (y + 14) + "H230Z", act ? "var(--bg-accent)" : "none", INK)
+          p.L(262, y, 620, y, act ? ON : OFF, act ? 3 : 1.5)
+          p.T(300, y - 6, "y" + i)
+          if (st >= 2) X.forEach(function (x, j) { if (M[i][j]) p.dot(x, y, 5, act ? ON : INK) })
+        })
+        X.forEach(function (x, j) {
+          var bit = M[sel][j], hot = st >= 3 && bit
+          p.L(x, 60, x, 306, hot ? ON : OFF, hot ? 3 : 1.5)
+          p.path("M" + (x - 14) + " 306Q" + x + " 314 " + (x + 14) + " 306Q" + (x + 12) + " 328 " + x + " 338Q" + (x - 12) + " 328 " + (x - 14) + " 306Z", "none", INK)
+          p.L(x, 338, x, 348, hot ? ON : OFF)
+          p.T(x, 364, "d" + (2 - j) + (st >= 3 ? " = " + bit : ""), "th")
+        })
+        p.T(248, 328, "2-to-4 decoder")
+        p.T(500, 48, "OR array (the stored bits)")
+        $("s").innerHTML = p.h
+        $("b1").textContent = "a1 = " + a1
+        $("b0").textContent = "a0 = " + a0
+        $("cap").textContent = C[st]
+        $("dots").textContent = romDots(4, st)
+      }
+      $("b1").onclick = function () { a1 ^= 1; draw() }
+      $("b0").onclick = function () { a0 ^= 1; draw() }
+      $("nx").onclick = function () { st = (st + 1) % 4; draw() }
+      $("bk").onclick = function () { st = (st + 3) % 4; draw() }
+      draw()
+    },
+  }
+
+  DECKS["rom-cell"] = {
+    label: "One memory cell shown step by step, either as a fuse or as a floating-gate transistor: blank, program, read and erase.",
+    html: romBar(romBtn("tf") + romBtn("tg") + ROM_NAV) + ROM_CAP + "<svg data-id=\"s\" viewBox=\"0 0 680 300\"></svg>",
+    run: function (root, $) {
+      var type = 1, st = 0
+      var F = ["Blank chip: every fuse is intact, so every switch can connect. All dots are present.", "Program: a large current through this one cell burns the fuse.", "Read: the word line selects the row, but the path is broken. No dot.", "Erase: not possible. A burnt fuse cannot be repaired."]
+      var G = ["Erased: the floating gate is empty. Selecting the row turns the transistor on. Dot.", "Program: a high voltage (much more than for reading) pushes electrons onto the floating gate. They are trapped there.", "Read: the word line goes high, but the trapped negative charge cancels it. The transistor stays off. No dot.", "Erase: the electrons are removed (UV light for EPROM, a high voltage for EEPROM and flash). The dot is back."]
+      function draw() {
+        var p = romPen()
+        var conn = type ? (st === 0 || st === 3) : st === 0
+        var sel = type ? (st !== 1 && st !== 3) : st === 2
+        var flow = sel && conn
+        p.L(300, 20, 300, 100, flow ? ON : OFF, flow ? 3 : 1.5); p.T(312, 30, "bit line", "ts", "start")
+        p.L(300, 200, 300, 250, flow ? ON : OFF, flow ? 3 : 1.5)
+        p.L(280, 250, 320, 250, INK); p.L(288, 257, 312, 257, INK); p.L(295, 264, 305, 264, INK); p.T(330, 255, "ground", "ts", "start")
+        var wc = st === 1 ? HOT : (sel ? ON : OFF)
+        p.T(40, 140, "word line", "th", "start")
+        p.T(40, 168, type ? (st === 1 ? "high voltage" : st === 3 ? "being erased" : "high (selected)") : (st === 0 ? "not selected" : st === 1 ? "selected" : st === 2 ? "high (selected)" : "-"), "ts", "start")
+        if (type) {
+          p.L(130, 150, 210, 150, wc, 3)
+          p.L(210, 115, 210, 185, INK, 4); p.T(196, 103, "control gate")
+          p.L(248, 115, 248, 185, INK, 4); p.T(256, 205, "floating gate")
+          p.L(272, 115, 272, 185, INK, 2); p.L(272, 120, 300, 120, INK); p.L(300, 120, 300, 100, INK); p.L(272, 180, 300, 180, INK); p.L(300, 180, 300, 200, INK)
+          if (st === 1 || st === 2) for (var i = 0; i < 5; i++) { var y = 122 + i * 14; p.dot(248, y, 6, HOT); p.L(245, y, 251, y, "var(--surface-2)") }
+          if (st === 3) {
+            for (var j = 0; j < 3; j++) p.path("M" + (344 + j * 14) + " " + (128 + j * 22) + "a6 6 0 1 0 12 0a6 6 0 1 0 -12 0", "none", HOT)
+            p.T(400, 155, "electrons leaving", "ts", "start")
+          }
+          if (st === 1) p.T(350, 155, "electrons trapped", "ts", "start")
+        } else {
+          p.L(130, 150, 300, 150, wc, 3)
+          p.dot(300, 150, 4, INK)
+          if (st === 0) p.L(300, 100, 300, 200, INK, 2)
+          else { p.L(300, 100, 300, 132, INK, 2); p.L(300, 168, 300, 200, INK, 2); p.L(292, 132, 308, 140, HOT, 2); p.L(292, 168, 308, 160, HOT, 2) }
+          p.T(318, 145, st === 0 ? "fuse intact" : "fuse burnt", "ts", "start")
+        }
+        p.box(470, 220, 170, 44, conn ? "var(--bg-accent)" : "none", OFF)
+        p.T(555, 247, conn ? "connected: dot" : "open: no dot", "th")
+        $("s").innerHTML = p.h
+        $("cap").textContent = (st + 1) + ". " + (type ? G : F)[st]
+        $("dots").textContent = romDots(4, st)
+        $("tf").style.background = type ? "" : "var(--bg-accent)"
+        $("tg").style.background = type ? "var(--bg-accent)" : ""
+      }
+      $("tf").textContent = "Fuse (PROM)"
+      $("tg").textContent = "Floating gate (EPROM, EEPROM, flash)"
+      $("tf").onclick = function () { type = 0; st = 0; draw() }
+      $("tg").onclick = function () { type = 1; st = 0; draw() }
+      $("nx").onclick = function () { st = (st + 1) % 4; draw() }
+      $("bk").onclick = function () { st = (st + 3) % 4; draw() }
+      draw()
+    },
+  }
+
+  DECKS["rom-adder"] = {
+    label: "A full adder built from an 8 by 2 ROM: a 3-to-8 decoder drives eight word lines, and two OR gates give carry out and sum.",
+    html: romBar(romBtn("ba") + romBtn("bb") + romBtn("bc") + ROM_NAV) + ROM_CAP + "<svg data-id=\"s\" viewBox=\"0 0 680 370\"></svg>",
+    run: function (root, $) {
+      var v = [0,0,0], st = 0, N = ["a","b","cin"], ID = ["ba","bb","bc"]
+      var C = ["The inputs a, b, cin become the three address lines.", "The 3-to-8 decoder turns on the one word line that matches the inputs.", "Copy the output columns into the ROM: put a dot wherever the truth table has a 1.", "Read: the active word line drives the OR gates, giving cout and s. Try other inputs."]
+      function draw() {
+        var p = romPen(), sel = v[0] * 4 + v[1] * 2 + v[2]
+        N.forEach(function (n, i) { var y = 110 + i * 60; p.T(30, y + 4, n, "th"); p.L(48, y, 90, y, v[i] ? ON : OFF, v[i] ? 3 : 1.5) })
+        p.box(90, 50, 80, 260, "none", INK)
+        p.T(130, 176, "3-to-8"); p.T(130, 192, "decoder")
+        p.T(555, 34, "a b cin", "th"); p.T(625, 34, "cout s", "th")
+        for (var i = 0; i < 8; i++) {
+          var y = 62 + i * 33, act = st >= 1 && i === sel, ones = ((i >> 2) & 1) + ((i >> 1) & 1) + (i & 1), bits = [ones >> 1, ones & 1]
+          p.L(170, y, 420, y, act ? ON : OFF, act ? 3 : 1.5)
+          p.T(190, y - 5, "m" + i)
+          if (act) p.box(505, y - 12, 160, 24, "var(--bg-accent)")
+          p.T(555, y + 4, ((i >> 2) & 1) + "  " + ((i >> 1) & 1) + "  " + (i & 1), "t")
+          p.T(625, y + 4, bits[0] + "  " + bits[1], "t")
+          if (st >= 2) bits.forEach(function (b, j) { if (b) p.dot(290 + j * 90, y, 5, act ? ON : INK) })
+        }
+        var n = v[0] + v[1] + v[2], out = [n >> 1, n & 1]
+        ;[0,1].forEach(function (j) {
+          var x = 290 + j * 90, hot = st >= 3 && out[j]
+          p.L(x, 46, x, 306, hot ? ON : OFF, hot ? 3 : 1.5)
+          p.path("M" + (x - 14) + " 306Q" + x + " 314 " + (x + 14) + " 306Q" + (x + 12) + " 328 " + x + " 338Q" + (x - 12) + " 328 " + (x - 14) + " 306Z", "none", INK)
+          p.L(x, 338, x, 346, hot ? ON : OFF)
+          p.T(x, 364, (j ? "s" : "cout") + (st >= 3 ? " = " + out[j] : ""), "th")
+        })
+        $("s").innerHTML = p.h
+        ID.forEach(function (id, i) { $(id).textContent = N[i] + " = " + v[i] })
+        $("cap").textContent = (st + 1) + ". " + C[st]
+        $("dots").textContent = romDots(4, st)
+      }
+      ID.forEach(function (id, i) { $(id).onclick = function () { v[i] ^= 1; draw() } })
+      $("nx").onclick = function () { st = (st + 1) % 4; draw() }
+      $("bk").onclick = function () { st = (st + 3) % 4; draw() }
+      draw()
+    },
+  }
+
+  DECKS["rom-fsm"] = {
+    label: "A state machine made of an 8-word ROM and two D flip-flops with feedback; a clock button loads the next state.",
+    html: romBar(romBtn("bw") + romBtn("ck") + romBtn("rs") + "<span style=\"flex:1\"></span><span data-id=\"hist\" style=\"color:var(--text-secondary);font-size:13px\" aria-live=\"polite\"></span>") + "<svg data-id=\"s\" viewBox=\"0 0 680 370\"></svg>",
+    run: function (root, $) {
+      var D = ["000","010","000","100","001","101","000","000"], NM = { "00": "A", "01": "B", "10": "C" }
+      var w = 0, y = "00", H = []
+      function draw() {
+        var p = romPen()
+        function W(d, v) { p.path(d, "none", v == 1 ? ON : OFF, v == 1 ? 3 : 1.5) }
+        var sel = parseInt(y + w, 2), d = D[sel]
+        p.box(150, 30, 230, 260, "none", INK)
+        p.T(265, 22, "ROM (8 words × 3 bits)", "th")
+        p.T(205, 52, "address y1 y0 w"); p.T(330, 52, "data Y1 Y0 z")
+        for (var i = 0; i < 8; i++) {
+          var yy = 78 + i * 27, a = ((i >> 2) & 1) + " " + ((i >> 1) & 1) + " " + (i & 1)
+          if (i === sel) p.box(158, yy - 17, 214, 25, "var(--bg-accent)")
+          p.T(205, yy, a, "t"); p.T(330, yy, D[i].split("").join(" "), "t")
+        }
+        ;[0,1].forEach(function (j) {
+          var fy = 70 + j * 110, name = j ? "y0" : "y1"
+          p.box(470, fy, 80, 70, "none", INK)
+          p.T(486, fy + 24, "D", "th"); p.T(534, fy + 24, "Q", "th"); p.T(510, fy + 62, "flip-flop")
+          p.path("M470 " + (fy + 38) + "L480 " + (fy + 45) + "L470 " + (fy + 52), "none", INK)
+          W("M380 " + (fy + 20) + "H470", d.charAt(j)); p.T(425, fy + 12, (j ? "Y0" : "Y1") + " = " + d.charAt(j))
+          W("M550 " + (fy + 20) + "H" + (590 + j * 30) + "V" + (318 + j * 20) + "H" + (110 - j * 30) + "V" + (110 + j * 60) + "H150", y.charAt(j))
+          p.T(130, 104 + j * 60, name + " = " + y.charAt(j))
+          W("M440 " + (fy + 45) + "H470", 0); p.T(438, fy + 49, "clk", "ts", "end")
+        })
+        W("M24 230H150", w); p.T(46, 222, "w = " + w, "th")
+        W("M380 270H666", d.charAt(2)); p.T(648, 260, "z = " + d.charAt(2), "th")
+        p.T(265, 310, "state now: " + NM[y] + ", next: " + NM[d.slice(0, 2)], "th")
+        $("s").innerHTML = p.h
+        $("bw").textContent = "w = " + w
+        $("hist").textContent = H.length ? "last clocks: " + H.slice(-6).join(" → ") : "no clock edges yet"
+      }
+      $("ck").textContent = "Clock edge"
+      $("rs").textContent = "Reset"
+      $("bw").onclick = function () { w ^= 1; draw() }
+      $("ck").onclick = function () { y = D[parseInt(y + w, 2)].slice(0, 2); H.push(NM[y]); draw() }
+      $("rs").onclick = function () { y = "00"; H = []; draw() }
+      draw()
     },
   }
 

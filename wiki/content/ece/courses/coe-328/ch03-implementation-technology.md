@@ -7,7 +7,7 @@ tags:
 
 > [!info] Readings Brown & Vranesic **§3.1–3.10** · week 3
 
-This chapter is about how logic gates are actually built. Transistors work as **voltage-controlled switches**, where NMOS pulls an output **down** to ground and PMOS pulls it **up** to $V_{DD}$. Wiring them in series and parallel gives you NAND, NOR and more complex gates, and **CMOS** uses both types together so no current flows when the gate is idle. The second half is about how gates get packaged and sold: **7400-series chips**, then programmable devices (**PLAs, CPLDs, FPGAs**), along with fan-out and transmission gates.
+This chapter is about how logic gates are actually built. Transistors work as **voltage-controlled switches**, where NMOS pulls an output **down** to ground and PMOS pulls it **up** to $V_{DD}$. Wiring them in series and parallel gives you NAND, NOR and more complex gates, and **CMOS** uses both types together so no current flows when the gate is idle. The second half is about how gates get packaged and sold: **7400-series chips**, then programmable devices (**PLAs, CPLDs, FPGAs**), along with fan-out and transmission gates. It ends with **memory** (ROM, PROM, EPROM, EEPROM, flash) and how a ROM can act as logic or a state machine.
 
 ## Notes
 
@@ -435,6 +435,154 @@ What bits are stored in a 2-input LUT to make it an XNOR gate? What would change
 
 The function is just the stored bits. This is the same truth table as the three-way light control in Ch 2.
 
+### Memory: ROM, PROM, EPROM, EEPROM and flash
+
+A **ROM (read-only memory)** is a fixed table of bits. You give it an **address** and it returns the bits stored in that row, and it keeps them with the power off.
+
+#### Inside a ROM
+
+A small ROM has two parts:
+
+1. A **decoder** (NOT and AND gates) turns the address into one active **word line**.
+2. An **OR array** reads the stored bits onto the **bit lines**: a connection (a dot) stores a 1, no connection stores a 0.
+
+- A **word** is the group of bits stored at one address (one row).
+- A **word line** is the wire that selects one row. It is the output of one decoder AND gate, and only one is 1 at a time.
+- A **bit line** is a vertical wire that carries one bit of the selected word out.
+
+<div class="melon-logic melon-deck" data-deck="rom-gates">Step-by-step slides (open this page on the site to use it).</div>
+
+The table stored in this example:
+
+|$a_1a_0$|00|01|10|11|
+|---|---|---|---|---|
+|$d_2d_1d_0$|101|011|110|010|
+
+So a ROM is a PLD with a **fixed AND plane** (the decoder makes every minterm) and a **programmable OR plane**. In a PLA both planes are programmable.
+
+#### The family, and how a bit is stored
+
+Each dot is a small switch where a word line crosses a bit line. What the switch is made of is the difference between the types (EPROM is sometimes written "EROM").
+
+<div class="melon-logic melon-deck" data-deck="rom-cell">Step-by-step slides (open this page on the site to use it).</div>
+
+|Type|Switch|Write|Erase|
+|---|---|---|---|
+|Mask ROM|wired at the factory|once, by the factory|never|
+|PROM|fuse|once, by you|never|
+|EPROM|floating gate|electrically, in a programmer|UV light through a window, **whole chip**|
+|EEPROM|floating gate|electrically, on the board|electrically, **one byte**|
+|Flash|floating gate|electrically, on the board|electrically, **one block**|
+
+- A **floating gate** is a layer inside a transistor, sealed in insulation and connected to nothing, so electrons put there stay there.
+- "ROM" on its own often means a **mask ROM** (written at the factory, never changed), and it is also the name of the whole family. An EPROM differs from a mask ROM in that **you** write it, and you can erase it and write it again.
+- All of these are **nonvolatile**. **RAM** can be rewritten quickly but is **volatile**: it forgets when the power goes off. That is why an FPGA, whose LUTs are RAM cells, reloads from a PROM at power-up.
+
+#### Example 3.13: Choosing a memory type
+
+You need to change **one byte** of saved settings while the chip stays on the circuit board. PROM, EPROM or EEPROM?
+
+**EEPROM.** A PROM cannot be rewritten. An EPROM needs UV light and erases the whole chip, not one byte.
+
+<span class="answer-ends"></span>
+
+#### A ROM as a logic circuit
+
+A ROM stores a whole truth table, so it can act as **any combinational function**, with no K-maps and no simplification:
+
+- function **inputs** go on the **address lines**
+- function **outputs** come from the **data lines**
+- each truth table row is one stored word
+
+With $n$ inputs and $m$ outputs:
+
+$$
+\text{ROM size} = 2^n \text{ words} \times m \text{ bits}
+$$
+
+Each extra input **doubles** the ROM. Each extra output only adds one bit line and one OR gate.
+
+For a full adder, $n = 3$ and $m = 2$, so the size is $8 \times 2 = 16$ bits, with $s = \sum m(1,2,4,7)$ and $c_{out} = \sum m(3,5,6,7)$:
+
+<div class="melon-logic melon-deck" data-deck="rom-adder">Step-by-step slides (open this page on the site to use it).</div>
+
+#### Example 3.14: Sizing a multiplier ROM
+
+A ROM multiplies two 2-bit numbers. How many address lines, data lines and total bits?
+
+1. **Address lines:** two 2-bit numbers, so 4.
+2. **Data lines:** the largest product is $3 \times 3 = 9 = 1001_2$, so 4.
+3. **Total:** $2^4 \times 4 = 64$ bits.
+
+<span class="answer-ends"></span>
+
+#### A state machine in a ROM
+
+A [[ch08-synchronous-sequential-circuits|state machine]] is D flip-flops (which hold the state) plus logic. A ROM can replace **all** of that logic.
+
+A ROM **by itself** is not a state machine: its output depends only on the address you give it now, so it has no memory of the past. The flip-flops are still needed. The ROM is your **state table, stored as is**: the present state and input pick the row, and the row holds the next state and output.
+
+|ROM side|Holds|Wired to|
+|---|---|---|
+|address|current state + inputs|flip-flop outputs and input pins|
+|data|next state + outputs|flip-flop $D$ inputs and output pins|
+
+$$
+\text{words} = 2^{\text{state bits} + \text{inputs}}, \qquad \text{bits per word} = \text{state bits} + \text{outputs}
+$$
+
+The example detects **two 1s in a row**, with A = 00 (no 1 yet), B = 01 (one 1) and C = 10 (two or more):
+
+<div class="melon-logic melon-deck" data-deck="rom-fsm">An interactive diagram (open this page on the site to use it).</div>
+
+|State table row|Address ($y_1 y_0 w$)|Data ($Y_1 Y_0 z$)|
+|---|---|---|
+|A, $w=0$: go to A, $z=0$|000|000|
+|A, $w=1$: go to B, $z=0$|001|010|
+|B, $w=0$: go to A, $z=0$|010|000|
+|B, $w=1$: go to C, $z=0$|011|100|
+|C, $w=0$: go to A, $z=1$|100|001|
+|C, $w=1$: stay in C, $z=1$|101|101|
+
+Addresses 110 and 111 are unused, since there is no state 11.
+
+**One clock cycle**
+
+1. The flip-flops hold the present state.
+2. The state and $w$ together form an address.
+3. The ROM outputs that row: $z$, plus the next state.
+4. At the clock edge, the flip-flops load the next state, which gives a new address.
+
+To change what the machine does, you only **rewrite the ROM**. The wiring stays the same, as long as the state bits, inputs and outputs still fit.
+
+**Moore or Mealy?** Compare two addresses that differ only in the input. Here $z$ is the same in each pair, so it depends on the state alone: a **Moore** machine.
+
+#### Example 3.15: Tracing a ROM state machine
+
+In the machine above, start in state A and apply $w = 1, 0, 1, 1$, one value per clock. Give the state and $z$ after each clock.
+
+|Clock|1|2|3|4|
+|---|---|---|---|---|
+|$w$|1|0|1|1|
+|state|B|A|B|C|
+|$z$|0|0|0|1|
+
+$z$ becomes 1 only after two 1s in a row. The 0 on the second clock sent the machine back to A.
+
+#### Example 3.16: Changing a machine by rewriting the ROM
+
+Make the machine above give $z = 1$ after any **single** $w = 1$, keeping the same wiring and state codes. Which rows change?
+
+1. After one $w = 1$ the machine is in state B, so B has to give $z = 1$.
+2. $z$ depends only on the state, so **both** B rows change.
+
+|Row|Address|Old data|New data|
+|---|---|---|---|
+|B, $w=0$|010|000|**001**|
+|B, $w=1$|011|100|**101**|
+
+The next-state bits stay the same, so the machine moves exactly as before. State C already gives $z = 1$.
+
 ## Key formulas
 
 **CMOS duality**
@@ -470,6 +618,15 @@ $$
 
 - $k$: number of LUT inputs
 
+**ROM size**
+
+$$
+\text{total bits} = 2^n \times m \tag{3.5}
+$$
+
+- $n$: number of address lines
+- $m$: number of data lines (bits per word)
+
 ## Common mistakes
 
 - Swapping NMOS and PMOS behavior. **NMOS is ON with a 1** and **PMOS is ON with a 0** (the bubble).
@@ -478,3 +635,5 @@ $$
 - Forgetting duality. If the PDN is series, the PUN has to be parallel (and the other way around).
 - Thinking a CMOS AND is "simpler" than a NAND. It's a NAND **plus** an inverter (6 transistors vs 4).
 - Mixing up which PLDs are volatile. **CPLDs keep** their configuration without power and **FPGAs lose** it.
+- Mixing up EPROM and EEPROM. **EPROM** needs UV light and erases the whole chip, **EEPROM** erases electrically, a byte at a time.
+- Counting only the inputs as ROM address lines in a state machine. The **state bits** are address lines too.
