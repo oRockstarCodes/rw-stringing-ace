@@ -1,0 +1,104 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,left=0.7in,right=0.7in,top=1.05in,bottom=0.85in,headheight=0.6in,headsep=0.15in,footskip=0.35in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\melonversion}{E}
+\input{melon-header}
+% No QR code on the solutions; keep the text block.
+\fancyhead[RO]{\melontext}
+\fancyhead[LE]{\melontext}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+% Start a new page if the heading would be left without the work below it.
+\newcommand{\question}[2]{\par\vskip0pt plus 9\baselineskip\penalty-250\vskip0pt plus -9\baselineskip
+  \bigskip\textbf{Question #1} --- #2\par\nobreak}
+\newcommand{\ans}[1]{\boxed{#1}}
+
+\begin{document}
+\vspace*{\fill}
+\begin{center}
+{\LARGE\bfseries Melon Files\par}
+\bigskip
+{\Large\bfseries MTH 425 Fall 2026\par}
+\bigskip
+{\Huge\bfseries Practice Final Exam\par}
+\bigskip
+{\LARGE\bfseries Version E: Solutions\par}
+\vspace{1in}
+{\large Author: Rocky Wang\par}
+\smallskip
+{\itshape Unofficial practice copy for self-study\par}
+\vspace{0.6in}
+{\bfseries Try the exam first. The solutions start on the next page.\par}
+\end{center}
+\vspace*{\fill}
+\newpage
+
+\question{1}{transforms and a repeated root}
+(a) Use $\cos^23t=\frac12+\frac12\cos6t$ and $\sinh2t=\frac12(e^{2t}-e^{-2t})$:
+\[ \ans{\frac{1}{2s}+\frac{s}{2(s^2+36)}+\frac{2}{(s+2)^3}+\frac{2}{s^2-4}} \]
+\[ \mathcal L\{t^2U(t-1)\}=e^{-s}\mathcal L\{(t+1)^2\}
+\qquad\ans{=e^{-s}\left(\frac{2}{s^3}+\frac{2}{s^2}+\frac1s\right)} \]
+(b) $(s+1)^2Y-s-3=\dfrac{6}{(s+1)^2}$, so
+\[ Y=\frac{1}{s+1}+\frac{2}{(s+1)^2}+\frac{6}{(s+1)^4}\qquad\ans{y=e^{-t}\left(1+2t+t^3\right)} \]
+
+\question{2}{system with a repeated root}
+$sX-1=3X-Y$ and $sY=X+Y$, so $Y=\dfrac{X}{s-1}$ and
+\[ X=\frac{s-1}{(s-2)^2}=\frac{1}{s-2}+\frac{1}{(s-2)^2},\qquad Y=\frac{1}{(s-2)^2}. \]
+\[ \ans{x=(1+t)e^{2t}}\qquad\ans{y=te^{2t}} \]
+
+\question{3}{directional derivative, level curve, normal line}
+(a) $\nabla f=\langle2xy\sin z,\;x^2\sin z+2y\cos z,\;x^2y\cos z-y^2\sin z\rangle
+=\langle2,\;\tfrac12+2\sqrt3,\;\sqrt3-2\rangle$, and $\mathbf u=\frac13\langle1,-2,2\rangle$.
+\[ \ans{D_{\mathbf u}f=-\frac{3+2\sqrt3}{3}} \]
+(b) $f(2,5)=1$, so the level curve is the parabola $y=x^2+1$. $\nabla f=\langle-4,1\rangle$ is normal
+to it at $(2,5)$.
+\[ \ans{y=4x-3} \]
+(c) $\nabla F=\langle yz,xz,xy\rangle=\langle6,3,2\rangle$:
+\[ \ans{\frac{x-1}{6}=\frac{y-2}{3}=\frac{z-3}{2}} \]
+
+\question{4}{curl, divergence and a piecewise path}
+(a) $\ans{\operatorname{curl}\mathbf F=\langle-2yz,\,-2xz,\,-x^2\rangle}$, which is not zero, so
+$\mathbf F$ is not conservative. Its divergence is $0+0+0=0$.
+
+(b) $\operatorname{div}\mathbf F=2xy+z^2+x^2$, which equals $\ans{-2}$ at the point: a
+\textbf{sink}.
+
+(c) The first segment has $y=0$ and $dy=0$. On the second, $x=2$:
+\[ \int_0^34\,dy\qquad\ans{=12} \]
+
+\question{5}{Green's theorem and a parabolic cylinder}
+(a) $Q_x-P_y=x^2+y^2$:
+\[ \int_0^\pi\!\!\int_1^2r^2\cdot r\,dr\,d\theta\qquad\ans{=\frac{15\pi}{4}} \]
+(b) Project onto the $xz$-plane, with $dS=\sqrt{1+4x^2}\,dx\,dz$:
+\[ \int_0^3\!\int_0^{\sqrt2}x\sqrt{1+4x^2}\,dx\,dz=3\cdot\frac{27-1}{12}\qquad\ans{=\frac{13}{2}} \]
+
+\question{6}{choosing the order, and a wedge}
+(a) Integrate in $x$ first:
+\[ \int_0^2\!\int_0^ye^{-y^2}\,dx\,dy=\int_0^2ye^{-y^2}\,dy\qquad\ans{=\frac{1-e^{-4}}{2}} \]
+(b) The wedge is $\frac\pi4\le\theta\le\frac\pi2$, $0\le r\le3$:
+\[ V=\int_{\pi/4}^{\pi/2}\!\int_0^3\sqrt{9-r^2}\,r\,dr\,d\theta=\frac\pi4\cdot9
+\qquad\ans{=\frac{9\pi}{4}} \]
+
+\question{7}{Stokes' theorem}
+$\nabla\times\mathbf F=\langle-3,-1,-2\rangle$ and $\mathbf n\,dS=\langle2,1,1\rangle\,dA$, so the
+integrand is $-9$. The projection is a triangle of area 1.
+\[ \ans{\oint_C\mathbf F\cdot d\mathbf r=-9} \]
+
+\question{8}{divergence theorem twice}
+(a) $\nabla\cdot\mathbf F=3\rho^2$:
+\[ \int_0^3 3\rho^2\cdot4\pi\rho^2\,d\rho\qquad\ans{=\frac{2916\pi}{5}} \]
+(b) $\nabla\cdot\mathbf F=z+2y+1$:
+\[ \int_0^3\!\int_{-2}^2\!\int_0^{4-y^2}(z+2y+1)\,dz\,dy\,dx
+=3\int_{-2}^2\left(\frac{(4-y^2)^2}{2}+(2y+1)(4-y^2)\right)dy\qquad\ans{=\frac{416}{5}} \]
+
+\question{9}{reversed path and a volume in two systems}
+(a) From $(0,0)$ to $(2,4)$ the integral is $\int_0^2\left(x^3+2x^3\right)dx=12$. Reversing the
+direction changes the sign: $\ans{-12}$
+
+(b)
+\[ V=\int_0^{2\pi}\!\!\int_0^3\!\!\int_0^rr\,dz\,dr\,d\theta
+=\int_0^{2\pi}\!\!\int_{\pi/4}^{\pi/2}\!\!\int_0^{3\csc\phi}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta
+\qquad\ans{=18\pi} \]
+
+\end{document}
