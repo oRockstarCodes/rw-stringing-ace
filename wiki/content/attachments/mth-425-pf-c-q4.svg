@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220" font-family="DM Sans, system-ui, sans-serif" font-size="14" fill="#8a8a93">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8a93"/></marker></defs>
+<line x1="20.0" y1="110.0" x2="220.0" y2="110.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="120.0" y1="12.0" x2="120.0" y2="208.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="50.0" cy="180.0" r="3.5"/>
+<line x1="50.0" y1="180.0" x2="22.0" y2="152.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="50.0" cy="110.0" r="3.5"/>
+<line x1="50.0" y1="110.0" x2="22.0" y2="110.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="50.0" cy="40.0" r="3.5"/>
+<line x1="50.0" y1="40.0" x2="22.0" y2="68.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="120.0" cy="180.0" r="3.5"/>
+<line x1="120.0" y1="180.0" x2="120.0" y2="152.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="120.0" cy="110.0" r="3.5"/>
+<circle cx="120.0" cy="40.0" r="3.5"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="68.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="190.0" cy="180.0" r="3.5"/>
+<line x1="190.0" y1="180.0" x2="218.0" y2="152.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="190.0" cy="110.0" r="3.5"/>
+<line x1="190.0" y1="110.0" x2="218.0" y2="110.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="190.0" cy="40.0" r="3.5"/>
+<line x1="190.0" y1="40.0" x2="218.0" y2="68.0" stroke="#c99a12" stroke-width="2" marker-end="url(#a)"/>
+</svg>
