@@ -1,0 +1,186 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,left=0.7in,right=0.7in,top=1.4in,bottom=0.85in,headheight=0.9in,headsep=0.15in,footskip=0.35in]{geometry}
+\usepackage{amsmath,amssymb,array}
+\newcommand{\melonversion}{C}
+\input{melon-header}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\newcommand{\question}[1]{\textbf{#1.} (10 pts.)\quad}
+\newcommand{\blankpage}{\newpage\null\newpage}
+\newcommand{\boxes}{{\setlength{\unitlength}{1pt}\begin{picture}(408,26)
+  \multiput(0,0)(24,0){18}{\line(0,1){26}}
+  \put(0,0){\line(1,0){408}}\put(0,26){\line(1,0){408}}
+\end{picture}}}
+
+\begin{document}
+
+%----------------------------------------------------------------- cover
+\begin{center}
+  \large\bfseries
+  Melon Files\\
+  MTH 425 Fall 2026\\
+  Practice Final Exam\\
+  Version C
+
+  \medskip
+  \normalfont\normalsize Author: Rocky Wang
+
+  \smallskip
+  \small\itshape Unofficial practice copy for self-study
+\end{center}
+
+\smallskip
+{\large Date: December 2026\hspace{4em}Duration:\quad 2 hours}
+
+\vfill
+\begin{center}
+\setlength{\fboxrule}{2pt}\setlength{\fboxsep}{14pt}
+\fbox{\begin{minipage}{408pt}
+  \ttfamily\footnotesize First name (please write as legibly as possible within the boxes)\\[2pt]
+  \boxes
+
+  \bigskip Last name\\[2pt]
+  \boxes
+
+  \bigskip Student ID number\\[2pt]
+  \boxes
+\end{minipage}}
+\end{center}
+
+\vfill
+{\large E-mail:\rule{2.3in}{0.4pt}\hfill SIGNATURE:\rule{1.5in}{0.4pt}}
+
+\vfill
+\begin{center}\bfseries\underline{INSTRUCTIONS}:\end{center}
+\begin{itemize}
+  \item Verify that your test has 9 questions. The last sheet contains the table of
+        Laplace transforms.
+  \item This is a closed-book examination: the use of notes, formula sheets, books or
+        calculators is not allowed.
+  \item Unless otherwise instructed, \textbf{make sure you include all significant steps
+        in your solution, presented in the correct order. Unjustified answers will be
+        given little or no credit. Cross out or erase all rough work not relevant to
+        your solution.} Put a box around your final \fbox{\textbf{answer.}}
+
+        If you need more space, use the back of the page. Indicate this fact on the
+        original page, making sure that your solution cannot be confused with any rough
+        work which may be there.
+  \item Have your student card available on your desk.
+\end{itemize}
+\blankpage
+
+\question{1} Consider $\;y'+2y=g(t)$, $\;y(0)=1$, where
+\[ g(t)=\begin{cases} 0, & 0\le t<1,\\ 4, & 1\le t<3,\\ 0, & t\ge3. \end{cases} \]
+(a) Write $g$ in terms of unit step functions and find $\mathcal L\{g(t)\}$.
+
+\vfill
+(b) Use the Laplace transform to solve the initial-value problem.
+\vfill
+\blankpage
+
+\question{2} Consider the following system of differential equations
+\begin{align*}
+  \frac{d^2x}{dt^2} &= y \\[4pt]
+  \frac{d^2y}{dt^2} &= x
+\end{align*}
+\[ x(0)=2,\quad x'(0)=0,\quad y(0)=0,\quad y'(0)=0. \]
+Use the Laplace transform to \textbf{solve for both $\mathbf{x(t)}$ and $\mathbf{y(t)}$}.
+\vfill
+\blankpage
+
+\question{3} (a) The temperature of a plate is $T(x,y)=30-x^2-3y^2$. At $(2,1)$, find the direction of
+most rapid \textbf{decrease} and that rate of change. Also find the directional derivative in the
+direction making an angle $\theta=\pi/3$ with the positive $x$-axis.
+
+\vfill
+(b) Find the tangent plane and symmetric equations of the normal line to
+$z^2-x^2-y^2=4$ at $(1,2,3)$.
+
+\vfill
+(c) Let $\mathbf r(s)=\cos2s\,\mathbf i+\sin2s\,\mathbf j+e^{-3s}\,\mathbf k$ with $s=t^2$. Use the chain
+rule to find $d\mathbf r/dt$. Also find $\dfrac{d}{dt}\left[\mathbf u\cdot\mathbf v\right]$, where
+$\mathbf u=t\,\mathbf i+t^2\,\mathbf j+t^3\,\mathbf k$ and $\mathbf v=t^2\,\mathbf i-\mathbf j+t\,\mathbf k$.
+\vfill
+\blankpage
+
+\question{4} Let $\mathbf F=(2xyz+1)\,\mathbf i+x^2z\,\mathbf j+(x^2y+2z)\,\mathbf k$.
+
+(a) Find $\operatorname{curl}\mathbf F$ and $\operatorname{div}\mathbf F$. Is $\mathbf F$ irrotational?
+
+\vfill
+(b) Find a potential function for $\mathbf F$ and evaluate
+$\displaystyle\int_C\mathbf F\cdot d\mathbf r$, where
+$C:\;x=1+t,\;y=2t,\;z=t^2+1,\;0\le t\le1$.
+
+\vfill
+(c) Sketch the vector field $\mathbf G(x,y)=x\,\mathbf i-y\,\mathbf j$ by drawing its vectors at the
+points with $x,y\in\{-1,0,1\}$.
+\vfill
+\blankpage
+
+\question{5} (a) Use Green's theorem to find the work done by $\mathbf F=-y^2\,\mathbf i+x^2\,\mathbf j$
+on a particle that moves once counterclockwise around the boundary of the region between $y=x^2$
+and $y=x$.
+
+\vfill
+(b) Evaluate $\displaystyle\iint_S z\,dS$, where $S$ is the first-octant portion of the
+cylinder $y^2+z^2=9$ between $x=0$ and $x=4$.
+\vfill
+\blankpage
+
+\question{6} (a) Use a double integral to find the volume of the solid in the first octant bounded by the
+coordinate planes and the plane $2x+y+z=4$.
+
+\vfill
+(b) Find the center of mass of the lamina bounded by $y=4-x^2$ and $y=0$ whose density is
+$\rho(x,y)=y$.
+\vfill
+\blankpage
+
+\question{7} Use Stokes' theorem to evaluate $\displaystyle\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS$,
+where $\mathbf F=-2y\,\mathbf i+2x\,\mathbf j+xyz^2\,\mathbf k$, and $S$ is the part of the cone
+$z=\sqrt{x^2+y^2}$ with $z\le2$, oriented \textbf{downward}.
+\vfill
+\blankpage
+
+\question{8} Use the divergence theorem to evaluate $\displaystyle\iint_S\mathbf F\cdot\mathbf n\,dS$,
+where $\mathbf F=(x^2+e^y)\,\mathbf i+(y+\sin x)\,\mathbf j+(z+xy)\,\mathbf k$, and $S$ is the
+surface of the solid bounded by the cylinder $x^2+y^2=4$ and the planes $z=0$ and $x+z=4$, with
+$\mathbf n$ pointing outward.
+\vfill
+\blankpage
+
+\question{9} (a) Find the work done by $\mathbf F=-y\,\mathbf i+x\,\mathbf j+z\,\mathbf k$ along the
+helix $\mathbf r(t)=\cos t\,\mathbf i+\sin t\,\mathbf j+t\,\mathbf k$, $0\le t\le2\pi$.
+
+\vfill
+(b) Find the volume of the solid cut from the ball $x^2+y^2+z^2\le4$ by the cylinder
+$r=2\cos\theta$.
+\vfill
+\blankpage
+
+%----------------------------------------------------------------- table
+\vspace*{2em}
+\begin{center}
+\large\bfseries Table of Laplace Transforms
+
+\bigskip\normalfont\normalsize
+\renewcommand{\arraystretch}{2.9}
+\begin{tabular}{p{1.5in}p{4.2in}}
+$f(t)$ & $\displaystyle\mathcal L\{f(t)\}=F(s)=\int_0^\infty f(t)e^{-st}\,dt$\\\hline
+$1$ & $\dfrac1s$\\\hline
+$t^n$ & $\dfrac{n!}{s^{n+1}},\quad n=0,1,2,3,\cdots\quad$ Note: $0!=1$\\\hline
+$e^{at}$ & $\dfrac{1}{s-a}$\\\hline
+$\cos kt$ & $\dfrac{s}{s^2+k^2}$\\\hline
+$\sin kt$ & $\dfrac{k}{s^2+k^2}$\\\hline
+$e^{at}f(t)$ & $F(s-a)$\\\hline
+$\dfrac{df}{dt}$ & $sF(s)-f(0)$\\\hline
+$\dfrac{d^2f}{dt^2}$ & $s^2F(s)-sf(0)-f'(0)$\\\hline
+$\dfrac{d^nf}{dt^n}$ & $s^nF(s)-s^{n-1}f(0)-s^{n-2}f'(0)-\cdots-f^{(n-1)}(0)$\\\hline
+$f(t-a)\,U(t-a)$ & $e^{-as}F(s)$\\\hline
+$g(t)\,U(t-a)$ & $e^{-as}\mathcal L\{g(t+a)\}$\\\hline
+\end{tabular}
+\end{center}
+\blankpage
+
+\end{document}

@@ -1,0 +1,107 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,left=0.7in,right=0.7in,top=1.05in,bottom=0.85in,headheight=0.6in,headsep=0.15in,footskip=0.35in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\melonversion}{D}
+\input{melon-header}
+% No QR code on the solutions; keep the text block.
+\fancyhead[RO]{\melontext}
+\fancyhead[LE]{\melontext}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+% Start a new page if the heading would be left without the work below it.
+\newcommand{\question}[2]{\par\vskip0pt plus 9\baselineskip\penalty-250\vskip0pt plus -9\baselineskip
+  \bigskip\textbf{Question #1} --- #2\par\nobreak}
+\newcommand{\ans}[1]{\boxed{#1}}
+
+\begin{document}
+\vspace*{\fill}
+\begin{center}
+{\LARGE\bfseries Melon Files\par}
+\bigskip
+{\Large\bfseries MTH 425 Fall 2026\par}
+\bigskip
+{\Huge\bfseries Practice Final Exam\par}
+\bigskip
+{\LARGE\bfseries Version D: Solutions\par}
+\vspace{1in}
+{\large Author: Rocky Wang\par}
+\smallskip
+{\itshape Unofficial practice copy for self-study\par}
+\vspace{0.6in}
+{\bfseries Try the exam first. The solutions start on the next page.\par}
+\end{center}
+\vspace*{\fill}
+\newpage
+
+\question{1}{inverse transforms and a cosine forcing term}
+(a) $\dfrac{3s+1}{(s-1)^2(s+1)}=\dfrac{1/2}{s-1}+\dfrac{2}{(s-1)^2}-\dfrac{1/2}{s+1}$
+\[ \ans{f=\tfrac12e^t+2te^t-\tfrac12e^{-t}} \]
+(b) $\dfrac{s+3}{s^2+4s+5}=\dfrac{(s+2)+1}{(s+2)^2+1}\;\to\;e^{-2t}(\cos t+\sin t)$, then shift by 2:
+\[ \ans{f=e^{-2(t-2)}\left(\cos(t-2)+\sin(t-2)\right)U(t-2)} \]
+(c) $Y=\dfrac{5s}{(s^2+1)(s^2+2s+2)}=\dfrac{s+2}{s^2+1}-\dfrac{(s+1)+3}{(s+1)^2+1}$
+\[ \ans{y=\cos t+2\sin t-e^{-t}(\cos t+3\sin t)} \]
+
+\question{2}{system with complex roots}
+$sX-1=X-2Y$ and $sY=2X+Y$, so $Y=\dfrac{2X}{s-1}$ and
+\[ X=\frac{s-1}{(s-1)^2+4},\qquad Y=\frac{2}{(s-1)^2+4}. \]
+\[ \ans{x=e^t\cos2t}\qquad\ans{y=e^t\sin2t} \]
+
+\question{3}{vector functions and a tangent plane}
+(a) The limits as $t\to1$ are $-\pi$, $2$ and $1$:
+\[ \ans{\mathbf r(1)=\langle-\pi,\,2,\,1\rangle} \]
+(b) Integrate and apply $\mathbf r(0)$:
+\[ \ans{\mathbf r(t)=\langle t^2+1,\;\sin t,\;3-e^{-t}\rangle} \]
+(c) $\mathbf u\times\mathbf v=\langle t^4-t,\;1-t^3,\;0\rangle$, so
+\[ \ans{\frac{d}{dt}[\mathbf u\times\mathbf v]=\langle4t^3-1,\,-3t^2,\,0\rangle} \]
+(d) $z_x=\dfrac{2x}{x^2+y^2}=2$ and $z_y=0$ at the point:
+\[ \ans{z=2x-2} \]
+
+\question{4}{a domain with a hole}
+(a)
+\[ \frac{\partial P}{\partial y}=\frac{y^2-x^2}{(x^2+y^2)^2}=\frac{\partial Q}{\partial x}. \]
+(b) With $x=\cos t$, $y=\sin t$: $\displaystyle\int_0^{2\pi}1\,dt$ gives $\ans{2\pi}$. A closed path
+gives a nonzero value, so the integral is \textbf{not} path independent. The domain has a hole at
+the origin, so it is not simply connected and the test $P_y=Q_x$ is not enough.
+
+(c) This circle does not enclose the origin, so Green's theorem applies:
+\[ \ans{\oint_C\mathbf F\cdot d\mathbf r=0} \]
+
+\question{5}{area by a line integral, and a direct flux}
+(a) With $x=3\cos t$, $y=2\sin t$:
+\[ A=\frac12\oint x\,dy-y\,dx=\frac12\int_0^{2\pi}6\,dt\qquad\ans{=6\pi} \]
+(b) $\mathbf n\,dS=\langle2x,2y,1\rangle\,dA$, so
+$\mathbf F\cdot\mathbf n\,dS=(2x^2+2y^2+z)\,dA=(r^2+4)\,dA$:
+\[ \int_0^{2\pi}\!\!\int_0^2(r^2+4)\,r\,dr\,d\theta\qquad\ans{=24\pi} \]
+
+\question{6}{changing order, an annulus}
+(a) The region is bounded by $y=1$, $y=2x+1$ and $x=2$:
+\[ \ans{\int_1^5\!\int_{(y-1)/2}^{2}f(x,y)\,dx\,dy} \]
+(b) The $y$ term integrates to zero by symmetry:
+\[ \int_0^{2\pi}\!\!\int_1^3r^2\cos^2\theta\,r\,dr\,d\theta=\pi\cdot\frac{81-1}{4}
+\qquad\ans{=20\pi} \]
+(c) The solid is the tetrahedron $x,y,z\ge0$, $x+y+z\le1$:
+\[ \ans{\int_0^1\!\int_0^{1-y}\!\int_0^{1-y-z}f\,dx\,dz\,dy} \]
+
+\question{7}{Stokes' theorem}
+$\nabla\times\mathbf F=\langle0,0,3x^2+3y^2\rangle$. With $z=3-2x-2y$,
+$\mathbf n\,dS=\langle2,2,1\rangle\,dA$:
+\[ \int_0^{2\pi}\!\!\int_0^13r^2\cdot r\,dr\,d\theta\qquad\ans{=\frac{3\pi}{2}} \]
+
+\question{8}{verifying the divergence theorem}
+Triple integral: $\nabla\cdot\mathbf F=1-1+2z$, so
+$\displaystyle\iiint2z\,dV=\pi\int_0^22z\,dz=4\pi$.
+
+Flux: on the top, $\mathbf F\cdot\mathbf k=4$, giving $4\pi$. On the bottom,
+$\mathbf F\cdot(-\mathbf k)=0$. On the side, $\mathbf n=\langle x,y,0\rangle$ and
+$\mathbf F\cdot\mathbf n=x^2-y^2=\cos2\theta$, which integrates to zero.
+\[ \ans{\text{both sides equal }4\pi} \]
+
+\question{9}{wire mass and a cylindrical integral}
+(a) $ds=\sqrt{1+y^2}\,dy$:
+\[ m=\int_0^{\sqrt3}y\sqrt{1+y^2}\,dy=\left.\tfrac13(1+y^2)^{3/2}\right|_0^{\sqrt3}
+\qquad\ans{=\frac73} \]
+(b)
+\[ \int_0^{2\pi}\!\!\int_0^3\!\!\int_1^3z\,r\cdot r\,dz\,dr\,d\theta=2\pi\cdot9\cdot4\qquad\ans{=72\pi} \]
+
+\end{document}

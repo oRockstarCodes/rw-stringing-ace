@@ -1,0 +1,121 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,left=0.7in,right=0.7in,top=1.05in,bottom=0.85in,headheight=0.6in,headsep=0.15in,footskip=0.35in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{pict2e}
+\newcommand{\melonversion}{C}
+\input{melon-header}
+% No QR code on the solutions; keep the text block.
+\fancyhead[RO]{\melontext}
+\fancyhead[LE]{\melontext}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+% Start a new page if the heading would be left without the work below it.
+\newcommand{\question}[2]{\par\vskip0pt plus 9\baselineskip\penalty-250\vskip0pt plus -9\baselineskip
+  \bigskip\textbf{Question #1} --- #2\par\nobreak}
+\newcommand{\ans}[1]{\boxed{#1}}
+
+\begin{document}
+\vspace*{\fill}
+\begin{center}
+{\LARGE\bfseries Melon Files\par}
+\bigskip
+{\Large\bfseries MTH 425 Fall 2026\par}
+\bigskip
+{\Huge\bfseries Practice Final Exam\par}
+\bigskip
+{\LARGE\bfseries Version C: Solutions\par}
+\vspace{1in}
+{\large Author: Rocky Wang\par}
+\smallskip
+{\itshape Unofficial practice copy for self-study\par}
+\vspace{0.6in}
+{\bfseries Try the exam first. The solutions start on the next page.\par}
+\end{center}
+\vspace*{\fill}
+\newpage
+
+\question{1}{a pulse that switches on and off}
+(a) $g(t)=4U(t-1)-4U(t-3)$.
+\[ \ans{\mathcal L\{g\}=\frac{4\left(e^{-s}-e^{-3s}\right)}{s}} \]
+(b) $sY-1+2Y=\mathcal L\{g\}$, so $Y=\dfrac{1}{s+2}+\dfrac{4(e^{-s}-e^{-3s})}{s(s+2)}$ with
+$\dfrac{4}{s(s+2)}=\dfrac2s-\dfrac{2}{s+2}$.
+\[ \ans{y=e^{-2t}+2\left(1-e^{-2(t-1)}\right)U(t-1)-2\left(1-e^{-2(t-3)}\right)U(t-3)} \]
+
+\question{2}{second-order system}
+$s^2X-2s=Y$ and $s^2Y=X$. Then $X\left(s^2-\dfrac1{s^2}\right)=2s$, so
+\[ X=\frac{2s^3}{s^4-1}=\frac{s}{s^2-1}+\frac{s}{s^2+1}
+=\frac{1/2}{s-1}+\frac{1/2}{s+1}+\frac{s}{s^2+1},\qquad
+Y=\frac{X}{s^2}=\frac{s}{s^2-1}-\frac{s}{s^2+1}. \]
+\[ \ans{x=\tfrac12\left(e^t+e^{-t}\right)+\cos t}\qquad
+\ans{y=\tfrac12\left(e^t+e^{-t}\right)-\cos t} \]
+
+\question{3}{gradient, tangent plane and normal line}
+(a) $\nabla T(2,1)=\langle-4,-6\rangle$. Most rapid decrease is along $-\nabla T$:
+\[ \ans{\mathbf u=\tfrac{1}{\sqrt{13}}\langle2,3\rangle,\ \text{rate }-2\sqrt{13}} \]
+\[ D_\theta T=-4\cos\tfrac\pi3-6\sin\tfrac\pi3\qquad\ans{=-2-3\sqrt3} \]
+(b) With $F=z^2-x^2-y^2$, $\nabla F=\langle-2,-4,6\rangle$, parallel to $\langle1,2,-3\rangle$.
+\[ \ans{x+2y-3z=-4}\qquad\ans{x-1=\frac{y-2}{2}=\frac{z-3}{-3}} \]
+(c) $\dfrac{d\mathbf r}{dt}=\dfrac{d\mathbf r}{ds}\dfrac{ds}{dt}$ with $ds/dt=2t$:
+\[ \ans{\frac{d\mathbf r}{dt}=\langle-4t\sin2t^2,\;4t\cos2t^2,\;-6te^{-3t^2}\rangle} \]
+Since $\mathbf u\cdot\mathbf v=t^3-t^2+t^4$,
+\[ \ans{\frac{d}{dt}[\mathbf u\cdot\mathbf v]=4t^3+3t^2-2t} \]
+
+\question{4}{curl, divergence and a potential function}
+(a) $\ans{\operatorname{curl}\mathbf F=\mathbf 0}$ (irrotational), and
+$\ans{\operatorname{div}\mathbf F=2yz+2}$.
+
+(b) $\phi=x^2yz+x+z^2$, with endpoints $(1,0,1)$ and $(2,2,2)$:
+\[ \phi(2,2,2)-\phi(1,0,1)=22-2\qquad\ans{=20} \]
+(c) The vectors point away from the origin along the $x$-axis and toward it along the
+$y$-axis (drawn here shortened):
+\begin{center}\setlength{\unitlength}{1pt}
+\begin{picture}(140,140)(0,0)
+\put(25,25){\circle*{2}}\put(25,25){\vector(-1,1){18}}
+\put(25,70){\circle*{2}}\put(25,70){\vector(-1,0){18}}
+\put(25,115){\circle*{2}}\put(25,115){\vector(-1,-1){18}}
+\put(70,25){\circle*{2}}\put(70,25){\vector(0,1){18}}
+\put(70,70){\circle*{3}}
+\put(70,115){\circle*{2}}\put(70,115){\vector(0,-1){18}}
+\put(115,25){\circle*{2}}\put(115,25){\vector(1,1){18}}
+\put(115,70){\circle*{2}}\put(115,70){\vector(1,0){18}}
+\put(115,115){\circle*{2}}\put(115,115){\vector(1,-1){18}}
+\end{picture}\end{center}
+
+\question{5}{work by Green's theorem, and a cylinder}
+(a) $Q_x-P_y=2x+2y$:
+\[ W=\int_0^1\!\int_{x^2}^x(2x+2y)\,dy\,dx=\int_0^1\left(3x^2-2x^3-x^4\right)dx
+\qquad\ans{=\frac{3}{10}} \]
+(b) $z=\sqrt{9-y^2}$ gives $dS=\dfrac{3}{\sqrt{9-y^2}}\,dA$, so $z\,dS=3\,dA$:
+\[ \int_0^4\!\int_0^3 3\,dy\,dx\qquad\ans{=36} \]
+
+\question{6}{volume and center of mass}
+(a) The base is the triangle $2x+y\le4$:
+\[ V=\int_0^2\!\int_0^{4-2x}(4-2x-y)\,dy\,dx=\int_0^2\frac{(4-2x)^2}{2}\,dx
+\qquad\ans{=\frac{16}{3}} \]
+(b) By symmetry $\bar x=0$.
+\[ m=\int_{-2}^2\frac{(4-x^2)^2}{2}\,dx=\frac{256}{15},\qquad
+M_x=\int_{-2}^2\frac{(4-x^2)^3}{3}\,dx=\frac{4096}{105}. \]
+\[ \ans{(\bar x,\bar y)=\left(0,\;\tfrac{16}{7}\right)} \]
+
+\question{7}{surface integral of a curl through its boundary}
+The boundary is $x^2+y^2=4$, $z=2$. A downward normal means $C$ is \emph{clockwise} from above.
+Counterclockwise, with $x=2\cos t$, $y=2\sin t$:
+\[ \int_0^{2\pi}\left(8\sin^2t+8\cos^2t\right)dt=16\pi, \]
+so
+\[ \ans{\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=-16\pi} \]
+
+\question{8}{cylinder cut by a slanted plane}
+$\nabla\cdot\mathbf F=2x+2$ and $0\le z\le4-x$:
+\[ \iint_{x^2+y^2\le4}(2x+2)(4-x)\,dA=\iint\left(8+6x-2x^2\right)dA=32\pi+0-8\pi
+\qquad\ans{=24\pi} \]
+
+\question{9}{work along a helix and a cut ball}
+(a) $\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)=\sin^2t+\cos^2t+t$:
+\[ W=\int_0^{2\pi}(1+t)\,dt\qquad\ans{=2\pi+2\pi^2} \]
+(b) For $-\frac\pi2\le\theta\le\frac\pi2$ and $0\le r\le2\cos\theta$:
+\[ V=2\int_{-\pi/2}^{\pi/2}\!\int_0^{2\cos\theta}\sqrt{4-r^2}\,r\,dr\,d\theta
+=\frac{16}{3}\int_{-\pi/2}^{\pi/2}\left(1-|\sin^3\theta|\right)d\theta
+\qquad\ans{=\frac{16\pi}{3}-\frac{64}{9}} \]
+
+\end{document}
