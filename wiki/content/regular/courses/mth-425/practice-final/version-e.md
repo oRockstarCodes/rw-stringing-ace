@@ -203,15 +203,25 @@ $$
 
 **(a) Step 1.** $\operatorname{div}\mathbf F=3x^2+3y^2+3z^2=3\rho^2$.
 
-**Step 2.** Integrate over the ball in shells of area $4\pi\rho^2$:
+**Step 2. Apply the divergence theorem** to get a triple integral over the ball $D$, in spherical coordinates:
 
 $$
-\int_0^33\rho^2\cdot4\pi\rho^2\,d\rho=12\pi\cdot\frac{3^5}{5}=\boxed{\frac{2916\pi}{5}}
+\iint_S\mathbf F\cdot\mathbf n\,dS=\iiint_D3\rho^2\,dV=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^33\rho^4\sin\phi\,d\rho\,d\phi\,d\theta
+$$
+
+The two angle integrals give $4\pi$:
+
+$$
+=4\pi\int_0^33\rho^4\,d\rho=12\pi\cdot\frac{3^5}{5}=\boxed{\frac{2916\pi}{5}}
 $$
 
 **(b) Step 1.** $\operatorname{div}\mathbf F=z+2y+1$.
 
-**Step 2. Limits:** $0\le x\le3$, $-2\le y\le2$, $0\le z\le4-y^2$.
+**Step 2. Apply the divergence theorem,** with $0\le x\le3$, $-2\le y\le2$, $0\le z\le4-y^2$:
+
+$$
+\iiint_D(z+2y+1)\,dV=\int_0^3\!\!\int_{-2}^2\!\int_0^{4-y^2}(z+2y+1)\,dz\,dy\,dx
+$$
 
 **Step 3. Integrate in $z$, then use $\int_0^3dx=3$:**
 

@@ -281,10 +281,20 @@ $$
 \nabla\cdot\mathbf F=1+1+1=3
 $$
 
-**Step 3. Volume integral.**
+**Step 3. Apply the divergence theorem.** The flux through the closed surface becomes a triple integral over the solid $D$ inside it:
 
 $$
-\iint_{S+S_1}\mathbf F\cdot\mathbf n\,dS=3\int_0^{2\pi}\!\!\int_0^2(4-r^2)\,r\,dr\,d\theta=3(8\pi)=24\pi
+\iint_{S+S_1}\mathbf F\cdot\mathbf n\,dS=\iiint_D\nabla\cdot\mathbf F\,dV=\iiint_D3\,dV
+$$
+
+In cylindrical coordinates, $z$ runs from the disk $z=0$ up to the paraboloid $z=4-r^2$:
+
+$$
+=\int_0^{2\pi}\!\!\int_0^2\!\!\int_0^{4-r^2}3r\,dz\,dr\,d\theta
+$$
+
+$$
+=\int_0^{2\pi}\!\!\int_0^23(4-r^2)\,r\,dr\,d\theta=24\pi
 $$
 
 **Step 4. Flux through the disk.** On $z=0$, $\mathbf F\cdot(-\mathbf k)=-(z+3)=-3$, so the flux is $-3\cdot4\pi=-12\pi$.

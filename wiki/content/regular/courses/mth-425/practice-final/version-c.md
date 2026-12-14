@@ -240,7 +240,13 @@ $$
 
 **Step 1. Divergence.** $\operatorname{div}\mathbf F=2x+1+1=2x+2$.
 
-**Step 2. Limits.** Over the disk $x^2+y^2\le4$, $z$ runs from $0$ to $4-x$.
+**Step 2. Apply the divergence theorem.** The flux becomes a triple integral over the solid $D$:
+
+$$
+\iint_S\mathbf F\cdot\mathbf n\,dS=\iiint_D(2x+2)\,dV=\iint_{x^2+y^2\le4}\int_0^{4-x}(2x+2)\,dz\,dA
+$$
+
+Over the disk $x^2+y^2\le4$, $z$ runs from $0$ to $4-x$.
 
 **Step 3. Integrate in $z$:**
 

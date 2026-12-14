@@ -86,8 +86,9 @@ integrand is $-9$. The projection is a triangle of area 1.
 \[ \ans{\oint_C\mathbf F\cdot d\mathbf r=-9} \]
 
 \question{8}{divergence theorem twice}
-(a) $\nabla\cdot\mathbf F=3\rho^2$:
-\[ \int_0^3 3\rho^2\cdot4\pi\rho^2\,d\rho\qquad\ans{=\frac{2916\pi}{5}} \]
+(a) $\nabla\cdot\mathbf F=3\rho^2$. The flux is a triple integral over the ball $D$:
+\[ \iiint_D3\rho^2\,dV=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^33\rho^4\sin\phi\,d\rho\,d\phi\,d\theta
+=4\pi\int_0^33\rho^4\,d\rho\qquad\ans{=\frac{2916\pi}{5}} \]
 (b) $\nabla\cdot\mathbf F=z+2y+1$:
 \[ \int_0^3\!\int_{-2}^2\!\int_0^{4-y^2}(z+2y+1)\,dz\,dy\,dx
 =3\int_{-2}^2\left(\frac{(4-y^2)^2}{2}+(2y+1)(4-y^2)\right)dy\qquad\ans{=\frac{416}{5}} \]

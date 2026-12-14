@@ -106,8 +106,9 @@ so
 \[ \ans{\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=-16\pi} \]
 
 \question{8}{cylinder cut by a slanted plane}
-$\nabla\cdot\mathbf F=2x+2$ and $0\le z\le4-x$:
-\[ \iint_{x^2+y^2\le4}(2x+2)(4-x)\,dA=\iint\left(8+6x-2x^2\right)dA=32\pi+0-8\pi
+$\nabla\cdot\mathbf F=2x+2$ and $0\le z\le4-x$. By the divergence theorem the flux is a triple integral:
+\[ \iiint_D(2x+2)\,dV=\iint_{x^2+y^2\le4}\int_0^{4-x}(2x+2)\,dz\,dA \]
+\[ =\iint_{x^2+y^2\le4}(2x+2)(4-x)\,dA=\iint\left(8+6x-2x^2\right)dA=32\pi+0-8\pi
 \qquad\ans{=24\pi} \]
 
 \question{9}{work along a helix and a cut ball}
