@@ -62,6 +62,13 @@ export default ((opts?: Options) => {
         return s.startsWith(folder + "concepts/") && !s.endsWith("/index")
       })
       .sort((a, b) => String(a.frontmatter?.title).localeCompare(String(b.frontmatter?.title)))
+    // Practice exams live in a practice-final/ folder of their own, so they aren't counted as chapters
+    const practice = allFiles
+      .filter((f) => {
+        const s = f.slug ?? ""
+        return s.startsWith(folder + "practice-final/") && !s.endsWith("/index")
+      })
+      .sort(byName)
     const labs = fileData.melonLabs ?? []
 
     const term = fm.term ? String(fm.term) : undefined
@@ -100,7 +107,7 @@ export default ((opts?: Options) => {
             chapters={links}
           />
 
-          {(labs.length > 0 || concepts.length > 0) && (
+          {(labs.length > 0 || concepts.length > 0 || practice.length > 0) && (
             <div class="melon-course-more">
               {labs.length > 0 && (
                 <section>
@@ -115,6 +122,20 @@ export default ((opts?: Options) => {
                         ? "Lab projects"
                         : "Lab reports and projects"}
                   </a>
+                </section>
+              )}
+              {practice.length > 0 && (
+                <section>
+                  <h2 class="melon-aside-title">Practice final</h2>
+                  <ul class="melon-concepts">
+                    {practice.map((f) => (
+                      <li>
+                        <a href={resolveRelative(here, f.slug! as FullSlug)} class="internal">
+                          {String(f.frontmatter?.title ?? f.slug)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
               {concepts.length > 0 && (

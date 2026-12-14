@@ -13,7 +13,7 @@ import { QuartzTransformerPlugin } from "../types"
 // `<span class="answer-ends"></span>` where the answer ends, if prose that follows it
 // shouldn't be folded away.
 
-const EXAMPLE_HEADING = /^(worked\s+)?example\s+\S/i
+const EXAMPLE_HEADING = /^((worked\s+)?example|question)\s+\S/i
 const isHeading = (n: RootContent): n is Element =>
   n.type === "element" && /^h[1-6]$/.test(n.tagName)
 const classes = (n: Element) => {
