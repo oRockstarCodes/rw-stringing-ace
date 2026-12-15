@@ -12,6 +12,9 @@ import { QuartzTransformerPlugin } from "../types"
 // where the answer begins; the toggle starts there instead. Likewise put
 // `<span class="answer-ends"></span>` where the answer ends, if prose that follows it
 // shouldn't be folded away.
+// Where the answer should show and only the working is folded, put
+// `<span class="solution-starts"></span>` where the working begins: everything before it
+// stays visible, and the rest goes behind a "Show detailed solution" toggle.
 
 const EXAMPLE_HEADING = /^((worked\s+)?example|question)\s+\S/i
 const isHeading = (n: RootContent): n is Element =>
@@ -26,6 +29,8 @@ const isMath = (n: Element) =>
   classes(n).some((c) => c === "math-display" || c === "katex-display")
 const isMarker = (n: RootContent) =>
   n.type === "element" && has(n, (el) => classes(el).includes("answer-starts"))
+const isSolutionMarker = (n: RootContent) =>
+  n.type === "element" && has(n, (el) => classes(el).includes("solution-starts"))
 // `<span class="answer-ends"></span>` on its own line: the answer stops there, and the
 // blocks after it (the next explanation) stay outside the toggle
 const isEndMarker = (n: RootContent) =>
@@ -242,7 +247,7 @@ const partsBody = (body: RootContent[]): RootContent[] => {
   return out
 }
 
-const toggle = (answer: ElementContent[], part = false): Element => ({
+const toggle = (answer: ElementContent[], part = false, label = "answer"): Element => ({
   type: "element",
   tagName: "details",
   properties: { className: part ? ["melon-answer", "melon-answer-part"] : ["melon-answer"] },
@@ -256,13 +261,13 @@ const toggle = (answer: ElementContent[], part = false): Element => ({
           type: "element",
           tagName: "span",
           properties: { className: ["melon-answer-show"] },
-          children: [{ type: "text", value: "Show answer" }],
+          children: [{ type: "text", value: `Show ${label}` }],
         },
         {
           type: "element",
           tagName: "span",
           properties: { className: ["melon-answer-hide"] },
-          children: [{ type: "text", value: "Hide answer" }],
+          children: [{ type: "text", value: `Hide ${label}` }],
         },
       ],
     },
@@ -295,6 +300,13 @@ export const MelonExamples: QuartzTransformerPlugin = () => ({
           const endAt = body.findIndex(isEndMarker)
           const tail = endAt >= 0 ? body.splice(endAt).slice(1) : []
           const emit = (...xs: RootContent[]) => out.push(...xs, ...tail)
+          // The answer stays visible and only the working is folded
+          const solutionAt = body.findIndex(isSolutionMarker)
+          if (solutionAt >= 0) {
+            const working = body.slice(solutionAt + 1) as ElementContent[]
+            emit(...body.slice(0, solutionAt), toggle(working, false, "detailed solution"))
+            continue
+          }
           const blocks = body.filter((n): n is Element => n.type === "element")
           // Parts, each with its own question and answer: a toggle per part
           if (blocks.length > 0 && opensWithParts(blocks)) {

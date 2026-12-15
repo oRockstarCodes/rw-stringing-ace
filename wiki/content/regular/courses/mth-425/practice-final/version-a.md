@@ -4,13 +4,17 @@ tags:
   - mth425
 ---
 
-Worked solutions for the Version A practice final, one question at a time. Have the exam beside you and open **Show answer** for the question you want to check.
+Solutions for the Version A practice final. Have the exam beside you: each question shows its answer, and **Show detailed solution** opens the steps.
 
 [[mth-425-practice-final-a-solutions.pdf|Short solutions as a PDF]]
 
 ### Question 1: Initial-value problem with a piecewise forcing term
 
-<span class="answer-starts"></span>
+$$
+y=2t-\tfrac12\sin 2t-\big(2(t-\pi)-\sin 2t\big)U(t-\pi)
+$$
+
+<span class="solution-starts"></span>
 
 **Idea.** The forcing changes formula at $t=\pi$, so write it with a unit step, transform, solve for $Y$, then invert.
 
@@ -78,7 +82,9 @@ So $y=2t-\tfrac12\sin 2t$ before $\pi$, and $y=2\pi+\tfrac12\sin 2t$ from $\pi$ 
 
 ### Question 2: System of equations, solve for x only
 
-<span class="answer-starts"></span>
+$x(t)=1+5e^t\sin t$
+
+<span class="solution-starts"></span>
 
 **Idea.** Transform both equations, then eliminate $Y$, since only $x$ is wanted.
 
@@ -138,7 +144,11 @@ $$
 
 ### Question 3: Directional derivative and tangent planes
 
-<span class="answer-starts"></span>
+**(a)** $D_{\mathbf u}f=\mp\dfrac{16}{\sqrt5}$
+
+**(b)** $(-4,0,2)$ and $(4,0,-2)$
+
+<span class="solution-starts"></span>
 
 **(a) Idea.** A gradient is normal to a level curve, so a tangent vector is perpendicular to it.
 
@@ -196,7 +206,11 @@ The third component is $10z+4x=10z-8z=2z$, which is not zero at these points, so
 
 ### Question 4: Path independence and a potential function
 
-<span class="answer-starts"></span>
+**(a)** $\nabla\times\mathbf F=\mathbf0$, so the integral is independent of the path.
+
+**(b)** $\phi=x^2y+xz^3+y^2z$, and the integral is $18$.
+
+<span class="solution-starts"></span>
 
 **(a) Idea.** On all of $\mathbb R^3$ (no holes), zero curl means the field is conservative.
 
@@ -250,7 +264,11 @@ $$
 
 ### Question 5: Green's theorem and a surface integral
 
-<span class="answer-starts"></span>
+**(a)** $\pi$
+
+**(b)** $4$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Orientation.** Along the $x$-axis, then up the arc, then back: this is counterclockwise, so Green's theorem applies with a plus sign:
 
@@ -310,13 +328,17 @@ $$
 
 ### Question 6: Reversing the order, and spherical coordinates
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{e^8-1}{3}$
+
+![[mth-425-pf-a-q6.svg]]
+
+**(b)** $\dfrac{32\pi(2-\sqrt2)}{5}$
+
+<span class="solution-starts"></span>
 
 **(a) Idea.** $e^{y^3}$ has no elementary antiderivative in $y$, so integrate in $x$ first.
 
-**Step 1. Sketch.** $0\le x\le4$ and $\sqrt x\le y\le2$:
-
-![[mth-425-pf-a-q6.svg]]
+**Step 1. Sketch.** $0\le x\le4$ and $\sqrt x\le y\le2$.
 
 **Step 2. Reverse.** $y=\sqrt x$ is the same curve as $x=y^2$. Horizontal strips run from $x=0$ to $x=y^2$, for $0\le y\le2$:
 
@@ -374,7 +396,9 @@ $$
 
 ### Question 7: Stokes' theorem
 
-<span class="answer-starts"></span>
+$\displaystyle\oint_C\mathbf F\cdot d\mathbf r=36\pi$
+
+<span class="solution-starts"></span>
 
 **Idea.** Replace the line integral around $C$ with the flux of $\nabla\times\mathbf F$ through the flat surface $C$ bounds:
 
@@ -420,7 +444,9 @@ $$
 
 ### Question 8: Divergence theorem on an open surface
 
-<span class="answer-starts"></span>
+$36\pi$
+
+<span class="solution-starts"></span>
 
 **Idea.** The divergence theorem needs a closed surface. Add the bottom disk, then subtract its flux.
 
@@ -466,7 +492,11 @@ $$
 
 ### Question 9: Line integral and a volume in cylindrical coordinates
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{33}{2}$
+
+**(b)** $V=\dfrac{40\pi}{3}$
+
+<span class="solution-starts"></span>
 
 **(a) Idea.** The field is not conservative ($P_y=z$ but $Q_x=2x$), so parametrize the segment.
 

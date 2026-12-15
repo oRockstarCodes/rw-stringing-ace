@@ -4,13 +4,25 @@ tags:
   - mth425
 ---
 
-Worked solutions for the Version E practice final, one question at a time. Have the exam beside you and open **Show answer** for the question you want to check.
+Solutions for the Version E practice final. Have the exam beside you: each question shows its answer, and **Show detailed solution** opens the steps.
 
 [[mth-425-practice-final-e-solutions.pdf|Short solutions as a PDF]]
 
 ### Question 1: Direct transforms, and a repeated root
 
-<span class="answer-starts"></span>
+**(a)**
+
+$$
+\frac{1}{2s}+\frac{s}{2(s^2+36)}+\frac{2}{(s+2)^3}+\frac{2}{s^2-4}
+$$
+
+$$
+\mathcal L\{t^2U(t-1)\}=e^{-s}\left(\frac{2}{s^3}+\frac{2}{s^2}+\frac1s\right)
+$$
+
+**(b)** $y=e^{-t}\left(1+2t+t^3\right)$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Rewrite** what the table cannot take directly:
 
@@ -72,7 +84,9 @@ $$
 
 ### Question 2: A system with a repeated root
 
-<span class="answer-starts"></span>
+$x=(1+t)e^{2t},\qquad y=te^{2t}$
+
+<span class="solution-starts"></span>
 
 **Step 1. Transform.** With $x(0)=1$, $y(0)=0$:
 
@@ -108,7 +122,19 @@ $$
 
 ### Question 3: Directional derivative, level curve and normal line
 
-<span class="answer-starts"></span>
+**(a)** $D_{\mathbf u}f=-\dfrac{3+2\sqrt3}{3}$
+
+**(b)** Level curve $y=x^2+1$, tangent line $y=4x-3$.
+
+![[mth-425-pf-e-q3.svg]]
+
+**(c)**
+
+$$
+\frac{x-1}{6}=\frac{y-2}{3}=\frac{z-3}{2}
+$$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Partial derivatives** of $f=x^2y\sin z+y^2\cos z$, evaluated at $(1,2,\pi/6)$, where $\sin z=\tfrac12$ and $\cos z=\tfrac{\sqrt3}{2}$:
 
@@ -140,8 +166,6 @@ $$
 \boxed{y=4x-3}
 $$
 
-![[mth-425-pf-e-q3.svg]]
-
 **(c) Step 1. Gradient.** With $F=xyz$, $\nabla F=\langle yz,xz,xy\rangle=\langle6,3,2\rangle$ at $(1,2,3)$.
 
 **Step 2. Normal line,** through $(1,2,3)$ in that direction:
@@ -152,7 +176,13 @@ $$
 
 ### Question 4: Curl, divergence and a piecewise path
 
-<span class="answer-starts"></span>
+**(a)** $\operatorname{curl}\mathbf F=\langle-2yz,\;-2xz,\;-x^2\rangle$, so $\mathbf F$ is not conservative. $\operatorname{div}(\operatorname{curl}\mathbf F)=0$.
+
+**(b)** $\operatorname{div}\mathbf F=-2$, so the point is a sink.
+
+**(c)** $12$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Curl,** $\langle R_y-Q_z,\;P_z-R_x,\;Q_x-P_y\rangle$, with $P=x^2y$, $Q=yz^2$, $R=zx^2$:
 
@@ -189,7 +219,11 @@ $$
 
 ### Question 5: Green's theorem on a half annulus, and a parabolic cylinder
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{15\pi}{4}$
+
+**(b)** $\dfrac{13}{2}$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Integrand.** $P=\tan^{-1}x-\dfrac{y^3}{3}$ and $Q=\dfrac{x^3}{3}+\ln(1+y^2)$:
 
@@ -233,7 +267,11 @@ $$
 
 ### Question 6: Choosing the order, and a wedge
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{1-e^{-4}}{2}$
+
+**(b)** $V=\dfrac{9\pi}{4}$
+
+<span class="solution-starts"></span>
 
 **(a) Idea.** $e^{-y^2}$ cannot be integrated in $y$ first, so integrate in $x$ first.
 
@@ -269,7 +307,9 @@ $$
 
 ### Question 7: Stokes' theorem on a triangle
 
-<span class="answer-starts"></span>
+$\displaystyle\oint_C\mathbf F\cdot d\mathbf r=-9$
+
+<span class="solution-starts"></span>
 
 **Idea.** Use the flux of the curl through the triangle that $C$ bounds.
 
@@ -295,7 +335,11 @@ $$
 
 ### Question 8: The divergence theorem, twice
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{2916\pi}{5}$
+
+**(b)** $\dfrac{416}{5}$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1.** $\operatorname{div}\mathbf F=3x^2+3y^2+3z^2=3\rho^2$.
 
@@ -343,7 +387,23 @@ $$
 
 ### Question 9: A reversed path, and a volume in two coordinate systems
 
-<span class="answer-starts"></span>
+**(a)** $-12$
+
+**(b)** Cylindrical:
+
+$$
+V=\int_0^{2\pi}\!\!\int_0^3\!\!\int_0^rr\,dz\,dr\,d\theta
+$$
+
+Spherical:
+
+$$
+V=\int_0^{2\pi}\!\!\int_{\pi/4}^{\pi/2}\!\!\int_0^{3\csc\phi}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta
+$$
+
+Either one gives $V=18\pi$.
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Go the easy way,** from $(0,0)$ to $(2,4)$ with $y=x^2$, $dy=2x\,dx$:
 

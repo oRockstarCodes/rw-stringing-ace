@@ -4,13 +4,21 @@ tags:
   - mth425
 ---
 
-Worked solutions for the Version B practice final, one question at a time. Have the exam beside you and open **Show answer** for the question you want to check.
+Solutions for the Version B practice final. Have the exam beside you: each question shows its answer, and **Show detailed solution** opens the steps.
 
 [[mth-425-practice-final-b-solutions.pdf|Short solutions as a PDF]]
 
 ### Question 1: The definition of the transform, and a trigonometric forcing term
 
-<span class="answer-starts"></span>
+**(a)** $\mathcal L\{f\}=\dfrac{2e^{-3s}}{s},\quad s>0$
+
+**(b)**
+
+$$
+y=e^{-t}-\left(e^{-(t-\pi)}+\cos t-\sin t\right)U(t-\pi)
+$$
+
+<span class="solution-starts"></span>
 
 **(a) Idea.** $f$ is zero before $t=3$, so the defining integral starts at 3.
 
@@ -112,7 +120,11 @@ $$
 
 ### Question 2: System of equations, both unknowns
 
-<span class="answer-starts"></span>
+$$
+x=2e^{3t}-e^{2t},\qquad y=e^{3t}-e^{2t}
+$$
+
+<span class="solution-starts"></span>
 
 **Idea.** Transform both equations, then solve the two algebra equations for $X$ and $Y$.
 
@@ -167,11 +179,29 @@ Check: $x(0)=2-1=1$ and $y(0)=1-1=0$.
 
 ### Question 3: Vector functions and a directional derivative
 
-<span class="answer-starts"></span>
-
-**(a) Sketch.** $x^2+y^2=9\cos^2t+9\sin^2t=9$ while $z=4t$ climbs steadily, so this is a helix of radius 3. It turns counterclockwise seen from above and rises $8\pi$ in one turn.
+**(a)** A helix of radius 3:
 
 ![[mth-425-pf-b-q3.svg]]
+
+$$
+\mathbf r'=\langle-3\sin t,\;3\cos t,\;4\rangle,\qquad\mathbf r''=\langle-3\cos t,\;-3\sin t,\;0\rangle
+$$
+
+$$
+\mathbf r'\cdot\mathbf r''=0,\qquad\mathbf r'\times\mathbf r''=\langle12\sin t,\;-12\cos t,\;9\rangle
+$$
+
+**(b)** $L=5\pi$ and
+
+$$
+\mathbf r(s)=\left\langle3\cos\tfrac s5,\;3\sin\tfrac s5,\;\tfrac{4s}{5}\right\rangle
+$$
+
+**(c)** $D_{\mathbf u}f=-\dfrac73$
+
+<span class="solution-starts"></span>
+
+**(a) Sketch.** $x^2+y^2=9\cos^2t+9\sin^2t=9$ while $z=4t$ climbs steadily, so this is a helix of radius 3. It turns counterclockwise seen from above and rises $8\pi$ in one turn.
 
 **Derivatives.** Differentiate each component, then differentiate again:
 
@@ -239,7 +269,11 @@ $$
 
 ### Question 4: Path dependence and a potential function
 
-<span class="answer-starts"></span>
+**(a)** Not conservative. The integral is $\dfrac23$ along $y=x$ and $\dfrac35$ along $y=x^2$.
+
+**(b)** $P_y=Q_x=2x$ everywhere, so it is independent of the path. The value is $\pi^2-1$.
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Name the parts.** $\mathbf F=P\,\mathbf i+Q\,\mathbf j$ with $P=y^2$ and $Q=xy$.
 
@@ -305,7 +339,11 @@ $$
 
 ### Question 5: Green's theorem and surface area
 
-<span class="answer-starts"></span>
+**(a)** $0$
+
+**(b)** $\dfrac{13\pi}{3}$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Orientation.** Green's theorem assumes counterclockwise. This triangle is traversed clockwise, so it gets a minus sign:
 
@@ -369,7 +407,11 @@ $$
 
 ### Question 6: A region between curves, and polar coordinates
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{32}{15}$
+
+**(b)** $\dfrac\pi4\left(1-e^{-4}\right)$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Where the curves meet.** $2x^2=1+x^2$ gives $x^2=1$, so $x=\pm1$.
 
@@ -427,7 +469,9 @@ $$
 
 ### Question 7: Verifying Stokes' theorem
 
-<span class="answer-starts"></span>
+The line integral and the surface integral both equal $-16\pi$.
+
+<span class="solution-starts"></span>
 
 **Idea.** Compute each side separately and compare:
 
@@ -481,7 +525,11 @@ $$
 
 ### Question 8: Divergence, curl and a tetrahedron
 
-<span class="answer-starts"></span>
+**(a)** $\operatorname{div}\mathbf F=3x+1$ and $\operatorname{curl}\mathbf F=\langle0,0,y\rangle$
+
+**(b)** Flux $=\dfrac{10}{3}$
+
+<span class="solution-starts"></span>
 
 **(a) Divergence.** Differentiate each component by its own variable and add, for $\mathbf F=\langle x^2,xy,z\rangle$:
 
@@ -535,7 +583,11 @@ $$
 
 ### Question 9: A line integral with respect to arc length, and a triple integral
 
-<span class="answer-starts"></span>
+**(a)** $5$
+
+**(b)** $\dfrac{7}{12}$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Parametrize** the segment from $(0,0,0)$ to $(2,1,2)$:
 

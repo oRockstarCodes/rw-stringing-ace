@@ -4,13 +4,21 @@ tags:
   - mth425
 ---
 
-Worked solutions for the Version C practice final, one question at a time. Have the exam beside you and open **Show answer** for the question you want to check.
+Solutions for the Version C practice final. Have the exam beside you: each question shows its answer, and **Show detailed solution** opens the steps.
 
 [[mth-425-practice-final-c-solutions.pdf|Short solutions as a PDF]]
 
 ### Question 1: A pulse that switches on and off
 
-<span class="answer-starts"></span>
+**(a)** $g(t)=4U(t-1)-4U(t-3)$ and $\mathcal L\{g\}=\dfrac{4\left(e^{-s}-e^{-3s}\right)}{s}$
+
+**(b)**
+
+$$
+y=e^{-2t}+2\left(1-e^{-2(t-1)}\right)U(t-1)-2\left(1-e^{-2(t-3)}\right)U(t-3)
+$$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Write $g$ with unit steps.** $g$ turns on to 4 at $t=1$ and off again at $t=3$:
 
@@ -61,7 +69,11 @@ $$
 
 ### Question 2: A second-order system
 
-<span class="answer-starts"></span>
+$$
+x=\tfrac12\left(e^t+e^{-t}\right)+\cos t,\qquad y=\tfrac12\left(e^t+e^{-t}\right)-\cos t
+$$
+
+<span class="solution-starts"></span>
 
 **Step 1. Transform** using $\mathcal L\{x''\}=s^2X-sx(0)-x'(0)$. With $x(0)=2$ and the other initial values zero:
 
@@ -114,7 +126,25 @@ Check: $x(0)=1+1=2$ and $y(0)=1-1=0$.
 
 ### Question 3: Gradient, tangent plane, and derivatives of vector functions
 
-<span class="answer-starts"></span>
+**(a)** Fastest decrease along $\mathbf u=\dfrac{1}{\sqrt{13}}\langle2,3\rangle$, at rate $-2\sqrt{13}$. At $\theta=\pi/3$, $D_\theta T=-2-3\sqrt3$.
+
+**(b)** Tangent plane $x+2y-3z=-4$. Normal line:
+
+$$
+x-1=\frac{y-2}{2}=\frac{z-3}{-3}
+$$
+
+**(c)**
+
+$$
+\frac{d\mathbf r}{dt}=\langle-4t\sin2t^2,\;4t\cos2t^2,\;-6te^{-3t^2}\rangle
+$$
+
+$$
+\frac{d}{dt}\left[\mathbf u\cdot\mathbf v\right]=4t^3+3t^2-2t
+$$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Gradient.** $T=30-x^2-3y^2$, so
 
@@ -184,7 +214,15 @@ The product rule $\mathbf u'\cdot\mathbf v+\mathbf u\cdot\mathbf v'$ gives $(3t^
 
 ### Question 4: Curl, divergence, a potential function and a field sketch
 
-<span class="answer-starts"></span>
+**(a)** $\operatorname{curl}\mathbf F=\mathbf0$ (irrotational) and $\operatorname{div}\mathbf F=2yz+2$
+
+**(b)** $\phi=x^2yz+x+z^2$, and the integral is $20$.
+
+**(c)** Arrows drawn at half length:
+
+![[mth-425-pf-c-q4.svg]]
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Name the parts:** $P=2xyz+1$, $Q=x^2z$, $R=x^2y+2z$.
 
@@ -234,13 +272,15 @@ $$
 | $y=0$ | $\langle-1,0\rangle$ | $\langle0,0\rangle$ | $\langle1,0\rangle$ |
 | $y=-1$ | $\langle-1,1\rangle$ | $\langle0,1\rangle$ | $\langle1,1\rangle$ |
 
-On the $x$-axis the vectors point away from the origin, on the $y$-axis toward it, and at the corners they follow both (arrows drawn at half length):
-
-![[mth-425-pf-c-q4.svg]]
+On the $x$-axis the vectors point away from the origin, on the $y$-axis toward it, and at the corners they follow both (arrows drawn at half length).
 
 ### Question 5: Work by Green's theorem, and a surface integral on a cylinder
 
-<span class="answer-starts"></span>
+**(a)** $W=\dfrac{3}{10}$
+
+**(b)** $36$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Green's theorem.** Work is $W=\oint\mathbf F\cdot d\mathbf r$, counterclockwise. With $P=-y^2$ and $Q=x^2$:
 
@@ -288,7 +328,11 @@ $$
 
 ### Question 6: Volume under a plane, and a center of mass
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac{16}{3}$
+
+**(b)** $(\bar x,\bar y)=\left(0,\;\tfrac{16}{7}\right)$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Set up.** The height is $z=4-2x-y$, over the triangle $x,y\ge0$, $2x+y\le4$:
 
@@ -338,7 +382,9 @@ $$
 
 ### Question 7: Stokes' theorem on a cone
 
-<span class="answer-starts"></span>
+$\displaystyle\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=-16\pi$
+
+<span class="solution-starts"></span>
 
 **Idea.** The flux of a curl equals the line integral around the boundary, which is much easier here:
 
@@ -372,7 +418,9 @@ $$
 
 ### Question 8: Divergence theorem on a cylinder cut by a slanted plane
 
-<span class="answer-starts"></span>
+Flux $=24\pi$
+
+<span class="solution-starts"></span>
 
 **Step 1. Divergence.** $\operatorname{div}\mathbf F=2x+1+1=2x+2$.
 
@@ -412,7 +460,11 @@ $$
 
 ### Question 9: Work along a helix, and a ball cut by a cylinder
 
-<span class="answer-starts"></span>
+**(a)** $W=2\pi+2\pi^2$
+
+**(b)** $V=\dfrac{16\pi}{3}-\dfrac{64}{9}$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Differentiate the path.** $\mathbf r'=\langle-\sin t,\cos t,1\rangle$.
 
