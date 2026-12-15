@@ -2,8 +2,8 @@
 title: "Practice Final Solutions"
 ---
 
-Worked solutions to the practice finals, one question at a time. Have the exam beside you, pick your version, and open
-**Show answer** for the question you want to check.
+Solutions to the practice finals. Have the exam beside you and pick your version: each question shows its answer, and
+**Show detailed solution** opens the steps.
 
 ## MTH 425: Differential Equations
 

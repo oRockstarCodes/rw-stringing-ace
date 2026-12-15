@@ -4,13 +4,23 @@ tags:
   - mth425
 ---
 
-Worked solutions for the Version D practice final, one question at a time. Have the exam beside you and open **Show answer** for the question you want to check.
+Solutions for the Version D practice final. Have the exam beside you: each question shows its answer, and **Show detailed solution** opens the steps.
 
 [[mth-425-practice-final-d-solutions.pdf|Short solutions as a PDF]]
 
 ### Question 1: Inverse transforms and a cosine forcing term
 
-<span class="answer-starts"></span>
+**(a)** $f=\tfrac12e^t+2te^t-\tfrac12e^{-t}$
+
+**(b)**
+
+$$
+f=e^{-2(t-2)}\big(\cos(t-2)+\sin(t-2)\big)U(t-2)
+$$
+
+**(c)** $y=\cos t+2\sin t-e^{-t}(\cos t+3\sin t)$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Form.** A repeated factor needs both powers:
 
@@ -103,7 +113,9 @@ $$
 
 ### Question 2: A system with complex roots
 
-<span class="answer-starts"></span>
+$x=e^t\cos2t,\qquad y=e^t\sin2t$
+
+<span class="solution-starts"></span>
 
 **Step 1. Transform.** With $x(0)=1$, $y(0)=0$:
 
@@ -133,7 +145,15 @@ $$
 
 ### Question 3: Vector functions and a tangent plane
 
-<span class="answer-starts"></span>
+**(a)** $\mathbf r(1)=\langle-\pi,\;2,\;1\rangle$
+
+**(b)** $\mathbf r(t)=\langle t^2+1,\;\sin t,\;3-e^{-t}\rangle$
+
+**(c)** $\dfrac{d}{dt}\left[\mathbf u\times\mathbf v\right]=\langle4t^3-1,\;-3t^2,\;0\rangle$
+
+**(d)** $z=2x-2$
+
+<span class="solution-starts"></span>
 
 **(a)** Continuity needs $\mathbf r(1)=\lim_{t\to1}\mathbf r(t)$, component by component. Each one is $0/0$ at $t=1$.
 
@@ -189,7 +209,13 @@ $$
 
 ### Question 4: A field on a domain with a hole
 
-<span class="answer-starts"></span>
+**(a)** Both partial derivatives equal $\dfrac{y^2-x^2}{(x^2+y^2)^2}$.
+
+**(b)** $2\pi$. The integral is **not** independent of the path, because the domain has a hole at the origin.
+
+**(c)** $0$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. $P_y$,** with $P=\dfrac{-y}{x^2+y^2}$, by the quotient rule:
 
@@ -229,7 +255,11 @@ $$
 
 ### Question 5: Area by a line integral, and a flux computed directly
 
-<span class="answer-starts"></span>
+**(a)** $6\pi$
+
+**(b)** $24\pi$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Formula.** Green's theorem gives $A=\tfrac12\oint_Cx\,dy-y\,dx$.
 
@@ -269,11 +299,25 @@ $$
 
 ### Question 6: Changing the order, and an annulus
 
-<span class="answer-starts"></span>
-
-**(a) Step 1. Sketch.** $0\le x\le2$ and $1\le y\le2x+1$, a triangle with corners $(0,1)$, $(2,1)$, $(2,5)$.
+**(a)**
 
 ![[mth-425-pf-d-q6.svg]]
+
+$$
+\int_1^5\!\!\int_{(y-1)/2}^2f(x,y)\,dx\,dy
+$$
+
+**(b)** $20\pi$
+
+**(c)**
+
+$$
+\int_0^1\!\!\int_0^{1-y}\!\!\int_0^{1-y-z}f\,dx\,dz\,dy
+$$
+
+<span class="solution-starts"></span>
+
+**(a) Step 1. Sketch.** $0\le x\le2$ and $1\le y\le2x+1$, a triangle with corners $(0,1)$, $(2,1)$, $(2,5)$.
 
 **Step 2. Solve the slanted side for $x$.** $y=2x+1$ gives $x=\tfrac{y-1}{2}$.
 
@@ -309,7 +353,9 @@ $$
 
 ### Question 7: Stokes' theorem
 
-<span class="answer-starts"></span>
+$\displaystyle\oint_C\mathbf F\cdot d\mathbf r=\dfrac{3\pi}{2}$
+
+<span class="solution-starts"></span>
 
 **Idea.** Use the flux of the curl through the flat surface that $C$ bounds.
 
@@ -335,7 +381,9 @@ $$
 
 ### Question 8: Verifying the divergence theorem
 
-<span class="answer-starts"></span>
+The triple integral and the total flux both equal $4\pi$.
+
+<span class="solution-starts"></span>
 
 **Triple integral, step 1.** $\operatorname{div}\mathbf F=1-1+2z=2z$.
 
@@ -367,7 +415,11 @@ $$
 
 ### Question 9: Mass of a wire, and a triple integral
 
-<span class="answer-starts"></span>
+**(a)** $\dfrac73$
+
+**(b)** $72\pi$
+
+<span class="solution-starts"></span>
 
 **(a) Step 1. Arc length element.** With $x=\tfrac12y^2$, $\dfrac{dx}{dy}=y$:
 

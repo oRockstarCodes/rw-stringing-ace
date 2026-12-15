@@ -4,7 +4,7 @@ tags:
   - mth425
 ---
 
-Worked solutions to five practice finals on the Laplace transform and vector calculus. Each question has its own
-**Show answer** button, so you can check one without seeing the rest.
+Solutions to five practice finals on the Laplace transform and vector calculus. Each question shows its answer, with
+a **Show detailed solution** button for the steps.
 
 These are unofficial self-study questions, not past exams.
