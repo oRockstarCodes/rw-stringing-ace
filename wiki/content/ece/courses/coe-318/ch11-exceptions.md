@@ -100,6 +100,17 @@ try {
 
 `finally` even runs when the `try` block `return`s. It is the place for cleanup. It does **not** handle anything.
 
+```mermaid
+flowchart TD
+    T["run the try block"] --> Q{"exception thrown?"}
+    Q -- no --> F["finally"]
+    Q -- "yes: skip the rest of try" --> M{"a catch matches?"}
+    M -- yes --> C["run the first matching catch"]
+    C --> F
+    M -- no --> G["finally, then the exception travels up"]
+    F --> N["continue after the statement"]
+```
+
 ### The shape of a `try` statement
 
 - A `catch` or `finally` needs a `try`.

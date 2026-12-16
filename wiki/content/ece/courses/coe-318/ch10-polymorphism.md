@@ -31,6 +31,18 @@ Two separate decisions are made:
 
 The second one is called **dynamic dispatch**. It applies to overridden **instance methods** only, not to fields or `static` methods.
 
+The declared type works like a window onto the object. With `class Duck extends Animal implements Swimmer`, the same duck can be seen three ways:
+
+|Declared as|`swim()`|`eat()` (from `Animal`)|
+|---|---|---|
+|`Duck d`|yes|yes|
+|`Animal a`|no|yes|
+|`Swimmer s`|yes|no|
+
+`s.eat()` fails because not every `Swimmer` is an `Animal`: a `Submarine` could swim too. `((Duck) s).eat()` compiles.
+
+**Why let the two types differ?** So one method works for many classes. `void race(Swimmer s) { s.swim(); }` accepts a duck, a fish or a submarine, and each swims its own way.
+
 ### Polymorphic parameters
 
 A method that accepts the superclass accepts every subclass:
@@ -101,6 +113,13 @@ The classes don't need to be related in any other way. The interface gives them 
 |class → class|`extends`|
 |class → interface|`implements`|
 |interface → interface|`extends`|
+
+||`extends` (a class)|`implements`|
+|---|---|---|
+|Meaning|"is a kind of, and gets its code"|"promises to write these methods"|
+|You receive|fields and finished methods|method signatures and constants|
+|You must write|only the abstract methods, if any|every method (unless the class is abstract)|
+|How many|one|any number|
 
 > [!note] Modern Java also allows `default` and `static` methods with bodies inside an interface. This course sticks to abstract methods.
 

@@ -89,6 +89,8 @@ classDiagram
 - **Aggregation:** a `Course` groups `Student`s, but deleting the course doesn't delete the students. An array field alone doesn't prove aggregation; the meaning does.
 - **Composition** (filled diamond) is the stronger version, where the part can't outlive the whole. It's beyond this course.
 
+> [!tip] Remembering the arrows: a **triangle** means family (solid for `extends`, dashed for `implements`), a **diamond** means a collection and sits on the owner, and a **dashed** line means a weak or temporary link with no inherited code or stored field.
+
 ### Multiplicity
 
 A number at one end of a line says how many objects can take part.
@@ -278,6 +280,77 @@ classDiagram
 *Figure 7.6: **Manager** and **headquarters** are roles, not classes. No attributes are given, so none are made up.*
 
 Two rules the arrows can't show: the manager must be one of the company's employees, and headquarters must be one of its offices.
+
+#### Example 7.5: Car rental system
+
+> A rental system keeps a collection of cars and customers. A car is a sedan, SUV or truck, knows whether it is rented and can calculate its rental price. A sedan stores its number of doors, an SUV whether it is all-wheel drive, a truck its towing capacity. Customers register, update their profiles and request rentals. The system can search for a car or a customer.
+
+Work in four passes:
+
+|Step|Do this|Result here|
+|---|---|---|
+|1|classes (nouns)|`CarRentalManagementSystem`, `Car`, `Sedan`, `SUV`, `Truck`, `Customer`|
+|2|attributes and methods|"profile" is data in `Customer`; "request a rental" is a method|
+|3|inheritance|the three car types extend an abstract `Car`|
+|4|aggregation and dependency|the system keeps lists; `Customer` only uses a `Car`|
+
+```mermaid
+classDiagram
+    class Car {
+        <<abstract>>
+        -boolean rented
+        +isRented() boolean
+        +markRented()
+        +calculateRentalPrice()* double
+    }
+    class Sedan {
+        -int numDoors
+        +calculateRentalPrice() double
+    }
+    class SUV {
+        -boolean allWheelDrive
+        +calculateRentalPrice() double
+    }
+    class Truck {
+        -double towingCapacity
+        +calculateRentalPrice() double
+    }
+    class Customer {
+        -String name
+        -String id
+        +register()
+        +updateProfile()
+        +requestRental(Car c) double
+    }
+    class CarRentalManagementSystem {
+        +searchCar(String id) Car
+        +searchCustomer(String id) Customer
+    }
+    Car <|-- Sedan
+    Car <|-- SUV
+    Car <|-- Truck
+    CarRentalManagementSystem o-- "0..*" Car
+    CarRentalManagementSystem o-- "0..*" Customer
+    Customer ..> Car
+```
+
+How the last two relationships look in Java:
+
+```java
+class CarRentalManagementSystem {
+    private ArrayList<Car> cars = new ArrayList<>();             // aggregation: a field
+    private ArrayList<Customer> customers = new ArrayList<>();
+}
+
+class Customer {
+    public double requestRental(Car c) {                         // dependency: a parameter
+        if (c.isRented()) return -1;                             // every path must return
+        return c.calculateRentalPrice();
+    }
+}
+```
+
+`name` and `id` aren't in the description. They are an assumption, added so there is something to update and search by.
 
 ## Key syntax
 
