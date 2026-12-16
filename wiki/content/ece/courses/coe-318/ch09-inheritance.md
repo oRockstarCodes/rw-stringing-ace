@@ -185,6 +185,31 @@ public class Car extends Vehicle {
 
 `this(...)` is the same idea within one class: it calls another constructor of the **same** class, and also goes first.
 
+### Tracing a constructor chain
+
+The first line of a constructor is `this(...)`, `super(...)`, or the hidden `super()`. Calls go **up** first; bodies run on the way back **down**.
+
+```java
+class X { X() { System.out.print("X "); } }
+class Y extends X {
+    Y()      { this(5); System.out.print("Y "); }
+    Y(int n) { System.out.print("Y" + n + " "); }
+}
+
+new Y();    // X Y5 Y
+```
+
+```mermaid
+flowchart LR
+    A["Y()"] -- "this(5)" --> B["Y(int n)"]
+    B -- "hidden super()" --> C["X()"]
+    C -. "1. prints X" .-> B
+    B -. "2. prints Y5, then returns" .-> A
+    A -. "3. prints Y" .-> D["done"]
+```
+
+`Y()` gets no hidden `super()` because its first line is already `this(5)`.
+
 ### `super.method()`
 
 `super` also reaches the superclass's version of an overridden method, so you can add to it instead of copying it.
@@ -210,6 +235,15 @@ class B extends A {
 ```
 
 `final` on a whole class (no subclasses at all) is in [[ch10-polymorphism\|Ch 10]].
+
+### Instance vs `static` methods
+
+||Instance method|`static` method|
+|---|---|---|
+|Belongs to|an object|the class|
+|Called on|an object: `d.bark()`|the class: `Dog.count()`|
+|Needs `new` first|yes|no|
+|Can use instance fields|yes|no, there's no particular object|
 
 ### `static` methods are hidden, not overridden
 
@@ -239,6 +273,22 @@ A a = new B();
 System.out.println(a.i);           // 10
 System.out.println(((B) a).i);     // 20
 ```
+
+A field is only duplicated when the subclass **declares** it again, with a type in front:
+
+```java
+class A { String label = "A"; String note = "A-note"; }
+class B extends A {
+    String label = "B";                 // second field, hides A's
+    B() { note = "set by B"; }          // no type: changes the one inherited field
+}
+
+A ref = new B();
+System.out.println(ref.label);          // A
+System.out.println(ref.note);           // set by B
+```
+
+Inside a method, a plain field name means the field of the class the method is **written in**, or the one that class inherits.
 
 ### The `Object` class and `toString()`
 
