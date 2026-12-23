@@ -1,35 +1,19 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BookOpen } from "lucide-react";
+import Hero from "@/components/personal/Hero";
 import PersonalLayout from "@/components/personal/PersonalLayout";
-import { courses, me, ventures } from "@/data/personal";
+import { courses, ventures } from "@/data/personal";
 import { gsap, reducedMotion, ScrollTrigger } from "@/lib/motion";
 
-// The name is split into characters so each one can rise out of a mask. The real text is
-// kept on the heading as an aria-label for screen readers.
-const SplitName = ({ text }: { text: string }) => (
-  <>
-    {text.split(" ").map((word, i, words) => (
-      <span key={i} aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
-        {[...word].map((ch, j) => (
-          <span key={j} data-hero="char" className="inline-block">{ch}</span>
-        ))}
-        {i < words.length - 1 ? " " : ""}
-      </span>
-    ))}
-  </>
-);
-
-// Hero entrance: eyebrow, then the name rising character by character, then the text,
-// with the gold glow drifting slowly behind it.
+// Hero entrance: the lettering rises in, then the text, with the gold glow drifting slowly behind.
 const useHeroMotion = (scope: React.RefObject<HTMLElement>) =>
   useLayoutEffect(() => {
     if (reducedMotion() || !scope.current) return;
     const ctx = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })
-        .from("[data-hero=eyebrow]", { y: 14, opacity: 0, duration: 0.5 })
-        .from("[data-hero=char]", { yPercent: 115, duration: 0.85, stagger: 0.03 }, "-=0.25")
+        .from("[data-hero=title]", { y: 48, opacity: 0, duration: 0.85 })
         .from("[data-hero=line]", { y: 18, opacity: 0, duration: 0.6, stagger: 0.12 }, "-=0.45");
       gsap.to("[data-hero=glow]", {
         scale: 1.12,
@@ -74,23 +58,12 @@ const Home = () => {
   useHeroMotion(page);
   useScrollReveal(page);
   return (
-    <PersonalLayout>
+    <PersonalLayout overlay>
       <div ref={page}>
-        <section className="relative overflow-hidden">
-          {/* Its own layer, so the endless drift is moved by the compositor instead of repainted. */}
-          <div data-hero="glow" className="absolute inset-0 bg-mesh-gold opacity-60 will-change-transform" />
-          <div className="container relative pt-20 pb-16 md:pt-32 md:pb-24">
-            <p data-hero="eyebrow" className="text-sm font-medium text-accent">Hi, I'm</p>
-            <h1 aria-label={me.name} className="mt-2 text-5xl md:text-7xl font-bold leading-[1.05]">
-              <SplitName text={me.name} />
-            </h1>
-            <p data-hero="line" className="mt-6 max-w-xl text-lg md:text-xl text-foreground/85">{me.tagline}</p>
-            <p data-hero="line" className="mt-3 max-w-xl text-muted-foreground leading-relaxed">{me.intro}</p>
-          </div>
-        </section>
+        <Hero />
 
         {/* The wiki is the main thing here, so its courses are listed right under the hero. */}
-        <section className="container pb-20">
+        <section className="container pt-16 pb-20">
           <div data-reveal data-reveal-delay="0.5" className="card-premium p-6 md:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-start gap-4">
