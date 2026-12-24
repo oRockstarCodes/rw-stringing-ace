@@ -59,6 +59,11 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 800; letter
 .proof .rows::after { display: none; }
 .proof .rows .shot { max-width: none; }
 .proof figure + figure { margin-top: 32px; }
+.project { grid-column: 1 / -1; order: 3; }
+.project h4 { font-size: var(--step-lead); font-weight: 800; }
+.project > p { max-width: 42em; margin: 8px 0 24px; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px var(--gap); align-items: start; }
+.sheets .shot { display: block; max-width: none; background: #fff; }
 figcaption { margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); align-items: start; }
 .pair .shot { display: block; max-width: none; }
