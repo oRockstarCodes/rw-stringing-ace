@@ -59,13 +59,13 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Floating Offshore Wind Challenge",
-    role: "VP Finance, Engineers for a Sustainable World (ESW) at TMU",
-    period: "2026 – 2027",
+    title: "ECG and respiration sensing",
+    role: "TMU Photonics Group",
+    period: "2026",
     status: "In progress",
     description:
-      "ESW at TMU's entry in the floating offshore wind student competition. I run the team budget and funding applications.",
-    tags: ["Renewable energy", "Team", "Finance"],
+      "I'm writing firmware for a TI analog front-end chip that measures the heart's electrical signal (ECG) and breathing, picked up from small changes in chest impedance.",
+    tags: ["ECG", "Biosignals", "Firmware"],
   },
   {
     title: "rwangqz.ca",
