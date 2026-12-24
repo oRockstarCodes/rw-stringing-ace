@@ -58,6 +58,7 @@ h3 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 800; letter
 .proof .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 .proof .rows::after { display: none; }
 .proof .rows .shot { max-width: none; }
+.proof figure + figure { margin-top: 32px; }
 figcaption { margin-top: 10px; font-size: var(--step-small); color: var(--muted); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); align-items: start; }
 .pair .shot { display: block; max-width: none; }
