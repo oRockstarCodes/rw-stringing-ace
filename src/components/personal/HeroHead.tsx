@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { reducedMotion } from "@/lib/motion";
+import { subdivide } from "./subdivide";
 
 const MODEL = "/models/rocky-head.glb";
 const HOLD_MS = 250; // a press longer than this is a hold, not a click
@@ -226,7 +227,9 @@ const HeroHead = ({ onReady }: { onReady?: () => void }) => {
           // The file is flat shaded; smooth everything but the sharp edges.
           delete mesh.geometry.morphAttributes.normal;
           const flat = mesh.geometry;
-          mesh.geometry = toCreasedNormals(flat, THREE.MathUtils.degToRad(50));
+          // The ears have so few faces that their outline shows corners, so they get more.
+          mesh.geometry =
+            mesh.name === "ear" ? subdivide(flat, 2) : toCreasedNormals(flat, THREE.MathUtils.degToRad(50));
           if (mesh.geometry !== flat) flat.dispose();
           if (mesh.morphTargetDictionary) faces.push(mesh);
           const material = mesh.material as THREE.MeshStandardMaterial;
