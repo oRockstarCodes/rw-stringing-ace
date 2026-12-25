@@ -5,7 +5,7 @@ export const me = {
   handle: "rwangqz",
   tagline: "Computer Engineering student at Toronto Metropolitan University.",
   intro:
-    "I build things, run a few small businesses, and keep my course notes in public. This site is the hub for all of it.",
+    "I keep my course notes public, run a few small businesses, and build things on the side.",
   location: "Toronto, Ontario",
   links: [
     { label: "GitHub", href: "https://github.com/oRockstarCodes" },

@@ -1,40 +1,47 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import PersonalLayout from "@/components/personal/PersonalLayout";
 import { me } from "@/data/personal";
 
+const Row = ({ term, children }: { term: string; children: ReactNode }) => (
+  <div className="grid gap-x-8 gap-y-2 border-b border-border py-7 md:grid-cols-[14rem_1fr] md:py-9">
+    <dt className="font-semibold">{term}</dt>
+    <dd className="max-w-2xl text-lg leading-relaxed text-muted-foreground">{children}</dd>
+  </div>
+);
+
 const About = () => (
   <PersonalLayout title="About">
-    <section className="container py-16 md:py-24 max-w-2xl">
-      <h1 className="text-4xl md:text-5xl font-bold">About</h1>
+    <section className="container py-14 md:py-24">
+      <h1 className="display max-w-4xl text-4xl sm:text-6xl md:text-7xl">I'm {me.name.split(" ")[0]}.</h1>
+      <p className="mt-6 max-w-2xl text-xl leading-snug md:text-2xl">
+        A Computer Engineering student at Toronto Metropolitan University, based in Toronto.
+      </p>
 
-      <div className="mt-10 space-y-5 text-lg leading-relaxed text-foreground/85">
-        <p>
-          I'm {me.name.split(" ")[0]}, a Computer Engineering student at Toronto Metropolitan University, based in
-          Toronto.
-        </p>
-        <p>
-          Outside class I run{" "}
-          <Link to="/stringing" className="text-accent hover:underline">RW Stringing</Link>, Mist Window Cleaning,
-          and Alpha Prep Tutoring, and I'm VP Finance for Engineers for a Sustainable World at TMU.
-        </p>
-        <p>
-          I keep my course notes public in{" "}
-          <a href="/melon-files/" className="text-accent hover:underline">Melon Files</a>, my course wiki. Writing things up is how I make sure I
-          actually understand them.
-        </p>
-        <p>
-          What I'm building at the moment is on the{" "}
-          <Link to="/projects" className="text-accent hover:underline">Projects</Link> page.
-        </p>
-      </div>
-
-      <div className="mt-12 flex flex-wrap gap-4 text-sm">
-        {me.links.map((l) => (
-          <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="rounded-full border border-border px-4 py-2 hover:border-accent/50 hover:text-accent transition-colors">
-            {l.label}
+      <dl className="mt-10 border-t border-foreground/25 md:mt-16">
+        <Row term="Outside class">
+          I run{" "}
+          <Link to="/stringing" className="link text-foreground">
+            RW Stringing
+          </Link>
+          , Mist Window Cleaning, and Alpha Prep Tutoring, and I'm VP Finance for Engineers for a Sustainable World at
+          TMU.
+        </Row>
+        <Row term="Course notes">
+          I keep them public in{" "}
+          <a href="/melon-files/" className="link text-foreground">
+            Melon Files
           </a>
-        ))}
-      </div>
+          , my course wiki. Writing things up is how I make sure I actually understand them.
+        </Row>
+        <Row term="Building now">
+          Firmware for ECG and respiration sensing with the TMU Photonics Group. More on the{" "}
+          <Link to="/projects" className="link text-foreground">
+            Projects
+          </Link>{" "}
+          page.
+        </Row>
+      </dl>
     </section>
   </PersonalLayout>
 );

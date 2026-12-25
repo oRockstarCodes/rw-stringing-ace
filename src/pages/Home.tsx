@@ -1,12 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BookOpen } from "lucide-react";
 import Hero from "@/components/personal/Hero";
 import PersonalLayout from "@/components/personal/PersonalLayout";
 import { courses, ventures } from "@/data/personal";
-import { gsap, reducedMotion, ScrollTrigger } from "@/lib/motion";
+import { gsap, reducedMotion } from "@/lib/motion";
 
-// Hero entrance: the lettering rises in, then the text, with the gold glow drifting slowly behind.
+// Hero entrance, the page's one authored movement: the lettering rises in, then the text.
 const useHeroMotion = (scope: React.RefObject<HTMLElement>) =>
   useLayoutEffect(() => {
     if (reducedMotion() || !scope.current) return;
@@ -15,40 +14,6 @@ const useHeroMotion = (scope: React.RefObject<HTMLElement>) =>
         .timeline({ defaults: { ease: "power3.out" } })
         .from("[data-hero=title]", { y: 48, opacity: 0, duration: 0.85 })
         .from("[data-hero=line]", { y: 18, opacity: 0, duration: 0.6, stagger: 0.12 }, "-=0.45");
-      gsap.to("[data-hero=glow]", {
-        scale: 1.12,
-        x: 24,
-        y: -12,
-        duration: 9,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-      });
-    }, scope);
-    return () => ctx.revert();
-  }, [scope]);
-
-// Anything marked data-reveal fades up as it scrolls into view, in small staggered batches.
-// data-reveal-delay holds a reveal back, e.g. so the cards wait for the hero.
-const useScrollReveal = (scope: React.RefObject<HTMLElement>) =>
-  useLayoutEffect(() => {
-    if (reducedMotion() || !scope.current) return;
-    const ctx = gsap.context(() => {
-      gsap.set("[data-reveal]", { opacity: 0, y: 28 });
-      ScrollTrigger.batch("[data-reveal]", {
-        start: "top 90%",
-        once: true,
-        onEnter: (els) =>
-          gsap.to(els, {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.1,
-            delay: parseFloat((els[0] as HTMLElement).dataset.revealDelay ?? "0"),
-            clearProps: "opacity,transform",
-          }),
-      });
     }, scope);
     return () => ctx.revert();
   }, [scope]);
@@ -56,84 +21,62 @@ const useScrollReveal = (scope: React.RefObject<HTMLElement>) =>
 const Home = () => {
   const page = useRef<HTMLDivElement>(null);
   useHeroMotion(page);
-  useScrollReveal(page);
   return (
     <PersonalLayout overlay>
       <div ref={page}>
         <Hero />
 
         {/* The wiki is the main thing here, so its courses are listed right under the hero. */}
-        <section className="container pt-16 pb-20">
-          <div data-reveal data-reveal-delay="0.5" className="card-premium p-6 md:p-8">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-start gap-4">
-                <div className="rounded-lg border border-accent/25 bg-accent/10 p-2.5 text-accent">
-                  <BookOpen className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-semibold">Melon Files</h2>
-                  <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                    My course wiki: linked notes from every course I take, with concepts, formulas, worked
-                    examples and interactive diagrams.
-                  </p>
-                </div>
-              </div>
-              <a
-                href="/melon-files/"
-                className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
-              >
-                All notes <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {courses.map((c) => (
-                <li key={c.href}>
-                  <a
-                    href={c.href}
-                    className="group flex h-full items-center justify-between gap-3 rounded-lg border border-border bg-background/40 px-4 py-3 transition-colors hover:border-accent/50"
-                  >
-                    <span>
-                      <span className="block text-xs font-semibold tracking-wide text-accent">{c.code}</span>
-                      <span className="block text-sm font-medium">{c.name}</span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <section className="container py-16 md:py-24">
+          <h2 className="display text-4xl sm:text-6xl">Melon Files</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            My course wiki: linked notes from every course I take, with concepts, formulas, worked examples and
+            interactive diagrams.{" "}
+            <a href="/melon-files/" className="link font-medium text-foreground">
+              All notes
+            </a>
+          </p>
+          <ul className="mt-10 border-t border-foreground/25">
+            {courses.map((c) => (
+              <li key={c.href} className="border-b border-border">
+                <a
+                  href={c.href}
+                  className="group grid gap-x-8 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline md:py-6"
+                >
+                  <span className="font-semibold tabular-nums text-muted-foreground transition-colors group-hover:text-accent">
+                    {c.code}
+                  </span>
+                  <span className="text-2xl font-bold [font-stretch:112%] decoration-accent decoration-2 underline-offset-[0.22em] group-hover:underline md:text-4xl">
+                    {c.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section className="border-t border-border bg-surface-elevated">
-          <div className="container py-16 md:py-20 grid gap-10 md:grid-cols-[1fr_2fr]">
-            <div data-reveal>
-              <h2 className="text-2xl font-bold">Also running</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Small businesses I operate alongside school.</p>
-            </div>
-            <ul className="divide-y divide-border border-y border-border">
-              {ventures.map((v) => {
-                const inner = (
-                  <div className="flex items-center justify-between gap-4 py-4">
-                    <div>
-                      <p className="font-medium">{v.name}</p>
-                      <p className="text-sm text-muted-foreground">{v.description}</p>
-                    </div>
-                    {v.href && <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-accent transition-colors" />}
-                  </div>
-                );
-                if (!v.href) return <li key={v.name} data-reveal>{inner}</li>;
-                return (
-                  <li key={v.name} data-reveal>
-                    {v.href.startsWith("/") ? (
-                      <Link to={v.href} className="group block hover:text-accent transition-colors">{inner}</Link>
-                    ) : (
-                      <a href={v.href} target="_blank" rel="noreferrer" className="group block hover:text-accent transition-colors">{inner}</a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+        <section className="container pb-20">
+          <h2 className="text-lg font-bold">Also running</h2>
+          <ul className="mt-5 grid gap-8 md:grid-cols-3">
+            {ventures.map((v) => (
+              <li key={v.name}>
+                <p className="font-semibold">
+                  {!v.href ? (
+                    v.name
+                  ) : v.href.startsWith("/") ? (
+                    <Link to={v.href} className="link">
+                      {v.name}
+                    </Link>
+                  ) : (
+                    <a href={v.href} target="_blank" rel="noreferrer" className="link">
+                      {v.name}
+                    </a>
+                  )}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{v.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </PersonalLayout>

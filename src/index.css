@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -70,6 +70,49 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', system-ui, sans-serif;
     letter-spacing: -0.02em;
+  }
+}
+
+/* The personal pages (/, /about, /projects) speak in one family, Archivo, the hero's
+   lettering. Scoped to .personal so /stringing keeps its own look. */
+@layer components {
+  .personal {
+    font-family: 'Archivo', system-ui, sans-serif;
+  }
+
+  .personal :is(h1, h2, h3) {
+    font-family: inherit;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .personal .display {
+    font-stretch: 125%;
+    font-weight: 900;
+    line-height: 1.02;
+  }
+
+  .personal ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  .personal :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 3px;
+  }
+
+  /* A link in running text: gold underline, text stays the colour around it. */
+  .personal .link {
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--accent));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    transition: color 0.15s;
+  }
+
+  .personal .link:hover {
+    color: hsl(var(--accent));
   }
 }
 

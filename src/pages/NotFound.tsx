@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import PersonalLayout from "@/components/personal/PersonalLayout";
-import { Button } from "@/components/ui/button";
-import { Home, ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,23 +11,21 @@ const NotFound = () => {
 
   return (
     <PersonalLayout title="Not found">
-      <section className="flex items-center justify-center min-h-[70vh] py-20">
-        <div className="container max-w-lg text-center">
-          <p className="text-8xl font-display font-bold text-accent/20 mb-4">404</p>
-          <h1 className="text-3xl font-bold text-gradient-gold mb-3">Page Not Found</h1>
-          <p className="text-muted-foreground mb-8">
-            The page <code className="text-accent/80 bg-muted px-1.5 py-0.5 rounded text-sm">{location.pathname}</code> doesn&apos;t exist or has been moved.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/">
-              <Button className="btn-gold">
-                <Home className="w-4 h-4" /> Back to Home
-              </Button>
-            </Link>
-            <Button variant="outline" onClick={() => window.history.back()} className="border-border">
-              <ArrowLeft className="w-4 h-4" /> Go Back
-            </Button>
-          </div>
+      <section className="container py-14 md:py-24">
+        <h1 className="display text-4xl sm:text-6xl md:text-7xl">Page not found</h1>
+        <p className="mt-6 max-w-2xl break-words text-xl leading-snug text-muted-foreground">
+          Nothing lives at <span className="text-foreground">{location.pathname}</span>. It may have moved.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link
+            to="/"
+            className="rounded-md bg-accent px-6 py-3.5 font-bold text-accent-foreground transition-colors hover:bg-foreground"
+          >
+            Go to the home page
+          </Link>
+          <button type="button" onClick={() => window.history.back()} className="link font-medium">
+            Go back
+          </button>
         </div>
       </section>
     </PersonalLayout>
