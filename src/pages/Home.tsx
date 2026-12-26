@@ -6,17 +6,10 @@ import PersonalLayout from "@/components/personal/PersonalLayout";
 import { courses, ventures } from "@/data/personal";
 import { gsap, reducedMotion } from "@/lib/motion";
 
-// The start-up card plays once per visit (per tab session), so coming back from the Melon Files,
-// which is a separate build and so a full page load, doesn't replay it.
-const INTRO_KEY = "intro-seen";
-const introDue = () => {
-  if (reducedMotion()) return false;
-  try {
-    return !sessionStorage.getItem(INTRO_KEY);
-  } catch {
-    return false; // storage blocked: skip it rather than replay it on every load
-  }
-};
+// The start-up card plays on every page load, refreshes included. Moving around the site without
+// a reload doesn't replay it.
+let introPlayed = false;
+const introDue = () => !introPlayed && !reducedMotion();
 
 // The page's one authored movement: on a first load the name card wipes away, then the hero's
 // lettering rises in, then the text. The card waits for the 3D head: at least 1 s so the name can
@@ -50,11 +43,7 @@ const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
       const lift = () => {
         if (lifted) return;
         lifted = true;
-        try {
-          sessionStorage.setItem(INTRO_KEY, "1");
-        } catch {
-          // nothing to do: introDue skips the card when storage is blocked
-        }
+        introPlayed = true;
         gsap.to(panel, { yPercent: -100, duration: 0.75, ease: "power4.inOut", onComplete: () => setCovered(false) });
         gsap.delayedCall(0.4, () => {
           hero.play();
