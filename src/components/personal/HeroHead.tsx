@@ -128,14 +128,18 @@ const HeroHead = ({ onReady, spin = false }: { onReady?: () => void; spin?: bool
       // How hard the head is reeling: builds up quickly once the spin stops, then wears off.
       const reel = Math.min(dizzy * 6, 1) * (1 - dizzy);
       const swirl = dizzy * DIZZY_SECONDS * Math.PI * 2; // one circle a second
+      // The face is dizzy from the first frame of the spin, so the normal one never shows
+      // between the spin stopping and the reeling.
+      const woozy = spun > 0 && dizzy < 0.92;
+      const roll = (spun * SPIN_SECONDS + dizzy * DIZZY_SECONDS) * Math.PI * 4; // the eyes, two circles a second
 
       const target: Face = holding
         ? { EyeX: 0, EyeY: 0.85, mouthY: 0.7, mouthfrown: 0.9, eyebrowY: 0.3, eyebrowrotate: 0 }
-        : reel > 0.08
+        : woozy
         ? {
             // Eyes rolling, mouth slack and sour, eyebrows up.
-            EyeX: Math.cos(swirl * 2),
-            EyeY: 1 + Math.sin(swirl * 2) * 0.9,
+            EyeX: Math.cos(roll),
+            EyeY: 1 + Math.sin(roll) * 0.9,
             mouthY: 0.7,
             mouthfrown: 0.7,
             eyebrowY: 1.6,
