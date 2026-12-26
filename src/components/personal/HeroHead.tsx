@@ -17,9 +17,11 @@ const REST = { EyeX: 0, EyeY: 1, mouthY: 1, mouthfrown: 0, eyebrowY: 1, eyebrowr
 type Face = typeof REST;
 
 const SPIN_SECONDS = 1.2;
-const SPIN_TURNS = 2;
+const SPIN_TURNS = 3;
+const DIZZY_SECONDS = 2;
 
-// When `spin` turns true the head does one fast spin, as soon as it has loaded.
+// When `spin` turns true the head does one fast spin, as soon as it has loaded, then reels for
+// a moment.
 const HeroHead = ({ onReady, spin = false }: { onReady?: () => void; spin?: boolean }) => {
   const host = useRef<HTMLDivElement>(null);
   // A ref, so that asking for the spin doesn't rebuild the scene.
@@ -79,6 +81,8 @@ const HeroHead = ({ onReady, spin = false }: { onReady?: () => void; spin?: bool
     let squash = 0;
     let turn = 0; // the part of the head's turn that follows the pointer
     let spun = 0; // how far through the start-up spin, 0..1
+    let nod = 0; // the part of the head's tilt that follows the pointer
+    let dizzy = 0; // how far through the dizzy spell after the spin, 0..1
 
     const applyFace = () => {
       for (const mesh of faces) {
@@ -117,8 +121,26 @@ const HeroHead = ({ onReady, spin = false }: { onReady?: () => void; spin?: bool
       const hop = (now - hopAt) / 520; // 0..1 while hopping
       const hopping = hop >= 0 && hop < 1;
 
+      // The spin is timed by summed frame steps, so a stalled frame doesn't skip part of it.
+      if (spinAsked.current) spun = Math.min(spun + dt / SPIN_SECONDS, 1);
+      // The reeling starts while the spin is still creeping to a stop, so there is no dead pause.
+      if (spun > 0.8) dizzy = Math.min(dizzy + dt / DIZZY_SECONDS, 1);
+      // How hard the head is reeling: builds up quickly once the spin stops, then wears off.
+      const reel = Math.min(dizzy * 6, 1) * (1 - dizzy);
+      const swirl = dizzy * DIZZY_SECONDS * Math.PI * 2; // one circle a second
+
       const target: Face = holding
         ? { EyeX: 0, EyeY: 0.85, mouthY: 0.7, mouthfrown: 0.9, eyebrowY: 0.3, eyebrowrotate: 0 }
+        : reel > 0.08
+        ? {
+            // Eyes rolling, mouth slack and sour, eyebrows up.
+            EyeX: Math.cos(swirl * 2),
+            EyeY: 1 + Math.sin(swirl * 2) * 0.9,
+            mouthY: 0.7,
+            mouthfrown: 0.7,
+            eyebrowY: 1.6,
+            eyebrowrotate: 0.2,
+          }
         : {
             EyeX: gaze.x,
             // Looking down needs more travel than looking up to read through the glasses.
@@ -136,11 +158,12 @@ const HeroHead = ({ onReady, spin = false }: { onReady?: () => void; spin?: bool
       applyFace();
 
       turn = ease(turn, look.x * 0.5, 6);
-      // The spin is timed by summed frame steps, so a stalled frame doesn't skip part of it.
-      if (spinAsked.current) spun = Math.min(spun + dt / SPIN_SECONDS, 1);
       // Fast at the start, settling at the end. Whole turns, so it finishes facing front.
-      rig.rotation.y = turn + (1 - (1 - spun) ** 3) * SPIN_TURNS * Math.PI * 2;
-      rig.rotation.x = ease(rig.rotation.x, look.y * 0.14, 6);
+      rig.rotation.y = turn + (1 - (1 - spun) ** 4) * SPIN_TURNS * Math.PI * 2;
+      nod = ease(nod, look.y * 0.14, 6);
+      // Dizzy: the top of the head circles.
+      rig.rotation.x = nod + Math.cos(swirl) * 0.12 * reel;
+      rig.rotation.z = Math.sin(swirl) * 0.24 * reel;
       squash = ease(squash, holding ? 1 : 0, 10);
       rig.scale.set(1 + squash * 0.05, 1 - squash * 0.07, 1 + squash * 0.05);
       rig.position.y = Math.sin(now / 900) * 0.025 + (hopping ? Math.sin(hop * Math.PI) * size.y * 0.05 : 0);
