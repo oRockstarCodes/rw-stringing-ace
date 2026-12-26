@@ -199,7 +199,7 @@ Courses, projects and About rows. A course row is one link: hover turns its code
 "HEY, I'M ROCKY" in wide solid lettering with the head (`HeroHead`, three.js) overlapping its lower edge. The head follows the pointer and reacts to a click or a hold. With reduced motion it is a still image.
 
 ### Start-up card (personal)
-`Intro`: the name in wide lettering over a gold rule, covering the home page on the first load of a tab session. It waits for the head (at least 1s, at most 2.5s), then wipes upward and the hero rises in. Skipped under reduced motion and when session storage is blocked. This entrance is the one authored motion on the personal pages.
+`Intro`: the name in wide lettering over a gold rule, covering the home page on the first load of a tab session. It waits for the head (at least 1s, at most 2.5s), then wipes upward, the hero rises in and the head does a fast two-turn spin. Skipped under reduced motion and when session storage is blocked. This entrance is the one authored motion on the personal pages.
 
 ### Buttons (stringing)
 - **Gold (`btn-gold`):** pill, 135° gold gradient, dark text, 600 weight, soft gold shadow, lifts 1px on hover.

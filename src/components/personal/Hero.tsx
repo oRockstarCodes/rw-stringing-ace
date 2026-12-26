@@ -16,7 +16,7 @@ class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
 }
 
 // onHeadReady must be a stable function: a new one rebuilds the 3D scene.
-const Hero = ({ onHeadReady }: { onHeadReady?: () => void }) => {
+const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean }) => {
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => {
     setReady(true);
@@ -42,7 +42,7 @@ const Hero = ({ onHeadReady }: { onHeadReady?: () => void }) => {
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
           <Quiet>
             <Suspense fallback={null}>
-              <HeroHead onReady={onReady} />
+              <HeroHead onReady={onReady} spin={spin} />
             </Suspense>
           </Quiet>
         </div>

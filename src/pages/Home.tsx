@@ -24,6 +24,7 @@ const introDue = () => {
 const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
   const [intro] = useState(introDue);
   const [covered, setCovered] = useState(intro);
+  const [spin, setSpin] = useState(false); // the head's spin, as the card wipes away
   const headReady = useRef(false);
   const tryLift = useRef(() => {});
   const onHeadReady = useCallback(() => {
@@ -55,7 +56,10 @@ const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
           // nothing to do: introDue skips the card when storage is blocked
         }
         gsap.to(panel, { yPercent: -100, duration: 0.75, ease: "power4.inOut", onComplete: () => setCovered(false) });
-        gsap.delayedCall(0.4, () => void hero.play());
+        gsap.delayedCall(0.4, () => {
+          hero.play();
+          setSpin(true);
+        });
       };
       tryLift.current = () => {
         if (readable && headReady.current) lift();
@@ -72,17 +76,17 @@ const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
     };
   }, [scope, intro]);
 
-  return { covered, onHeadReady };
+  return { covered, spin, onHeadReady };
 };
 
 const Home = () => {
   const page = useRef<HTMLDivElement>(null);
-  const { covered, onHeadReady } = useHomeMotion(page);
+  const { covered, spin, onHeadReady } = useHomeMotion(page);
   return (
     <PersonalLayout overlay>
       <div ref={page}>
         {covered && <Intro />}
-        <Hero onHeadReady={onHeadReady} />
+        <Hero onHeadReady={onHeadReady} spin={spin} />
 
         {/* The wiki is the main thing here, so its courses are listed right under the hero. */}
         <section className="container py-16 md:py-24">

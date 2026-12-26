@@ -16,8 +16,15 @@ const HEADROOM = 48; // pixels between the top of the stage and the hair, room e
 const REST = { EyeX: 0, EyeY: 1, mouthY: 1, mouthfrown: 0, eyebrowY: 1, eyebrowrotate: 1 };
 type Face = typeof REST;
 
-const HeroHead = ({ onReady }: { onReady?: () => void }) => {
+const SPIN_SECONDS = 1.2;
+const SPIN_TURNS = 2;
+
+// When `spin` turns true the head does one fast spin, as soon as it has loaded.
+const HeroHead = ({ onReady, spin = false }: { onReady?: () => void; spin?: boolean }) => {
   const host = useRef<HTMLDivElement>(null);
+  // A ref, so that asking for the spin doesn't rebuild the scene.
+  const spinAsked = useRef(spin);
+  spinAsked.current = spin;
 
   useEffect(() => {
     const el = host.current;
@@ -70,6 +77,8 @@ const HeroHead = ({ onReady }: { onReady?: () => void }) => {
     const press = { active: false, at: 0 };
     let hopAt = -Infinity;
     let squash = 0;
+    let turn = 0; // the part of the head's turn that follows the pointer
+    let spun = 0; // how far through the start-up spin, 0..1
 
     const applyFace = () => {
       for (const mesh of faces) {
@@ -126,7 +135,11 @@ const HeroHead = ({ onReady }: { onReady?: () => void }) => {
       }
       applyFace();
 
-      rig.rotation.y = ease(rig.rotation.y, look.x * 0.5, 6);
+      turn = ease(turn, look.x * 0.5, 6);
+      // The spin is timed by summed frame steps, so a stalled frame doesn't skip part of it.
+      if (spinAsked.current) spun = Math.min(spun + dt / SPIN_SECONDS, 1);
+      // Fast at the start, settling at the end. Whole turns, so it finishes facing front.
+      rig.rotation.y = turn + (1 - (1 - spun) ** 3) * SPIN_TURNS * Math.PI * 2;
       rig.rotation.x = ease(rig.rotation.x, look.y * 0.14, 6);
       squash = ease(squash, holding ? 1 : 0, 10);
       rig.scale.set(1 + squash * 0.05, 1 - squash * 0.07, 1 + squash * 0.05);
