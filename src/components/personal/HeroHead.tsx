@@ -18,7 +18,7 @@ type Face = typeof REST;
 
 const SPIN_SECONDS = 1.2;
 const SPIN_TURNS = 3;
-const DIZZY_SECONDS = 2;
+const DIZZY_SECONDS = 1.2;
 
 // When `spin` turns true the head does one fast spin, as soon as it has loaded, then reels for
 // a moment.
