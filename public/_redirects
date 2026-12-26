@@ -1,3 +1,7 @@
+# Mary Ellen's site moved to its own domain
+/maryellen      https://maryellenbernardo.ca/          301
+/maryellen/*    https://maryellenbernardo.ca/:splat    301
+
 # Old stringing URLs -> new location
 /pricing    /stringing/pricing    301
 /strings    /stringing/strings    301
