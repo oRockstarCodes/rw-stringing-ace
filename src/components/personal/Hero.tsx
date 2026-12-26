@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useState, type ReactNode } from "react";
 import { me } from "@/data/personal";
-import { canHover, reducedMotion } from "@/lib/motion";
+import WideLine from "./WideLine";
 
 const HeroHead = lazy(() => import("./HeroHead"));
 
@@ -15,26 +15,14 @@ class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-// One line of the headline, stretched to exactly the width of its box.
-const WideLine = ({ text, width }: { text: string; width: number }) => (
-  <svg viewBox={`0 0 ${width} 150`} aria-hidden="true" className="block w-full fill-foreground">
-    <text
-      x="0"
-      y="132"
-      textLength={width}
-      lengthAdjust="spacingAndGlyphs"
-      style={{ fontFamily: "Archivo, system-ui, sans-serif", fontWeight: 900, fontStretch: "125%", fontSize: 176 }}
-    >
-      {text}
-    </text>
-  </svg>
-);
-
-const Hero = () => {
+// onHeadReady must be a stable function: a new one rebuilds the 3D scene.
+const Hero = ({ onHeadReady }: { onHeadReady?: () => void }) => {
   const [ready, setReady] = useState(false);
-  const onReady = useCallback(() => setReady(true), []);
+  const onReady = useCallback(() => {
+    setReady(true);
+    onHeadReady?.();
+  }, [onHeadReady]);
   const first = me.name.split(" ")[0].toUpperCase();
-  const hint = canHover() ? "Click my face, or hold it." : "Tap my face, or hold it.";
 
   return (
     <section className="relative flex flex-col overflow-hidden pt-20 md:pt-24 lg:min-h-[100svh]">
@@ -58,9 +46,6 @@ const Hero = () => {
             </Suspense>
           </Quiet>
         </div>
-        {ready && !reducedMotion() && (
-          <p className="absolute inset-x-0 bottom-0 text-center text-sm text-muted-foreground">{hint}</p>
-        )}
       </div>
 
       <div className="container relative z-20 flex flex-col items-start gap-6 pb-12 pt-4 lg:flex-row lg:items-end lg:justify-between lg:pb-10 lg:pointer-events-none">

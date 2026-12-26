@@ -1,30 +1,88 @@
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Hero from "@/components/personal/Hero";
+import Intro from "@/components/personal/Intro";
 import PersonalLayout from "@/components/personal/PersonalLayout";
 import { courses, ventures } from "@/data/personal";
 import { gsap, reducedMotion } from "@/lib/motion";
 
-// Hero entrance, the page's one authored movement: the lettering rises in, then the text.
-const useHeroMotion = (scope: React.RefObject<HTMLElement>) =>
+// The start-up card plays once per visit (per tab session), so coming back from the Melon Files,
+// which is a separate build and so a full page load, doesn't replay it.
+const INTRO_KEY = "intro-seen";
+const introDue = () => {
+  if (reducedMotion()) return false;
+  try {
+    return !sessionStorage.getItem(INTRO_KEY);
+  } catch {
+    return false; // storage blocked: skip it rather than replay it on every load
+  }
+};
+
+// The page's one authored movement: on a first load the name card wipes away, then the hero's
+// lettering rises in, then the text. The card waits for the 3D head: at least 1 s so the name can
+// be read, at most 2.5 s in case the head never arrives.
+const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
+  const [intro] = useState(introDue);
+  const [covered, setCovered] = useState(intro);
+  const headReady = useRef(false);
+  const tryLift = useRef(() => {});
+  const onHeadReady = useCallback(() => {
+    headReady.current = true;
+    tryLift.current();
+  }, []);
+
   useLayoutEffect(() => {
     if (reducedMotion() || !scope.current) return;
     const ctx = gsap.context(() => {
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
+      const hero = gsap
+        .timeline({ paused: intro, defaults: { ease: "power3.out" } })
         .from("[data-hero=title]", { y: 48, opacity: 0, duration: 0.85 })
         .from("[data-hero=line]", { y: 18, opacity: 0, duration: 0.6, stagger: 0.12 }, "-=0.45");
+      if (!intro) return;
+
+      const panel = scope.current!.querySelector("[data-intro=panel]");
+      gsap.from("[data-intro=name]", { yPercent: 100, duration: 0.7, ease: "power3.out" });
+      gsap.from("[data-intro=rule]", { scaleX: 0, duration: 1, ease: "power2.inOut" });
+
+      let readable = false;
+      let lifted = false;
+      const lift = () => {
+        if (lifted) return;
+        lifted = true;
+        try {
+          sessionStorage.setItem(INTRO_KEY, "1");
+        } catch {
+          // nothing to do: introDue skips the card when storage is blocked
+        }
+        gsap.to(panel, { yPercent: -100, duration: 0.75, ease: "power4.inOut", onComplete: () => setCovered(false) });
+        gsap.delayedCall(0.4, () => void hero.play());
+      };
+      tryLift.current = () => {
+        if (readable && headReady.current) lift();
+      };
+      gsap.delayedCall(1, () => {
+        readable = true;
+        tryLift.current();
+      });
+      gsap.delayedCall(2.5, lift);
     }, scope);
-    return () => ctx.revert();
-  }, [scope]);
+    return () => {
+      tryLift.current = () => {};
+      ctx.revert();
+    };
+  }, [scope, intro]);
+
+  return { covered, onHeadReady };
+};
 
 const Home = () => {
   const page = useRef<HTMLDivElement>(null);
-  useHeroMotion(page);
+  const { covered, onHeadReady } = useHomeMotion(page);
   return (
     <PersonalLayout overlay>
       <div ref={page}>
-        <Hero />
+        {covered && <Intro />}
+        <Hero onHeadReady={onHeadReady} />
 
         {/* The wiki is the main thing here, so its courses are listed right under the hero. */}
         <section className="container py-16 md:py-24">
