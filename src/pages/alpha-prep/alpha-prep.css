@@ -351,3 +351,36 @@ body:has(.alpha) {
     animation: none;
   }
 }
+
+/* The intake form */
+.alpha-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 1.5rem auto 4rem;
+  text-align: left;
+  font-size: 1.125rem;
+}
+
+.alpha-form label { display: grid; gap: 0.25rem; align-content: start; font-weight: 600; }
+.alpha-wide { grid-column: 1 / -1; }
+
+.alpha-form :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid #b9c9d6;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.alpha-form fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; min-width: 0; }
+.alpha-form legend { font-weight: 600; margin-bottom: 0.5rem; }
+.alpha-form label.alpha-check { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 500; }
+.alpha-check input { accent-color: var(--navy); }
+.alpha-trap { position: absolute; left: -9999px; }
+.alpha-sent { margin: 1.5rem 0 4rem; font-size: 1.5rem; font-weight: 700; }
+.alpha-error { margin-top: 0.75rem; color: #a3291f; font-weight: 700; }

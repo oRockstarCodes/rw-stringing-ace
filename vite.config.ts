@@ -10,6 +10,8 @@ export default defineConfig({
   },
   plugins: [react()],
   base: "/",
+  // the demo database loads its own .wasm files, which dependency pre-bundling would break
+  optimizeDeps: { exclude: ["@electric-sql/pglite"] },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

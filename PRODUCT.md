@@ -30,7 +30,7 @@ Melon Files is the standout. It is a course wiki written by a student in Obsidia
 - Cloudflare Pages file limit is 25 MB per file.
 - The staff CRM at `/crm` is switched off (`features.crm = false`); it needs Supabase env vars.
 - Stringing contact is email-first; phone and social links are intentionally empty until real ones exist.
-- Other ventures listed on the personal site: Mist Window Cleaning (external site), Alpha Prep Tutoring (`/alpha-prep`, one page; contact is email only, content comes from its flyer).
+- Other ventures listed on the personal site: Mist Window Cleaning (external site), Alpha Prep Tutoring (`/alpha-prep`: a public page whose content comes from its flyer, with an intake form and email; and a private tutor dashboard at `/alpha-prep/dashboard` for lessons, students, billing, tutor pay and reports, backed by its own Supabase project, see `supabase/alpha-prep/SETUP.md`).
 
 ## Brand Commitments
 Name: Rocky Wang; handle `rwangqz`; the wiki is called "Melon Files". RW Stringing Service keeps its own name and tagline ("Professional Badminton Stringing").

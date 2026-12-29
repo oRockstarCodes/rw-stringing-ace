@@ -1,0 +1,201 @@
+/* Alpha Prep's tutor dashboard: a light working screen in the flyer's navy and gold.
+   Scoped under .apd so the rest of the site is untouched. */
+
+body:has(.apd) {
+  background: #f6f8fa;
+  color-scheme: light;
+}
+
+.apd {
+  --navy: #194b73;
+  --line: #d5dee6;
+  --muted: #53657a;
+
+  min-height: 100vh;
+  background: #f6f8fa;
+  color: #14222f;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.apd * {
+  border-color: var(--line);
+}
+
+.apd :is(h1, h2, h3) {
+  font-family: inherit;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.apd h1 { font-size: 1.6rem; margin-bottom: 1rem; }
+.apd h2 { font-size: 1.15rem; margin: 1.75rem 0 0.6rem; }
+.apd h3 { font-size: 1rem; margin: 1.25rem 0 0.4rem; }
+.apd p { margin: 0.4rem 0; }
+.apd a { color: var(--navy); text-decoration: underline; text-underline-offset: 0.2em; }
+.apd :focus-visible { outline: 3px solid #93750f; outline-offset: 2px; }
+
+.apd main,
+.apd-center {
+  width: min(62rem, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: 1.5rem 4rem;
+}
+
+.apd-center { max-width: 26rem; padding-top: 4rem; }
+
+.apd-demo {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  background: #fbefc4;
+  text-align: center;
+}
+
+.apd-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.apd-header a { text-decoration: none; }
+.apd .apd-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+.apd-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.apd-header nav a { padding: 0.35rem 0.75rem; border-radius: 6px; }
+.apd-header nav a:hover { background: #eaf0f5; }
+.apd-header nav a.active { background: var(--navy); color: #fff; }
+
+.apd :is(input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #aab9c6;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  min-width: 0;
+}
+
+.apd input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--navy); }
+
+.apd-form,
+.apd-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  margin-block: 0.75rem;
+}
+
+.apd-field { display: grid; gap: 0.2rem; }
+.apd-field > span { font-weight: 600; font-size: 0.85rem; }
+.apd-wide { grid-column: 1 / -1; }
+.apd-check { display: flex; align-items: center; gap: 0.5rem; min-height: 2.4rem; }
+
+.apd-button {
+  justify-self: start;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+}
+
+.apd-button:hover { background: #0f2e47; }
+.apd-button:disabled { opacity: 0.6; }
+.apd-textbutton { color: var(--navy); text-decoration: underline; text-underline-offset: 0.2em; }
+.apd .apd-danger { color: #a3291f; }
+
+.apd-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 0.4rem;
+}
+
+.apd-item > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+.apd-item > summary > :last-child:not(:first-child) { margin-left: auto; }
+.apd-new > summary { color: var(--navy); font-weight: 700; }
+.apd-when { min-width: 11rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.apd-body { padding: 0.25rem 0.9rem 0.9rem; border-top: 1px solid var(--line); }
+.apd-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+.apd-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #e4ecf3;
+  color: var(--navy);
+  text-transform: capitalize;
+}
+
+.apd-completed, .apd-enrolled { background: #dcefdf; color: #1c5b2b; }
+.apd-cancelled, .apd-closed { background: #e9e9ec; color: #4a4a55; }
+.apd-status.apd-no_show { background: #f8ddda; color: #8c231b; }
+.apd-status.apd-new { background: #fbefc4; color: #6b5300; }
+
+.apd-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block: 0.75rem; }
+.apd-chips button { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; }
+.apd-chips button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+
+.apd-muted { color: var(--muted); }
+.apd-error, .apd-owes { color: #a3291f; }
+.apd-scroll { overflow-x: auto; }
+
+.apd table { width: 100%; border-collapse: collapse; background: #fff; font-variant-numeric: tabular-nums; }
+.apd :is(th, td) { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.apd .num { text-align: right; white-space: nowrap; }
+.apd tfoot td { font-weight: 700; }
+
+.apd-sheet { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: clamp(1rem, 4vw, 2.5rem); overflow-x: auto; }
+.apd-sheet header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 3px solid #d0a71e; color: var(--navy); }
+.apd-sheet h2 { margin-top: 1.25rem; }
+.apd-sheet section { break-inside: avoid; }
+.apd-sheet dl { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 2rem; max-width: 22rem; margin: 1.25rem 0 0 auto; }
+.apd-sheet dd { text-align: right; }
+
+/* month calendar */
+.apd-calbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-top: 1rem; }
+.apd .apd-calbar h2 { margin: 0 auto 0.5rem 0; }
+.apd-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.apd-weekday { background: #eaf0f5; padding: 0.3rem 0; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--navy); }
+.apd-day { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; min-height: 6.25rem; padding: 0.3rem; background: #fff; text-align: left; }
+.apd-day:hover { background: #f0f5f9; }
+.apd-day[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--navy); }
+.apd-outside { background: #f6f8fa; color: var(--muted); }
+.apd-date { align-self: flex-start; font-size: 0.85rem; font-weight: 700; padding: 0 0.35rem; border-radius: 999px; }
+.apd-today .apd-date { background: var(--navy); color: #fff; }
+.apd-event { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.75rem; border-radius: 4px; padding: 0 0.3rem; background: #e4ecf3; color: var(--navy); }
+.apd-event.apd-completed { background: #dcefdf; color: #1c5b2b; }
+.apd-event.apd-cancelled { background: #e9e9ec; color: #4a4a55; text-decoration: line-through; }
+.apd-event.apd-no_show { background: #f8ddda; color: #8c231b; }
+.apd-more { font-size: 0.75rem; color: var(--muted); }
+.apd-count { display: none; }
+
+/* phones: seven narrow columns have no room for names, so show how many */
+@media (max-width: 40rem) {
+  .apd-day { min-height: 3.5rem; align-items: center; padding: 0.2rem 0; }
+  .apd-date { align-self: center; }
+  .apd-event, .apd-more { display: none; }
+  .apd-count { display: block; font-size: 0.75rem; font-weight: 700; color: var(--navy); background: #e4ecf3; border-radius: 999px; padding: 0 0.45rem; }
+}
+
+@media print {
+  .apd-noprint { display: none !important; }
+  .apd, body:has(.apd) { background: #fff; }
+  .apd main { width: 100%; padding: 0; }
+  .apd-sheet { border: 0; padding: 0; overflow: visible; }
+}

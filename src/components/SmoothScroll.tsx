@@ -10,6 +10,7 @@ const SmoothScroll = () => {
   const { pathname } = useLocation();
   const enabled =
     !pathname.startsWith("/crm") &&
+    !pathname.startsWith("/alpha-prep/dashboard") &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {

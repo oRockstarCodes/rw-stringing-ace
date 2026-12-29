@@ -6,6 +6,8 @@ import mark from "@/assets/alpha-prep/mark.png";
 import wolf from "@/assets/alpha-prep/wolf.webp";
 import wordmark from "@/assets/alpha-prep/wordmark.webp";
 import doodles from "@/assets/alpha-prep/doodles.webp";
+import InquiryForm from "./InquiryForm";
+import { dbAvailable } from "@/alpha-dashboard/db";
 import "./alpha-prep.css";
 
 const mailto = `mailto:${alphaPrep.email}?subject=${encodeURIComponent("Tutoring inquiry")}`;
@@ -98,6 +100,12 @@ const AlphaPrep = () => {
         <section id="contact" className="alpha-contact">
           <div className="alpha-wrap">
             <img src={doodles} alt="" width={725} height={395} loading="lazy" />
+            {dbAvailable && (
+              <>
+                <h2>Request tutoring</h2>
+                <InquiryForm />
+              </>
+            )}
             <h2>Contact us at</h2>
             {/* <wbr> lets the address break at the @ on narrow phones */}
             <a href={mailto} className="alpha-email">
@@ -112,6 +120,12 @@ const AlphaPrep = () => {
         <img src={wordmark} alt={alphaPrep.name} width={1115} height={325} loading="lazy" />
         <p>
           © {new Date().getFullYear()} {alphaPrep.name} · <Link to="/">rwangqz.ca</Link>
+          {dbAvailable && (
+            <>
+              {" · "}
+              <Link to="/alpha-prep/dashboard">Tutor sign in</Link>
+            </>
+          )}
         </p>
       </footer>
     </div>

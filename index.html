@@ -32,6 +32,9 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
+      // no analytics on Alpha Prep's private tutor dashboard
+      if (location.pathname.startsWith('/alpha-prep/dashboard')) window['ga-disable-G-XEBVL6SMNV'] = true;
+
       gtag('config', 'G-XEBVL6SMNV');
     </script>
   </head>
