@@ -17,7 +17,6 @@ export type NavItem = { label: string; href: string; external?: boolean };
 
 // `external: true` = plain <a> link, needed for /melon-files since it's a separate (Quartz) build.
 export const personalNav: NavItem[] = [
-  { label: "Work", href: "/#projects" },
   { label: "Melon Files", href: "/melon-files/", external: true },
   { label: "Projects", href: "/projects" },
   { label: "Stringing", href: "/stringing" },

@@ -221,7 +221,7 @@ The name set large beside the head (`HeroHead`, three.js) in a framed window, wi
 `card-premium`: 12px radius, charcoal gradient, 1px hairline border; hover shifts the border to 40% gold with a glow.
 
 ### Navigation
-Wiki: site icon (circular, rotates -20° on hover) plus condensed title, sidebar explorer, search. Personal: "Rocky Wang" at left and Work, Melon Files, Projects, Stringing, About at right in amber, with an underline on the current page; a menu button below 768px. Stringing: its own header with Services, Pricing, String Guide, About and a link back to rwangqz.ca.
+Wiki: site icon (circular, rotates -20° on hover) plus condensed title, sidebar explorer, search. Personal: "Rocky Wang" at left and Melon Files, Projects, Stringing, About at right in amber, with an underline on the current page; a menu button below 768px. Stringing: its own header with Services, Pricing, String Guide, About and a link back to rwangqz.ca.
 
 ## Do's and Don'ts
 
