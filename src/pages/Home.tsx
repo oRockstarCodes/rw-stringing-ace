@@ -80,26 +80,21 @@ const Home = () => {
 
         <Resume />
 
-        <section className="container py-16 md:py-24">
-          <h2 className="display text-4xl sm:text-6xl">Melon Files</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <section className="container pb-14 pt-14 md:pt-16">
+          <h2 className="border-t border-foreground pt-2 text-lg font-semibold">Melon Files</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
             My course wiki: linked notes from every course I take, with concepts, formulas, worked examples and
             interactive diagrams.{" "}
             <a href="/melon-files/" className="link font-medium text-foreground">
               All notes
             </a>
           </p>
-          <ul className="mt-10 border-t border-foreground/25">
+          <ul className="mt-3">
             {courses.map((c) => (
               <li key={c.href} className="border-b border-border">
-                <a
-                  href={c.href}
-                  className="group grid gap-x-8 py-5 sm:grid-cols-[9rem_1fr] sm:items-baseline md:py-6"
-                >
-                  <span className="font-semibold tabular-nums text-muted-foreground transition-colors group-hover:text-accent">
-                    {c.code}
-                  </span>
-                  <span className="text-2xl font-bold [font-stretch:112%] decoration-accent decoration-2 underline-offset-[0.22em] group-hover:underline md:text-4xl">
+                <a href={c.href} className="group grid gap-x-4 py-3 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                  <span className="num text-accent">{c.code}</span>
+                  <span className="text-xl font-semibold decoration-accent decoration-2 underline-offset-[0.22em] group-hover:underline">
                     {c.name}
                   </span>
                 </a>
@@ -108,7 +103,7 @@ const Home = () => {
           </ul>
         </section>
 
-        <section className="container pb-20">
+        <section className="container">
           <h2 className="text-lg font-bold">Also running</h2>
           <ul className="mt-5 grid gap-8 md:grid-cols-3">
             {ventures.map((v) => (

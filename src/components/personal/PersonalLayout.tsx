@@ -15,7 +15,7 @@ interface PersonalLayoutProps {
 const NavLink = ({ item, active, className }: { item: NavItem; active: boolean; className?: string }) => {
   const cls = cn(
     "text-[15px] font-medium underline-offset-8 decoration-2 decoration-accent transition-colors",
-    active ? "text-foreground underline" : "text-muted-foreground hover:text-foreground",
+    active ? "text-accent underline" : "text-accent hover:text-foreground",
     className,
   );
   return item.external ? (
@@ -91,7 +91,7 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-border">
+      <footer className="mt-20 border-t border-border">
         <div className="container py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted-foreground">
           <p>
             © {new Date().getFullYear()} {me.name} · {me.location}

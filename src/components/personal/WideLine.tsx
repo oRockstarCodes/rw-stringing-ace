@@ -6,7 +6,7 @@ const WideLine = ({ text, width }: { text: string; width: number }) => (
       y="132"
       textLength={width}
       lengthAdjust="spacingAndGlyphs"
-      style={{ fontFamily: "Archivo, system-ui, sans-serif", fontWeight: 900, fontStretch: "125%", fontSize: 176 }}
+      style={{ fontFamily: "Saira, system-ui, sans-serif", fontWeight: 800, fontStretch: "125%", fontSize: 176 }}
     >
       {text}
     </text>

@@ -1,4 +1,4 @@
-// Resume content for the home page, taken from LinkedIn (December 2026).
+// Resume content for the home page, from LinkedIn and Rocky's notes (December 2026).
 // Newest first within each list. Edit freely.
 
 export type Role = {
@@ -14,12 +14,51 @@ export type Position = {
 
 export const experience: Position[] = [
   {
-    organization: "Toronto District School Board",
-    roles: [{ title: "Community Coach", period: "Mar 2026 – Present" }],
+    organization: "TMU Photonics Group",
+    roles: [
+      {
+        title: "Research Assistant",
+        period: "Dec 2026 – Present",
+        summary:
+          "Writing firmware for a Texas Instruments analog front-end chip that measures ECG and respiration.",
+      },
+    ],
   },
   {
     organization: "Toronto MetRobotics",
-    roles: [{ title: "Finance Associate", period: "Oct 2025 – Present" }],
+    roles: [{ title: "Finance Associate", period: "Oct 2025 – Present", summary: "Handle the team's reimbursements." }],
+  },
+  {
+    organization: "Shoppers Drug Mart",
+    roles: [
+      {
+        title: "Merchandiser",
+        period: "Aug 2024 – Dec 2025",
+        summary: "Managed displays and inventory across several store sections and helped customers on the floor.",
+      },
+      { title: "Co-op Student", period: "Jul 2024 – Aug 2024", summary: "Cashiering and merchandising." },
+    ],
+  },
+  {
+    organization: "CICS Immigration",
+    roles: [
+      {
+        title: "Summer Camp Counselor",
+        period: "Jul 2023 – Aug 2023",
+        summary: "Supervised campers and led workshops and recreational activities.",
+      },
+    ],
+  },
+  {
+    organization: "Toronto District School Board",
+    roles: [
+      {
+        title: "Community Coach",
+        period: "Mar 2026 – Present",
+        summary:
+          "Coach a varsity co-ed badminton team, leading team meetings before games and advising players on court.",
+      },
+    ],
   },
   {
     organization: "Self-employed",
@@ -39,17 +78,6 @@ export const experience: Position[] = [
     ],
   },
   {
-    organization: "Shoppers Drug Mart",
-    roles: [
-      {
-        title: "Merchandiser",
-        period: "Aug 2024 – Dec 2025",
-        summary: "Managed displays and inventory across several store sections and helped customers on the floor.",
-      },
-      { title: "Co-op Student", period: "Jul 2024 – Aug 2024", summary: "Cashiering and merchandising." },
-    ],
-  },
-  {
     organization: "Progress Badminton Club",
     roles: [
       {
@@ -59,43 +87,28 @@ export const experience: Position[] = [
       },
     ],
   },
-  {
-    organization: "CICS Immigration",
-    roles: [
-      {
-        title: "Summer Camp Counselor",
-        period: "Jul 2023 – Aug 2023",
-        summary: "Supervised campers and led workshops and recreational activities.",
-      },
-    ],
-  },
 ];
 
 export const leadership: Position[] = [
   {
     organization: "Engineers for a Sustainable World, TMU",
     roles: [
-      { title: "Vice President Finance", period: "Jun 2026 – Present" },
-      { title: "Director of Finance and Public Relations", period: "Feb 2026 – Jul 2026" },
+      {
+        title: "Vice President Finance",
+        period: "Jun 2026 – Present",
+        summary:
+          "Manage all of the club's finances, including budget tracking and reimbursements. Raised over $10,000 from sources including MUES and SIF.",
+      },
+      {
+        title: "Director of Finance and Public Relations",
+        period: "Feb 2026 – Jul 2026",
+        summary: "Processed the club's reimbursements.",
+      },
     ],
-  },
-  {
-    organization: "TMU Recreational Badminton Club",
-    roles: [{ title: "Corporate Relations Associate", period: "Oct 2025 – Aug 2026" }],
   },
   {
     organization: "Agincourt Collegiate Institute",
     roles: [
-      {
-        title: "Badminton Team Captain and Head Coach",
-        period: "Sep 2024 – Jun 2025",
-        summary: "Coached 20+ student-athletes, including a pair who medalled at the OFSAA provincial championships.",
-      },
-      {
-        title: "Badminton Club President",
-        period: "Sep 2024 – Jun 2025",
-        summary: "Ran practices and events and managed the club's budget, equipment and scheduling.",
-      },
       {
         title: "Mentor Advisor, Mentor Council",
         period: "May 2023 – Jun 2025",
@@ -106,6 +119,16 @@ export const leadership: Position[] = [
         title: "Student Mentor, Mentor Council",
         period: "May 2022 – May 2023",
         summary: "Helped Grade 9 students through the move to high school.",
+      },
+      {
+        title: "Badminton Team Captain and Head Coach",
+        period: "Sep 2024 – Jun 2025",
+        summary: "Coached 20+ student-athletes, including a pair who medalled at the OFSAA provincial championships.",
+      },
+      {
+        title: "Badminton Club President",
+        period: "Sep 2024 – Jun 2025",
+        summary: "Ran practices and events and managed the club's budget, equipment and scheduling.",
       },
     ],
   },
@@ -121,6 +144,7 @@ export const education = [
 ];
 
 export const skills = [
+  { group: "Hardware and firmware", items: ["Firmware", "Texas Instruments analog front-end chips", "ECG and respiration sensing"] },
   { group: "Languages", items: ["Java", "JavaScript", "PHP", "HTML", "CSS", "MATLAB"] },
   { group: "Frameworks and services", items: ["React", "Node.js", "Firebase", "Cloud Firestore"] },
   { group: "Coaching", items: ["Sports coaching", "Athlete development", "Player safety"] },

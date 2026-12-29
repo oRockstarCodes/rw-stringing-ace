@@ -9,7 +9,7 @@ web
 ## Users
 Primary: fellow TMU (Toronto Metropolitan University) students, mostly Computer and Electrical Engineering, who use Melon Files to study. They arrive mid-course, often before an exam or lab, looking for a specific concept, formula, or worked example.
 
-Recruiters are the main audience for the personal home page (`/`), which is laid out as a resume.
+Recruiters are the main audience for the personal home page (`/`), which lays out projects and experience. Don't label it a "resume" on the site.
 
 Secondary audiences exist (stringing customers in the GTA, people checking out Rocky's projects) but were not confirmed as design priorities.
 
@@ -41,7 +41,7 @@ Name: Rocky Wang; handle `rwangqz`; the wiki is called "Melon Files". RW Stringi
 - No testimonials, customer logos, or press are on hand. Do not fabricate any.
 
 ## Product Principles
-1. The home page is a resume first. Elsewhere, where the branches compete, Melon Files wins.
+1. The home page is for recruiters first. Elsewhere, where the branches compete, Melon Files wins.
 2. Students read under time pressure. Findability and clarity of the note matter more than decoration.
 3. Interactive diagrams and worked examples are the signature. Prefer demonstrating a concept over describing it.
 4. Never claim what is not real: placeholder stats, empty social links, and phone numbers stay hidden or unfeatured.

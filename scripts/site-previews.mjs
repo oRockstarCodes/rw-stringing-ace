@@ -26,7 +26,7 @@ const PAGES = [
     label: "rwangqz.ca",
     title: "Rocky Wang, Computer Engineering student",
     description:
-      "Resume of Rocky Wang, Computer Engineering at Toronto Metropolitan University: projects, experience, education and skills.",
+      "Rocky Wang, Computer Engineering at Toronto Metropolitan University: projects, experience, education and skills.",
   },
   {
     path: "/about",
@@ -153,7 +153,7 @@ async function font(family, weight) {
 
 // satori takes React-like elements; a div with more than one child needs display: flex
 const h = (type, style, ...children) => {
-  const kids = children.flat()
+  const kids = children.flat().filter(Boolean)
   return { type, props: { style: { display: "flex", ...style }, children: kids.length === 1 ? kids[0] : kids } }
 }
 
@@ -161,8 +161,11 @@ const INK = "#f5f5f5"
 const SOFT = "#a1a1aa"
 const GOLD = "#ffc105"
 const PAPER = "#0f0f11"
+// The personal pages (no racket photo): graphite, off-white and amber
+const FACEPLATE = { ink: "#e8e6df", soft: "#b9b7ae", accent: "#ffb000", paper: "#24262a" }
 
 function card(page, photo) {
+  const c = page.photo ? { ink: INK, soft: SOFT, accent: GOLD, paper: PAPER } : FACEPLATE
   return h(
     "div",
     {
@@ -170,8 +173,8 @@ function card(page, photo) {
       position: "relative",
       width: "100%",
       height: "100%",
-      backgroundColor: PAPER,
-      fontFamily: "DM Sans",
+      backgroundColor: c.paper,
+      fontFamily: page.photo ? "DM Sans" : "Saira",
     },
     // The stringing pages carry their hero photo, darkened from the left
     photo
@@ -184,19 +187,13 @@ function card(page, photo) {
             backgroundImage: `linear-gradient(90deg, ${PAPER} 0%, rgba(15,15,17,0.92) 55%, rgba(15,15,17,0.45) 100%)`,
           }),
         ]
-      : h("div", {
-          position: "absolute",
-          width: "100%",
-          height: "100%",
-          backgroundImage:
-            "radial-gradient(ellipse 70% 60% at 85% 0%, rgba(255,193,5,0.16), transparent), radial-gradient(ellipse 50% 40% at 0% 100%, rgba(255,193,5,0.07), transparent)",
-        }),
+      : null,
     h(
       "div",
       { display: "flex", flexDirection: "column", width: 860, height: "100%", padding: "72px 0 64px 80px" },
       h(
         "div",
-        { display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", color: GOLD },
+        { display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase", color: c.accent },
         page.label,
       ),
       h(
@@ -204,16 +201,16 @@ function card(page, photo) {
         {
           display: "flex",
           marginTop: 30,
-          fontFamily: "Outfit",
+          fontFamily: page.photo ? "Outfit" : "Saira",
           fontWeight: 800,
           fontSize: page.title.length > 30 ? 72 : 88,
           lineHeight: 1.04,
-          color: INK,
+          color: c.ink,
         },
         page.title,
       ),
-      h("div", { display: "flex", flex: 1, marginTop: 30, fontSize: 30, lineHeight: 1.4, color: SOFT }, page.description),
-      h("div", { display: "flex", width: 72, height: 6, borderRadius: 3, backgroundColor: GOLD }),
+      h("div", { display: "flex", flex: 1, marginTop: 30, fontSize: 30, lineHeight: 1.4, color: c.soft }, page.description),
+      h("div", { display: "flex", width: 72, height: 6, borderRadius: page.photo ? 3 : 0, backgroundColor: c.accent }),
     ),
   )
 }
@@ -223,7 +220,7 @@ async function drawImages() {
   const satori = require("satori").default
   const sharp = require("sharp")
 
-  const fonts = await Promise.all([font("Outfit", 800), font("DM Sans", 400), font("DM Sans", 700)])
+  const fonts = await Promise.all([font("Outfit", 800), font("DM Sans", 400), font("DM Sans", 700), font("Saira", 800), font("Saira", 400), font("Saira", 700)])
   const photo = await sharp(path.join(ROOT, "src/assets/hero-badminton.jpg")).resize(1200, 630).jpeg().toBuffer()
   const photoUri = `data:image/jpeg;base64,${photo.toString("base64")}`
 

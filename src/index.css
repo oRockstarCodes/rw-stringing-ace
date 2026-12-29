@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&family=Share+Tech+Mono&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -73,11 +73,34 @@
   }
 }
 
-/* The personal pages (/, /about, /projects) speak in one family, Archivo, the hero's
+/* The personal pages (/, /about, /projects) speak in one family, Saira, the hero's
    lettering. Scoped to .personal so /stringing keeps its own look. */
 @layer components {
+  /* An instrument faceplate: matte graphite, printed off-white legends, one amber for anything
+     lit or clickable. Ruled lines do the dividing; there are no cards or shadows. */
   .personal {
-    font-family: 'Archivo', system-ui, sans-serif;
+    --background: 220 8% 15%;
+    --foreground: 47 16% 89%;
+    --card: 220 7% 11%;
+    --card-foreground: 47 16% 89%;
+    --muted: 220 6% 21%;
+    --muted-foreground: 49 8% 70%;
+    --border: 220 6% 29%;
+    --accent: 41 100% 50%;
+    --accent-foreground: 220 8% 10%;
+    --ring: 41 100% 50%;
+    color: hsl(var(--foreground));
+    background: hsl(var(--background));
+    font-family: 'Saira', system-ui, sans-serif;
+  }
+
+  body:has(.personal) {
+    background: hsl(220 8% 15%);
+  }
+
+  /* Figures that would sit on a display: dates, codes and the status line. */
+  .personal .num {
+    font-family: 'Share Tech Mono', ui-monospace, monospace;
   }
 
   .personal :is(h1, h2, h3) {
@@ -88,7 +111,7 @@
 
   .personal .display {
     font-stretch: 125%;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1.02;
   }
 
