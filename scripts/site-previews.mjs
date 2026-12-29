@@ -24,9 +24,9 @@ const PAGES = [
     path: "/",
     file: "index.html",
     label: "rwangqz.ca",
-    title: "Course notes, stringing and side projects",
+    title: "Rocky Wang, Computer Engineering student",
     description:
-      "A Computer Engineering student at Toronto Metropolitan University: course notes in the Melon Files, RW Stringing, and a few small businesses.",
+      "Resume of Rocky Wang, Computer Engineering at Toronto Metropolitan University: projects, experience, education and skills.",
   },
   {
     path: "/about",
@@ -42,6 +42,14 @@ const PAGES = [
     label: "rwangqz.ca",
     title: "Projects",
     description: "Things I'm building or have built, at school, on teams, and on my own.",
+  },
+  {
+    path: "/alpha-prep",
+    file: "alpha-prep.html",
+    title: "Alpha Prep Tutoring",
+    description:
+      "Need tutoring? Ontario math and science from Grade 9 to 12, including functions, calculus, biology, chemistry and physics.",
+    ownImage: true, // public/og/alpha-prep.png is made from the flyer, not drawn here
   },
   {
     path: "/stringing",
@@ -221,11 +229,12 @@ async function drawImages() {
 
   const outDir = path.join(ROOT, "public", "og")
   await fs.mkdir(outDir, { recursive: true })
-  for (const page of PAGES) {
+  const drawn = PAGES.filter((page) => !page.ownImage)
+  for (const page of drawn) {
     const svg = await satori(card(page, page.photo && photoUri), { width: 1200, height: 630, fonts })
     await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(path.join(outDir, `${imageName(page)}.png`))
   }
-  console.log(`Drew ${PAGES.length} preview images in public/og/`)
+  console.log(`Drew ${drawn.length} preview images in public/og/`)
 }
 
 await (process.argv.includes("--images") ? drawImages() : writePages())

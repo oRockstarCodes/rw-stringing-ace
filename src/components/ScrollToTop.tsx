@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  // key changes on every navigation, so clicking the same #link again scrolls to it again.
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -13,7 +14,7 @@ const ScrollToTop = () => {
       return () => clearTimeout(timer);
     }
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 };

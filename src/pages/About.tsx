@@ -24,7 +24,11 @@ const About = () => (
           <Link to="/stringing" className="link text-foreground">
             RW Stringing
           </Link>
-          , Mist Window Cleaning, and Alpha Prep Tutoring, and I'm VP Finance for Engineers for a Sustainable World at
+          , Mist Window Cleaning, and{" "}
+          <Link to="/alpha-prep" className="link text-foreground">
+            Alpha Prep Tutoring
+          </Link>
+          , and I'm VP Finance for Engineers for a Sustainable World at
           TMU.
         </Row>
         <Row term="Course notes">

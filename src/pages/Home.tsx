@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Hero from "@/components/personal/Hero";
 import Intro from "@/components/personal/Intro";
 import PersonalLayout from "@/components/personal/PersonalLayout";
+import Resume from "@/components/personal/Resume";
 import { courses, ventures } from "@/data/personal";
 import { gsap, reducedMotion } from "@/lib/motion";
 
@@ -77,7 +78,8 @@ const Home = () => {
         {covered && <Intro />}
         <Hero onHeadReady={onHeadReady} spin={spin} />
 
-        {/* The wiki is the main thing here, so its courses are listed right under the hero. */}
+        <Resume />
+
         <section className="container py-16 md:py-24">
           <h2 className="display text-4xl sm:text-6xl">Melon Files</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">

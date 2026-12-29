@@ -1,0 +1,353 @@
+/* Alpha Prep (/alpha-prep). Everything is scoped under .alpha, so the dark site around it
+   is untouched. Colours are the flyer's. */
+@import url("https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700;800&display=swap");
+
+/* The rest of the site is dark; on this page the ground behind an overscroll is white too. */
+body:has(.alpha) {
+  background: #fff;
+  color-scheme: light;
+}
+
+.alpha {
+  --navy: #194b73;
+  --gold: #d0a71e;
+  --gold-text: #93750f; /* the gold, deepened until it reads on white */
+  --wrap: min(72rem, 100% - 3rem);
+
+  overflow-x: clip;
+  background: #fff;
+  color: var(--navy);
+  font-family: "Dosis", system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.alpha :is(h1, h2, h3) {
+  font-family: inherit;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.alpha ::selection {
+  background: var(--gold);
+  color: #0f2e47;
+}
+
+.alpha :focus-visible {
+  outline: 3px solid var(--gold-text);
+  outline-offset: 3px;
+}
+
+.alpha-wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+.alpha section {
+  scroll-margin-top: 1rem;
+}
+
+/* Header */
+.alpha-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.alpha-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.alpha-header nav {
+  display: flex;
+  gap: 1.75rem;
+  font-weight: 700;
+}
+
+.alpha-header nav a:hover,
+.alpha-footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+/* Hero: the flyer's first impression. The wolf bleeds off the right edge. */
+.alpha-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(46rem, 100svh - 6rem);
+  padding-block: 3rem 5rem;
+}
+
+.alpha-wolf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  max-width: 52vw;
+  object-fit: contain;
+  object-position: right center;
+  pointer-events: none;
+  /* cuts the wolf in from its own edge as the page opens */
+  animation: alpha-wolf-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes alpha-wolf-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+    translate: 3rem 0;
+  }
+  to {
+    clip-path: inset(0);
+    translate: 0 0;
+  }
+}
+
+.alpha-hero .alpha-wrap {
+  position: relative;
+}
+
+.alpha h1 {
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 800;
+}
+
+.alpha-lede {
+  margin-top: 1.25rem;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  text-transform: uppercase;
+}
+
+.alpha-lede strong {
+  display: inline-block;
+  color: var(--gold-text);
+  font-weight: 700;
+}
+
+.alpha-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.25rem;
+  font-weight: 700;
+}
+
+.alpha-button {
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  padding: 0.75rem 2.25rem;
+  font-size: 1.375rem;
+  transition: background-color 0.15s;
+}
+
+.alpha-button:hover {
+  background: #0f2e47;
+}
+
+.alpha-link,
+.alpha-more a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+/* Courses: the one navy field */
+.alpha-courses {
+  background: var(--navy);
+  color: #fff;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.alpha-courses ::selection {
+  background: #fff;
+  color: var(--navy);
+}
+
+.alpha-courses :focus-visible {
+  outline-color: var(--gold);
+}
+
+.alpha h2 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+}
+
+.alpha-columns {
+  display: grid;
+  gap: 3rem 4rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 52rem) {
+  .alpha-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.alpha h3 {
+  color: #e5be3a;
+  font-size: 1.75rem;
+  font-weight: 700;
+  padding-bottom: 0.9rem;
+  border-bottom: 3px solid var(--gold);
+}
+
+.alpha-courses-intro {
+  margin-top: 1rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.alpha-columns > div > ul > li {
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.alpha-courses summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.alpha-courses summary::-webkit-details-marker {
+  display: none;
+}
+
+/* a plus that becomes a minus when the course is open */
+.alpha-courses summary::after {
+  content: "";
+  align-self: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  background:
+    linear-gradient(var(--gold), var(--gold)) center / 100% 3px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) center / 3px 100% no-repeat;
+}
+
+.alpha-courses details[open] summary::after {
+  background-size: 100% 3px, 0 0;
+}
+
+.alpha-courses summary:hover span:first-child {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.alpha-detail {
+  padding-bottom: 1.25rem;
+  font-size: 1.2rem;
+}
+
+.alpha-detail ul {
+  margin-top: 0.75rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.alpha-detail li::marker {
+  color: var(--gold);
+}
+
+.alpha-code {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.alpha-more {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Contact */
+.alpha-contact {
+  padding-block: clamp(3rem, 8vw, 6rem) 2rem;
+  text-align: center;
+}
+
+.alpha-contact img {
+  width: min(32rem, 100%);
+  height: auto;
+  margin: 0 auto 2rem;
+}
+
+.alpha-email {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--gold-text);
+  font-size: clamp(1.6rem, 5.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.alpha-email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+/* Footer */
+.alpha-footer {
+  padding-block: 3rem 2rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.alpha-footer img {
+  width: min(26rem, 100%);
+  height: auto;
+  margin: 0 auto 1.5rem;
+}
+
+/* Phones and upright tablets: the wolf moves below the words instead of sitting behind them. */
+@media (max-width: 55.99rem) {
+  .alpha-hero {
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 1.5rem 0;
+  }
+
+  .alpha-wolf {
+    position: static;
+    order: 1;
+    align-self: flex-end;
+    height: auto;
+    width: 78%;
+    max-width: 22rem;
+    margin-block: 1.5rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alpha-wolf {
+    animation: none;
+  }
+}

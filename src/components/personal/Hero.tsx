@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useCallback, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { me } from "@/data/personal";
 import WideLine from "./WideLine";
 
@@ -52,13 +53,25 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
         <p data-hero="line" className="max-w-md text-lg leading-snug text-muted-foreground lg:pointer-events-auto">
           <span className="font-semibold text-foreground">{me.tagline}</span> {me.intro}
         </p>
-        <div data-hero="line" className="lg:pointer-events-auto">
-          <a
-            href="/melon-files/"
+        <div data-hero="line" className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:pointer-events-auto">
+          <Link
+            to="/#projects"
             className="rounded-md bg-accent px-6 py-3.5 text-base font-bold text-accent-foreground transition-colors hover:bg-foreground"
           >
-            Open Melon Files
-          </a>
+            View resume
+          </Link>
+          <div className="flex gap-x-6">
+            {me.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                className="link font-medium"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

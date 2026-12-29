@@ -4,10 +4,11 @@ export const me = {
   name: "Rocky Wang",
   handle: "rwangqz",
   tagline: "Computer Engineering student at Toronto Metropolitan University.",
-  intro:
-    "I keep my course notes public, run a few small businesses, and build things on the side.",
+  intro: "Looking for software internships and co\u2011op roles. Graduating in 2029.",
   location: "Toronto, Ontario",
   links: [
+    { label: "Email", href: "mailto:contact@rwangqz.ca" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/rockywangqz/" },
     { label: "GitHub", href: "https://github.com/oRockstarCodes" },
   ],
 };
@@ -16,6 +17,7 @@ export type NavItem = { label: string; href: string; external?: boolean };
 
 // `external: true` = plain <a> link, needed for /melon-files since it's a separate (Quartz) build.
 export const personalNav: NavItem[] = [
+  { label: "Resume", href: "/#projects" },
   { label: "Melon Files", href: "/melon-files/", external: true },
   { label: "Projects", href: "/projects" },
   { label: "Stringing", href: "/stringing" },
@@ -44,7 +46,7 @@ export const courses = Object.entries(courseNotes)
 export const ventures = [
   { name: "RW Stringing Service", href: "/stringing", description: "Badminton racket stringing (on a break)" },
   { name: "Mist Window Cleaning", href: "https://mistwindowcleaning.ca", description: "Residential & commercial window cleaning, Toronto & GTA" },
-  { name: "Alpha Prep Tutoring", description: "Freelance tutoring" },
+  { name: "Alpha Prep Tutoring", href: "/alpha-prep", description: "Freelance tutoring" },
 ];
 
 export type Project = {

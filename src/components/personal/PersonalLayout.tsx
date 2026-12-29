@@ -98,7 +98,12 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
           </p>
           <div className="flex gap-5">
             {me.links.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="hover:text-accent transition-colors">
+              <a
+                key={l.href}
+                href={l.href}
+                {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                className="hover:text-accent transition-colors"
+              >
                 {l.label}
               </a>
             ))}

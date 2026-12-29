@@ -9,10 +9,12 @@ web
 ## Users
 Primary: fellow TMU (Toronto Metropolitan University) students, mostly Computer and Electrical Engineering, who use Melon Files to study. They arrive mid-course, often before an exam or lab, looking for a specific concept, formula, or worked example.
 
+Recruiters are the main audience for the personal home page (`/`), which is laid out as a resume.
+
 Secondary audiences exist (stringing customers in the GTA, people checking out Rocky's projects) but were not confirmed as design priorities.
 
 ## Product Purpose
-rwangqz.ca is Rocky Wang's personal hub. It holds a personal site (`/`, `/about`, `/projects`), RW Stringing Service (`/stringing/*`), and Melon Files (`/melon-files/*`), a public course wiki. Success is a student finding and understanding the note they need quickly.
+rwangqz.ca is Rocky Wang's personal hub. It holds a personal site (`/`, `/about`, `/projects`), RW Stringing Service (`/stringing/*`), Alpha Prep Tutoring (`/alpha-prep`), and Melon Files (`/melon-files/*`), a public course wiki. The home page (`/`) is resume-first, for recruiters. For Melon Files, success is a student finding and understanding the note they need quickly.
 
 ## Positioning
 Melon Files is the standout. It is a course wiki written by a student in Obsidian, with linked notes, concepts, formulas, worked examples, lab files with syntax-highlighted source, and interactive diagrams (for example the RC, RL and slope diagrams in ELE 302). A generic student portfolio or notes dump does not offer that.
@@ -28,7 +30,7 @@ Melon Files is the standout. It is a course wiki written by a student in Obsidia
 - Cloudflare Pages file limit is 25 MB per file.
 - The staff CRM at `/crm` is switched off (`features.crm = false`); it needs Supabase env vars.
 - Stringing contact is email-first; phone and social links are intentionally empty until real ones exist.
-- Other ventures listed on the personal site: Mist Window Cleaning (external site), Alpha Prep Tutoring (no site).
+- Other ventures listed on the personal site: Mist Window Cleaning (external site), Alpha Prep Tutoring (`/alpha-prep`, one page; contact is email only, content comes from its flyer).
 
 ## Brand Commitments
 Name: Rocky Wang; handle `rwangqz`; the wiki is called "Melon Files". RW Stringing Service keeps its own name and tagline ("Professional Badminton Stringing").
@@ -39,7 +41,7 @@ Name: Rocky Wang; handle `rwangqz`; the wiki is called "Melon Files". RW Stringi
 - No testimonials, customer logos, or press are on hand. Do not fabricate any.
 
 ## Product Principles
-1. The wiki comes first. Where the three branches compete, Melon Files wins.
+1. The home page is a resume first. Elsewhere, where the branches compete, Melon Files wins.
 2. Students read under time pressure. Findability and clarity of the note matter more than decoration.
 3. Interactive diagrams and worked examples are the signature. Prefer demonstrating a concept over describing it.
 4. Never claim what is not real: placeholder stats, empty social links, and phone numbers stay hidden or unfeatured.

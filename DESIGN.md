@@ -120,6 +120,7 @@ The wiki palette is dusty-rose and plum on a warm off-white (light) or aubergine
 
 ### Named Rules
 **The Two Palettes Rule.** Dusty rose belongs to Melon Files, gold belongs to the React site. Neither crosses over.
+**The Alpha Prep Exception.** `/alpha-prep` is a separate business with its own flyer's look: white ground, navy `#194b73`, gold `#d0a71e` (`#93750f` for text on white), Dosis lettering and the wolf. It is light, and everything is scoped under `.alpha` in `src/pages/alpha-prep/alpha-prep.css`. Its rules don't apply elsewhere, and the site's don't apply to it.
 **The One Voice Rule.** Each system has exactly one accent; it is used for links, state and emphasis, not for decoration.
 **The Text Stays White Rule.** On the personal pages a link in running text keeps the colour of the text around it, is marked by a gold underline, and turns gold on hover.
 
@@ -187,7 +188,7 @@ Underlined in a 45% rose, 1px thick, offset 0.2em. Hover deepens to full rose an
 React components in `wiki/components/` (Melon*.tsx, e.g. MelonCapInd, MelonOpAmp, MelonLogic) draw circuits and plots in the notebook's ink and rose. They are the signature feature.
 
 ### Button (personal)
-Solid gold, dark bold text, 10px radius, no shadow. Hover turns it off-white. One per view: "Open Melon Files", or "Go to the home page" on the 404.
+Solid gold, dark bold text, 10px radius, no shadow. Hover turns it off-white. One per view: "View resume" on the home page, or "Go to the home page" on the 404.
 
 ### Links (personal, `.link`)
 2px gold underline, offset 0.22em, text in the surrounding colour. No arrow icons.
@@ -209,7 +210,7 @@ Courses, projects and About rows. A course row is one link: hover turns its code
 `card-premium`: 12px radius, charcoal gradient, 1px hairline border; hover shifts the border to 40% gold with a glow.
 
 ### Navigation
-Wiki: site icon (circular, rotates -20° on hover) plus condensed title, sidebar explorer, search. Personal: "Rocky Wang" at left and Melon Files, Projects, Stringing, About at right, with a gold underline on the current page; a menu button below 768px; transparent over the home hero until scrolled. Stringing: its own header with Services, Pricing, String Guide, About and a link back to rwangqz.ca.
+Wiki: site icon (circular, rotates -20° on hover) plus condensed title, sidebar explorer, search. Personal: "Rocky Wang" at left and Resume, Melon Files, Projects, Stringing, About at right, with a gold underline on the current page; a menu button below 768px; transparent over the home hero until scrolled. Stringing: its own header with Services, Pricing, String Guide, About and a link back to rwangqz.ca.
 
 ## Do's and Don'ts
 
