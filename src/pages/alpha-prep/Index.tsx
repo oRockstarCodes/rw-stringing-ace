@@ -7,6 +7,7 @@ import wolf from "@/assets/alpha-prep/wolf.webp";
 import wordmark from "@/assets/alpha-prep/wordmark.webp";
 import doodles from "@/assets/alpha-prep/doodles.webp";
 import InquiryForm from "./InquiryForm";
+import Pricing from "./Pricing";
 import { dbAvailable } from "@/alpha-dashboard/db";
 import "./alpha-prep.css";
 
@@ -31,6 +32,7 @@ const AlphaPrep = () => {
         </a>
         <nav aria-label="Alpha Prep">
           <a href="#courses">Courses</a>
+          <a href="#pricing">Pricing</a>
           <a href="#contact">Contact</a>
           <Link to="/">rwangqz.ca</Link>
         </nav>
@@ -96,6 +98,8 @@ const AlphaPrep = () => {
             </p>
           </div>
         </section>
+
+        <Pricing />
 
         <section id="contact" className="alpha-contact">
           <div className="alpha-wrap">

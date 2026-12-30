@@ -14,14 +14,16 @@ const InquiryForm = () => {
     setState("sending");
     try {
       await (await getDb()).insert("inquiries", {
-        parent_name: text("parent_name"),
+        // the database wants a name; a student asking for themselves leaves the parent field blank
+        parent_name: (text("parent_name") ?? text("student_name") ?? text("email"))?.slice(0, 120),
         email: text("email"),
         phone: text("phone"),
         student_name: text("student_name"),
         grade: text("grade"),
         courses: data.getAll("courses").map(String),
         message: text("message"),
-        consent: data.get("consent") === "on",
+        // sending the form is the agreement; the line under the button says so
+        consent: true,
       });
       setState("sent");
     } catch {
@@ -39,8 +41,8 @@ const InquiryForm = () => {
   return (
     <form className="alpha-form" onSubmit={submit}>
       <label>
-        Parent or guardian name
-        <input name="parent_name" required maxLength={120} autoComplete="name" />
+        Parent or guardian name (optional)
+        <input name="parent_name" maxLength={120} autoComplete="name" />
       </label>
       <label>
         Email
@@ -79,15 +81,11 @@ const InquiryForm = () => {
         <textarea name="message" rows={4} maxLength={2000} />
       </label>
       <input name="website" className="alpha-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <label className="alpha-check alpha-wide">
-        <input type="checkbox" name="consent" required />
-        I am the student's parent or guardian, or I am 18 or older, and Alpha Prep may use these details to
-        contact me about tutoring.
-      </label>
       <div className="alpha-wide">
         <button type="submit" className="alpha-button" disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : "Send request"}
         </button>
+        <p className="alpha-form-note">By sending this, you agree that Alpha Prep may contact you about tutoring.</p>
         {state === "failed" && (
           <p role="alert" className="alpha-error">
             That did not send. Please email us instead.

@@ -34,7 +34,7 @@ export function Inquiries() {
         <details key={q.id} className="apd-item">
           <summary>
             <span className="apd-when">{onDate(q.created_at)}</span>
-            <span>{q.parent_name}{q.student_name && ` for ${q.student_name}`}</span>
+            <span>{q.parent_name}{q.student_name && q.student_name !== q.parent_name && ` for ${q.student_name}`}</span>
             <span className={`apd-status apd-${q.status}`}>{q.status}</span>
           </summary>
           <div className="apd-body">

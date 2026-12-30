@@ -116,3 +116,27 @@ export const courseGroups = [
     ],
   },
 ];
+
+// Online tutoring only. Rates in CAD.
+export const pricing = {
+  // 1-on-1 and group (2–3 students, per student) rates per hour, by grade.
+  hourly: {
+    9: { solo: "$30", group: "$20" },
+    10: { solo: "$32", group: "$20" },
+    11: { solo: "$34", group: "$25" },
+    12: { solo: "$36", group: "$25" },
+  } as Record<number, { solo: string; group: string }>,
+  classRate: "$15",
+  bundles: [
+    { name: "Small group, Grades 9–10", detail: "2–3 students", save: "$30", price: "$370" },
+    { name: "Small group, Grades 11–12", detail: "2–3 students", save: "$30", price: "$470" },
+    { name: "Class", detail: "4 or more students", save: "$25", price: "$275" },
+  ],
+  discounts: [
+    { name: "Book monthly", headline: "Free hours", detail: "Book 12 hours of 1-on-1 in a month and pay for 11. Book 16 and pay for 14. Paid upfront; reschedule with 72 hours’ notice." },
+    { name: "Returning students", headline: "Price freeze", detail: "Move up a grade and keep last year’s 1-on-1 rate for one school year, if you took lessons with us the year before." },
+    { name: "Siblings", headline: "10% off", detail: "Every 1-on-1 session." },
+    { name: "Refer a family", headline: "1 free hour", detail: "Yours once a new family you refer completes 8 hours." },
+  ],
+  included: ["Progress reports", "Flexible scheduling", "Ontario curriculum aligned", "Personalized approach"],
+};

@@ -384,3 +384,28 @@ body:has(.alpha) {
 .alpha-trap { position: absolute; left: -9999px; }
 .alpha-sent { margin: 1.5rem 0 4rem; font-size: 1.5rem; font-weight: 700; }
 .alpha-error { margin-top: 0.75rem; color: #a3291f; font-weight: 700; }
+
+/* Pricing */
+.alpha-pricing { padding-block: clamp(4rem, 9vw, 7rem) 1rem; }
+.alpha-prices { display: grid; gap: 3rem 4rem; margin-top: 3rem; align-items: start; }
+@media (min-width: 52rem) { .alpha-prices { grid-template-columns: 1fr 1fr; } }
+.alpha-pricing h3 { color: var(--gold-text); }
+.alpha-pricing .alpha-price-note { margin-block: 0.75rem 0.25rem; }
+.alpha-prices table { width: 100%; border-collapse: collapse; }
+.alpha-prices :is(th, td) { padding: 0.7rem 0 0.7rem 0.75rem; text-align: right; vertical-align: baseline; }
+.alpha-prices tbody tr { border-bottom: 1px solid #b9c9d6; }
+.alpha-prices tr > :first-child { padding-left: 0; text-align: left; }
+.alpha-prices thead th { font-size: 1rem; font-weight: 700; text-transform: uppercase; }
+.alpha-prices tbody th { font-weight: 600; }
+.alpha-save { display: inline-block; margin-left: 0.6rem; border-radius: 999px; background: #f7ecc4; color: #6b5409; padding: 0.1rem 0.65rem; font-size: 0.95rem; font-weight: 800; line-height: 1.5; white-space: nowrap; vertical-align: 0.1em; }
+.alpha-prices th small { display: block; font-size: 1rem; font-weight: 500; }
+.alpha-prices th.alpha-price-group { padding-top: 1.25rem; color: var(--gold-text); font-weight: 800; text-transform: uppercase; }
+.alpha-prices td { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.alpha .alpha-deals-title { margin-top: 3rem; }
+.alpha-deals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; margin-block: 1.25rem 1rem; }
+.alpha-deals li { border-radius: 1rem; background: var(--navy); color: #fff; padding: 1.5rem; font-size: 1.125rem; }
+.alpha-deals h4 { color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; text-transform: uppercase; }
+.alpha-deals .alpha-deal { margin-block: 0.35rem 0.6rem; color: #e5be3a; font-size: 2.25rem; font-weight: 800; line-height: 1.05; text-transform: uppercase; }
+.alpha-rates td:nth-child(3) { color: var(--gold-text); }
+.alpha-prices thead th { white-space: nowrap; }
+.alpha-form-note { margin-top: 0.6rem; font-size: 1rem; }
