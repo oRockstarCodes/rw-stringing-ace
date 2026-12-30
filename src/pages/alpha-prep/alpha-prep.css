@@ -419,7 +419,8 @@ body:has(.alpha) {
 .alpha .alpha-tutor h2 { font-size: 2.25rem; }
 .alpha-tutor-role { margin-block: 0.5rem 1.25rem; color: var(--gold-text); font-weight: 700; }
 .alpha-tutor > p + p { margin-top: 0.75rem; }
-.alpha-tutor dl { margin-top: 1.5rem; }
-.alpha-tutor dl > div { border-bottom: 1px solid #b9c9d6; padding-block: 0.75rem; }
-.alpha-tutor dt { font-weight: 800; text-transform: uppercase; font-size: 1rem; }
+.alpha .alpha-tutor h3 { margin-top: 2rem; font-size: 1.5rem; }
+.alpha-tutor-courses { list-style: none; margin-top: 0.75rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); column-gap: 2rem; }
+.alpha-tutor-courses li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #b9c9d6; padding-block: 0.6rem; }
+.alpha-tutor-courses li span:last-child { color: var(--gold-text); font-weight: 700; }
 .alpha-tutor .alpha-tutor-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1.5rem; font-weight: 700; }

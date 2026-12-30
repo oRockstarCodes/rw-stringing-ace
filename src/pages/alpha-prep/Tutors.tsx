@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
-import { alphaPrep, tutors } from "@/data/alpha-prep";
+import { alphaPrep, courseGroups, tutors } from "@/data/alpha-prep";
 import mark from "@/assets/alpha-prep/mark.png";
 import "./alpha-prep.css";
 
@@ -36,14 +36,18 @@ const Tutors = () => {
             {tutor.about.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <dl>
-              {tutor.facts.map((fact) => (
-                <div key={fact.term}>
-                  <dt>{fact.term}</dt>
-                  <dd>{fact.detail}</dd>
-                </div>
-              ))}
-            </dl>
+            <h3>Courses taught</h3>
+            <ul className="alpha-tutor-courses">
+              {courseGroups
+                .flatMap((group) => group.courses)
+                .filter((course) => tutor.courses.includes(course.code))
+                .map((course) => (
+                  <li key={course.code}>
+                    <span>{course.name}</span>
+                    <span>{course.code}</span>
+                  </li>
+                ))}
+            </ul>
             <p className="alpha-tutor-links">
               {tutor.links.map((link) => (
                 <a key={link.href} href={link.href} className="alpha-link">
