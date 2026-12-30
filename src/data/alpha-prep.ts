@@ -161,8 +161,8 @@ export const tutors = [
   {
     name: "Mary Ellen Bernardo",
     role: "Tutor",
-    about: ["Mary Ellen teaches high school math, science, physics and biology."],
-    courses: ["MTH1W", "MPM2D", "MCR3U", "MHF4U", "MCV4U", "SNC1W", "SNC2D", "SBI3U", "SPH3U", "SBI4U", "SPH4U"],
+    about: ["Mary Ellen teaches high school science, chemistry and biology."],
+    courses: ["SNC1W", "SNC2D", "SBI3U", "SCH3U", "SBI4U", "SCH4U"],
     links: [],
   },
 ];
