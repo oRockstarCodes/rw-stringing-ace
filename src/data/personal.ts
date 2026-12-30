@@ -4,7 +4,7 @@ export const me = {
   name: "Rocky Wang",
   handle: "rwangqz",
   tagline: "Computer Engineering student at Toronto Metropolitan University.",
-  intro: "Looking for engineering internships and co\u2011op roles. Graduating in 2029.",
+  intro: "Looking for engineering internships and co\u2011op roles. Graduating in 2030.",
   location: "Toronto, Ontario",
   links: [
     { label: "Email", href: "mailto:contact@rwangqz.ca" },

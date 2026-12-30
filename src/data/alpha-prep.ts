@@ -140,3 +140,27 @@ export const pricing = {
   ],
   included: ["Progress reports", "Flexible scheduling", "Ontario curriculum aligned", "Personalized approach"],
 };
+
+// Shown on /alpha-prep/tutors. Add an entry for each new tutor.
+// Marks are from the TMU transcript (Fall 2025 and Winter 2026).
+export const tutors = [
+  {
+    name: "Rocky Wang",
+    role: "Math and Physics tutor · Computer Engineering student, Toronto Metropolitan University",
+    about: [
+      "Rocky tutors Grade 9–12 Math and Physics one-on-one with Alpha Prep, and has done so since September 2025. Lessons are planned around each student’s gaps and goals, with the pace adjusted ahead of tests and exams.",
+      "Before university, Rocky spent two school years as a peer tutor with the Toronto District School Board, helping students in Grades 9 to 11 with math, science and physics. Coaching high school badminton and working as a camp counsellor added practice in explaining things step by step.",
+      "Rocky is in the Computer Engineering program at TMU and expects to graduate in 2030.",
+    ],
+    facts: [
+      { term: "University standing", detail: "4.10 GPA out of 4.33, on the Dean’s List in both terms of first year." },
+      { term: "Math", detail: "A+ in Calculus I, Calculus II and Linear Algebra." },
+      { term: "Physics and chemistry", detail: "A in Mechanics, Waves and Fields, and General Chemistry." },
+      { term: "Outside class", detail: "Writes firmware for heart and breathing sensing with the TMU Photonics Group, and keeps a public wiki of university course notes." },
+    ],
+    links: [
+      { label: "Course notes", href: "/melon-files/" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/rockywangqz/" },
+    ],
+  },
+];

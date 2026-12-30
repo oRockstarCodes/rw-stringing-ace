@@ -11,6 +11,7 @@ const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AlphaPrep = lazy(() => import("./pages/alpha-prep/Index"));
+const AlphaTutors = lazy(() => import("./pages/alpha-prep/Tutors"));
 const AlphaDashboard = lazy(() => import("./alpha-dashboard/Dashboard"));
 const StringingIndex = lazy(() => import("./pages/stringing/Index"));
 const AboutUs = lazy(() => import("./pages/stringing/AboutUs"));
@@ -61,6 +62,7 @@ const App = () => (
 
             {/* Alpha Prep Tutoring */}
             <Route path="/alpha-prep" element={<AlphaPrep />} />
+            <Route path="/alpha-prep/tutors" element={<AlphaTutors />} />
             <Route path="/alpha-prep/dashboard/*" element={<AlphaDashboard />} />
 
             {/* RW Stringing (on a break: information only, no booking) */}

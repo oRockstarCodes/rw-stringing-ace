@@ -33,6 +33,7 @@ const AlphaPrep = () => {
         <nav aria-label="Alpha Prep">
           <a href="#courses">Courses</a>
           <a href="#pricing">Pricing</a>
+          <Link to="/alpha-prep/tutors">Tutors</Link>
           <a href="#contact">Contact</a>
           <Link to="/">rwangqz.ca</Link>
         </nav>

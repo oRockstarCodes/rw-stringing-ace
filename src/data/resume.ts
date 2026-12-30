@@ -138,7 +138,7 @@ export const education = [
   {
     school: "Toronto Metropolitan University",
     credential: "Bachelor of Engineering, Computer Engineering",
-    period: "Jun 2025 – Apr 2029 (expected)",
+    period: "Jun 2025 – Apr 2030 (expected)",
   },
   { school: "Agincourt Collegiate Institute", credential: "High school", period: "Sep 2021 – Jun 2025" },
 ];
