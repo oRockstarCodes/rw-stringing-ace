@@ -148,14 +148,21 @@ export const tutors = [
     name: "Rocky Wang",
     role: "Founder and head tutor",
     about: [
-      "Rocky has been teaching high school math and physics one-on-one since September 2025. Lessons start from where the student is: the gaps in what they know, the goals they are working toward and the tests coming up. The pace then adjusts as those change.",
+      "Rocky has been teaching high school math, science and physics one-on-one since September 2025. Lessons start from where the student is: the gaps in what they know, the goals they are working toward and the tests coming up. The pace then adjusts as those change.",
       "As a Computer Engineering student, Rocky earned a 4.10/4.33 GPA in first year and made the Dean’s List in both terms. That included A+ grades in Calculus I, Calculus II and Linear Algebra, and A grades in physics and chemistry.",
       "Rocky also keeps a public wiki of university course notes, because explaining something clearly is a good test of really understanding it.",
     ],
-    courses: ["MTH1W", "MPM2D", "MCR3U", "MHF4U", "MCV4U", "MDM4U", "SPH3U", "SPH4U"],
+    courses: ["MTH1W", "MPM2D", "MCR3U", "MHF4U", "MCV4U", "MDM4U", "SNC1W", "SNC2D", "SPH3U", "SPH4U"],
     links: [
       { label: "Course notes", href: "/melon-files/" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/rockywangqz/" },
     ],
+  },
+  {
+    name: "Mary Ellen Bernardo",
+    role: "Tutor",
+    about: ["Mary Ellen teaches high school math, science, physics and biology."],
+    courses: ["MTH1W", "MPM2D", "MCR3U", "MHF4U", "MCV4U", "SNC1W", "SNC2D", "SBI3U", "SPH3U", "SBI4U", "SPH4U"],
+    links: [],
   },
 ];

@@ -48,13 +48,15 @@ const Tutors = () => {
                   </li>
                 ))}
             </ul>
-            <p className="alpha-tutor-links">
-              {tutor.links.map((link) => (
-                <a key={link.href} href={link.href} className="alpha-link">
-                  {link.label}
-                </a>
-              ))}
-            </p>
+            {tutor.links.length > 0 && (
+              <p className="alpha-tutor-links">
+                {tutor.links.map((link) => (
+                  <a key={link.href} href={link.href} className="alpha-link">
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            )}
           </article>
         ))}
         <p className="alpha-actions">
