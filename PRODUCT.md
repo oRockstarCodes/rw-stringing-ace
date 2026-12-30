@@ -14,7 +14,7 @@ Recruiters are the main audience for the personal home page (`/`), which lays ou
 Secondary audiences exist (stringing customers in the GTA, people checking out Rocky's projects) but were not confirmed as design priorities.
 
 ## Product Purpose
-rwangqz.ca is Rocky Wang's personal hub. It holds a personal site (`/`, `/about`, `/projects`), RW Stringing Service (`/stringing/*`), Alpha Prep Tutoring (`/alpha-prep`), and Melon Files (`/melon-files/*`), a public course wiki. The home page (`/`) is resume-first, for recruiters. For Melon Files, success is a student finding and understanding the note they need quickly.
+rwangqz.ca is Rocky Wang's personal hub. It holds a personal site (`/`, `/about`, `/projects`), RW Stringing Service (`/stringing/*`), Alpha Prep Tutoring (`/alpha-prep`), and Melon Files (`/melon-files/*`), a public course wiki. The home page (`/`) leads with projects and experience, for recruiters. For Melon Files, success is a student finding and understanding the note they need quickly.
 
 ## Positioning
 Melon Files is the standout. It is a course wiki written by a student in Obsidian, with linked notes, concepts, formulas, worked examples, lab files with syntax-highlighted source, and interactive diagrams (for example the RC, RL and slope diagrams in ELE 302). A generic student portfolio or notes dump does not offer that.
