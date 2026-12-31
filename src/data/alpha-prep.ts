@@ -126,11 +126,12 @@ export const pricing = {
     11: { solo: "$34", group: "$25" },
     12: { solo: "$36", group: "$25" },
   } as Record<number, { solo: string; group: string }>,
-  classRate: "$15",
+  classRate: { junior: "$18", senior: "$20" },
   bundles: [
     { name: "Small group, Grades 9–10", detail: "2–3 students", save: "$30", price: "$370" },
     { name: "Small group, Grades 11–12", detail: "2–3 students", save: "$30", price: "$470" },
-    { name: "Class", detail: "4 or more students", save: "$25", price: "$275" },
+    { name: "Class, Grades 9–10", detail: "4 or more students", save: "$25", price: "$335" },
+    { name: "Class, Grades 11–12", detail: "4 or more students", save: "$25", price: "$375" },
   ],
   discounts: [
     { name: "Book monthly", headline: "Free hours", detail: "Book 12 hours of 1-on-1 in a month and pay for 11. Book 16 and pay for 14. Paid upfront; reschedule with 72 hours’ notice." },

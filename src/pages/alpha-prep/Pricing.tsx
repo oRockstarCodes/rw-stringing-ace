@@ -75,7 +75,7 @@ const Pricing = () => (
         ))}
       </div>
       <p className="alpha-more">
-        Classes of 4 or more are {pricing.classRate} per student per hour, in any subject.
+        Classes of 4 or more, in any subject, are per student per hour: {pricing.classRate.junior} for Grades 9–10 and {pricing.classRate.senior} for Grades 11–12.
       </p>
       <h3 className="alpha-deals-title">Discounts and rewards</h3>
       <ul className="alpha-deals">
