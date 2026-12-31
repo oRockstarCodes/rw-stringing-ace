@@ -53,7 +53,7 @@ const InquiryForm = () => {
         <input name="phone" type="tel" maxLength={40} autoComplete="tel" />
       </label>
       <label>
-        Student's first name
+        Student's name
         <input name="student_name" maxLength={120} />
       </label>
       <label>
