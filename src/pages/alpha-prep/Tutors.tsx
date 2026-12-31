@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import { alphaPrep, courseGroups, tutors } from "@/data/alpha-prep";
-import mark from "@/assets/alpha-prep/mark.png";
+import mark from "@/assets/alpha-prep/mark.svg";
 import "./alpha-prep.css";
 
 const Tutors = () => {

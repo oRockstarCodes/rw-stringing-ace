@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import { alphaPrep, courseGroups } from "@/data/alpha-prep";
-import mark from "@/assets/alpha-prep/mark.png";
-import wolf from "@/assets/alpha-prep/wolf.webp";
-import wordmark from "@/assets/alpha-prep/wordmark.webp";
+import mark from "@/assets/alpha-prep/mark.svg";
+import wolf from "@/assets/alpha-prep/wolf.svg";
+import wordmark from "@/assets/alpha-prep/wordmark.svg";
 import doodles from "@/assets/alpha-prep/doodles.webp";
 import InquiryForm from "./InquiryForm";
 import Pricing from "./Pricing";
@@ -122,7 +122,7 @@ const AlphaPrep = () => {
       </main>
 
       <footer className="alpha-wrap alpha-footer">
-        <img src={wordmark} alt={alphaPrep.name} width={1115} height={325} loading="lazy" />
+        <img src={wordmark} alt={alphaPrep.name} width={1115} height={323} loading="lazy" />
         <p>
           © {new Date().getFullYear()} {alphaPrep.name} · <Link to="/">rwangqz.ca</Link>
           {dbAvailable && (
