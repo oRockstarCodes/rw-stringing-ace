@@ -1,5 +1,7 @@
 // Four reports, each a page that prints (or saves as PDF) without the dashboard around it.
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import mark from "@/assets/alpha-prep/mark.svg";
+import { alphaPrep } from "@/data/alpha-prep";
 import {
   Field, Loading, money, monthStart, onDate, STATUS_LABELS, today, useData, useSession, when,
   type Family, type Lesson, type Profile, type Student,
@@ -7,16 +9,46 @@ import {
 
 type Kind = "progress" | "invoice" | "pay" | "summary";
 
-const Sheet = ({ title, lines, children }: { title: string; lines: string[]; children: React.ReactNode }) => (
+type Pair = [label: string, value: ReactNode];
+
+/** A letter-size document: letterhead, who it is for, the headline figures, the detail. */
+const Sheet = ({ title, to, facts, figures, note, children }: {
+  title: string; to?: { label: string; lines: (string | null | undefined)[] }; facts: Pair[]; figures: Pair[]; note: string; children: ReactNode;
+}) => (
   <article className="apd-sheet">
-    <header>
-      <strong>Alpha Prep Tutoring</strong>
-      <span>tutoringalphaprep@gmail.com</span>
+    <header className="apd-letterhead">
+      <img src={mark} alt="" width={56} height={56} />
+      <div>
+        <strong>{alphaPrep.name}</strong>
+        <span>{alphaPrep.email}</span>
+        <span>rwangqz.ca/alpha-prep</span>
+      </div>
+      <h2>{title}</h2>
     </header>
-    <h2>{title}</h2>
-    {lines.map((l) => <p key={l}>{l}</p>)}
+    <div className="apd-parties">
+      {to ? (
+        <address>
+          <span>{to.label}</span>
+          {to.lines.filter(Boolean).map((line, i) => (i ? <div key={i}>{line}</div> : <strong key={i}>{line}</strong>))}
+        </address>
+      ) : <div />}
+      <dl>
+        {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+    <div className="apd-figures">
+      {figures.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+    </div>
     {children}
+    <footer>
+      <p>{note}</p>
+      <p>Questions about this document? Email {alphaPrep.email}.</p>
+    </footer>
   </article>
+);
+
+const Empty = ({ columns, children }: { columns: number; children: ReactNode }) => (
+  <tr><td colSpan={columns}>{children}</td></tr>
 );
 
 interface Range { from: string; to: string }
@@ -39,15 +71,27 @@ function Progress({ student, from, to }: Range & { student: Student }) {
   const missed = data.filter((l) => l.status === "no_show").length;
   const hours = done.reduce((sum, l) => sum + l.duration_min, 0) / 60;
   return (
-    <Sheet title={`Progress report: ${student.name}`} lines={[period({ from, to }), `${done.length} lessons completed (${hours.toFixed(1)} hours)${missed ? `, ${missed} missed` : ""}`]}>
-      {student.goals && <p>Goals: {student.goals}</p>}
-      {done.map((l) => (
-        <section key={l.id}>
-          <h3>{onDate(l.starts_at)} · {l.course_code}</h3>
-          <p>{l.notes || "No notes recorded."}</p>
-          {l.next_steps && <p><em>Next steps:</em> {l.next_steps}</p>}
-        </section>
-      ))}
+    <Sheet
+      title="Progress report"
+      to={{ label: "Student", lines: [student.name, student.grade ? `Grade ${student.grade}` : null] }}
+      facts={[["Period", period({ from, to })], ["Date issued", onDate(today())]]}
+      figures={[["Lessons completed", done.length], ["Hours of tutoring", hours.toFixed(1)], ["Lessons missed", missed]]}
+      note="Confidential. Prepared for the student and their family."
+    >
+      {student.goals && <><h3>Goals</h3><p>{student.goals}</p></>}
+      <h3>Lesson record</h3>
+      <table>
+        <thead><tr><th>Date</th><th>Course</th><th>What was covered</th></tr></thead>
+        <tbody>
+          {done.length === 0 && <Empty columns={3}>No completed lessons in this period.</Empty>}
+          {done.map((l) => (
+            <tr key={l.id}>
+              <td className="apd-nowrap">{onDate(l.starts_at)}</td><td>{l.course_code}</td>
+              <td>{l.notes || "No notes recorded."}{l.next_steps && <p><em>Next steps:</em> {l.next_steps}</p>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </Sheet>
   );
 }
@@ -66,28 +110,47 @@ function Invoice({ familyId, from, to }: Range & { familyId: string }) {
   const charged = data.lessons.reduce((s, l) => s + l.fee_cents, 0);
   const paid = data.payments.reduce((s, p) => s + p.amount_cents, 0);
   const closing = data.opening_cents + paid - charged;
+  const balance = (cents: number) => (cents < 0 ? `${money(-cents)} owing` : `${money(cents)} credit`);
   return (
-    <Sheet title={`Invoice: ${data.family.parent_name}`} lines={[period({ from, to }), `Issued ${onDate(today())}`]}>
+    <Sheet
+      title="Invoice"
+      to={{ label: "Bill to", lines: [data.family.parent_name, data.family.email, data.family.phone] }}
+      facts={[["Date issued", onDate(today())], ["Period", period({ from, to })]]}
+      figures={[["Lessons this period", money(charged)], ["Payments received", money(paid)], [closing < 0 ? "Amount due" : "Credit remaining", money(Math.abs(closing))]]}
+      note="Thank you for learning with us. All amounts are in Canadian dollars."
+    >
+      <h3>Lessons</h3>
       <table>
-        <thead><tr><th>Date</th><th>Lesson</th><th className="num">Minutes</th><th className="num">Rate/h</th><th className="num">Amount</th></tr></thead>
+        <thead><tr><th>Date</th><th>Student and course</th><th className="num">Minutes</th><th className="num">Rate/h</th><th className="num">Amount</th></tr></thead>
         <tbody>
+          {data.lessons.length === 0 && <Empty columns={5}>No lessons charged in this period.</Empty>}
           {data.lessons.map((l) => (
             <tr key={l.starts_at + l.student}>
-              <td>{onDate(l.starts_at)}</td>
+              <td className="apd-nowrap">{onDate(l.starts_at)}</td>
               <td>{l.student} · {l.course_code}{l.status !== "completed" && ` (${STATUS_LABELS[l.status].toLowerCase()})`}</td>
               <td className="num">{l.duration_min}</td><td className="num">{money(l.rate_cents)}</td><td className="num">{money(l.fee_cents)}</td>
             </tr>
           ))}
-          {data.payments.map((p, i) => (
-            <tr key={i}><td>{onDate(p.paid_on)}</td><td>Payment ({p.method})</td><td /><td /><td className="num">{money(-p.amount_cents)}</td></tr>
-          ))}
         </tbody>
       </table>
-      <dl>
-        <dt>Balance before this period</dt><dd>{data.opening_cents < 0 ? `${money(-data.opening_cents)} owing` : `${money(data.opening_cents)} credit`}</dd>
+      {data.payments.length > 0 && (
+        <>
+          <h3>Payments</h3>
+          <table>
+            <thead><tr><th>Date</th><th>Method</th><th className="num">Amount</th></tr></thead>
+            <tbody>
+              {data.payments.map((p, i) => (
+                <tr key={i}><td className="apd-nowrap">{onDate(p.paid_on)}</td><td>{p.method}</td><td className="num">{money(p.amount_cents)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+      <dl className="apd-totals">
+        <dt>Balance before this period</dt><dd>{balance(data.opening_cents)}</dd>
         <dt>Lessons</dt><dd>{money(charged)}</dd>
         <dt>Payments</dt><dd>{money(paid)}</dd>
-        <dt><strong>{closing < 0 ? "Amount due" : "Credit remaining"}</strong></dt><dd><strong>{money(Math.abs(closing))}</strong></dd>
+        <dt className="apd-due">{closing < 0 ? "Amount due" : "Credit remaining"}</dt><dd className="apd-due">{money(Math.abs(closing))}</dd>
       </dl>
     </Sheet>
   );
@@ -105,23 +168,26 @@ function Pay({ tutorId, from, to }: Range & { tutorId: string }) {
   const total = data.lessons.reduce((s, l) => s + l.pay_cents, 0);
   const paid = data.lessons.reduce((s, l) => s + (l.paid_on ? l.pay_cents : 0), 0);
   return (
-    <Sheet title={`Pay statement: ${data.tutor.name}`} lines={[period({ from, to }), "Contractor earnings. No tax or payroll deductions are calculated."]}>
+    <Sheet
+      title="Pay statement"
+      to={{ label: "Contractor", lines: [data.tutor.name, data.tutor.email] }}
+      facts={[["Date issued", onDate(today())], ["Period", period({ from, to })]]}
+      figures={[["Total earned", money(total)], ["Already paid", money(paid)], ["Still owed", money(total - paid)]]}
+      note="Contractor earnings. No tax or payroll deductions are calculated."
+    >
+      <h3>Lessons</h3>
       <table>
-        <thead><tr><th>Lesson</th><th>Student</th><th className="num">Minutes</th><th>Paid</th><th className="num">Your pay</th></tr></thead>
+        <thead><tr><th>Date and time</th><th>Course</th><th>Student</th><th className="num">Minutes</th><th>Paid on</th><th className="num">Pay</th></tr></thead>
         <tbody>
+          {data.lessons.length === 0 && <Empty columns={6}>No lessons in this period.</Empty>}
           {data.lessons.map((l) => (
             <tr key={l.starts_at + l.student}>
-              <td>{when(l.starts_at)} · {l.course_code}</td><td>{l.student}</td><td className="num">{l.duration_min}</td>
+              <td>{when(l.starts_at)}</td><td>{l.course_code}</td><td>{l.student}</td><td className="num">{l.duration_min}</td>
               <td>{l.paid_on ? onDate(l.paid_on) : "Not yet"}</td><td className="num">{money(l.pay_cents)}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <dl>
-        <dt>Total earned</dt><dd>{money(total)}</dd>
-        <dt>Already paid</dt><dd>{money(paid)}</dd>
-        <dt><strong>Still owed</strong></dt><dd><strong>{money(total - paid)}</strong></dd>
-      </dl>
     </Sheet>
   );
 }
@@ -140,7 +206,13 @@ function Summary({ year }: { year: number }) {
     </tr>
   );
   return (
-    <Sheet title={`Business summary ${year}`} lines={["Charged and tutor pay are counted in the month the lesson happened. Received is counted when the money arrived."]}>
+    <Sheet
+      title="Business summary"
+      facts={[["Year", year], ["Date issued", onDate(today())]]}
+      figures={[["Charged", money(total("charged_cents"))], ["Received", money(total("received_cents"))], ["Tutor pay", money(total("tutor_cents"))], ["Margin", money(total("charged_cents") - total("tutor_cents"))]]}
+      note="Confidential. Charged and tutor pay count in the month of the lesson; received counts when the money arrived."
+    >
+      <h3>Month by month</h3>
       <table>
         <thead><tr><th>Month</th><th className="num">Lessons</th><th className="num">Charged</th><th className="num">Received</th><th className="num">Tutor pay</th><th className="num">Your margin</th></tr></thead>
         <tbody>{data.map((m) => row(new Date(year, m.month - 1).toLocaleString("en-CA", { month: "long" }), m))}</tbody>

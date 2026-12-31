@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
-import mark from "@/assets/alpha-prep/mark.png";
+import mark from "@/assets/alpha-prep/mark.svg";
 import { dbAvailable, getDb, type Db } from "./db";
 import { act, Field, Form, Session, type Profile } from "./shared";
 import Lessons from "./Lessons";
 import Students, { Files } from "./Students";
-import { Inquiries, Money, Tutors } from "./Admin";
+import { Inquiries, Tutors } from "./Admin";
+import { Money } from "./Money";
 import Reports from "./Reports";
 import "./dashboard.css";
 

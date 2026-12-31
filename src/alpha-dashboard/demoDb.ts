@@ -148,4 +148,80 @@ async function seed(db: Db, run: <T>(who: string | null | "owner", sql: string, 
     }
     if (billing === "prepaid") await db.insert("payments", { family_id: family.id, amount_cents: 18000 });
   }
+
+  await extraSampleData(db, run);
+  await sibling(db);
+}
+
+// A second child on one family account.
+async function sibling(db: Db) {
+  const [family] = await db.list<{ id: string }>("families", { eq: { parent_name: "Morgan Sample" } });
+  await db.insert("students", { family_id: family.id, name: "Bailey Sample", grade: "10" });
+  const [student] = await db.list<{ id: string }>("students", { eq: { name: "Bailey Sample" } });
+  const enrolment = await db.rpc<string>("add_enrolment", {
+    p_student: student.id, p_tutor: BEN, p_course: "SNC2D", p_rate_cents: 3200, p_share_pct: 55,
+  });
+  for (const days of [-12, -5]) {
+    const at = new Date(Date.now() + days * 86_400_000);
+    at.setHours(18, 0, 0, 0);
+    await db.insert("lessons", {
+      enrolment_id: enrolment, student_id: student.id, tutor_id: BEN, course_code: "SNC2D",
+      starts_at: at.toISOString(), status: "completed",
+    });
+  }
+}
+
+// More made-up records, so every screen and status has something to try.
+async function extraSampleData(db: Db, run: <T>(who: string | null | "owner", sql: string, params?: unknown[]) => Promise<T[]>) {
+  const ago = (days: number, hour = 16) => {
+    const at = new Date(Date.now() + days * 86_400_000);
+    at.setHours(hour, 0, 0, 0);
+    return at.toISOString();
+  };
+
+  for (const [parent, student, grade, course, message] of [
+    ["Taylor Testcase", "Jamie", "9", "MTH1W", "Wants help getting ready for the first algebra test."],
+    ["Robin Mockup", "Quinn", "12", "SCH4U", "Looking for weekly chemistry lessons."],
+    ["Drew Fixture", "Avery", "10", "SNC2D", "Asking about rates for two siblings."],
+  ])
+    await run(null, `insert into inquiries (parent_name, email, student_name, grade, courses, message, consent)
+      values ($1, 'test@example.com', $2, $3, array[$4], $5, true)`, [parent, student, grade, course, message]);
+  await db.update("inquiries", { parent_name: "Robin Mockup" }, { status: "contacted" });
+  await db.update("inquiries", { parent_name: "Drew Fixture" }, { status: "closed" });
+
+  const families = [
+    { parent: "Jordan Demo", billing: "per_lesson", student: "Charlie Demo", grade: "9", course: "MTH1W", tutor: ANNA, rate: 3000, paid: 3000 },
+    { parent: "Skyler Trial", billing: "prepaid", student: "Frankie Trial", grade: "12", course: "MCV4U", tutor: ANNA, rate: 3600, paid: 7200 },
+    { parent: "Parker Pretend", billing: "per_lesson", student: "Rowan Pretend", grade: "11", course: "SBI3U", tutor: BEN, rate: 3400, paid: 0 },
+  ];
+  for (const f of families) {
+    await db.insert("families", { parent_name: f.parent, billing: f.billing, email: "family@example.com" });
+    const [family] = await db.list<{ id: string }>("families", { eq: { parent_name: f.parent } });
+    await db.insert("students", { family_id: family.id, name: f.student, grade: f.grade, goals: "Raise the next test mark." });
+    const [student] = await db.list<{ id: string }>("students", { eq: { family_id: family.id } });
+    const enrolment = await db.rpc<string>("add_enrolment", {
+      p_student: student.id, p_tutor: f.tutor, p_course: f.course, p_rate_cents: f.rate, p_share_pct: f.tutor === ANNA ? 60 : 55,
+    });
+    for (const [days, status, billable, duration] of [
+      [-45, "completed", false, 60],
+      [-30, "completed", false, 120],
+      [-21, "cancelled", false, 60],
+      [-10, "no_show", true, 60],
+      [-3, "scheduled", false, 60], // past but not yet marked, to practise completing it
+      [1, "scheduled", false, 120],
+      [8, "scheduled", false, 60],
+    ] as const)
+      await db.insert("lessons", {
+        enrolment_id: enrolment, student_id: student.id, tutor_id: f.tutor, course_code: f.course,
+        starts_at: ago(days), duration_min: duration, status, billable,
+      });
+    if (f.paid) {
+      await db.insert("payments", { family_id: family.id, amount_cents: f.paid, method: "e-transfer", paid_on: ago(-35).slice(0, 10), note: "Autumn lessons" });
+      await db.insert("payments", { family_id: family.id, amount_cents: 2000, method: "cash", paid_on: ago(-8).slice(0, 10) });
+    }
+    if (f.billing === "prepaid") await db.insert("payments", { family_id: family.id, amount_cents: -1000, method: "cheque", paid_on: ago(-2).slice(0, 10), note: "Refund for a cancelled week" });
+  }
+
+  // One tutor already paid for older work, so pay statements show both paid and unpaid lessons.
+  await db.rpc("create_payout", { p_tutor: BEN, p_from: ago(-60).slice(0, 10), p_to: ago(-20).slice(0, 10), p_note: "Demo payout" });
 }
