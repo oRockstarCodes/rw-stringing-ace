@@ -91,8 +91,8 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-24 bg-card/75 md:mt-36">
-        <div className="container max-w-5xl pb-8 pt-24 text-center">
+      <footer className="mt-24 border-t border-border md:mt-36">
+        <div className="container max-w-5xl pb-8 pt-24">
           <h2 className="display text-4xl md:text-6xl">Get in touch</h2>
           <a
             href={me.links[0].href}
@@ -104,7 +104,7 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
             <p>
               © {new Date().getFullYear()} {me.name} · {me.location}
             </p>
-            <div className="flex justify-center gap-5">
+            <div className="flex gap-5">
               {me.links.map((l) => (
                 <a
                   key={l.href}

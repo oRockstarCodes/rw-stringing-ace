@@ -23,17 +23,19 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
     onHeadReady?.();
   }, [onHeadReady]);
   return (
-    <section className="aura">
-    {/* One screen tall: the head takes whatever height the words leave, so it is never cut off. */}
-    <div className="container flex min-h-[100svh] flex-col items-center pt-[clamp(4.5rem,11svh,8rem)] text-center">
-      <h1 data-hero="title" className="display sweep text-[clamp(3.5rem,min(10vw,14svh),8rem)]">
+    <section className="container">
+    {/* One screen tall. Words on the left and the head on the right on wide screens; on narrow
+        ones the head takes whatever height the words leave. */}
+    <div className="mx-auto flex min-h-[100svh] max-w-5xl flex-col pt-[clamp(4.5rem,11svh,8rem)] lg:flex-row lg:items-center lg:gap-8 lg:pt-12">
+      <div className="lg:flex-1">
+      <h1 data-hero="title" className="display text-[clamp(3.5rem,min(10vw,14svh),6rem)]">
         {me.name}
       </h1>
       <div data-hero="line">
-        <p className="mx-auto mt-4 max-w-2xl text-balance text-xl lg:max-w-4xl font-medium leading-snug md:text-[1.75rem]">
+        <p className="mt-4 max-w-xl text-xl font-medium leading-snug md:text-[1.75rem]">
           {me.tagline} <span className="text-muted-foreground">{me.intro}</span>
         </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-lg">
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 text-lg">
           <Link to="/#projects" className="rounded-full bg-accent px-6 py-2.5 text-accent-foreground hover:bg-accent/90">
             View my work
           </Link>
@@ -50,7 +52,9 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
         </div>
       </div>
 
-      <div data-parallax className="relative mt-2 min-h-[280px] w-full flex-1">
+      </div>
+
+      <div data-parallax className="relative mt-2 min-h-[280px] w-full flex-1 lg:mt-0 lg:h-[min(64svh,30rem)] lg:w-[42%] lg:flex-none">
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
           <Quiet>
             <Suspense fallback={null}>

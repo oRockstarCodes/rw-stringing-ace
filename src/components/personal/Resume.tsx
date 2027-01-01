@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { hue } from "@/components/personal/hue";
 import { courses, projects } from "@/data/personal";
 import { credentials, education, experience, leadership, skills, type Position } from "@/data/resume";
 
 export const Section = ({ id, title, children }: { id?: string; title: string; children: ReactNode }) => (
   // scroll-mt keeps the heading clear of the fixed header when linked to.
   <section id={id} className="container scroll-mt-12 pt-24 md:pt-36">
-    <h2 data-reveal className="display text-center text-4xl md:text-6xl">
+    <h2 data-reveal className="display mx-auto max-w-5xl text-4xl md:text-6xl">
       {title}
     </h2>
     <div data-reveal className="mx-auto mt-10 max-w-5xl md:mt-14">
@@ -20,8 +19,8 @@ export const Section = ({ id, title, children }: { id?: string; title: string; c
 const Positions = ({ items }: { items: Position[] }) => (
   <ol className="rail timeline">
     {items.map((p, i) => (
-      <li key={p.organization} style={hue(i)}>
-        <div className="glow rounded-[1.75rem] bg-card p-6 md:p-8">
+      <li key={p.organization}>
+        <div className="tile rounded-[1.75rem] bg-card p-6 md:p-8">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-[rgb(var(--c))]">{p.organization}</h3>
           {p.roles.map((r) => (
             <div key={r.title} className="mt-4 border-border [&+div]:border-t [&+div]:pt-4">
@@ -39,14 +38,14 @@ const Positions = ({ items }: { items: Position[] }) => (
 );
 
 const CARD = "mx-auto w-full max-w-5xl rounded-[2rem] bg-card/70 p-6 md:p-10";
-const LABEL = "text-sm font-semibold text-accent md:text-base";
+const LABEL = "text-sm font-semibold text-[rgb(var(--c))] md:text-base";
 
 const Resume = () => {
   return (
     <>
-      <section id="projects" className="aura mt-16 scroll-mt-12 py-24 text-center md:py-36">
+      <section id="projects" className="mt-16 scroll-mt-12 py-24 md:py-36">
         <div className="container">
-          <h2 data-reveal className="display mb-10 text-4xl md:mb-14 md:text-6xl">
+          <h2 data-reveal className="display mx-auto mb-10 max-w-5xl text-4xl md:mb-14 md:text-6xl">
             Current projects
           </h2>
           {projects.map((p, i) => (
@@ -54,8 +53,8 @@ const Resume = () => {
               key={p.slug}
               data-reveal
               data-whole
-              style={hue(i)}
-              className={`glow relative mt-6 grid gap-x-12 gap-y-6 text-left lg:grid-cols-[3fr_2fr] ${CARD}`}
+             
+              className={`tile relative mt-6 grid gap-x-12 gap-y-6 text-left lg:grid-cols-[3fr_2fr] ${CARD}`}
             >
               <div>
                 <p className={LABEL}>{p.role ? `Research · ${p.role}` : "Personal project"}</p>
@@ -76,7 +75,7 @@ const Resume = () => {
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
-                <p className="text-lg text-accent" aria-hidden="true">
+                <p className="text-lg text-[rgb(var(--c))]" aria-hidden="true">
                   Read more ›
                 </p>
               </div>
@@ -88,8 +87,8 @@ const Resume = () => {
       <Section id="skills" title="Skills">
         <dl className="grid gap-3 md:grid-cols-2">
           {[...skills, { group: "Coursework", items: courses.map((c) => c.name) }].map((s, i) => (
-            <div key={s.group} style={hue(i)} className="glow rounded-[1.75rem] bg-card p-7 last:odd:md:col-span-2 md:p-9">
-              <dt className="text-2xl font-semibold tracking-tight">{s.group}</dt>
+            <div key={s.group} className="tile rounded-[1.75rem] bg-card p-7 last:odd:md:col-span-2 md:p-9">
+              <dt className="text-2xl font-semibold tracking-tight text-[rgb(var(--c))]">{s.group}</dt>
               <dd className="mt-3 text-lg leading-relaxed text-muted-foreground">{s.items.join(", ")}</dd>
             </div>
           ))}
@@ -99,10 +98,10 @@ const Resume = () => {
       <Section id="education" title="Education">
         <ol className="grid gap-3 md:grid-cols-2">
           {education.map((e, i) => (
-            <li key={e.school} style={hue(i)} className="glow rounded-[1.75rem] bg-card p-7 text-center md:p-10">
+            <li key={e.school} className="tile rounded-[1.75rem] bg-card p-7 md:p-10">
               <h3 className="text-2xl font-semibold tracking-tight">{e.school}</h3>
               <p className="mt-2 text-lg text-muted-foreground">{e.credential}</p>
-              <p className="num mt-4 text-sm text-muted-foreground">{e.period}</p>
+              <p className="num mt-4 text-sm text-[rgb(var(--c))]">{e.period}</p>
             </li>
           ))}
         </ol>
@@ -119,7 +118,7 @@ const Resume = () => {
       <Section id="certifications" title="Certifications and awards">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {credentials.map((c, i) => (
-            <li key={c.name} style={hue(i)} className="glow relative rounded-3xl bg-card p-7 text-center">
+            <li key={c.name} className="tile relative rounded-3xl bg-card p-7">
               <h3 className="text-lg font-semibold">{c.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 {c.issuer}, {c.date}
@@ -131,7 +130,7 @@ const Resume = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`View certificate: ${c.name}`}
-                  className="mt-3 inline-block text-accent underline-offset-4 after:absolute after:inset-0 after:rounded-3xl hover:underline"
+                  className="mt-3 inline-block text-[rgb(var(--c))] underline-offset-4 after:absolute after:inset-0 after:rounded-3xl hover:underline"
                 >
                   View certificate <span aria-hidden="true">›</span>
                 </a>

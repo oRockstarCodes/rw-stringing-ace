@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import VentureCard from "@/components/personal/VentureCard";
 import Hero from "@/components/personal/Hero";
@@ -99,39 +99,30 @@ const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
 };
 
 
-// Tells the tile under the pointer where its light should sit.
-const trackPointer = (e: PointerEvent) => {
-  const tile = (e.target as Element).closest<HTMLElement>(".glow");
-  if (!tile) return;
-  const r = tile.getBoundingClientRect();
-  tile.style.setProperty("--x", `${e.clientX - r.left}px`);
-  tile.style.setProperty("--y", `${e.clientY - r.top}px`);
-};
-
 const Home = () => {
   const page = useRef<HTMLDivElement>(null);
   const { covered, spin, onHeadReady } = useHomeMotion(page);
   return (
     <PersonalLayout overlay>
-      <div ref={page} onPointerMove={trackPointer}>
+      <div ref={page}>
         {covered && <Intro />}
         <Hero onHeadReady={onHeadReady} spin={spin} />
 
         <Resume />
 
-        <section className="mt-24 bg-card/75 py-24 text-center md:mt-36 md:py-36">
-          <div className="container">
-            <h2 data-reveal className="display sweep text-5xl md:text-7xl">
+        <section className="container pt-24 md:pt-36">
+          <div className="mx-auto max-w-5xl">
+            <h2 data-reveal className="display text-4xl md:text-6xl">
               Melon Files
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-balance text-xl leading-relaxed md:text-2xl">
+            <p className="mt-5 max-w-2xl text-xl leading-relaxed md:text-2xl">
               My course wiki: linked notes from every course I take, with concepts, formulas, worked examples and
               interactive diagrams.
             </p>
             <a href="/melon-files/" className="mt-5 inline-block text-lg text-accent underline-offset-4 hover:underline">
               All notes <span aria-hidden="true">›</span>
             </a>
-            <ul data-reveal className="mx-auto mt-12 grid max-w-5xl gap-4 text-left">
+            <ul data-reveal className="mt-12 grid gap-4">
               {courses.map((c) => (
                 <li key={c.href}>
                   {/* Each box wears the wiki's own theme (wiki/custom.scss). */}

@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router-dom";
-import { hue } from "@/components/personal/hue";
 import PersonalLayout from "@/components/personal/PersonalLayout";
 import { projects } from "@/data/personal";
 import NotFound from "./NotFound";
@@ -18,10 +17,10 @@ const ProjectDetail = () => {
         <p className="mt-10 font-semibold text-muted-foreground">
           {p.role ? `Research · ${p.role}` : "Personal project"} · {p.status}, {p.period}
         </p>
-        <h1 className="display sweep mt-3 text-4xl md:text-6xl">{p.title}</h1>
+        <h1 className="display mt-3 text-4xl md:text-6xl">{p.title}</h1>
         <p className="mt-6 text-xl leading-relaxed md:text-2xl">{p.description}</p>
-        {p.details.map((d, i) => (
-          <section key={d.heading} style={hue(i)} className="mt-12 border-t border-border pt-8">
+        {p.details.map((d) => (
+          <section key={d.heading} className="mt-12 border-t border-border pt-8">
             <h2 className="text-2xl font-semibold">{d.heading}</h2>
             <ul className="rail mt-6 text-lg leading-relaxed text-muted-foreground">
               {d.items.map((item) => (
