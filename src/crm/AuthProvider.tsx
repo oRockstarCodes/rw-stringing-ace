@@ -30,7 +30,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-async function fetchProfile(userId: string): Promise<Profile | null> {
+/** null means there is no profile; undefined means the load failed. */
+async function fetchProfile(userId: string): Promise<Profile | null | undefined> {
   const { data, error } = await supabase
     .from("profiles")
     .select("*")
@@ -39,10 +40,14 @@ async function fetchProfile(userId: string): Promise<Profile | null> {
 
   if (error) {
     console.error("Failed to load profile", error);
-    return null;
+    return undefined;
   }
   return data as Profile | null;
 }
+
+// A failed load (say, a dropped connection) keeps what we already had for the same person.
+const keepOnFailure = (userId: string | undefined, next: Profile | null | undefined) => (old: Profile | null) =>
+  next !== undefined ? next : old && old.id === userId ? old : null;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -57,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     const next = await fetchProfile(session.user.id);
-    setProfile(next);
+    setProfile(keepOnFailure(session.user.id, next));
   }, [session?.user?.id]);
 
   useEffect(() => {
@@ -74,23 +79,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data.session?.user) {
         const p = await fetchProfile(data.session.user.id);
         if (mounted) {
-          setProfile(p);
+          setProfile(keepOnFailure(data.session.user.id, p));
           setLoadedFor(data.session.user.id);
         }
       }
       if (mounted) setLoading(false);
     });
 
-    const { data: sub } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
-      if (nextSession?.user) {
-        const p = await fetchProfile(nextSession.user.id);
-        setProfile(p);
-        setLoadedFor(nextSession.user.id);
-      } else {
-        setProfile(null);
-      }
-      setLoading(false);
+      // Supabase warns against calling it again from inside this callback, so step out first
+      setTimeout(async () => {
+        const next = nextSession?.user ? await fetchProfile(nextSession.user.id) : null;
+        if (!mounted) return;
+        setProfile(keepOnFailure(nextSession?.user?.id, next));
+        setLoadedFor(nextSession?.user?.id ?? null);
+        setLoading(false);
+      }, 0);
     });
 
     return () => {

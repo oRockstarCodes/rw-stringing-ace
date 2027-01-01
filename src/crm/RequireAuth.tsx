@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/crm/AuthProvider";
 
 export function RequireAuth() {
-  const { user, role, loading, profileReady, configured, signOut } = useAuth();
+  const { user, profile, role, loading, profileReady, configured, signOut } = useAuth();
   const location = useLocation();
 
   if (!configured) {
@@ -25,7 +25,7 @@ export function RequireAuth() {
   if (!role) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-background p-4 text-center text-muted-foreground">
-        <p>This account isn't switched on. Ask an admin.</p>
+        <p>{profile ? "This account isn't switched on. Ask an admin." : "Could not load your account. Reload to try again."}</p>
         <button className="underline" onClick={() => signOut()}>
           Sign out
         </button>
