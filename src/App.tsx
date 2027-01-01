@@ -9,6 +9,7 @@ import { features } from "@/data/site";
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AlphaPrep = lazy(() => import("./pages/alpha-prep/Index"));
 const AlphaTutors = lazy(() => import("./pages/alpha-prep/Tutors"));
@@ -59,6 +60,7 @@ const App = () => (
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
 
             {/* Alpha Prep Tutoring */}
             <Route path="/alpha-prep" element={<AlphaPrep />} />

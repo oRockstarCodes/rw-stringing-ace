@@ -1,109 +1,109 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { hue } from "@/components/personal/hue";
 import { courses, projects } from "@/data/personal";
 import { credentials, education, experience, leadership, skills, type Position } from "@/data/resume";
 
-// The route the signal takes in the current research project, the first in the list.
-const SIGNAL = ["electrodes", "TI front-end", "my firmware", "ECG and breathing"];
-
-const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+export const Section = ({ id, title, children }: { id?: string; title: string; children: ReactNode }) => (
   // scroll-mt keeps the heading clear of the fixed header when linked to.
-  <section id={id} className="container scroll-mt-20 pt-14 md:scroll-mt-24 md:pt-16">
-    <h2 className="border-t border-foreground pt-2 text-lg font-semibold">{title}</h2>
-    <div className="mt-2">{children}</div>
+  <section id={id} className="container scroll-mt-12 pt-24 md:pt-36">
+    <h2 data-reveal className="display text-center text-4xl md:text-6xl">
+      {title}
+    </h2>
+    <div data-reveal className="mx-auto mt-10 max-w-5xl md:mt-14">
+      {children}
+    </div>
   </section>
 );
 
-// One ruled line of a list: a number, what it was, and when.
-const Row = ({ n, when, children }: { n: number; when: string; children: ReactNode }) => (
-  <li className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-border py-4 md:grid-cols-[2.5rem_1fr_14rem]">
-    <span className="num text-accent" aria-hidden="true">
-      {String(n).padStart(2, "0")}
-    </span>
-    <div>{children}</div>
-    <span className="num col-start-2 text-sm text-muted-foreground md:col-start-3 md:text-right">{when}</span>
-  </li>
+// A timeline, one stop per organisation, with that organisation's roles together.
+const Positions = ({ items }: { items: Position[] }) => (
+  <ol className="rail timeline">
+    {items.map((p, i) => (
+      <li key={p.organization} style={hue(i)}>
+        <div className="glow rounded-[1.75rem] bg-card p-6 md:p-8">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-[rgb(var(--c))]">{p.organization}</h3>
+          {p.roles.map((r) => (
+            <div key={r.title} className="mt-4 border-border [&+div]:border-t [&+div]:pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <h4 className="text-xl font-semibold tracking-tight md:text-2xl">{r.title}</h4>
+                <span className="num rounded-full bg-[rgb(var(--c)/0.14)] px-3 py-1 text-sm">{r.period}</span>
+              </div>
+              {r.summary && <p className="mt-2 leading-relaxed text-muted-foreground">{r.summary}</p>}
+            </div>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
 );
 
-const Positions = ({ items }: { items: Position[] }) => {
-  const roles = items.flatMap((p) => p.roles.map((r) => ({ ...r, organization: p.organization })));
-  return (
-    <ol>
-      {roles.map((r, i) => (
-        <Row key={r.organization + r.title} n={i + 1} when={r.period}>
-          <h3 className="text-xl font-semibold">{r.title}</h3>
-          <p className="text-muted-foreground">
-            {r.organization}
-            {r.summary && `. ${r.summary}`}
-          </p>
-        </Row>
-      ))}
-    </ol>
-  );
-};
+const CARD = "mx-auto w-full max-w-5xl rounded-[2rem] bg-card/70 p-6 md:p-10";
+const LABEL = "text-sm font-semibold text-accent md:text-base";
 
 const Resume = () => {
-  const [featured, ...others] = projects;
   return (
     <>
-      <Section id="projects" title="Current project">
-        <article className="grid gap-x-8 gap-y-4 border-b border-foreground pb-6 pt-3 lg:grid-cols-2">
-          <div>
-            <h3 className="text-3xl font-bold text-accent md:text-4xl">{featured.title}</h3>
-            <p className="mt-1 text-muted-foreground">
-              {featured.role} · {featured.status}, {featured.period}
-            </p>
-          </div>
-          <div>
-            <p className="leading-relaxed">{featured.description}</p>
-            <ol className="num mt-4 flex flex-wrap items-center gap-2 text-sm" aria-label="Signal path">
-              {SIGNAL.map((step, i) => (
-                <li key={step} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden="true">→</span>}
-                  <span className="border border-foreground px-2.5 py-1.5">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </article>
-        {others.map((p) => (
-          <article key={p.title} className="grid gap-x-8 gap-y-2 border-b border-border py-5 lg:grid-cols-2">
-            <div>
-              <h3 className="text-2xl font-semibold">
-                {p.href ? (
-                  <a href={p.href} target="_blank" rel="noreferrer" className="link">
+      <section id="projects" className="aura mt-16 scroll-mt-12 py-24 text-center md:py-36">
+        <div className="container">
+          <h2 data-reveal className="display mb-10 text-4xl md:mb-14 md:text-6xl">
+            Current projects
+          </h2>
+          {projects.map((p, i) => (
+            <article
+              key={p.slug}
+              data-reveal
+              data-whole
+              style={hue(i)}
+              className={`glow relative mt-6 grid gap-x-12 gap-y-6 text-left lg:grid-cols-[3fr_2fr] ${CARD}`}
+            >
+              <div>
+                <p className={LABEL}>{p.role ? `Research · ${p.role}` : "Personal project"}</p>
+                <h3 className="display mt-3 text-3xl md:text-5xl">
+                  {/* The ::after covers the card, so all of it opens the project. */}
+                  <Link to={`/projects/${p.slug}`} className="after:absolute after:inset-0 after:rounded-[2rem]">
                     {p.title}
-                  </a>
-                ) : (
-                  p.title
-                )}
-              </h3>
-              <p className="text-muted-foreground">
-                {p.status}, {p.period}
-              </p>
-            </div>
-            <p className="leading-relaxed">{p.description}</p>
-          </article>
-        ))}
-      </Section>
+                  </Link>
+                </h3>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.description}</p>
+                <p className="num mt-4 text-sm text-muted-foreground">
+                  {p.status}, {p.period}
+                </p>
+              </div>
+              <div className="flex flex-col justify-between gap-6">
+                <ul className="rail text-lg">
+                  {p.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <p className="text-lg text-accent" aria-hidden="true">
+                  Read more ›
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <Section id="skills" title="Skills">
-        <dl>
-          {[...skills, { group: "Coursework", items: courses.map((c) => c.name) }].map((s) => (
-            <div key={s.group} className="grid gap-x-4 border-b border-border py-3 md:grid-cols-[16rem_1fr]">
-              <dt className="font-semibold">{s.group}</dt>
-              <dd className="text-muted-foreground">{s.items.join(", ")}</dd>
+        <dl className="grid gap-3 md:grid-cols-2">
+          {[...skills, { group: "Coursework", items: courses.map((c) => c.name) }].map((s, i) => (
+            <div key={s.group} style={hue(i)} className="glow rounded-[1.75rem] bg-card p-7 last:odd:md:col-span-2 md:p-9">
+              <dt className="text-2xl font-semibold tracking-tight">{s.group}</dt>
+              <dd className="mt-3 text-lg leading-relaxed text-muted-foreground">{s.items.join(", ")}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Section id="education" title="Education">
-        <ol>
+        <ol className="grid gap-3 md:grid-cols-2">
           {education.map((e, i) => (
-            <Row key={e.school} n={i + 1} when={e.period}>
-              <h3 className="text-xl font-semibold">{e.school}</h3>
-              <p className="text-muted-foreground">{e.credential}</p>
-            </Row>
+            <li key={e.school} style={hue(i)} className="glow rounded-[1.75rem] bg-card p-7 text-center md:p-10">
+              <h3 className="text-2xl font-semibold tracking-tight">{e.school}</h3>
+              <p className="mt-2 text-lg text-muted-foreground">{e.credential}</p>
+              <p className="num mt-4 text-sm text-muted-foreground">{e.period}</p>
+            </li>
           ))}
         </ol>
       </Section>
@@ -117,13 +117,25 @@ const Resume = () => {
       </Section>
 
       <Section id="certifications" title="Certifications and awards">
-        <ul className="grid gap-x-8 md:grid-cols-2">
-          {credentials.map((c) => (
-            <li key={c.name} className="border-b border-border py-3">
-              <h3 className="font-semibold">{c.name}</h3>
-              <p className="text-sm text-muted-foreground">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {credentials.map((c, i) => (
+            <li key={c.name} style={hue(i)} className="glow relative rounded-3xl bg-card p-7 text-center">
+              <h3 className="text-lg font-semibold">{c.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
                 {c.issuer}, {c.date}
               </p>
+              {c.href && (
+                // The ::after covers the tile, so all of it opens the certificate.
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View certificate: ${c.name}`}
+                  className="mt-3 inline-block text-accent underline-offset-4 after:absolute after:inset-0 after:rounded-3xl hover:underline"
+                >
+                  View certificate <span aria-hidden="true">›</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>

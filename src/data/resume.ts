@@ -150,10 +150,11 @@ export const skills = [
   { group: "Coaching", items: ["Sports coaching", "Athlete development", "Player safety"] },
 ];
 
-export const credentials = [
-  { name: "MATLAB Onramp", issuer: "MathWorks", date: "Nov 2026" },
-  { name: "Claude Code 101", issuer: "Anthropic", date: "Nov 2026" },
-  { name: "Claude Cowork", issuer: "Anthropic", date: "Nov 2026" },
+// href is the "Show credential" link on LinkedIn, where there is one.
+export const credentials: { name: string; issuer: string; date: string; href?: string }[] = [
+  { name: "MATLAB Onramp", issuer: "MathWorks", date: "Nov 2026", href: "https://matlabacademy.mathworks.com/progress/share/certificate.html?id=64afb6ff-f790-4c37-ac16-205f3d86a50c" },
+  { name: "Claude Code 101", issuer: "Anthropic", date: "Nov 2026", href: "https://verify.skilljar.com/c/nvvbeh6ciwyh" },
+  { name: "Claude Cowork", issuer: "Anthropic", date: "Nov 2026", href: "https://verify.skilljar.com/c/a2zbw6umdawu" },
   { name: "Safe Sport Training", issuer: "Coaching Association of Canada", date: "Mar 2026" },
   { name: "Community Service Achievement Award", issuer: "City of Markham", date: "Sep 2023" },
 ];

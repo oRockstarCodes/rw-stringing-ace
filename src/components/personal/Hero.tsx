@@ -23,40 +23,33 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
     onHeadReady?.();
   }, [onHeadReady]);
   return (
-    <section className="container grid items-center gap-8 pb-4 pt-24 md:pt-28 lg:grid-cols-[1.15fr_1fr]">
-      <div>
-        <h1 data-hero="title" className="display text-6xl sm:text-7xl xl:text-8xl">
-          {me.name}
-        </h1>
-        <div data-hero="line">
-          <p className="mt-5 max-w-xl text-xl leading-relaxed">
-            {me.tagline} {me.intro}
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link
-              to="/#projects"
-              className="bg-accent px-5 py-3 font-semibold text-accent-foreground transition-colors hover:bg-foreground"
+    <section className="aura">
+    <div className="container flex flex-col items-center pt-28 text-center md:pt-32">
+      <h1 data-hero="title" className="display sweep text-[clamp(3.5rem,10vw,8rem)]">
+        {me.name}
+      </h1>
+      <div data-hero="line">
+        <p className="mx-auto mt-4 max-w-2xl text-balance text-xl font-medium leading-snug md:text-[1.75rem]">
+          {me.tagline} <span className="text-muted-foreground">{me.intro}</span>
+        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-lg">
+          <Link to="/#projects" className="rounded-full bg-accent px-6 py-2.5 text-accent-foreground hover:bg-accent/90">
+            View my work
+          </Link>
+          {me.links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+              className="text-accent underline-offset-4 hover:underline"
             >
-              View my work
-            </Link>
-            {me.links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                className="link font-semibold text-accent"
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-          <p className="num mt-6 border border-border bg-card px-4 py-2.5 text-lg text-accent">
-            NOW: ECG firmware · TMU Photonics Group
-          </p>
+              {l.label} <span aria-hidden="true">›</span>
+            </a>
+          ))}
         </div>
       </div>
 
-      <div className="relative h-[300px] border border-border bg-card sm:h-[380px] lg:h-[460px]">
+      <div data-parallax className="relative mt-6 h-[320px] w-full sm:h-[400px] lg:h-[460px]">
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
           <Quiet>
             <Suspense fallback={null}>
@@ -65,6 +58,7 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
           </Quiet>
         </div>
       </div>
+    </div>
     </section>
   );
 };

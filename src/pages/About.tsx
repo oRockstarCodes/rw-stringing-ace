@@ -12,7 +12,7 @@ const Row = ({ term, children }: { term: string; children: ReactNode }) => (
 
 const About = () => (
   <PersonalLayout title="About">
-    <section className="container py-14 md:py-24">
+    <section className="enter container max-w-5xl py-14 md:py-24">
       <h1 className="display max-w-4xl text-4xl sm:text-6xl md:text-7xl">I'm {me.name.split(" ")[0]}.</h1>
       <p className="mt-6 max-w-2xl text-xl leading-snug md:text-2xl">
         A Computer Engineering student at Toronto Metropolitan University, based in Toronto.

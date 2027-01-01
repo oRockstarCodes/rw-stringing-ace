@@ -14,8 +14,8 @@ interface PersonalLayoutProps {
 
 const NavLink = ({ item, active, className }: { item: NavItem; active: boolean; className?: string }) => {
   const cls = cn(
-    "text-[15px] font-medium underline-offset-8 decoration-2 decoration-accent transition-colors",
-    active ? "text-accent underline" : "text-accent hover:text-foreground",
+    "text-[13px] transition-colors",
+    active ? "text-foreground font-semibold" : "text-foreground/75 hover:text-foreground",
     className,
   );
   return item.external ? (
@@ -54,17 +54,17 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
       <ScrollToTop />
       <header
         className={cn(
-          "top-0 z-50 border-b transition-colors",
+          "top-0 z-50 transition-colors",
           overlay ? "fixed inset-x-0" : "sticky",
-          clear ? "border-transparent" : "border-border bg-background",
+          clear ? "" : "bg-background/90 backdrop-blur-xl backdrop-saturate-150",
         )}
       >
-        <div className="container flex h-16 items-center justify-between md:h-20">
-          <Link to="/" className="display text-base hover:text-accent transition-colors">
+        <div className="container flex h-12 max-w-5xl items-center justify-between">
+          <Link to="/" className="text-sm font-semibold tracking-tight hover:text-accent transition-colors">
             {me.name}
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-9" aria-label="Main navigation">
             {personalNav.map((item) => (
               <NavLink key={item.href} item={item} active={pathname === item.href} />
             ))}
@@ -91,22 +91,31 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-20 border-t border-border">
-        <div className="container py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted-foreground">
-          <p>
-            © {new Date().getFullYear()} {me.name} · {me.location}
-          </p>
-          <div className="flex gap-5">
-            {me.links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                className="hover:text-accent transition-colors"
-              >
-                {l.label}
-              </a>
-            ))}
+      <footer className="mt-24 bg-card/75 md:mt-36">
+        <div className="container max-w-5xl pb-8 pt-24 text-center">
+          <h2 className="display text-4xl md:text-6xl">Get in touch</h2>
+          <a
+            href={me.links[0].href}
+            className="mt-5 inline-block break-all text-xl text-accent underline-offset-4 hover:underline md:text-2xl"
+          >
+            {me.links[0].href.replace("mailto:", "")} <span aria-hidden="true">›</span>
+          </a>
+          <div className="mt-20 flex flex-col justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row">
+            <p>
+              © {new Date().getFullYear()} {me.name} · {me.location}
+            </p>
+            <div className="flex justify-center gap-5">
+              {me.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  {...(l.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                  className="hover:text-foreground"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
