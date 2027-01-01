@@ -23,7 +23,7 @@ const DEFAULT_GRANTS = "alter default privileges in schema public grant all on t
 const db = new PGlite();
 await db.exec(SUPABASE_STUB);
 if (autoGrant) await db.exec(DEFAULT_GRANTS);
-for (const file of ["001_schema.sql", "002_calendar.sql"])
+for (const file of ["001_schema.sql", "002_calendar.sql", "003_goals_and_payout_check.sql"])
   await db.exec(await fs.readFile(new URL(`../supabase/alpha-prep/${file}`, import.meta.url), "utf8"));
 
 const id = (n) => `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`;
@@ -67,7 +67,7 @@ await as("owner", `update profiles set active=true, full_name='Anna' where id='$
 await as("owner", `update profiles set active=true, full_name='Ben' where id='${BEN}'`);
 
 // ---- visitors
-await as(null, "insert into inquiries (parent_name, email, consent, student_name) values ('Pat', 'pat@x.ca', true, 'Kid')");
+await as(null, "insert into inquiries (parent_name, email, consent, student_name, message) values ('Pat', 'pat@x.ca', true, 'Kid', 'private note')");
 await refused("visitor cannot read inquiries", null, "select * from inquiries");
 await refused("visitor cannot submit without consent", null, "insert into inquiries (parent_name, email, consent) values ('P','p@x.ca',false) returning 1");
 await refused("visitor cannot set an inquiry's status", null, "insert into inquiries (parent_name, email, consent, status) values ('P','p@x.ca',true,'closed')");
@@ -88,6 +88,7 @@ const enrol = async (s, t, rate, share) =>
 const e1 = await enrol(kid, ANNA, 5000, 60);
 const e2 = await enrol(kid2, BEN, 4000, 50);
 check("family created from the inquiry", Boolean(family));
+check("the parent's message is not copied into goals", (await as(ADMIN, "select goals from students where id=$1", [kid]))[0].goals === null);
 
 // ---- tutors see only their own
 check("Anna sees one student", (await as(ANNA, "select * from students")).length === 1);
@@ -148,7 +149,9 @@ const lee = balances.find((b) => b.parent_name === "Lee");
 check("prepaid that runs out goes negative", lee.balance_cents === -1000, lee);
 
 // ---- payouts
-const payout = (await as(ADMIN, "select create_payout($1,'2026-09-01','2026-09-30') as id", [ANNA]))[0].id;
+await refused("a payout with an out-of-date total is refused", ADMIN, "select create_payout($1,'2026-09-01','2026-09-30', null, 1)", [ANNA]);
+check("and pays nothing", (await as("owner", "select * from payouts")).length === 0);
+const payout = (await as(ADMIN, "select create_payout($1,'2026-09-01','2026-09-30', null, 3000) as id", [ANNA]))[0].id;
 await refused("the same lessons cannot be paid twice", ADMIN, "select create_payout($1,'2026-09-01','2026-09-30')", [ANNA]);
 await refused("paid lesson is locked for the tutor", ANNA, "update lessons set duration_min=120 where id=$1 returning 1", [l1.id]);
 await refused("paid lesson is locked for the admin", ADMIN, "update lessons set status='cancelled' where id=$1 returning 1", [l1.id]);

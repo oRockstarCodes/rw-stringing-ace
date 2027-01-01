@@ -306,7 +306,7 @@ function NewPayout({ unpaid, onSaved }: { unpaid: Unpaid; onSaved: () => void })
   const { db } = useSession();
   const [from, setFrom] = useState(() => (unpaid.earliest < monthStart() ? unpaid.earliest : monthStart()));
   const [to, setTo] = useState(today);
-  const { data, error } = useData(async () => ({
+  const { data, error, reload } = useData(async () => ({
     range: `${from}|${to}`,
     ...(await db.rpc<PayData>("pay_statement", { p_tutor: unpaid.tutor_id, p_from: from, p_to: to })),
   }), [unpaid.tutor_id, from, to]);
@@ -338,8 +338,9 @@ function NewPayout({ unpaid, onSaved }: { unpaid: Unpaid; onSaved: () => void })
           <Form
             submit={`Mark ${money(total)} as paid`}
             onSubmit={async (v) => {
-              const ok = await act(() => db.rpc("create_payout", { p_tutor: unpaid.tutor_id, p_from: from, p_to: to, p_note: v.note || null }), "Payout recorded");
+              const ok = await act(() => db.rpc("create_payout", { p_tutor: unpaid.tutor_id, p_from: from, p_to: to, p_note: v.note || null, p_expected_cents: total }), "Payout recorded");
               if (ok) onSaved();
+              else reload(); // show what is unpaid now
               return ok;
             }}
           >

@@ -18,6 +18,8 @@ interface AuthContextValue {
   profile: Profile | null;
   role: StaffRole | null;
   loading: boolean;
+  /** False while the signed-in user's profile is still on its way. */
+  profileReady: boolean;
   configured: boolean;
   canWrite: boolean;
   isAdminUser: boolean;
@@ -46,6 +48,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  // whose profile has been looked up, so "switched off" is not shown before we know
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
 
   const refreshProfile = useCallback(async () => {
     if (!isSupabaseConfigured || !session?.user?.id) {
@@ -69,7 +73,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(data.session);
       if (data.session?.user) {
         const p = await fetchProfile(data.session.user.id);
-        if (mounted) setProfile(p);
+        if (mounted) {
+          setProfile(p);
+          setLoadedFor(data.session.user.id);
+        }
       }
       if (mounted) setLoading(false);
     });
@@ -79,6 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (nextSession?.user) {
         const p = await fetchProfile(nextSession.user.id);
         setProfile(p);
+        setLoadedFor(nextSession.user.id);
       } else {
         setProfile(null);
       }
@@ -105,7 +113,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setProfile(null);
   }, []);
 
-  const role = profile?.role ?? null;
+  const role = profile?.active ? profile.role : null;
+  const profileReady = !session?.user || loadedFor === session.user.id;
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -114,6 +123,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       role,
       loading,
+      profileReady,
       configured: isSupabaseConfigured,
       canWrite: canWriteOps(role),
       isAdminUser: isAdmin(role),
@@ -121,7 +131,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut,
       refreshProfile,
     }),
-    [session, profile, role, loading, signIn, signOut, refreshProfile],
+    [session, profile, role, loading, profileReady, signIn, signOut, refreshProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

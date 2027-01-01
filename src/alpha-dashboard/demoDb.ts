@@ -3,6 +3,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import schema from "../../supabase/alpha-prep/001_schema.sql?raw";
 import calendar from "../../supabase/alpha-prep/002_calendar.sql?raw";
+import goalsAndPayout from "../../supabase/alpha-prep/003_goals_and_payout_check.sql?raw";
 import type { Db, Query, Row } from "./db";
 
 const uid = (n: number) => `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`;
@@ -28,6 +29,7 @@ export async function createDemoDb(): Promise<Db> {
   `);
   await pg.exec(schema);
   await pg.exec(calendar);
+  await pg.exec(goalsAndPayout);
 
   let user: string | null = ADMIN;
   const listeners = new Set<(id: string | null) => void>();

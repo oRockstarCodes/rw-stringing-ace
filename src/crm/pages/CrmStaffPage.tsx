@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -47,6 +48,18 @@ export default function CrmStaffPage() {
     onError: (err: Error) => toast.error(err.message),
   });
 
+  const activeMutation = useMutation({
+    mutationFn: async ({ id, active }: { id: string; active: boolean }) => {
+      const { error } = await supabase.from("profiles").update({ active }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["crm", "profiles"] });
+      toast.success("Access updated");
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+
   if (!isAdminUser) {
     return <Navigate to="/crm" replace />;
   }
@@ -57,7 +70,7 @@ export default function CrmStaffPage() {
         <h1 className="font-display text-3xl font-bold">Staff</h1>
         <p className="text-muted-foreground mt-1 max-w-2xl">
           Manage roles for team members. Create new users in the Supabase Auth dashboard (email/password),
-          then set their role here. New signups default to Viewer.
+          then switch them on and set their role here. New accounts have no access until you do.
         </p>
       </div>
 
@@ -68,13 +81,14 @@ export default function CrmStaffPage() {
               <TableHead>Name</TableHead>
               <TableHead>User ID</TableHead>
               <TableHead>Role</TableHead>
+              <TableHead>Access</TableHead>
               <TableHead>Joined</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {isLoading && (
               <TableRow>
-                <TableCell colSpan={4} className="text-muted-foreground">
+                <TableCell colSpan={5} className="text-muted-foreground">
                   Loading…
                 </TableCell>
               </TableRow>
@@ -109,6 +123,16 @@ export default function CrmStaffPage() {
                       ))}
                     </SelectContent>
                   </Select>
+                </TableCell>
+                <TableCell>
+                  <label className="flex items-center gap-2 text-sm">
+                    <Checkbox
+                      checked={p.active}
+                      disabled={p.id === user?.id}
+                      onCheckedChange={(v) => activeMutation.mutate({ id: p.id, active: v === true })}
+                    />
+                    Active
+                  </label>
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">
                   {new Date(p.created_at).toLocaleDateString()}

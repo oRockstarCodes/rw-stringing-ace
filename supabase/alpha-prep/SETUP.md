@@ -8,7 +8,8 @@ On your own computer, `npm run dev` without keys opens a demo with made-up data 
 
 1. At supabase.com, create a **new** free project (not the stringing one). Choose a Canadian region.
 2. SQL Editor: paste all of `001_schema.sql` and run it once, then do the same with
-   `002_calendar.sql`. The dashboard needs both, even before you set up invites.
+   `002_calendar.sql` and `003_goals_and_payout_check.sql`, in that order. The dashboard needs all
+   three, even before you set up invites.
 3. Authentication settings: turn **off** "Allow new users to sign up".
 4. Authentication > Users > Add user: create your own login (email and password).
 5. SQL Editor, with your email and name:

@@ -66,29 +66,13 @@ App runs on [http://localhost:8080](http://localhost:8080).
 ### Supabase CRM setup
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. In **SQL Editor**, run the full migration: [`supabase/migrations/001_crm_schema.sql`](supabase/migrations/001_crm_schema.sql).
+2. In **SQL Editor**, run every file in [`supabase/migrations/`](supabase/migrations/) once, in number order (001 to 004).
 3. In **Authentication → Users**, create your first staff user (email/password).
-4. In **SQL Editor**, run [`supabase/migrations/002_fix_bootstrap_admin.sql`](supabase/migrations/002_fix_bootstrap_admin.sql) (or the function update below), then promote that user to admin:
+4. In **SQL Editor**, switch that user on as admin:
 
 ```sql
-create or replace function public.protect_profile_role()
-returns trigger
-language plpgsql
-security definer
-set search_path = public
-as $$
-begin
-  if new.role is distinct from old.role
-     and auth.uid() is not null
-     and not public.is_admin() then
-    raise exception 'Only admins can change roles';
-  end if;
-  return new;
-end;
-$$;
-
 update public.profiles
-set role = 'admin', full_name = 'Rocky Wang'
+set role = 'admin', active = true, full_name = 'Rocky Wang'
 where id = '<auth-user-uuid>';
 ```
 
@@ -104,7 +88,7 @@ where id = '<auth-user-uuid>';
 | `stringer` | Customers, orders, inventory writes |
 | `viewer` | Read-only |
 
-Additional staff: create users in Supabase Auth, then set roles under **CRM → Staff**.
+Additional staff: create users in Supabase Auth, then switch them on and set roles under **CRM → Staff**. A new account can see nothing until then.
 
 #### On a break
 

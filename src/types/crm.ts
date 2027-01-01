@@ -9,6 +9,7 @@ export interface Profile {
   id: string;
   full_name: string;
   role: StaffRole;
+  active: boolean;
   created_at: string;
   updated_at: string;
 }
