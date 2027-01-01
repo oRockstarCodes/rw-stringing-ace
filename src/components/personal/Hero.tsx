@@ -24,12 +24,13 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
   }, [onHeadReady]);
   return (
     <section className="aura">
-    <div className="container flex flex-col items-center pt-28 text-center md:pt-32">
-      <h1 data-hero="title" className="display sweep text-[clamp(3.5rem,10vw,8rem)]">
+    {/* One screen tall: the head takes whatever height the words leave, so it is never cut off. */}
+    <div className="container flex min-h-[100svh] flex-col items-center pt-[clamp(4.5rem,11svh,8rem)] text-center">
+      <h1 data-hero="title" className="display sweep text-[clamp(3.5rem,min(10vw,14svh),8rem)]">
         {me.name}
       </h1>
       <div data-hero="line">
-        <p className="mx-auto mt-4 max-w-2xl text-balance text-xl font-medium leading-snug md:text-[1.75rem]">
+        <p className="mx-auto mt-4 max-w-2xl text-balance text-xl lg:max-w-4xl font-medium leading-snug md:text-[1.75rem]">
           {me.tagline} <span className="text-muted-foreground">{me.intro}</span>
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-lg">
@@ -49,7 +50,7 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
         </div>
       </div>
 
-      <div data-parallax className="relative mt-6 h-[320px] w-full sm:h-[400px] lg:h-[460px]">
+      <div data-parallax className="relative mt-2 min-h-[280px] w-full flex-1">
         <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
           <Quiet>
             <Suspense fallback={null}>
