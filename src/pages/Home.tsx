@@ -99,6 +99,9 @@ const useHomeMotion = (scope: React.RefObject<HTMLElement>) => {
 };
 
 
+// Rows of two with uneven widths that swap sides: the zigzag without the gaps.
+const SPLIT = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3"];
+
 const Home = () => {
   const page = useRef<HTMLDivElement>(null);
   const { covered, spin, onHeadReady } = useHomeMotion(page);
@@ -111,32 +114,34 @@ const Home = () => {
         <Resume />
 
         <section className="container pt-24 md:pt-36">
-          <div className="mx-auto max-w-5xl">
-            <h2 data-reveal className="display text-4xl md:text-6xl">
+          <div className="mx-auto max-w-6xl">
+            <h2 data-reveal className="display text-right text-4xl md:text-6xl">
               Melon Files
             </h2>
-            <p className="mt-5 max-w-2xl text-xl leading-relaxed md:text-2xl">
+            <p className="ml-auto mt-5 max-w-2xl text-right text-xl leading-relaxed md:text-2xl">
               My course wiki: linked notes from every course I take, with concepts, formulas, worked examples and
               interactive diagrams.
             </p>
-            <a href="/melon-files/" className="mt-5 inline-block text-lg text-accent underline-offset-4 hover:underline">
-              All notes <span aria-hidden="true">›</span>
-            </a>
-            <ul data-reveal className="mt-12 grid gap-4">
-              {courses.map((c) => (
-                <li key={c.href}>
+            <p className="mt-5 text-right">
+              <a href="/melon-files/" className="text-lg text-accent underline-offset-4 hover:underline">
+                All notes <span aria-hidden="true">›</span>
+              </a>
+            </p>
+            <ul data-reveal className="mt-12 grid gap-4 lg:grid-cols-5">
+              {courses.map((c, i) => (
+                <li key={c.href} className={SPLIT[i % SPLIT.length]}>
                   {/* Each box wears the wiki's own theme (wiki/custom.scss). */}
                   <a
                     href={c.href}
-                    className={`melon-course block overflow-hidden rounded-xl ${c.edition === "ece" ? "melon-ece" : ""}`}
+                    className={`melon-course flex h-full flex-col overflow-hidden rounded-xl ${c.edition === "ece" ? "melon-ece" : ""}`}
                   >
                     <span className="melon-band flex justify-between gap-4 px-4 py-2 md:px-6">
                       <span>{c.code}</span>
                       <span>{c.term}</span>
                     </span>
-                    <span className="melon-paper relative flex h-44 items-end px-4 py-5 md:h-52 md:items-center md:px-6">
-                      <span className="melon-title relative z-10 text-3xl md:w-1/2 md:text-5xl">{c.name}</span>
-                      <span className="absolute inset-0 opacity-50 md:left-1/2 md:opacity-100">
+                    <span className="melon-paper relative flex h-64 items-end px-4 py-5 md:px-6">
+                      <span className="melon-title relative z-10 text-3xl md:text-4xl">{c.name}</span>
+                      <span className="absolute inset-x-0 bottom-14 top-2">
                         <Suspense fallback={null}>
                           <CourseScene code={c.code} chapters={c.chapters} />
                         </Suspense>
@@ -150,9 +155,9 @@ const Home = () => {
         </section>
 
         <Section title="Also running">
-          <ul className="grid gap-4">
-            {ventures.map((v) => (
-              <li key={v.name}>
+          <ul className="grid gap-4 lg:grid-cols-5">
+            {ventures.map((v, i) => (
+              <li key={v.name} className={["lg:col-span-3", "lg:col-span-2", "lg:col-span-5"][i % 3]}>
                 <VentureCard {...v} />
               </li>
             ))}

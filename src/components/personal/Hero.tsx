@@ -26,7 +26,7 @@ const Hero = ({ onHeadReady, spin }: { onHeadReady?: () => void; spin?: boolean 
     <section className="container">
     {/* One screen tall. Words on the left and the head on the right on wide screens; on narrow
         ones the head takes whatever height the words leave. */}
-    <div className="mx-auto flex min-h-[100svh] max-w-5xl flex-col pt-[clamp(4.5rem,11svh,8rem)] lg:flex-row lg:items-center lg:gap-8 lg:pt-12">
+    <div className="mx-auto flex min-h-[100svh] max-w-6xl flex-col pt-[clamp(4.5rem,11svh,8rem)] lg:flex-row lg:items-center lg:gap-8 lg:pt-12">
       <div className="lg:flex-1">
       <h1 data-hero="title" className="display text-[clamp(3.5rem,min(10vw,14svh),6rem)]">
         {me.name}

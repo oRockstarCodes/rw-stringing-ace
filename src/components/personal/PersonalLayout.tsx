@@ -59,7 +59,7 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
           clear ? "" : "bg-background/90 backdrop-blur-xl backdrop-saturate-150",
         )}
       >
-        <div className="container flex h-12 max-w-5xl items-center justify-between">
+        <div className="container flex h-12 max-w-6xl items-center justify-between">
           <Link to="/" className="text-sm font-semibold tracking-tight hover:text-accent transition-colors">
             {me.name}
           </Link>
@@ -92,7 +92,7 @@ const PersonalLayout = ({ title, overlay, children }: PersonalLayoutProps) => {
       <main className="flex-1">{children}</main>
 
       <footer className="mt-24 border-t border-border md:mt-36">
-        <div className="container max-w-5xl pb-8 pt-24">
+        <div className="container max-w-6xl pb-8 pt-24">
           <h2 className="display text-4xl md:text-6xl">Get in touch</h2>
           <a
             href={me.links[0].href}
