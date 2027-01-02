@@ -105,6 +105,20 @@
     --c: 41 153 255;
   }
 
+  /* Circuit-board traces (assets/pcb.svg) behind the page. They stay put while it scrolls. */
+  .personal {
+    isolation: isolate;
+  }
+  .personal::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("./assets/pcb.svg") center top / 400px repeat;
+    opacity: 0.16;
+  }
+
   /* A list as dots on a line, in the colour (--c) of whatever holds it. */
   .personal .rail > li {
     position: relative;

@@ -131,6 +131,7 @@ The wiki palette is dusty-rose and plum on a warm off-white (light) or aubergine
 **Also running (trial).** Each box wears its own site's colours, type and hero picture (`VentureCard.tsx`).
 **Plain look (trial).** On the personal pages: IBM Plex Sans, flat black, blue for actions, with blue, amber and green taking turns on labels, dots, dates and titles, left-aligned, no gradient text or colour washes. This replaces the gradient, per-card colour and system-font rules above; course and "Also running" boxes keep their own themes.
 **Zigzag (trial).** The home page is asymmetrical: headings alternate sides, rows split into uneven widths that swap sides and fill the full width, and tiles differ in size and shape.
+**Circuit board (trial).** Faint fixed PCB traces (`src/assets/pcb.svg`) sit behind the personal pages, replacing the flat black.
 **The Two Palettes Rule.** Dusty rose belongs to Melon Files; blue and the headline sweep to the personal pages; gold to stringing. Neither family crosses over.
 **The Alpha Prep Exception.** `/alpha-prep` is a separate business with its own flyer's look: white ground, navy `#194b73`, gold `#d0a71e` (`#93750f` for text on white), Dosis lettering and the wolf. It is light, and everything is scoped under `.alpha` in `src/pages/alpha-prep/alpha-prep.css`. Its rules don't apply elsewhere, and the site's don't apply to it.
 **The One Voice Rule.** Each system has exactly one accent; it is used for links, state and emphasis, not for decoration.
